@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.DS_Store
+# stations, backups, licences, certificates, screenshots and archives: never commit
+*.bog
+*.dist
+*.lar
+*.license
+*.certificate
+*.pem
+*.crt
+*.key
+*.pfx
+*.p12
+*.jks
+*.jar
+*.png
+*.zip
