@@ -186,6 +186,12 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   `Power`, `Exponential` work; `nbog.Block` now takes numbers on `in*` inputs of any type as status values (before:
   a plain property, silently wrong).
 - **seen** (4.15) A block added live (`nweb.py add`) has no `wsAnnotation` slot: it cannot be placed afterwards.
+- **proven** (4.15, conference floor) A template generated 8 times with its own bindings; `nbog.link_ext` links
+  from a driver point and from another plant, resolved by `apply`; one shared pop-up page with relative ords per
+  copy; a duct pressure reset from the most open damper into the AHU; one building schedule driving the AHU and
+  the rooms (AHU stops within a second when it closes).
+- **seen** (4.15) A link goes when its source is removed (apply --replace of the source plant); `MinMaxAvg` has no
+  `out`; a `BooleanDelay` running keeps its old delay; history names collide across copies.
 - **untested** A station restart with a generated Program (config.bog holds it complete after a save), signed
   Programs, inner classes, ProgramAction slots, Robots.
 

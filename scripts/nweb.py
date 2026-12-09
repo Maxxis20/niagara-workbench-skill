@@ -148,6 +148,17 @@ class Station:
         return body.decode('utf-8', 'replace')
 
 
+def _src_path(src, by_handle):
+    """Station path of a link source in a generated BOG: h:<handle> of a component of the file, or an absolute
+    slot ord of a component already in the station (nbog.link_ext: a driver point, another plant)."""
+    if src.startswith('h:'):
+        return by_handle.get(src[2:])
+    for pre in ('station:|slot:/', 'slot:/'):
+        if src.startswith(pre):
+            return '/' + src[len(pre):]
+    return None
+
+
 class BoxError(Exception):
     pass
 
@@ -413,9 +424,9 @@ class Box:
         ops, hcache = [], {}
         for tpath, f in links:
             src = f.get('sourceOrd') or ''
-            spath = by_handle.get(src[2:]) if src.startswith('h:') else None
+            spath = _src_path(src, by_handle)
             if not spath:
-                log('link not made (source %s is outside the file): -> %s/%s' % (src, tpath, f.get('targetSlotName')))
+                log('link not made (source %s is outside the file; nbog.link_ext names one by its slot path): -> %s/%s' % (src, tpath, f.get('targetSlotName')))
                 continue
             for q in (spath, tpath):
                 if q not in hcache:
@@ -454,10 +465,10 @@ class Box:
                 if i in done:
                     continue
                 src = f.get('sourceOrd') or ''
-                spath = by_handle.get(src[2:]) if src.startswith('h:') else None
+                spath = _src_path(src, by_handle)
                 if not spath:
                     if final:
-                        log('link not made (source %s is outside the file): -> %s/%s' % (src, tpath, f.get('targetSlotName')))
+                        log('link not made (source %s is outside the file; nbog.link_ext names one by its slot path): -> %s/%s' % (src, tpath, f.get('targetSlotName')))
                         done.add(i)
                     continue
                 if not final and (spath not in made or tpath not in made):

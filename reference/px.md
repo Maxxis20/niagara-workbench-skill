@@ -127,6 +127,15 @@ Not tried: a turn rate or rotation by a value (one GIF per speed band would do),
   canvas scales to the window, so no scroll bars. Window `size` = page + about 64 x 98 (frame, title bar);
   `position` is on the screen: put each loop's trend over the other loop. Close it with its window's x (top
   right of the window).
+- **One pop-up page for every copy of a template**: relative ords only (`slot:IO/T`, a chart on `slot:IO/T`
+  too), each copy its own `PxView` to the same file (`nbog.PxView('Room', 'file:^px/floor/Room.px')` in the
+  generated room), opened by `popup(.., 'station:|slot:/Floor1/CR103|view:Room')`: the page shows the room it is
+  opened on (**proven**, three rooms). A `StringConst` `Name` per copy gives the title. The pop-up window shows
+  Workbench's view frame inside its own (a second frame left and top): seen, not removable from the page.
+- **A floor plan**: rooms as rects from the JSON file. Three colours from two booleans: two rects on top of each
+  other, the upper one's false brush `null` (see-through): blue / green from `Too_Cold` below, orange / null from
+  `Too_Warm` above. An outline rect (`fill="null"`) whose `stroke` follows a boolean (`IBooleanToSimple
+  name="stroke"`) marks an occupied room (**proven**).
 - A page that replaces the current one: `link(x, y, w, 'Trends', 'station:|slot:/Plant|view:Trends')`.
 
 ## Not proven

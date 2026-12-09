@@ -81,6 +81,33 @@ A plant model for a bench without I/O is the same material: `Add` / `Multiply` /
 `nbog.lag` for each time constant, writables for what the operator of the model sets (outdoor temperature, load,
 trips). Link the model's outputs into `in10` of the controller's input points.
 
+## A template repeated per room or unit (**proven** 4.15: 8 conference rooms, 1600 components, 2029 links)
+
+- One Python function makes the whole folder: `room(parent, name, bindings, params)`; a JSON file lists the copies
+  (name, size, limits, plan position, bindings). Same block names in every copy, so pages, tests and history
+  queries work on any copy. Sub-folders per job (`IO`, `Set`, `Ctrl`, `Alarms`, `SIM`) keep each sheet at 40 to 60
+  blocks.
+- **Bindings**: every input is a writable point whose `in10` is linked from its source: the model in the file, or a
+  component already in the station by its slot path, `nbog.link_ext(pt, 'in10', '/Drivers/Net/Dev/points/T')`
+  (a driver point, another plant's value; outputs the same way into another plant's writable). `nweb.py apply`
+  resolves the path on the station (**proven**). A link goes when its source is removed: after an
+  `apply --replace` of the source plant, apply the copies again.
+- Histories: give each copy's history extension its own name (`NumericIntervalHistoryExt(.., history='CR103_T')`),
+  or the copies' histories collide.
+- Floor aggregates: `kitControl:MinMaxAvg` per quantity (inputs `inA`..`inJ`, `numberValues` = how many used;
+  outputs `min`, `max`, `avg`, **no `out`**: link each into a NumericWritable to read or show it). A sum (occupied
+  rooms, total airflow) = `avg x numberValues`.
+- Words for a page: chained `StringSwitch` (`inSwitch`, `inTrue`, `inFalse`) gives occupied / standby /
+  unoccupied. A sensor's status into logic: `StatusDemux` (`fault`, `down`, `stale`, `nullStatus`).
+
+## A plant that feeds another: duct pressure reset (**proven** 4.15)
+
+The most open VAV damper (`MinMaxAvg` max) into a `LoopPoint`, direct acting, set value 85 %; the controlled value
+replaced by the set value while the damper is inside 70..90 % (a `NumericSwitch`: the PI holds); output limits =
+the pressure limits (50..150 Pa), `disableAction` hold, enabled while the AHU runs; the output into the AHU's
+writable for an external set value, used there only with its enable on and inside its own limits. Empty floor:
+trimmed to 50 Pa; five crowded rooms (damper 94 %): raised to 69 Pa, damper back to 86 %.
+
 ## The wire sheet (**proven**, measured by a fresh agent)
 
 - `.at(x, y, w)` is in wire sheet units: 1 unit = 12 pixels at 100 % zoom. A block is its width `w` wide (10 fits
@@ -127,7 +154,11 @@ trips). Link the model's outputs into `in10` of the controller's input points.
   click on a graphic's button arrived (an `Invoked ... set` at that time), and of changes that were not yours. A
   click and a command by the same user look the same in it; only the time tells them apart.
 - A test that must wait out a long time set value (a 900 s filter, a 600 s alarm delay): shorten that one
-  property on the running station, say so, test, put it back, read it back.
+  property on the running station, say so, test, put it back, read it back. A `BooleanDelay` keeps the delay it
+  started with: after shortening, give the input a new edge.
+- A lag with a physical floor as `minimumOutput` (room 10 degC, CO2 400 ppm) starts there after a load, not at 0.
+- A clean trend after a load: `nweb.py box history deleteHistories` for the copy's histories; the extension starts a
+  new one at once.
 
 ## Java and expressions in a block
 

@@ -406,6 +406,26 @@ def link(src, src_slot, dst, dst_slot, name=None):
     return ln
 
 
+def link_ext(dst, dst_slot, src_path, src_slot='out', name=None):
+    """Link from a component outside the generated file (a driver point, another plant's point), named by its
+    station slot path ('/Drivers/Net/Dev/points/T'). nweb.py apply resolves it to the handle on the station, so a
+    template's external bindings live in the BOG and come back with every apply --replace. Re-apply after the
+    source was replaced: a link goes when its source goes. (A BOG with such links loaded by station.sh load: untested.)"""
+    if name is None:
+        i, name = 0, 'Link'
+        while dst.get(name) is not None:
+            i += 1
+            name = 'Link%d' % i
+    ln = Node(name, 'baja:Link')
+    ln.add(Node('sourceOrd', value='slot:' + ('/' + src_path.lstrip('/'))))
+    ln.add(Node('relationTags', value=''))
+    ln.add(Node('relationId', value='n:dataLink'))
+    ln.add(Node('sourceSlotName', value=src_slot))
+    ln.add(Node('targetSlotName', value=dst_slot))
+    dst.add(ln)
+    return ln
+
+
 # --------------------------------------------------------------------------------------------
 # recipes: things kitControl has no single block for. Each adds its blocks to folder `f` and
 # returns the block whose `out` is the result. x, y: wiresheet position of the first block.
@@ -975,10 +995,14 @@ def alarm_count_to_relay(name='AlarmRelay', count_type='anyCount', timer_s=None)
     return n
 
 
-def NumericIntervalHistoryExt(name='NumericInterval', interval_s=900, enabled=True, precision=None):
+def NumericIntervalHistoryExt(name='NumericInterval', interval_s=900, enabled=True, history=None, precision=None):
     """History extension on a numeric point. NOTE: `enabled` has the defaultOnClone flag:
-    a Workbench paste/copy resets it to false; a config.bog load keeps it (to prove on VM)."""
+    a Workbench paste/copy resets it to false; a config.bog load keeps it (to prove on VM).
+    history: the history's name (default: the point's name). Set it in every copy of a template, or the copies'
+    histories collide (each room has an IO/T): e.g. 'CR103_T'."""
     n = comp(name, 'history:NumericIntervalHistoryExt')
+    if history:
+        n.set('historyName', history, 'baja:Format')
     n.set('enabled', 'true' if enabled else 'false')
     n.set('interval', reltime(interval_s))
     if precision is not None:
@@ -986,8 +1010,10 @@ def NumericIntervalHistoryExt(name='NumericInterval', interval_s=900, enabled=Tr
     return n
 
 
-def BooleanCovHistoryExt(name='BooleanCov', enabled=True):
+def BooleanCovHistoryExt(name='BooleanCov', enabled=True, history=None):
     n = comp(name, 'history:BooleanCovHistoryExt')
+    if history:
+        n.set('historyName', history, 'baja:Format')
     n.set('enabled', 'true' if enabled else 'false')
     return n
 

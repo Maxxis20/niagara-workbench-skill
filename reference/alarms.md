@@ -57,6 +57,9 @@ NumericChangeOfState, StringChangeOfState; kitControl LoopAlarm, ChangeOfStateCo
 
 ## Reading and acknowledging (`nweb.py alarms`)
 
+A slot path to `ack` is the **alarm extension's** (`/Floor1/CR103/Alarms/Alm_CO2/AlarmExt`): the point's path
+answers without acknowledging anything (seen).
+
 ```
 scripts/nia.sh web alarms counts                          # every class: total, open, in alarm, unacked
 scripts/nia.sh web --open alarms list                     # records as CSV; --unacked --active --class C --source GLOB --since ISO
