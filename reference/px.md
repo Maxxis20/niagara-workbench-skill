@@ -28,6 +28,10 @@ screen without scrolling; the viewer centres a smaller canvas (`Page.origin()`).
   alarm in bold. States as words with `state()` ('TRIPPED' red / 'ok' green).
 - **Buttons** in rows: what it is, its live value, then the buttons (`step` for -5 / +5, `button` for Trip /
   Reset). `Page.positions()` gives every button's place on the screen for `vm.sh gui 'click x y'`.
+- **Coils** in counter-flow: the supply water enters on the side where the air leaves, the return leaves on the
+  air-entering side; the control valve sits on the return. A heating coil with its own pump: pump on the supply into
+  the coil, a bypass with a check valve from the coil return (ahead of the valve) to the supply ahead of the pump.
+  Lay the circuit out so no pipe crosses another (supply on one line, return on the other): better than a cut.
 - **Pipes**: `pipe([(x, y), ...], colour, width)`; supply red, return blue, a warm return orange. Symbols sit
   centred on their pipes. Where two pipes cross without being joined, only one is shown cut: draw the pipe that
   stays whole last, with `cut='white'` (the colour behind). A joint is an end of one pipe on the other: no cut.
@@ -82,7 +86,8 @@ page's drawn style, swapped by a boolean. Two screenshots a second apart differ 
 
 - **How**: draw every frame with PIL at the size it is shown, save an animated GIF (`save_all`, `append_images`,
   `duration`, `loop=0`), `station.sh put x.gif px/<plant>/x.gif` (the put makes the sub-folder; one call per
-  file), and show it with `symbol(x, y, w, h, '<bool>/out', 'file:^px/<plant>/x.gif',
+  file: under zsh `for f in $(...)` passes all names as one argument and fails quietly, use `... | while read f`;
+  about 1 put in 18 loses its answer although the file arrived: retry when the `file:^...` line is missing), and show it with `symbol(x, y, w, h, '<bool>/out', 'file:^px/<plant>/x.gif',
   'file:^px/<plant>/x_off.gif', scale='none')`: animated while true, a still one-frame GIF while false.
   `scale='none'` gives a `Picture`, which `overlaps()` does not count, so a strip may lie under symbols and
   values: draw it right after its duct or pipe, before the symbols on it.
