@@ -326,7 +326,8 @@ def Block(type, name=None, **inputs):
             continue
         if isinstance(v, bool):
             s = status_value('boolean', v)
-        elif isinstance(v, (int, float)) and k in _STATUS_INPUTS.get(type.split(':')[1], ()):
+        elif isinstance(v, (int, float)) and (k in _STATUS_INPUTS.get(type.split(':')[1], ())
+                                              or _GENERIC_INPUT.match(k)):
             s = status_value('numeric', v)
         else:
             n.set(k, jdouble(v) if isinstance(v, float) else str(v))
@@ -350,10 +351,15 @@ _STATUS_INPUTS = {
     'Tstat': ('cv', 'sp', 'diff'), 'Counter': ('presetValue',),
     'Reset': ('inA', 'inputLowLimit', 'inputHighLimit', 'outputLowLimit', 'outputHighLimit'),
     'NumericDelay': ('in',), 'AbsValue': ('inA',), 'Negative': ('inA',),
+    'Power': ('inA', 'inB'), 'Exponential': ('inA',), 'SquareRoot': ('inA',),
 }
+# Input names that are StatusValue inputs on every kitControl block that has them (a type missing above, e.g. a
+# math block, would otherwise get a number as a plain property, silently wrong; seen with Power.inB).
+_GENERIC_INPUT = re.compile(r'^(in|in[A-D]|in\d{1,2}|inSwitch|inTrue|inFalse)$')
 
 SLOTS = {  # out / in slot names for link checks (bajadoc 4.15, kitControl-rt and control-rt)
     'kitControl:Add': ('out', 'inA', 'inB', 'inC', 'inD'),
+    'kitControl:AlarmCountToRelay': ('relayOut', 'alarmCount'),
     'kitControl:Subtract': ('out', 'inA', 'inB'),
     'kitControl:Multiply': ('out', 'inA', 'inB', 'inC', 'inD'),
     'kitControl:Divide': ('out', 'inA', 'inB'),
@@ -570,7 +576,8 @@ def bacnet_ip_mac(ip, port=47808):
 def bacnet_network(name='BacnetNetwork', device_id=None, network_number=1, routers=()):
     """A BACnet network with its stack (add it under /Drivers). device_id: the station's own device
     instance: without one the local device is in fault ("Invalid Object ID") and nothing runs.
-    The IP port (BACnet/IP on the station's first adapter, UDP 47808) is switched on.
+    The IP port (BACnet/IP on the station's first adapter, UDP 47808) is switched on. Index 0 can be the wrong
+    adapter (Windows reorders them): check `read <net>/bacnetComm/network/ipPort/link` (ipAddress) after the load.
     routers: [(remote network number, router ip, router udp port)] as static router entries, for
     devices behind a router when its I-Am-Router broadcasts do not arrive (a host firewall)."""
     n = comp(name, 'bacnet:BacnetNetwork')
@@ -646,6 +653,326 @@ def mqtt_subscribe(dev, name, topic, kind='string', units=None, precision=1):
     ext = pt.add(Node('proxyExt', t[1], handle=''))
     ext.set('topic', topic)
     return pt
+
+
+# ---- MQTT publish, JSON payload, users and roles, tags (proven 4.15, study 2026-12-09) ----------------------------
+# MQTT publish
+
+PUB = {'numeric': ('control:NumericWritable', 'abstractMqttDriver:MqttNumericObjectPublishExt'),
+       'boolean': ('control:BooleanWritable', 'abstractMqttDriver:MqttBooleanObjectPublishExt'),
+       'enum': ('control:EnumWritable', 'abstractMqttDriver:MqttEnumObjectPublishExt'),
+       'string': ('control:StringWritable', 'abstractMqttDriver:MqttStringObjectPublishExt')}
+QOS = {0: 'FireAndForget', 1: 'AtLeastOnce', 2: 'ExactlyOnce'}
+
+
+def mqtt_publish(dev, name, topic, kind='numeric', qos=None, retained=None, on_change=None,
+                 policy=None, units=None, precision=1, local_point=None, local_slot='out'):
+    """A writable point under the device whose value goes to `topic` as plain text.
+    qos 0|1|2 (default 0), retained (type default: TRUE), on_change (default true: publish on every
+    change of the point), policy = name of a tuning policy on the network (its maxWriteTime repeats
+    the publish). Feed the point by a link into in10..in16, or local_point (an ord of another
+    point whose out is published instead)."""
+    pt_t, ext_t = PUB[kind]
+    pt = _points_of(dev).add(comp(name, pt_t))
+    if kind == 'numeric':
+        pt.set('facets', facets(units=units, precision=precision), 'baja:Facets')
+    ext = pt.add(Node('proxyExt', ext_t, handle=''))
+    ext.set('topic', topic)
+    if qos is not None:
+        ext.set('qoS', QOS[qos])
+    if retained is not None:
+        ext.set('retained', 'true' if retained else 'false')
+    if on_change is not None:
+        ext.set('publishMessageOnChange', 'true' if on_change else 'false')
+    if policy:
+        ext.set('tuningPolicyName', policy)
+    if local_point:                    # both are needed: the slot enum stays na without the second
+        ext.set('localPoint', local_point, 'baja:Ord')
+        ext.set('localPointSlot', '1@{na=0,%s=1}' % local_slot, 'baja:DynamicEnum')
+    return pt
+
+
+def mqtt_tuning_policy(net, name, max_write_s=None, min_write_s=None, write_on_start=None):
+    """A driver:TuningPolicy in the network's tuningPolicies (frozen slot of the network)."""
+    tp = _sub(net, 'tuningPolicies')
+    p = tp.add(comp(name, 'driver:TuningPolicy'))
+    if max_write_s is not None:
+        p.set('maxWriteTime', reltime(max_write_s))
+    if min_write_s is not None:
+        p.set('minWriteTime', reltime(min_write_s))
+    if write_on_start is not None:
+        p.set('writeOnStart', 'true' if write_on_start else 'false')
+    return p
+
+
+# --------------------------------------------------------------------------------------------
+# JSON payload (jsonToolkit)
+
+def json_bound(json_name, ord_):
+    """A JSON property bound to a component (its out value): name taken from the slot name."""
+    n = comp(json_name, 'jsonToolkit:JsonSchemaBoundProperty')
+    n.set('binding', ord_, 'baja:Ord')
+    n.set('jsonNameSource', 'targetName')
+    return n
+
+
+def json_string(json_name, text):
+    n = comp(json_name, 'jsonToolkit:JsonSchemaStringProperty')
+    n.set('stringValue', text)
+    return n
+
+
+def json_unix_time(json_name):
+    return comp(json_name, 'jsonToolkit:JsonSchemaUnixTimeProperty')
+
+
+def json_schema(name, members, update='cov', precision=None, obj_name='message'):
+    """jsonToolkit:JsonSchema: members directly below it form the top JSON object. Its `output`
+    (a string) is linked on to a string publish point. update: cov | onDemandOnly.
+    A schema takes no property directly ("Illegal child"): members go into a JsonSchemaObject."""
+    s = comp(name, 'jsonToolkit:JsonSchema')
+    cfg = _sub(s, 'config')
+    if precision is not None:
+        cfg.set('numericPrecision', str(int(precision)), 'baja:Integer')
+    if update != 'cov':
+        _sub(cfg, 'tuningPolicy').set('updateStrategy', update)
+    obj = s.add(comp(obj_name, 'jsonToolkit:JsonSchemaObject'))
+    for m in members:
+        if isinstance(m, tuple):
+            m = json_bound(*m)
+        obj.add(m)
+    return s
+
+
+# --------------------------------------------------------------------------------------------
+# users and roles
+
+def category(name, index):
+    """baja:Category for /Services/CategoryService; index 1 and 2 are User and Admin in a new station."""
+    c = comp(name, 'baja:Category')
+    c.set('index', str(int(index)))
+    return c
+
+
+def cat_mask(*indices):
+    """Category mask text (the BOG's c="..." attribute): hex, category N in bit N-1.
+    cat_mask(1) = '1' (User), cat_mask(2) = '2' (Admin), cat_mask(3) = '4', cat_mask(1, 3) = '5'."""
+    v = 0
+    for i in indices:
+        v |= 1 << (i - 1)
+    return '%x' % v
+
+
+def role(name, perms):
+    """baja:Role; perms = BPermissionsMap text: '<category index>=<rights>;...', rights from
+    r w i (operator read, write, invoke) R W I (admin read, write, invoke), e.g. '3=ri'."""
+    r = comp(name, 'baja:Role')
+    r.set('permissions', perms, 'baja:PermissionsMap')
+    return r
+
+
+def user(name, roles, enabled=True, full_name=None):
+    u = comp(name, 'baja:User')
+    if full_name:
+        u.set('fullName', full_name)
+    u.set('enabled', 'true' if enabled else 'false')
+    u.set('roles', roles)
+    return u
+
+
+# --------------------------------------------------------------------------------------------
+# tags
+
+def tag(node, name, value=None, vtype=None):
+    """Direct tag = dynamic property named '<ns>:<name>' (escaped in the BOG as ns$3aname).
+    Marker tag: baja:Marker without a value."""
+    if value is None:                   # a Marker has no value: v="" is refused over BOX
+        return node.set(name, None, 'baja:Marker')
+    return node.set(name, str(value), vtype or 'baja:String')
+
+
+# ---- alarms: classes, recipients, routing, extensions and algorithms (proven 4.15, study 2026-12-09) ---------
+TRANSITIONS = {'toOffnormal': 0x1, 'toFault': 0x2, 'toNormal': 0x4, 'toAlert': 0x8}
+
+
+def transition_bits(*names):
+    """transition_bits('toOffnormal', 'toFault') -> '3'; no names -> '0'; 'all' -> 'f'."""
+    if names == ('all',):
+        return 'f'
+    v = 0
+    for n in names:
+        v |= TRANSITIONS[n]
+    return '%x' % v
+
+
+def priorities(offnormal=255, fault=None, normal=None, alert=None):
+    """AlarmPriorities: one number per transition (fault/normal/alert default to offnormal)."""
+    fault = offnormal if fault is None else fault
+    normal = offnormal if normal is None else normal
+    alert = offnormal if alert is None else alert
+    return 'toOffnormal=%d;toFault=%d;toNormal=%d;toAlert=%d;' % (offnormal, fault, normal, alert)
+
+
+# --------------------------------------------------------------------------------------------
+# alarm service side
+
+def AlarmClass(name, priority=255, ack=('toOffnormal', 'toFault', 'toNormal'), escalation=None):
+    """An alarm class (child of the AlarmService). priority: int or priorities(...) string.
+    ack: transitions that need an acknowledgement (() = none). escalation: {1: seconds, ...}."""
+    n = comp(name, 'alarm:AlarmClass')
+    n.set('ackRequired', transition_bits(*ack), 'alarm:AlarmTransitionBits')
+    n.set('priority', priority if isinstance(priority, str) else priorities(priority),
+          'alarm:AlarmPriorities')
+    for lvl, s in (escalation or {}).items():
+        n.set('escalationLevel%dEnabled' % lvl, 'true')
+        n.set('escalationLevel%dDelay' % lvl, reltime(s))
+    return n
+
+
+def ConsoleRecipient(name='ConsoleRecipient', transitions='f'):
+    n = comp(name, 'alarm:ConsoleRecipient')
+    if transitions != 'f':
+        n.set('transitions', transitions, 'alarm:AlarmTransitionBits')
+    return n
+
+
+def StationRecipient(name, remote_station, transitions='f'):
+    """Forwards alarms to another station (remoteStation = the name of a NiagaraStation under the
+    NiagaraNetwork of this station). Not proven: needs a second station."""
+    n = comp(name, 'alarm:StationRecipient')
+    n.set('remoteStation', remote_station)
+    if transitions != 'f':
+        n.set('transitions', transitions, 'alarm:AlarmTransitionBits')
+    return n
+
+
+def route(alarm_class, recipient):
+    """Alarm class topic `alarm` -> recipient action `routeAlarm` (the link sits on the recipient)."""
+    return link(alarm_class, 'alarm', recipient, 'routeAlarm')
+
+
+# --------------------------------------------------------------------------------------------
+# alarm extensions: alarm:AlarmSourceExt + offnormal (and fault) algorithm
+
+def alarm_ext(name, offnormal, fault=None, alarm_class=None, delay_s=None, delay_to_normal_s=None,
+              inhibit=None, inhibit_time_s=None, enable=None, source_name=None,
+              offnormal_text=None, normal_text=None, fault_text=None):
+    """Any alarm extension. offnormal/fault: algorithm components (comp(..., 'alarm:...')).
+    enable: transition_bits(...) string (default all). inhibit: bool (a constant; link a
+    BooleanWritable's out into `alarmInhibit` for a live one). Texts are BFormat (%...% allowed)."""
+    n = comp(name, 'alarm:AlarmSourceExt')
+    if fault is not None:
+        fault.name = 'faultAlgorithm'
+        n.add(fault)
+    offnormal.name = 'offnormalAlgorithm'
+    n.add(offnormal)
+    if alarm_class:
+        n.set('alarmClass', alarm_class)
+    if delay_s is not None:
+        n.set('timeDelay', reltime(delay_s))
+    if delay_to_normal_s is not None:
+        n.set('timeDelayToNormal', reltime(delay_to_normal_s))
+    if inhibit is not None:
+        v = status_value('boolean', inhibit)
+        v.name = 'alarmInhibit'
+        n.add(v)
+    if inhibit_time_s is not None:
+        n.set('inhibitTime', reltime(inhibit_time_s))
+    if enable is not None:
+        n.set('alarmEnable', enable, 'alarm:AlarmTransitionBits')
+    if source_name is not None:
+        n.set('sourceName', source_name, 'baja:Format')
+    for slot, txt in (('toOffnormalText', offnormal_text), ('toNormalText', normal_text),
+                      ('toFaultText', fault_text)):
+        if txt is not None:
+            n.set(slot, txt, 'baja:Format')
+    return n
+
+
+def _limits(alg, low, high, deadband, low_text=None, high_text=None):
+    if high is not None:
+        alg.set('highLimit', jdouble(high))
+    if low is not None:
+        alg.set('lowLimit', jdouble(low))
+    if deadband is not None:
+        alg.set('deadband', jdouble(deadband))
+    if low_text is not None:
+        alg.set('lowLimitText', low_text, 'baja:Format')
+    if high_text is not None:
+        alg.set('highLimitText', high_text, 'baja:Format')
+    le = alg.add(Node('limitEnable', 'alarm:LimitEnable'))
+    le.add(Node('lowLimitEnable', value='true' if low is not None else 'false'))
+    le.add(Node('highLimitEnable', value='true' if high is not None else 'false'))
+    return alg
+
+
+def out_of_range_alg(low=None, high=None, deadband=None, low_text=None, high_text=None):
+    return _limits(comp('offnormalAlgorithm', 'alarm:OutOfRangeAlgorithm'), low, high, deadband,
+                   low_text, high_text)
+
+
+def out_of_range_fault(low=None, high=None, deadband=None):
+    return _limits(comp('faultAlgorithm', 'alarm:OutOfRangeFaultAlgorithm'), low, high, deadband)
+
+
+def boolean_cos(alarm_value=True):
+    a = comp('offnormalAlgorithm', 'alarm:BooleanChangeOfStateAlgorithm')
+    if not alarm_value:
+        a.set('alarmValue', 'false')
+    return a
+
+
+def boolean_command_failure():
+    """Offnormal when the point's out differs from feedbackValue (link the feedback into
+    offnormalAlgorithm/feedbackValue). Goes on a BooleanWritable."""
+    return comp('offnormalAlgorithm', 'alarm:BooleanCommandFailureAlgorithm')
+
+
+def status_alarm(*bits):
+    """StatusAlgorithm: offnormal while the parent's status has one of these bits
+    (fault, down, alarm, overridden, null; disabled and stale are never evaluated)."""
+    a = comp('offnormalAlgorithm', 'alarm:StatusAlgorithm')
+    a.set('alarmValues', status(*bits))
+    return a
+
+
+def enum_cos(alarm_tags, range_tags):
+    """EnumChangeOfStateAlgorithm: offnormal while the enum's tag is one of alarm_tags."""
+    a = comp('offnormalAlgorithm', 'alarm:EnumChangeOfStateAlgorithm')
+    rng = {t: i for i, t in enumerate(range_tags)}
+    a.set('alarmValues', '{' + ','.join('%s=%d' % (escape_name(t), rng[t]) for t in alarm_tags)
+          + '}')
+    return a
+
+
+def floating_limit(low_diff=None, high_diff=None, deadband=None):
+    """FloatingLimitAlgorithm: limits relative to `setpoint` (link a setpoint into
+    offnormalAlgorithm/setpoint)."""
+    a = comp('offnormalAlgorithm', 'alarm:FloatingLimitAlgorithm')
+    if low_diff is not None:
+        a.set('lowDiffLimit', jdouble(low_diff))
+    if high_diff is not None:
+        a.set('highDiffLimit', jdouble(high_diff))
+    if deadband is not None:
+        a.set('deadband', jdouble(deadband))
+    le = a.add(Node('limitEnable', 'alarm:LimitEnable'))
+    le.add(Node('lowLimitEnable', value='true' if low_diff is not None else 'false'))
+    le.add(Node('highLimitEnable', value='true' if high_diff is not None else 'false'))
+    return a
+
+
+# --------------------------------------------------------------------------------------------
+# alarm counts into logic
+
+def alarm_count_to_relay(name='AlarmRelay', count_type='anyCount', timer_s=None):
+    """kitControl:AlarmCountToRelay: link an alarm class's `unackedAlarmCount` (or another count,
+    a baja:Integer) into `alarmCount`; `relayOut` is a StatusBoolean."""
+    n = comp(name, 'kitControl:AlarmCountToRelay')
+    if count_type != 'anyCount':
+        n.set('alarmCountType', count_type)
+    if timer_s is not None:
+        n.set('timer', reltime(timer_s))
+    return n
 
 
 def NumericIntervalHistoryExt(name='NumericInterval', interval_s=900, enabled=True, precision=None):

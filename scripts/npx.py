@@ -125,6 +125,8 @@ class Page:
         self._pipes = []               # (points, pen) of the pipes drawn so far, for crossings
         self.buttons = []              # (text, action, x, y of the centre on the canvas) of every button
         self.boxes = []                # (widget, text, x, y, w, h) of texts, values, buttons, bars, charts: overlap check
+        self.cards = []                # (x, y, w, h, title) of every card: an element must not stick out of one
+        self.clipped = []              # texts too long or too tall for their box: shown cut off
         if title:
             self.label(12, 6, width - 24, 30, title, size=18, bold=True)
 
@@ -134,10 +136,15 @@ class Page:
         if tag in ('Label', 'BoundLabel', 'ImageButton', 'Bargraph', 'WebWidget') and attrs.get('layout'):
             x, y, w, h = (float(v) for v in attrs['layout'].split(','))
             t = attrs.get('text')
-            if tag in ('Label', 'BoundLabel') and attrs.get('halign', 'left') == 'left':
+            if tag in ('Label', 'BoundLabel', 'ImageButton'):
                 size = float(str(attrs.get('font', '11')).split('pt')[0].split()[-1])
-                n = len(t) if (tag == 'Label' and t) else 7           # a live value: about 7 characters ("58.0 °C")
-                w = min(w, n * size * 0.62 + 4)                       # what the text really covers, not its box
+                n = len(t) if (tag != 'BoundLabel' and t) else 7      # a live value: about 7 characters ("58.0 °C")
+                need = n * size * 0.62 + (16 if tag == 'ImageButton' else 4)
+                if need > w + 3 or size * 1.25 > h + 1:                # the widget cuts what does not fit
+                    self.clipped.append('cut off: %s %r at %g,%g is %gx%g, its text needs about %dx%d' % (
+                        tag, (t or 'live value')[:24], x, y, w, h, need, size * 1.25))
+                if tag != 'ImageButton' and attrs.get('halign', 'left') == 'left':
+                    w = min(w, need)                                  # what the text really covers, not its box
             self.boxes.append((tag, t or attrs.get('image') or '', x, y, w, h))
         a = ''.join(' %s=%s' % (k, quoteattr(str(v))) for k, v in attrs.items() if v is not None)
         if not children:
@@ -173,6 +180,7 @@ class Page:
     def card(self, x, y, w, h, title=None, size=15, fill='white', stroke='#d5d9dd'):
         """A panel: a white box with a thin border and a bold heading, to group a part of the page."""
         self.rect(x, y, w, h, fill=fill, stroke=stroke, pen=1.0)
+        self.cards.append((x, y, w, h, title or ''))
         if title:
             self.label(x + 16, y + 10, w - 32, size + 12, title, size=size, bold=True)
         return self
@@ -384,10 +392,22 @@ class Page:
         return '\n'.join(out)
 
     def overlaps(self, margin=1.0):
-        """Texts, values, buttons, bars and charts that overlap each other or lie on a pipe: a list of lines.
-        An operator page should have none. Text widths are estimated from the number of characters."""
-        out = []
+        """Texts, values, buttons, bars and charts that overlap each other or lie on a pipe, and everything that
+        is shown cut off: a text longer or taller than its box, an element over the canvas edge or over the edge
+        of a card. A list of lines; an operator page should have none. Text widths are estimated from the number
+        of characters."""
+        out = list(self.clipped)
         bx = self.boxes
+        for a in bx:
+            if a[2] < -margin or a[3] < -margin or a[2] + a[4] > self.w + margin or a[3] + a[5] > self.h + margin:
+                out.append('cut off: %s %r at %g,%g size %gx%g goes over the canvas edge (%gx%g)' % (
+                    a[0], a[1][:24], a[2], a[3], a[4], a[5], self.w, self.h))
+            for cx, cy, cw, ch, ct in self.cards:
+                inside = cx <= a[2] and cy <= a[3] and a[2] + a[4] <= cx + cw and a[3] + a[5] <= cy + ch
+                touches = a[2] + a[4] - margin > cx and cx + cw - margin > a[2] and a[3] + a[5] - margin > cy and cy + ch - margin > a[3]
+                if touches and not inside:
+                    out.append('cut off: %s %r at %g,%g size %gx%g sticks out of card %r (%g,%g %gx%g)' % (
+                        a[0], a[1][:24], a[2], a[3], a[4], a[5], ct[:20], cx, cy, cw, ch))
         for i in range(len(bx)):
             a = bx[i]
             for b in bx[i + 1:]:
@@ -405,7 +425,8 @@ class Page:
         return out
 
     def write(self, path, check=True):
-        """Write the Px file. check=True prints every overlap (overlaps()) on stderr: fix them before loading."""
+        """Write the Px file. check=True prints every overlap and every cut-off element (overlaps()) on stderr:
+        fix them before loading."""
         with open(path, 'w', encoding='utf-8') as f:
             f.write(self.xml())
         if check:

@@ -36,7 +36,15 @@ screen without scrolling; the viewer centres a smaller canvas (`Page.origin()`).
   4 px or more between them. `Page.write()` prints every overlap it can see on stderr (`npx:` lines, from
   `overlaps()`: text widths estimated from the characters, a live value counted as 7): fix them all before
   loading, then look at the screenshot anyway: shapes drawn with `line`/`polygon`/`rect` are not checked.
+- **Nothing cut off**: a text or value longer or taller than its box is clipped by the widget, a button text too
+  long for the button too; an element over the canvas edge or over the edge of its card is cut or looks it.
+  `overlaps()` reports these as `cut off:` lines (from the estimated text width): widen the box, shorten the
+  text, or move it inside its card. On the screenshot: every text whole, no last letter missing.
 - Drawing order is document order: pipes first, symbols on top, texts last.
+- **Ducts**: a filled `rect` band per duct, the components inside it as shapes, values above or below it.
+  `overlaps()` does not check rects: keep texts off the bands and look at the screenshot.
+- **A selector** (off / manual / auto): three buttons `set 0|1|2` on one numeric writable, a `lamp()` beside each
+  bound to an `Equal` block: which one is active reads at a glance, no enum point needed.
 
 ## Symbols: drawn, or from a library
 
@@ -67,6 +75,35 @@ and natural sizes are in the module's palette (`module.palette` inside its `-wb.
   page at 4x, take a screenshot, read the points off.
 - A valve cannot show its opening by itself: the number beside it (`value`), a `bar` if there is room.
 
+## Motion: animated drawn symbols (**proven** 4.15 Px Viewer, an AHU page)
+
+Fans that turn, air and water marks that run along ducts and pipes, lamps that blink: own animated GIFs in the
+page's drawn style, swapped by a boolean. Two screenshots a second apart differ exactly in the animated areas.
+
+- **How**: draw every frame with PIL at the size it is shown, save an animated GIF (`save_all`, `append_images`,
+  `duration`, `loop=0`), `station.sh put x.gif px/<plant>/x.gif` (the put makes the sub-folder; one call per
+  file), and show it with `symbol(x, y, w, h, '<bool>/out', 'file:^px/<plant>/x.gif',
+  'file:^px/<plant>/x_off.gif', scale='none')`: animated while true, a still one-frame GIF while false.
+  `scale='none'` gives a `Picture`, which `overlaps()` does not count, so a strip may lie under symbols and
+  values: draw it right after its duct or pipe, before the symbols on it.
+- **What worked**: a fan as a disk with a three-blade impeller, 8 frames of 15 degrees (one blade pitch: a seamless
+  loop), 90 ms. Air marks: two staggered rows of short dashes on a transparent strip, one strip per duct section
+  and colour, moved 3 px a frame over a 24 px period (8 frames, 100 ms). Water marks the same on a strip as wide as
+  the pipe, one per straight piece (16 px period), running while the pump runs. Blink: 10 frames of 100 ms, 5 red
+  then 5 grey (a lamp; a bar under a white text for the common alarm).
+- Only a boolean `out` switches it (binding `IBooleanToSimple`, `image`): for a numeric condition add a compare
+  block (`TV2_Open` = TV2 > 1 %).
+
+| Trap | Fix |
+|---|---|
+| Frames pile up on each other | GIF has one transparent index, no alpha: quantize all frames to one shared palette, pass that index as `transparency`, and `disposal=2` |
+| Ragged edge on a round shape | no antialias against transparency: draw the full disk (supersampled), make only the corners transparent |
+| Jump in the motion | loop on a whole period: shift x frames = the period |
+| A 2-frame GIF of 500 ms frames does not blink (always shows the last frame) | 10 frames of 100 ms |
+| 5 red + 5 grey frames still come out as 2 frames | PIL merges identical frames: make each differ by one pixel that survives quantizing (one pixel at 80 % brightness, moving) |
+
+Not tried: a turn rate or rotation by a value (one GIF per speed band would do), colours per season.
+
 ## Trends
 
 - A point records when it has a history extension (any `control:NumericPoint`, also a kitControl block such
@@ -89,5 +126,5 @@ and natural sizes are in the module's palette (`module.palette` inside its `-wb.
 
 ## Not proven
 
-Tabs and includes, pictures of the station's own files, the page in a browser (Hx / HTML5 profile), an arrow
+Tabs and includes, the page in a browser (Hx / HTML5 profile), an arrow
 head element (draw it with `polygon`).

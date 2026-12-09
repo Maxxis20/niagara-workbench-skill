@@ -35,7 +35,11 @@ Write (the station changes at once, no restart; `save` writes config.bog, a stop
   nweb.py [options] remove PATH                remove a component (or a dynamic slot)
   nweb.py [options] rename PATH NEWNAME
   nweb.py [options] apply GEN.bog PARENT [--replace]   add the components of a generated BOG under PARENT, then
-                                               their links; --replace removes same-named ones first
+                                               their links; --replace removes same-named ones first.
+                                               --pace S: one component at a time, S s apart, each folder's links
+                                               after its blocks (a build to watch); --show puts each folder's wire
+                                               sheet on the screen before filling it (nia.sh show, then zoom out
+                                               --zoom N, 2)
   nweb.py [options] pxview PATH NAME ORD       give the component at PATH a graphic: a Px view slot NAME showing the
                                                Px file ORD (file:^px/Plant.px, put there with station.sh put);
                                                again with the same NAME: replaced
@@ -60,6 +64,7 @@ import http.cookiejar
 import io
 import json
 import os
+import re
 import ssl
 import sys
 import time
@@ -257,7 +262,7 @@ class Box:
 
     def slot_type(self, parent_type, name):
         for c in self.contract(parent_type):
-            if c['n'] == name and c.get('st') == 'p':
+            if c.get('n') == name and c.get('st') == 'p':
                 return (c.get('v') or {}).get('t')
         return None
 
@@ -286,6 +291,9 @@ class Box:
                 if nxt is None and t2 is None:
                     raise BoxError('%s [%s] has no slot %s (nweb.py type %s lists them)' % (cpath, ctype, '/'.join(names), ctype))
                 t, node = t2, nxt or {}
+            if t in STATUS_VALUE and str(value).lower() == 'null':     # release: status null, value left as it is
+                self.sync({'nm': 's', 'h': h, 'n': '/'.join(names + ['status']), 'b': {'nm': 'p', 't': 'baja:Status', 'v': '40'}})
+                return t + ' status null (released)'
             if t in STATUS_VALUE:                              # a status value: the number/boolean inside it,
                 self.sync({'nm': 's', 'h': h, 'n': '/'.join(names + ['value']),          # and no longer null
                            'b': {'nm': 'p', 't': STATUS_VALUE[t], 'v': simple(STATUS_VALUE[t], value)}},
@@ -330,7 +338,7 @@ class Box:
         dp, ds = dst.rstrip('/').rsplit('/', 1)
         out = []
         for c in self.load(dp or '/').get('s', []):
-            if c.get('t') == 'baja:Link':
+            if c.get('t') in ('baja:Link', 'baja:ConversionLink'):      # nweb.py link makes the second kind
                 f = {x['n']: x.get('v') for x in c.get('s', [])}
                 if f.get('targetSlotName') == ds:
                     out.append(c['n'])
@@ -351,9 +359,12 @@ class Box:
         except BoxError:
             return False
 
-    def apply(self, gen_path, parent, replace=False, log=print):
+    def apply(self, gen_path, parent, replace=False, log=print, pace=0.0, show=None):
         """Add the root children of a generated BOG under parent: components first (their Link slots left out),
-        then every link, the source found by its path. Links to handles outside the file are reported, not made."""
+        then every link, the source found by its path. Links to handles outside the file are reported, not made.
+        pace > 0: one component at a time, `pace` seconds apart, each folder's links right after its components
+        (for a recording: the wire sheet fills block by block); show(path) is called before a folder is filled
+        (puts its wire sheet on the screen)."""
         import nbog
         doc = nbog.parse(gen_path)
         parent = '/' + parent.strip('/')
@@ -366,7 +377,7 @@ class Box:
             o = {'nm': n.kind}
             if n.name is not None:
                 o['n'] = nbog.escape_name(n.name)
-            for k, v in (('t', n.type), ('v', n.value), ('f', n.flags), ('x', n.facets)):
+            for k, v in (('t', n.type), ('v', n.value), ('f', n.flags), ('x', n.facets), ('c', n.cat)):
                 if v is not None:
                     o[k] = v
             kids = []
@@ -393,6 +404,8 @@ class Box:
                     raise BoxError('%s/%s is there already (apply --replace swaps it)' % (base, name))
                 self.sync({'nm': 'v', 'h': ph, 'n': name})
                 log('removed %s/%s' % (base, name))
+        if pace > 0:
+            return self._apply_paced(doc, base, links, by_handle, pace, show, log)
         for name, b in tops:
             b.pop('n', None)
             self.sync({'nm': 'a', 'h': ph, 'n': name, 'b': b})
@@ -413,6 +426,79 @@ class Box:
         if ops:
             self.sync(*ops)
         log('%d component(s) at the top, %d link(s)' % (len(tops), len(ops)))
+
+    def _apply_paced(self, doc, base, links, by_handle, pace, show, log):
+        """apply, one component at a time (see apply)."""
+        import nbog
+
+        def shallow(n):                                  # the component with its properties, without child components
+            o = {'nm': n.kind}
+            for k, v in (('t', n.type), ('v', n.value), ('f', n.flags), ('x', n.facets), ('c', n.cat)):
+                if v is not None:
+                    o[k] = v
+            kids = []
+            for c in n.children:
+                if c.type == 'baja:Link' or c.handle:
+                    continue
+                k = shallow(c)
+                k['n'] = nbog.escape_name(c.name)
+                kids.append(k)
+            if kids:
+                o['s'] = kids
+            return o
+
+        made, done, ncomp, nlink = set(), set(), [0], [0]
+
+        def make_links(final=False):
+            for i, (tpath, f) in enumerate(links):
+                if i in done:
+                    continue
+                src = f.get('sourceOrd') or ''
+                spath = by_handle.get(src[2:]) if src.startswith('h:') else None
+                if not spath:
+                    if final:
+                        log('link not made (source %s is outside the file): -> %s/%s' % (src, tpath, f.get('targetSlotName')))
+                        done.add(i)
+                    continue
+                if not final and (spath not in made or tpath not in made):
+                    continue
+                s = [{'nm': 'p', 'n': 'sourceOrd', 'v': 'h:' + self.handle(spath)}]
+                s += [{'nm': 'p', 'n': k, 'v': v} for k, v in f.items() if k != 'sourceOrd' and v not in (None, '')]
+                self.sync({'nm': 'a', 'h': self.handle(tpath), 'n': 'Link?', 'b': {'nm': 'p', 't': 'baja:Link', 's': s}})
+                done.add(i)
+                nlink[0] += 1
+                time.sleep(pace / 2.0)
+
+        def put(parent_path, n):
+            path = parent_path + '/' + nbog.escape_name(n.name)
+            subs = [c for c in n.children if c.handle and c.type != 'baja:Link']
+            self.sync({'nm': 'a', 'h': self.handle(parent_path or '/'), 'n': nbog.escape_name(n.name), 'b': shallow(n)})
+            made.add(path)
+            ncomp[0] += 1
+            log('added %s  [%s]' % (path, n.type))
+            if subs and (n.type or '').endswith('Folder'):
+                if show and any(not (c.type or '').endswith('Folder') for c in subs):   # blocks to watch
+                    show(path)
+                for c in subs:
+                    put(path, c)
+                make_links()
+            else:
+                for c in subs:                           # a component's own children (extensions): no pause
+                    put_quiet(path, c)
+                time.sleep(pace)
+
+        def put_quiet(parent_path, n):
+            path = parent_path + '/' + nbog.escape_name(n.name)
+            self.sync({'nm': 'a', 'h': self.handle(parent_path), 'n': nbog.escape_name(n.name), 'b': shallow(n)})
+            made.add(path)
+            for c in n.children:
+                if c.handle and c.type != 'baja:Link':
+                    put_quiet(path, c)
+
+        for c in doc.root.children:
+            put(base, c)
+        make_links(final=True)
+        log('%d component(s), %d link(s), one at a time (%.1f s apart)' % (ncomp[0], nlink[0], pace))
 
 
 def strip(b):
@@ -503,6 +589,70 @@ def show_comp(b, out, contract=()):
         out.append('  actions: ' + ', '.join(dict.fromkeys(acts)))
 
 
+ALARM_COLS = ('timestamp, uuid, source, alarmClass, priority, sourceState, ackState, ackRequired, '
+              'normalTime, ackTime, user, alarmData.msgText, alarmData.toState')
+UUID_RE = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
+
+
+def alarms(s, a):
+    """alarms list|counts|ack|clear|note|delete: the alarm database (BQL on station:|alarm:) and the BOX channel
+    `alarm` (ackAlarms, forceClear, addNoteToAlarms by uuid or source; clearRecords deletes records)."""
+    sub, args = a.args[0], a.args[1:]
+    if sub in ('list', 'delete'):
+        w = []
+        if a.open:
+            w.append("(ackState = 'unacked' and ackRequired = true or sourceState != 'normal')")
+        if a.unacked:
+            w.append("ackState = 'unacked' and ackRequired = true")
+        if a.active:
+            w.append("sourceState != 'normal'")
+        if a.cls:
+            w.append("alarmClass = '%s'" % a.cls)
+        if a.source:
+            w.append("source like '%s'" % a.source)
+        if a.since:
+            w.append("timestamp > '%s'" % a.since)
+        cols = ALARM_COLS if sub == 'list' else 'uuid'
+        st, _, body = s.ord('station:|alarm:|bql:select %s%s|view:file:ITableToCsv'
+                            % (cols, (' where ' + ' and '.join(w)) if w else ''))
+        if st != 200:
+            raise SystemExit('nweb alarms: alarm query refused (HTTP %s)' % st)
+        text = body.decode('utf-8', 'replace').lstrip('\ufeff')
+        if sub == 'list':
+            sys.stdout.write(text)
+            return
+        if w:
+            args += [r.strip() for r in text.splitlines()[1:] if r.strip()]
+    if sub == 'counts':
+        sys.stdout.write(s.bql('/Services', 'select slotPath, totalAlarmCount, openAlarmCount, inAlarmCount, '
+                                'unackedAlarmCount, timeOfLastAlarm from alarm:AlarmClass').lstrip('\ufeff'))
+        return
+
+    def split(items):
+        ids = [x for x in items if UUID_RE.match(x)]
+        srcs = [x if x.startswith(('local:', 'station:')) else 'local:|station:|slot:' + x
+                for x in items if not UUID_RE.match(x)]
+        return dict(([('ids', ids)] if ids else []) + ([('srcs', srcs)] if srcs else []))
+    box = Box(s)
+    try:
+        if sub in ('ack', 'clear'):
+            r = box.frame([{'c': 'alarm', 'k': {'ack': 'ackAlarms', 'clear': 'forceClear'}[sub], 'b': split(args)}])[0]
+            print('%s: %s' % (sub, 'done' if r == [] else json.dumps(r)))
+        elif sub == 'note':
+            b = split(args[1:])
+            b.update(notes=args[0], a=False)
+            print(box.frame([{'c': 'alarm', 'k': 'addNoteToAlarms', 'b': b}])[0])
+        elif sub == 'delete':
+            bad = [x for x in args if not UUID_RE.match(x)]
+            if bad or not args:
+                raise SystemExit('nweb alarms delete: record uuids, or a filter (--source GLOB ...): %s' % bad)
+            print(len(args), 'record(s) deleted:', box.frame([{'c': 'alarm', 'k': 'clearRecords', 'b': {'u': args, 'a': False}}])[0])
+        else:
+            raise SystemExit('nweb alarms: list | counts | ack | clear | note | delete')
+    finally:
+        box.close()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--host', default=os.environ.get('NIA_STATION_HOST'))
@@ -517,12 +667,21 @@ def main():
     ap.add_argument('--timeout', type=float, default=300)
     ap.add_argument('--type', dest='typ')
     ap.add_argument('--replace', action='store_true')
+    ap.add_argument('--open', action='store_true')
+    ap.add_argument('--unacked', action='store_true')
+    ap.add_argument('--active', action='store_true')
+    ap.add_argument('--class', dest='cls')
+    ap.add_argument('--source')
+    ap.add_argument('--since')
+    ap.add_argument('--pace', type=float, default=0.0)
+    ap.add_argument('--show', action='store_true')
+    ap.add_argument('--zoom', type=int, default=2)
     ap.add_argument('cmd', choices=['login', 'get', 'ord', 'bql', 'points', 'watch', 'wait', 'audit', 'tree', 'read', 'type', 'invoke', 'set',
-                                    'add', 'link', 'unlink', 'remove', 'rename', 'apply', 'pxview', 'save', 'box'])
+                                    'add', 'link', 'unlink', 'remove', 'rename', 'apply', 'pxview', 'save', 'box', 'alarms', 'program'])
     ap.add_argument('args', nargs='*')
     a = ap.parse_args()
     need = {'get': 1, 'ord': 1, 'bql': 2, 'watch': 2, 'wait': 3, 'read': 1, 'type': 1, 'invoke': 2, 'set': 2, 'add': 3, 'link': 2,
-            'unlink': 1, 'remove': 1, 'rename': 2, 'apply': 2, 'pxview': 3, 'box': 2}.get(a.cmd, 0)
+            'unlink': 1, 'remove': 1, 'rename': 2, 'apply': 2, 'pxview': 3, 'box': 2, 'alarms': 1, 'program': 2}.get(a.cmd, 0)
     if len(a.args) < need:
         raise SystemExit('nweb %s: %d argument(s) needed; see nweb.py --help' % (a.cmd, need))
     if not a.host:
@@ -553,6 +712,8 @@ def main():
         for r in rows[1:]:
             if r:
                 print('%-44s %-28s %s' % (r[0].replace('slot:', ''), r[1], r[2] if len(r) > 2 else ''))
+    elif a.cmd == 'alarms':
+        alarms(s, a)
     elif a.cmd == 'audit':
         n = int(a.args[0]) if a.args else 30
         st, url, body = s.ord('station:|history:^AuditHistory|bql:select timestamp, operation, target, slotName, '
@@ -606,6 +767,9 @@ def main():
                 for t in a.args:
                     out.append('%s  (%s)' % (t, ' < '.join([t] + [x for x in _parents(box, t)])))
                     for c in box.contract(t):
+                        if 'n' not in c:       # an enum answers with its tags (t = tag, o = ordinal), not slots
+                            out.append('  %-9s %-26s ordinal %s' % ('tag', c.get('t', c.get('d', '?')), c.get('o', '?')))
+                            continue
                         v = c.get('v') or {}
                         kind = {'p': 'property', 'a': 'action', 't': 'topic'}.get(c.get('st'), c.get('st'))
                         out.append('  %-9s %-26s %-28s flags %-6s default %-18s from %s' % (
@@ -636,8 +800,40 @@ def main():
             elif a.cmd == 'rename':
                 box.rename(a.args[0], a.args[1])
                 out.append('renamed %s to %s' % (a.args[0], a.args[1]))
+            elif a.cmd == 'program':
+                import nprog
+                comp = box.load(a.args[1])
+                if comp.get('t') != 'program:Program':
+                    raise BoxError('%s is a %s, not a program:Program' % (a.args[1], comp.get('t')))
+                slots = [x for x in comp.get('s', []) if x.get('n') != 'code' and x.get('nm') == 'p']
+                if a.args[0] == 'show':
+                    for x in slots:
+                        out.append('%-16s %-24s f=%s' % (x.get('n'), x.get('t'), x.get('f', '')))
+                    code = next((x for x in comp.get('s', []) if x.get('n') == 'code'), {})
+                    for c in code.get('s', []):
+                        if c.get('n') != 'classFile':
+                            out.append('code/%-12s %s' % (c.get('n'), (c.get('v') or '')[:400]))
+                elif a.args[0] == 'set' and len(a.args) > 2:
+                    if nprog.missing_jars():
+                        raise BoxError('jars missing in %s: %s' % (nprog.JARS, nprog.missing_jars()))
+                    name, size, cs, b = nprog.code_bson(open(a.args[2], encoding='utf-8').read(), slots)
+                    box.sync({'nm': 's', 'h': box.handle(a.args[1]), 'n': 'code', 'b': b})
+                    out.append('%s: code set (%s, %d bytes of class, checksum %d): reloaded' % (a.args[1], name, size, cs))
+                else:
+                    raise BoxError('nweb program show PATH | set PATH SOURCE.java')
             elif a.cmd == 'apply':
-                box.apply(a.args[0], a.args[1], a.replace, out.append)
+                show = None
+                if a.show:
+                    nia = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nia.sh')
+
+                    def show(path):
+                        import subprocess
+                        subprocess.run([nia, 'show', path], stdout=subprocess.DEVNULL, check=False)
+                        if a.zoom > 0:
+                            subprocess.run([nia, 'zoom', 'out', str(a.zoom)], stdout=subprocess.DEVNULL, check=False)
+                        print('on the screen: %s' % path, flush=True)
+                box.apply(a.args[0], a.args[1], a.replace,
+                          (lambda m: print(m, flush=True)) if a.pace > 0 else out.append, a.pace, show)
             elif a.cmd == 'pxview':
                 path, name, ordv = a.args[:3]
                 base = path.rstrip('/')

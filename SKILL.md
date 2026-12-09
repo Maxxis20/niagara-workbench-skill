@@ -8,7 +8,7 @@ description: Drive Tridium Niagara 4 (4.15) and later Niagara 5 without hand cli
 **State: early.** Proven on Niagara 4.15 (Windows, station on the Workbench machine): start and stop a station from
 the command line, put generated components and links into it (with a restart, or live), read every point back and
 change a running station over https: set, invoke, add, link, remove; operator pages (Px) generated from text and
-shown in Workbench. Drivers: Modbus TCP, BACnet/IP and MQTT clients. Not yet: schedules, Program objects, the browser side, a JACE, the container,
+shown in Workbench. Drivers: Modbus TCP, BACnet/IP and MQTT clients (MQTT subscribe and publish). Schedules and calendars. Alarms (classes, routing, ack). Users, roles, tags. Java Program objects and expression blocks without Workbench. Not yet: the browser side, a JACE, the container,
 Niagara 5. Every step marked *untested* is
 a plan, not a recipe: prove it before relying on it and record what you find in `reference/findings.md`.
 
@@ -51,6 +51,10 @@ Once, by hand (`scripts/nia.sh shot` to look, `scripts/vm.sh gui` to click):
    `scripts/vm.sh secret 2` types the password into both fields from stdin), final action "copy it to the local
    platform with Station Copier"; accept the platform's certificate, log on to the platform (`vm.sh secret` again
    for its password), keep "start after install" and "auto-start". After that no more clicks are needed.
+4. For Program objects only: a Java 8 JDK where the scripts run (or a newer one with `--release 8`), and the
+   station's `bin/ext/baja.jar`, `bin/ext/nre.jar` and `modules/program-rt.jar` fetched once from the Workbench
+   machine (`scripts/vm.sh get`) into `~/.niagara/program-jars` (or `NIA_PROGRAM_JARS`). They are Tridium's: keep
+   them out of any repository.
 
 ## The loop
 
@@ -59,6 +63,7 @@ scripts/nia.sh check                          # Workbench machine reachable? ins
 scripts/nia.sh web type kitControl:LoopPoint  # what a block has: properties with types and defaults, actions
 scripts/nbog.py example all -o gen.bog        # or your own generator on top of nbog.py: components + links as a BOG
 scripts/nia.sh web apply gen.bog /Logic --replace   # into the RUNNING station: folders, components, then links
+scripts/nia.sh web --pace 0.5 --show apply gen.bog /   # the same, one block at a time on the open wire sheet (a build to watch)
 scripts/nia.sh points /Logic                  # every control point: slot path, value {status}, type
 scripts/nia.sh web tree /Logic --depth 3      # components with type and handle
 scripts/nia.sh web read /Logic/PidDemo/HeatingPid   # one component: every slot, links in and out, actions
@@ -81,7 +86,7 @@ scripts/nia.sh show /Plant Overview                              # on the screen
 `rect`, `ellipse`, `polygon`, `label`, `value` (live number with unit), `state` (a word by a boolean), `lamp`,
 `flag`, `pump` and `valve` (drawn), `picture` and `symbol` (library pictures), `bar`, `chart` and `chart_file`
 (trends of points with a history extension), `button` (invokes an action with an argument), `step` (a numeric
-point up or down), `link` (opens another view), `overlaps()` (texts on texts or pipes; `write()` prints them), `popup` (another view in a window over the page, e.g. a
+point up or down), `link` (opens another view), `overlaps()` (texts on texts or pipes, and everything cut off: a text too long for its box, an element over the canvas or a card edge; `write()` prints them), `popup` (another view in a window over the page, e.g. a
 loop's trend during a test; `Page(fit=True)` for the pop-up page), `positions()` (where each button is on
 the screen), `el` (any other Px element). What makes a page read well, the symbol libraries and where their pipes
 connect: `reference/px.md`. Ords in a page are relative to the component the view sits on (`slot:TC1/TE1`): keep
@@ -156,8 +161,10 @@ Access Bridge. Measure before building on it.
 |---|---|
 | `scripts/nia.sh` | the verbs: `check`, `shot`, `show`, `zoom`, `web`, `points`, `load` |
 | `scripts/nbog.py` | read and write BOG files (components, links, recipes): `parse`, `example`, `splice`, `check`, `--selftest` |
+| `scripts/nsched.py` | weekly schedules, special events, calendars on top of nbog (`reference/schedules.md`) |
+| `scripts/nprog.py` | Program objects: compile Java for a `program:Program` without Workbench (`reference/blocks.md`) |
 | `scripts/npx.py` | write Px graphics (operator pages): the `Page` builder, `example`, `--selftest` |
-| `scripts/nweb.py` | the running station over https. Read: `login`, `get`, `ord`, `bql`, `points`, `tree`, `read`, `type`. Write: `invoke`, `set`, `add`, `link`, `unlink`, `remove`, `rename`, `apply`, `pxview`, `save`, `box` |
+| `scripts/nweb.py` | the running station over https. Read: `login`, `get`, `ord`, `bql`, `points`, `tree`, `read`, `type`. Write: `invoke`, `set`, `add`, `link`, `unlink`, `remove`, `rename`, `apply`, `pxview`, `save`, `box`, `alarms`, `program` |
 | `scripts/vm.sh` | the Workbench machine: `ps`, `ui`, `pipe`, `secret`, `put`, `get`, `shot`, `gui`, `key`; every remote answer checked against a per-call marker |
 | `scripts/station.sh` | the station: `list`, `start`, `stop`, `load`, `restore`, `put`, `watch`, `console`, `config-get`, `plat`; container host (untested): `sh`, `docker`, `exec`, `state`, `logs` |
 | `scripts/config.sh` | settings, transports |
@@ -165,5 +172,8 @@ Access Bridge. Measure before building on it.
 | `reference/findings.md` | facts with their marks and versions |
 | `reference/drivers.md` | Modbus TCP, BACnet/IP, MQTT clients: generator helpers, slots, how trouble shows |
 | `reference/px.md` | operator pages: layout, pipes and crossings, drawn symbols, the symbol libraries and their connection points |
+| `reference/schedules.md` | weekly schedules, special events, holiday calendars (`scripts/nsched.py`) |
+| `reference/alarms.md` | alarm classes, recipients, extensions, reading and acknowledging alarms (`nweb.py alarms`) |
+| `reference/security.md` | users, roles, categories, tags and NEQL queries |
 | `reference/blocks.md` | points, kitControl blocks, the PID block measured, recipes (lag, latch, curve, plant model), testing |
 | `reference/README.md` | index of the reference pages |

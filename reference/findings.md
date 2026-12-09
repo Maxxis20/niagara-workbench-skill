@@ -128,6 +128,15 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   written at the next stop.
 - **proven** (4.15) A whole generated BOG goes into the running station this way without a restart: components
   first, with their Link slots left out, then the links with the live handles (`nweb.py apply`, a second or two).
+- **proven** (4.15; bench run 5: 101 components, 117 links, 6 folders shown, about 6 min) The same one component
+  at a time, for a build someone watches: `apply --pace 0.5 --show`
+  adds each folder, puts its wire sheet on the screen (`nia.sh show`, zoom out 2) and adds its blocks one by one,
+  then its links; an open wire sheet shows each block and link as it arrives (BOX events, no reload). Costs
+  about `pace` s per block, half that per link, and about 20 s per folder shown (show + zoom through the GUI):
+  about 6 minutes for 100 blocks, 120 links and 6 folders. Run it with a tool timeout of 10 minutes and do not pipe
+  it (`| tail` keeps only the end of its log when the harness moves it to the background); the steps stream as
+  they happen. A sheet of about 100 x 85 units needs `--zoom 3`; blocks in the top right corner then still hide
+  under the wire sheet's thumbnail (about 13 x 16 units at zoom 3): keep that corner free. Re-applies after a fix: without `--pace`.
 - **untested** oBIX at `/obix/`: only after an oBIX network (`obix:ObixNetwork`) is added to the station's drivers,
   and it wants HTTP Basic; reads, writes to existing points and action invokes, no component creation.
 - **untested** A station REST interface under `/api/v1`: the only `/api/v1` found in vendor material belongs to
@@ -158,9 +167,27 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   `select slotPath, out, type from baja:Component where out != null`. The base component itself is not in the
   result, only what is below it.
 - **seen** (4.15) Niagara has no IEC 61131-3 languages. Logic is components and links (the wire sheet), or Java in
-  a Program object: `program:Program` with a `code` slot (`program:ProgramCode`: `source`, `classFile` = the
-  compiled class as base64, `className`, `dependencies`, `checksum`, `signature`). The compiler and the code
-  signing are in the Workbench module (`program-wb`). Making one without Workbench: **untested**.
+  a Program object (below).
+- **proven** (4.15) A Program object (`program:Program`, frozen `code` = `program:ProgramCode` with className
+  `Prog_<32 hex>`, classFile = one class as a base64 Blob, dependencies `program-rt;nre;baja`, checksum, source;
+  inputs and outputs as dynamic slots; the class extends `com.tridium.program.ProgramBase`) is made and changed
+  without Workbench: compiled outside (Java 8 javac against baja.jar, nre.jar, program-rt.jar, `nprog.py`), it
+  runs as soon as `apply` adds it; setting the whole `code` over BOX reloads it at once, one slot inside `code`
+  does not. The station never compiles. Unsigned code runs (log "Program not signed"; `program.requireSigning`
+  in system.properties, default false). Workbench's up-to-date check is the checksum (`source.hashCode()` XOR
+  name and type name hashes of every dynamic property), matched on 13 palette programs.
+- **proven** (4.15) The Program editor by keyboard: `nia.sh show <path> program:ProgramEditor`, F9 Save & Compile
+  (javac `-profile compact3` of the Niagara JRE), Ctrl+F9 Compile, Ctrl+A Add Slot; the running Program takes the
+  new code at once. Two Programs with the same class run independently (a class loader each).
+- **proven** (4.15) `kitControl:BqlExprComponent` computes `expr` (`inA.value * 2 + 1 as 'out'`) over its dynamic
+  slots, settable live; a bad expr: fault with the parser message in `faultCause`, `out` keeps its last value.
+- **proven** (4.15, AHU01) LoopPoint: no integral wind-up; `disableAction` hold freezes output and integral
+  (bumpless re-enable), minValue / maxValue load the integral with the limit. `OneShot` action `fire` gives a pulse.
+  `Power`, `Exponential` work; `nbog.Block` now takes numbers on `in*` inputs of any type as status values (before:
+  a plain property, silently wrong).
+- **seen** (4.15) A block added live (`nweb.py add`) has no `wsAnnotation` slot: it cannot be placed afterwards.
+- **untested** A station restart with a generated Program (config.bog holds it complete after a save), signed
+  Programs, inner classes, ProgramAction slots, Robots.
 
 ## Graphics (Px)
 
@@ -227,6 +254,9 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   scales into that window and shows no scroll bars (`Page(fit=True)`).
 - **proven** (4.15) A button that opens another view: `<ImageButton text=".."><ValueBinding ord="slot:"
   hyperlink="station:|slot:/Plant|view:Trends"/></ImageButton>` (`npx.py link`); clicked, it works.
+- **proven** (4.15, AHU01) Own animated GIFs from `file:^px/<plant>/` swapped by a boolean play in the Px Viewer
+  (fans, air and water marks, blinking lamps; details in px.md). A 2-frame 500 ms GIF did not blink; 10 frames of
+  100 ms did. PIL merges identical frames.
 - **untested** Tabs and includes, the browser side (Hx / HTML5). A browser on the Workbench machine reached the
   station's login page but showed its content area blank.
 
@@ -240,6 +270,51 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   accepted but its target action fails ("Action failed: route(..)").
 - **seen** (4.15) Who-Is from the station on the Workbench VM found no device: broadcast replies did not pass the
   Windows firewall of the VM; static binding works.
+
+- **proven** (4.15) MQTT publish: `abstractMqttDriver:Mqtt*ObjectPublishExt` on writables, generated and applied
+  live (numeric, boolean, string as plain text; enum untested); `retained` defaults to true; periodic resend only
+  with `publishMessageOnChange` true; at connect every point sends what it holds. Details: `drivers.md`.
+- **proven** (4.15) BOX `reg/getConcreteTypes "<type spec>"` lists every installed subtype with its slots (how to
+  find a module's types); with `baja:Component` or `baja:Complex` as the base: "Security Exception".
+
+## Schedules (details: `reference/schedules.md`)
+
+- **proven** (4.15) Weekly Boolean/Numeric/Enum/String schedules, a CalendarSchedule and special events by date,
+  date range and calendar reference, generated (`nsched.py`) and applied live; `out` linked into writables
+  (`in16`) and logic flipped on time. A schedule added over BOX with only its type gets its whole tree from the
+  station. Schedules need no service.
+- **proven** (4.15) Precedence `in` > first special event in force > week > `defaultOutput`; an empty day or an
+  entry without `effectiveValue` falls through; a null entry gives `out` {null}. `set <schedule>/in null` releases
+  an override (status 40).
+- **proven** (4.15) BOX refuses a schedule whose `schedule` slot comes without a type ("Unable to process
+  request"); a weekday sent with a type runs its times on every day. Past-dated events are deleted on arrival
+  (`cleanupExpiredEvents`); an unresolved calendar reference is silently never in force.
+- **proven** (4.15) Live changes act at once; schedules run on the station's clock and zone (`SystemService`).
+- **untested** `station.sh load` with schedules, the Scheduler view, WeekAndDay/Custom dates, TriggerSchedule.
+
+## Alarms (details: `reference/alarms.md`)
+
+- **proven** (4.15) Alarm classes, a console recipient and their routing links go in live as one BOG applied under
+  `/Services/AlarmService`; a route is a link from the class topic `alarm` to the recipient's `routeAlarm`. A new
+  station has no recipient; every alarm is written to the database whether routed or not.
+- **proven** (4.15) An unknown `alarmClass` name silently uses `defaultAlarmClass`.
+- **proven** (4.15) The alarm database reads as CSV over `/ord?station:|alarm:|bql:...|view:file:ITableToCsv`
+  (with `where`, `alarmData.<key>` columns); class counts by BQL `from alarm:AlarmClass`.
+- **proven** (4.15) Ack, note, force clear and delete over the BOX channel `alarm` (`nweb.py alarms`); the return
+  to normal reopens an acked record (needs a second ack with ackRequired 7).
+- **proven** (4.15) `timeDelay`, `timeDelayToNormal`, deadband, inhibit with and without `inhibitTime`,
+  escalation, BooleanChangeOfState, BooleanCommandFailure (feedback into `offnormalAlgorithm/feedbackValue`),
+  StatusAlgorithm: measured, see `alarms.md`.
+- **proven** (4.15) Removing a point leaves its alarm records open and counted; `clearRecords` removes them.
+- **untested** Email and station recipients, routing of escalated alarms, formatting of `%...%` texts on display.
+
+## Users, roles, tags (details: `reference/security.md`)
+
+- **proven** (4.15) Category, role and user generated as BOGs and applied live; the station adds a user's web
+  profile slots and a role's `hierarchy_RoleHierarchies` by itself. The category mask (`c`, hex, bit N-1) goes in
+  with `apply` and is inherited by children; a role without `1=r` logs in to nothing (landing page 404).
+- **proven** (4.15) Passwords: a generated user has none and cannot log in; set over BOX once a day at most.
+- **proven** (4.15) Direct tags as dynamic `ns:name` slots; NEQL over `/ord?...|neql:...|view:file:ITableToCsv`.
 
 ## Workbench
 
