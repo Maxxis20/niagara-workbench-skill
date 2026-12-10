@@ -105,6 +105,7 @@ UNITS = {
     'kilowatt': 'kilowatt;kW;(m2)(kg)(s-3);*1000.0;',
     'kilowatt hour': 'kilowatt hour;kW-hr;(m2)(kg)(s-2);*3600000.0;',
     'pascal': 'pascal;Pa;(m-1)(kg)(s-2);;',
+    'kilopascal': 'kilopascal;kPa;(m-1)(kg)(s-2);*1000.0;',
     'bar': 'bar;bar;(m-1)(kg)(s-2);*100000.0;',
     'parts per million': 'parts per million;ppm;;*1.0E-6;',
     'liters per second': 'liters per second;L/s;(m3)(s-1);*0.001;',

@@ -136,9 +136,27 @@ Not tried: a turn rate or rotation by a value (one GIF per speed band would do),
   other, the upper one's false brush `null` (see-through): blue / green from `Too_Cold` below, orange / null from
   `Too_Warm` above. An outline rect (`fill="null"`) whose `stroke` follows a boolean (`IBooleanToSimple
   name="stroke"`) marks an occupied room (**proven**).
+- A narrow chart (about 314 x 280, one point, legend hidden) cuts its own date line by a few pixels; a 596 x 322
+  chart showed it whole (seen, not resolved). The value axis scales to everything stored: one test spike of -40
+  flattens the real curve to a line. Before a screenshot delete the history (`blocks.md`, "Reading and testing")
+  and let it record for ten minutes.
+- **Words on a tile**: every status word in its own widget and place (mode word, FORCED beside it, ALARM, ROGUE
+  beside it, one row for what holds a valve). One text chosen by a chain of switches hides every cause but the
+  first; a sensor fault was once shown as INTERLOCK that way. `Page.write()`'s overlap check tells when a
+  new word does not fit.
+- Screenshots of a blinking GIF: two shots exactly one period apart land in the same phase; take three or four
+  at uneven intervals.
 - A page that replaces the current one: `link(x, y, w, 'Trends', 'station:|slot:/Plant|view:Trends')`.
 
 ## Not proven
 
 Tabs and includes, the page in a browser (Hx / HTML5 profile), an arrow
 head element (draw it with `polygon`).
+
+## Hiding a widget by a boolean
+
+**proven** (4.15 Px Viewer, 2026-12-09): a second binding on any widget, `ValueBinding` on a boolean with
+`npx.Page.bool_to('visible', 'Boolean', 'false', 'true')`, hides the widget while the boolean is true. Use: a
+sensor value that is replaced by the word "fault" while its fault flag is on (two labels in the same place, the
+number hidden by the flag, the word a `state(.., 'fault', '')`), so a page never shows a plausible-looking wrong
+number. `kitControl:StatusNumericToStatusString` cannot build such a text (it truncates).

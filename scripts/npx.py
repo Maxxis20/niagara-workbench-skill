@@ -160,7 +160,8 @@ class Page:
 
     @staticmethod
     def bool_to(prop, kind, true, false):
-        """Converter: widget property `prop` follows a boolean. kind: Brush | String | Image."""
+        """Converter: widget property `prop` follows a boolean. kind: Brush | String | Image | Boolean
+        (bool_to('visible', 'Boolean', 'false', 'true'): the widget is hidden while the boolean is true)."""
         return ('<IBooleanToSimple name=%s>\n  <%s name="trueValue" value=%s/>\n  <%s name="falseValue" value=%s/>\n'
                 '</IBooleanToSimple>' % (quoteattr(prop), kind, quoteattr(true), kind, quoteattr(false)))
 

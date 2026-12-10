@@ -81,10 +81,10 @@ entry 2-3 minutes ahead of the station's time and `watch` with `--every 10`.
 | apply: "Unable to process request" | the `schedule` slot without its type: `schedule:CompositeSchedule` (the helpers do it) |
 | one weekday's times on every day, `outSource` names the wrong day | a weekday written with a type becomes a fresh DailySchedule for every date: weekdays and `day` untyped (the helpers do it) |
 | a past-dated event gone after the apply | `cleanupExpiredEvents`: `cleanup=False` |
-| holiday calendar has no effect, no fault anywhere | the reference ord does not resolve |
+| holiday calendar has no effect, no fault anywhere | the reference ord does not resolve, or reads null: the station clears a ScheduleReference when the calendar it points to is removed or REPLACED. Change a calendar by its entries (`apply event.bog <calendar>`, `remove <calendar>/<entry>`); read `.../specialEvents/<event>/days` `ref` back after an apply |
 | `out` {null} | an entry or `defaultOutput` with status null |
 | a new entry does nothing | no `effectiveValue` |
-| `nextTime` 90 days ahead, same value | no change within `scanLimit` |
+| `nextTime` 90 days ahead, same value | no change within `scanLimit`; to ask for a change further away (a daylight-saving date next year) set it: `s.set('scanLimit', '34560000000', 'baja:RelTime')` (400 days) |
 | `watch` prints true/false, `points` the facet texts | both right: `points` formats |
 
 **Untested**: loading through `station.sh load`, the Workbench Scheduler view, WeekAndDay / Custom dates,

@@ -117,6 +117,11 @@ the web server is not reachable): `scripts/station.sh load gen.bog /Logic` stops
 
 Test a program the way an operator would: set the inputs (`invoke ... set`), wait, read the outputs (`points`),
 compare with what the text says should happen. A value that reads `{null}` or `{fault}` is a finding, not noise.
+A plant with more than a handful of requirements gets a test script, one verb per requirement with its own stage
+(`reference/blocks.md`, "A test set for a generated plant"): each verb sets and restores its stage, holds what
+other plants deliver, records its own evidence; a failing check is reported, never reworded; after a fix rerun
+that verb and what the fix touches, not the whole set. Give every analogue input a null fallback and a status
+check (same page, "Measured block behaviour for safety logic"): a fallback value hides a dead sensor or link.
 
 Which blocks exist, how the PID block counts, and recipes for what has no block (first-order lag, latch, range
 check, curve, a plant model for a bench without I/O): `reference/blocks.md`. Write the program as a small Python
@@ -175,5 +180,5 @@ Access Bridge. Measure before building on it.
 | `reference/schedules.md` | weekly schedules, special events, holiday calendars (`scripts/nsched.py`) |
 | `reference/alarms.md` | alarm classes, recipients, extensions, reading and acknowledging alarms (`nweb.py alarms`) |
 | `reference/security.md` | users, roles, categories, tags and NEQL queries |
-| `reference/blocks.md` | points, kitControl blocks, the PID block measured, recipes (lag, latch, curve, plant model), testing |
+| `reference/blocks.md` | points, kitControl blocks, the PID block measured, recipes (lag, latch, curve, plant model), measured behaviour for safety logic (inputs without fallback, status words, safe positions), a test set for a generated plant |
 | `reference/README.md` | index of the reference pages |

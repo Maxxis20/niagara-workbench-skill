@@ -54,6 +54,7 @@ Options:  --host H (or NIA_STATION_HOST)   --port P (NIA_WEB_PORT, 443)   --user
                                 self-signed one)
 """
 
+import socket
 import argparse
 import base64
 import csv
@@ -544,6 +545,10 @@ def patch(b, value):
     if 's' not in b:
         return dict(b, v=simple(b.get('t'), value))
     kids = {c.get('n'): c for c in b['s']}
+    ovr = {'control:NumericOverride': 'baja:Double', 'control:BooleanOverride': 'baja:Boolean'}.get(b.get('t'))
+    if ovr and 'value' not in kids:           # the station leaves out slots at their default (seen: an empty list)
+        kids['value'] = {'nm': 'p', 'n': 'value', 't': ovr}
+        b['s'].append(kids['value'])
     if '=' not in str(value) and 'value' in kids:
         pairs = [('value', value)]
     else:
@@ -843,8 +848,18 @@ def main():
                         if a.zoom > 0:
                             subprocess.run([nia, 'zoom', 'out', str(a.zoom)], stdout=subprocess.DEVNULL, check=False)
                         print('on the screen: %s' % path, flush=True)
-                box.apply(a.args[0], a.args[1], a.replace,
-                          (lambda m: print(m, flush=True)) if a.pace > 0 else out.append, a.pace, show)
+                try:
+                    box.apply(a.args[0], a.args[1], a.replace,
+                              (lambda m: print(m, flush=True)) if a.pace > 0 else out.append, a.pace, show)
+                except (TimeoutError, socket.timeout, urllib.error.URLError) as e:
+                    # seen once (4.15u5): the station hung inside an apply and kept the new components without
+                    # links and not started. The state is unknown: never go on as if the apply had worked
+                    print('\n'.join(out))
+                    raise SystemExit('nweb apply: NO ANSWER from the station in the middle of the apply (%s). The '
+                                     'station may hold components without links that are not started. Read a '
+                                     'generated value back (an out equal to its fallback, a link) before anything '
+                                     'else; if removes and reads time out too: station.sh plat "stopstation -kill '
+                                     '<name>", start it, apply again (reference/findings.md).' % e)
             elif a.cmd == 'pxview':
                 path, name, ordv = a.args[:3]
                 base = path.rstrip('/')

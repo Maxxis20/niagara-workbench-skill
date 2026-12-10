@@ -118,6 +118,10 @@ def status_node(name, typ, flags, value):
 
 def program(name, source, props, jars=JARS, at=None, imports=(), class_name=None):
     """An nbog Node of type program:Program, compiled. props: [name, type, flags, value]."""
+    names = [q[0] for q in props]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:                           # javac would say "method getX() is already defined" deep in the wrapper
+        raise ValueError('nprog: slot name used twice in %s: %s' % (name, ', '.join(dup)))
     class_name = class_name or 'Prog_' + uuid.uuid4().hex
     imps = DEFAULT_IMPORTS + [tuple(i.split(':', 1)) for i in imports]
     cls = compile_class(class_name, wrapper(class_name, source, props, imps), jars)

@@ -140,6 +140,94 @@ trimmed to 50 Pa; five crowded rooms (damper 94 %): raised to 69 Pa, damper back
 - After `override` and `auto` on a writable, its `in8` keeps the override value with status null in config.bog:
   harmless, but a saved station then differs from its generator.
 
+## Measured block behaviour for safety logic (**proven** 4.15 unless marked)
+
+- **Null inputs**: `MinMaxAvg` leaves a `{null}` input out (10, 20, null -> min 10, max 20, avg 15; `numberValues`
+  unchanged). With every input null it gives min `nan`, max `-inf`, avg `nan` with status ok: switch the outputs to
+  null yourself when no input is good. A `NumericSwitch` passes the status of the input it selects: a constant
+  with status null on `inTrue` is how a faulted value is kept out of an aggregate.
+- **A writable point SKIPS an input with a bad status, it does not pass it on.** A NumericWritable with `in10` =
+  `21.0 {fault}` reads its next level, in the end the fallback: `21.0 {ok} @ def`. A sensor input with a fallback
+  VALUE turns a dead sensor, or a link that was never made, into a healthy-looking number (seen: a room at "21.0
+  ok" with its sensor dead; a duct pressure at "80 Pa ok" with its link cut). Give EVERY analogue input a null
+  fallback (in nbog: `Node('status', value=nb.status('null'))` in the point's `fallback` node): it then reads
+  `- {null} @ def`. The stored number is still there under the null status (`watch` prints it), and kitControl
+  math and logic leave a null input out instead of failing, so null alone protects nothing: per input a
+  `StatusDemux` on the point's `out`, `Bad` = Or(`fault`, `down`, `stale`, `nullStatus`), a NumericSwitch(`Bad`,
+  safe value, point) for the logic to read, and an alarm on `Bad`. Say for each input what the safe value is and
+  why (no airflow reading: 0 with the deviation alarm held back; no duct pressure: 0, which inhibits what needs
+  pressure). A boolean contact has no such status to lose: a dead link reads as its fallback; state that limit.
+- **A kitControl block passes only the null flag of its inputs by default** (`propagateFlags` 40 hex): a
+  NumericSwitch with `inTrue` = `21.0 {fault}` gives `21.0 {ok}`. To carry a status through math or a switch set
+  `propagateFlags` (`nb.status('fault', 'down', 'stale', 'null')`); a plant model needs it to hand a bad status on.
+- **Priority levels are no interlock**: a link into `in1` of a writable wins over `override` (in8), but the
+  `emergencyOverride` action wins over that link. An interlock, a safe position or a limit that must hold against
+  every operator action goes into a kitControl block after the writable (a `NumericSwitch` / `Minimum`): a block
+  has no override. `StatusDemux.overridden` is true for an override and for a link at in1.
+- **Facets do not clamp a property write**: a writable with max 3 takes 7 written to its `fallback` property (or
+  arriving over a link). Its `set` ACTION refuses the value ("The value is too high: 5.0 K > 3.0 K", nothing
+  written, `nweb.py invoke` exits 1). So: check the range of an enumerated set value in logic (invalid -> the
+  default); a test of that logic writes the property, a test of the operator's path expects the refusal.
+- **A pure integrator** (a slow reset with a rate limit): `LoopPoint` with `proportionalConstant` 0.001,
+  `integralConstant` 500, `reverse`, `controlledVariable` 0, `setpoint` = the rate: d out / dt = Kp x Ki / 60 x
+  setpoint (+4 -> 4 per 120 s), clamped at its output limits, frozen by `disableAction` hold.
+- **Sample and hold**: a `NumericSwitch` whose `inFalse` is linked from its own `out` (true: follows `inTrue`;
+  false: keeps the value). After a load its `out` is `{null}`, and a condition computed from it stays null for
+  ever ("invalidInSwitch"): start it with `inSwitch = Or(condition, StatusDemux(out).nullStatus)`.
+- **A hold switched by a flag computed from the same value can capture the bad value.** "Last good value" =
+  NumericSwitch(inSwitch = bad, inTrue = its own out, inFalse = value): on a step of the value to -40 the switch
+  ran on its `inFalse` before the `bad` flag (four blocks further along) had turned, put -40 out, and then held
+  -40. Link events have no order across paths of different length. What holds: make the VALUE path slow and
+  bounded. `Pre` = NumericSwitch(bad, `Dly`, value); `Dly` = `NumericDelay`(`Pre`) with a small step several times
+  a second; the consumer reads `Dly`. While bad, `Dly` feeds itself and stands still; whichever of the value and
+  the flag arrives first, one step can slip through and nothing more (measured: a 3 s spike of -40 moved the
+  value by 0.05, one step).
+- `NumericDelay` measured: `out` moves toward `in` by at most `maxStepSize` per `updateTime` (0.05 per 100 ms =
+  0.5 per s). It starts at 0 after a load or a station start: let the consumer take the direct value until the
+  limiter has caught up once (a latch set when |value - out| is below one step).
+- A not-a-number can be written for a test (`invoke <point> override value=NaN`, the point reads `nan`); a
+  GreaterThanEqual / LessThanEqual pair on it is false, so "not in range" catches it.
+- `StatusNumericToStatusString` pads and truncates to `integerDigits` ("000017.7"; with 1: 422 -> "2"): not
+  usable for a display text (seen). `StringConcat`, `StringSwitch` exist. `SineWave` (`amplitude`, `offset`,
+  `period`) works as sensor noise in a model.
+- A `LoopPoint` has no tracking input: a loop that must follow a blocked output (interlock, manual, a guard) and
+  restart without a jump is a small Program PI with a track input (below), or a PI from blocks:
+  - `E`, `P` = Kp x E, an integrator `I` (the LoopPoint integrator above), `U` = P + I, command = Limiter(U, 0, 100);
+  - the integrator's rate is a NumericSwitch: normally Kp / Ti x E, 0 while U is at a limit and E pushes further
+    (conditional integration); while the applied value differs from the command (blocked), tracking;
+  - track DOWN only, rate = (min(applied, max(U, 0)) - U) / Tt, and take `I` to 0 while the loop has no demand
+    (the measurement past its set value). Then a block never adds demand: when it ends the valve never steps
+    open, and it is shut at once when the room is past the set value. Tracking both ways leaves the integrator
+    wound up after a forced-open valve (measured: 186 % after 30 s at 100 %, the valve then open for minutes
+    against the room);
+  - the integrator starts at its `minimumOutput` after a load: with a range below 0, pull U up to 0 while there is
+    demand. 28 blocks per loop (**proven** 4.15: override, manual, guard and spike tests of a room template).
+- **A block that starts at its lower limit after a load must be safe there.** A lag or integrator (LoopPoint)
+  starts at `minimumOutput`. A blend weight built as "lag of the fault flag" with the fault at the lower limit
+  put every copy at its fault position for a minute after each apply. Turn the signal round so the start value
+  is the normal state, and let the apply script read one such value back in every copy before it reports success.
+- **Back from a safe position, ramp only the way that adds demand.** A valve returning from a fault position by a
+  blend both ways stays open for the blend time in a room that asks for nothing. `min(command, blend)`: a command
+  below the safe position is taken at once, only the way towards open is ramped.
+- **A status word is derived from its cause, not from a command, and each word has its own place.** A PI that
+  tracks its applied value takes its command to 0 within seconds of being blocked, so "both loops ask" is false
+  again and an INTERLOCK word went out while the valve was still held. Derive "held" as: the loop WANTS (the
+  measurement within a band of the set value or past it) AND has no permission. Different causes get different
+  signals and words (interlock, guard, manual = `StatusDemux.overridden` of the command point, sensor-fault
+  position), each shown in its own widget: one chained text hides every cause but the first.
+- **An elapsed timer must stay elapsed when its time is raised.** "age >= time" compared continuously un-elapses
+  when an operator raises the time above the count (an expired override forced the room again). Latch the expiry
+  (SR latch, reset by a new start edge). A `BooleanDelay` that has elapsed does not start again when its delay is
+  raised (measured).
+- **A plant model that is wrong in one direction shows up as a control fault.** Room RH modelled without the room
+  temperature made a warm room read a high dew point: the condensation guard shut the cooling valve and could
+  never go off. Read the moisture at the room's temperature (saturation pressure ratio).
+- `LogNatural` and `Exponential` (unary math, input `inA`) compute ln and e^x: a dew point by the Magnus formula
+  is 9 blocks, exact. No need for a polynomial fit.
+- Operator values over an `apply --replace`: `bql <base> "select slotPath, fallback.value, in8.value, in8.status
+  from control:ControlPoint"` lists every writable's set value and active override; read before, write back
+  after, read again (seen working: 171 values checked).
+
 ## Reading and testing
 
 - `scripts/nia.sh points /Folder`: everything with an `out`, with status. Anything not `{ok}` is a finding
@@ -159,6 +247,46 @@ trimmed to 50 Pa; five crowded rooms (damper 94 %): raised to 69 Pa, damper back
 - A lag with a physical floor as `minimumOutput` (room 10 degC, CO2 400 ppm) starts there after a load, not at 0.
 - A clean trend after a load: `nweb.py box history deleteHistories` for the copy's histories; the extension starts a
   new one at once.
+
+## A test set for a generated plant (what a three-hour set of 37 tests taught; **proven** 4.15)
+
+One script, one verb per requirement, one result file per verb, `PASSED` or `SOME CHECKS FAILED` as its last line;
+every check is one `wait` with a lower bound, an upper bound, a hold time and a timeout, and prints what it read.
+
+- **Every verb makes its own stage and puts it back.** `base` sets the inputs, the schedule and every operator
+  value, ends hidden states, and `restore` writes every shortened property back and READS it back. Hidden states
+  found the hard way: a 15 min occupancy hold left by the test before (end it: hold time 1 s, one edge, time
+  back); a counter that had counted a few seconds during `base` (step the frozen value once so it is zero); a
+  slow process value `base` cannot set (CO2 still high from the test before: the verb waits for it); a valve
+  still moving (wait until two readings 20 s apart agree before testing "unchanged").
+- **Hold what another plant delivers.** A room test whose resting point depends on the air handling unit's supply
+  air passed for days and failed when the unit ran 3 K warmer. Override that input at a stated value for the
+  verb (the input is a writable: `override`, then `auto`), and print it as a stage line.
+- **Run the set once in reverse order.** It finds the verbs that only passed because of their place.
+- **Put the evidence into the result file.** A history of 500 records at 10 s is 83 minutes: when a check of an
+  unattended run is read hours later the trend is gone. A stage that can fail for an outside reason records its
+  own table (`watch` of the room value, the outside value, both outputs) beside the check.
+- **Several delays, one watch.** Start ONE `watch` of the condition and its effects in the background for a fixed
+  time, give the stimulus after 3 s, `wait` for the watch, then read each delay out of the file (time from one
+  column turning to the next). A watch through a wrapper delivers its lines only when it ends: a fixed length,
+  no kill. The watch must outlast the slowest effect (an airflow deviation after a fan start came 166 s later).
+  A delay test has to show the delay exists and roughly fits: not there clearly before, there clearly after.
+- **A check that writes must look at the write's exit code.** A value outside the facets is refused by the `set`
+  action AND as a property write; with the answer thrown away the check "passes" on the old value.
+- **A status word is tested for as long as its cause lasts** (minutes), not for its appearing only.
+- **Many moving values in one query are not one instant**: an aggregate compared with its parts can miss by a hair
+  while they move. Take a second snapshot, and let the table say "passed on its second try".
+- **A failing check is reported, never reworded.** Find out whether the control or the stage is wrong; fix the
+  stage and say so, keep the failed file beside the new one. After a fix rerun that verb and what the fix
+  touches, not the whole set; the test set's README says per verb which load it ran on.
+- **After an apply read a generated value back before anything else** (an apply that timed out once left the
+  components without links and not started; `findings.md`). A test that pipes an apply into grep loses its exit
+  code.
+- Script hygiene on macOS: bash 3.2 has no `declare -A` (with `set -u` a failed declare ended a verb in the middle
+  and left its stage behind) and `"${arr[@]}"` of an empty array is "unbound variable" (`${arr[@]+"${arr[@]}"}`);
+  a `$(...)` inside a check's label is evaluated when the check is CALLED, not when it passes; if your shell is
+  zsh, a command kept in a variable is not split: station work goes into bash script files. A running
+  script is read as it goes: run a copy, edit the original.
 
 ## Java and expressions in a block
 
@@ -221,6 +349,45 @@ for n, fl in (('inA', 'sx'), ('out', 'rs')):
   set live.
 - A bad `expr`: block status fault, `faultCause` = the parser's message, `out` keeps its last value with status ok:
   read `faultCause` after every change. Without `as '<slot>'` it writes nothing and reports nothing.
+
+### A Program with its own clock: state machines, timers, models (**proven** 4.15: 54 Programs in one apply)
+
+```java
+Clock.Ticket tk; long last;
+public void onStart() throws Exception {
+  last = Clock.ticks();
+  tk = Clock.schedulePeriodically(getComponent(), BRelTime.make(500L), BProgram.execute, null);
+}
+public void onStop() throws Exception { if (tk != null) tk.cancel(); }
+public void onExecute() throws Exception {
+  long now = Clock.ticks(); double dt = (now - last) / 1000.0; last = now;    // real seconds since the last tick
+  ...
+}
+```
+
+- The ticket invokes the Program's own `execute`. Fields and helper methods are allowed in the source; defining an
+  inner class is not (one class only). Cancel the ticket in `onStop`: every `apply --replace` and `program set`
+  stops the old class and starts the new one.
+- Where kitControl is weak (step sequences, staging, trim and respond, a PI with a tracking input, timers a test
+  must speed up, a plant model with layers), use small single-purpose Programs with their inputs and outputs as
+  slots linked on the sheet; PI loops, points and alarms that need none of that stay kitControl.
+- **A model time factor**: every Program has an input `tf` linked from one point; `dt_model = dt x tf`, every
+  timer and integrator uses it, and a test of hours writes `tf` alone (nothing shortened and restored). Let the
+  tick period follow it (`0.5 s / tf`, at least 0.1 s) so a loop sees the same model step. A fast loop through
+  several Programs needs some lag in the model (a 2 s transmitter damping), or it swings from tick to tick
+  (seen: +-30 %); plan tests with fast loops at tf 5 to 10 at most.
+- Many Programs from a generator: compile once per class and slot list, copy the node per instance, **then write
+  each instance's constants again** (a copy carries the first one's). One common source part (tick, time factor,
+  helpers) in front of each small source. Read slots by name (`get("v_" + name)`) for a slot list made from data.
+  Check offline that every slot name the Java reads exists: a typo is a NullPointerException on the station.
+- A slot name used twice (an input and an output `speed`): nprog refuses it (javac would say "getSpeed() is
+  already defined"). Write an output only when it changed. Status null out: `new BStatusNumeric(v,
+  BStatus.nullStatus)`.
+- An apply adds the components first and the links some seconds later: Programs start at once on their default
+  inputs, so give every input a safe default.
+- `watch` / `wait` see only components with an `out`: link what a test waits on into a writable. Program slots
+  read by BQL: `select slotPath, runHours from program:Program`.
+- Size: the class file is in every instance (1.3 MB BOG for 956 components, 54 Programs; applied in 20 s).
 
 ### Traps
 

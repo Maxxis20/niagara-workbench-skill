@@ -42,6 +42,13 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   agent) the prompt ends in a `NullPointerException` at `promptPassword`. `plat script` reads commands from stdin
   and takes `option -h:... -usr:... -pwd:... -noinput` as its first line, valid for all commands after it, `quit`
   as the last: the password is on stdin only. `scripts/station.sh` does this.
+- **proven** (4.15) A station that will not stop (state "stopping" for 10 min after `stopstation`; it had hung
+  inside a large remove + add over the web interface, cause not found) ends with
+  `station.sh plat 'stopstation -kill <name>'` (state "failed"), then `station.sh start <name>` (25 s). The stop
+  had saved config.bog before it hung; the station folder also keeps hourly `config_backup_<yymmdd>_<hhmm>.bog`.
+- **seen** A web-interface apply whose request ran into the client's 30 s time-out left the new components in
+  the station without their links and not started (`out` 0 beside a fallback of 800). After any timed-out apply
+  read one generated value back before going on; do not send the next apply on top.
 - **proven** (4.15, Windows) The daemon listens on 5011 (TLS, all addresses) and on 3011 without TLS on the loopback
   address only. Over TLS (`-secure`) `plat` stops for ever on a fresh install: it waits for the "Identity
   Verification" question about the daemon's self-signed certificate, which has no place to show without a desktop.
@@ -192,6 +199,28 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   the rooms (AHU stops within a second when it closes).
 - **seen** (4.15) A link goes when its source is removed (apply --replace of the source plant); `MinMaxAvg` has no
   `out`; a `BooleanDelay` running keeps its old delay; history names collide across copies.
+- **proven** (4.15) `nweb.py invoke <writable> override value=X`: the station sends only slots that differ from
+  the default, so the override argument came back without its `value` slot; `patch()` adds it.
+- **proven** (4.15) Safety-logic measurements (null inputs, in1 against emergencyOverride, facets not clamping, a
+  LoopPoint as integrator, sample and hold with a start value): blocks.md "Measured block behaviour".
+- **proven** (4.15) A hold switched by a flag from the same value captures the bad value (link events have no
+  order across paths); a rate limiter that feeds itself while bad holds. `NumericDelay` measured as a rate
+  limiter, starting at 0. The `set` action refuses a value outside the facets; so does a property write of the fallback (measured again
+  2026-12-10: "The value is too high", nothing written; an earlier version of this page said the property write was taken): look
+  at the exit code, a test that throws the output away proves nothing. A PI
+  from blocks with one-way tracking. blocks.md "Measured block behaviour".
+- **proven** (4.15) **A writable point skips an input with a bad status.** `in10` = `21.0 {fault}` (or down, stale)
+  is not valid: the point takes its next level and in the end its fallback, and reads `21.0 {ok} @ def`. A
+  StatusDemux on its `out` never sees the fault: with a fallback VALUE a dead sensor looks healthy. Give a sensor
+  input (and a display point whose input can be null) a null fallback: it then reads `- {null}`, and `nullStatus`
+  tells. In nbog: `Node('status', value=nb.status('null'))` added to the `fallback` node.
+- **proven** (4.15) **kitControl blocks pass only the null flag of their inputs** (`propagateFlags` = 40 hex): a
+  NumericSwitch with `inTrue` `{fault}` gives `{ok}`. Set `propagateFlags` (baja:Status, hex mask,
+  `nb.status('fault', 'down', 'stale', 'null')`) where a status must travel through a block.
+- **proven** (4.15) kitControl's BooleanDelay does not start again when its delay is raised after it has elapsed. A
+  hand-made timer ("count >= settable time") does: latch the elapsed state, reset it on a new start edge.
+- **proven** (4.15) Programs that tick by themselves (`Clock.schedulePeriodically`), a model time factor, 54
+  Programs generated and applied at once: blocks.md.
 - **untested** A station restart with a generated Program (config.bog holds it complete after a save), signed
   Programs, inner classes, ProgramAction slots, Robots.
 
@@ -294,7 +323,11 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   an override (status 40).
 - **proven** (4.15) BOX refuses a schedule whose `schedule` slot comes without a type ("Unable to process
   request"); a weekday sent with a type runs its times on every day. Past-dated events are deleted on arrival
-  (`cleanupExpiredEvents`); an unresolved calendar reference is silently never in force.
+  (`cleanupExpiredEvents`); an unresolved calendar reference is silently never in force. **Removing or replacing a CalendarSchedule clears
+  every ScheduleReference pointing to it** (`ref` null, "Reference: null"): add / remove entries inside the
+  calendar instead, and read `ref` back after an apply. `nextTime` only looks `scanLimit` ahead (90 days): set
+  `scanLimit` (baja:RelTime, ms) to ask a schedule for a change further away; with it a special event on 27 March
+  / 30 October 2027 answered 07:00 +02:00 / +03:00 (local time with daylight saving).
 - **proven** (4.15) Live changes act at once; schedules run on the station's clock and zone (`SystemService`).
 - **untested** `station.sh load` with schedules, the Scheduler view, WeekAndDay/Custom dates, TriggerSchedule.
 
