@@ -79,6 +79,11 @@ up = nbog.mqtt_subscribe(dev, 'Uplink', 'application/+/device/0011223344556677/e
   `in10`. The two links cross types: make them with `nweb.py link` (the station builds a ConversionLink with the
   right converter); a plain `baja:Link` between different types exists but its action fails.
 - Uplinks arrive at the sensor's rate (every 10 min here): wait for one before judging.
+- JSON with arrays, or several messages that must agree (an area, a date, a flag, 24 numbers): rather than one
+  JsonPath per value, link the string point into a Program's `baja:StatusString` input and parse it there
+  (`blocks.md`, "A Program with its own clock"). **untested**: a retained message arriving after `subscribeAll`, a 1 to 2 KB payload
+  in a string point, `nbog.link_ext` from a plant BOG to an MQTT point of a BOG applied before it (and what an
+  apply does when that point is not there).
 
 ## MQTT publish (**proven**, broker without login)
 

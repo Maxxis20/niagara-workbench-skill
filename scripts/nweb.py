@@ -42,7 +42,9 @@ Write (the station changes at once, no restart; `save` writes config.bog, a stop
                                                --zoom N, 2)
   nweb.py [options] pxview PATH NAME ORD       give the component at PATH a graphic: a Px view slot NAME showing the
                                                Px file ORD (file:^px/Plant.px, put there with station.sh put);
-                                               again with the same NAME: replaced
+                                               again with the same NAME: replaced. A view is a slot among the
+                                               component's children: a NAME taken by a child that is not a view is
+                                               refused (it would replace that child and its links)
   nweb.py [options] save                       save the station (config.bog)
   nweb.py [options] box CHANNEL KEY 'JSON'     one raw BOX message, the answer as JSON (to explore)
 
@@ -52,6 +54,9 @@ Options:  --host H (or NIA_STATION_HOST)   --port P (NIA_WEB_PORT, 443)   --user
                                 printed.
           --verify              check the TLS certificate (default: not checked; a fresh station has a
                                 self-signed one)
+Environment: NIA_HTTP_TIMEOUT   seconds per request (30). Raise it over a slow link (600 worked): a large apply
+                                that times out leaves the plant half-applied; then apply again with --replace and
+                                write back the operator values saved before the first try.
 """
 
 import socket
@@ -78,7 +83,9 @@ LOGIN_TYPE = 'application/x-niagara-login-support'
 
 
 class Station:
-    def __init__(self, host, port=443, verify=False, timeout=30):
+    def __init__(self, host, port=443, verify=False, timeout=None):
+        # NIA_HTTP_TIMEOUT: seconds per request (30); longer over a slow link, where a big apply batch can take minutes
+        timeout = timeout or float(os.environ.get('NIA_HTTP_TIMEOUT', '30'))
         self.base = 'https://%s%s' % (host, '' if int(port) == 443 else ':%s' % port)
         ctx = ssl.create_default_context()
         if not verify:
@@ -859,11 +866,18 @@ def main():
                                      'station may hold components without links that are not started. Read a '
                                      'generated value back (an out equal to its fallback, a link) before anything '
                                      'else; if removes and reads time out too: station.sh plat "stopstation -kill '
-                                     '<name>", start it, apply again (reference/findings.md).' % e)
+                                     '<name>", start it, apply again (reference/findings.md). Over a slow link: '
+                                     'raise NIA_HTTP_TIMEOUT and apply again with --replace.' % e)
             elif a.cmd == 'pxview':
                 path, name, ordv = a.args[:3]
                 base = path.rstrip('/')
                 if box.exists(base + '/' + name):
+                    # replace an older view of that name, never anything else: a view named like a child folder
+                    # removed the folder with all its links (seen: view "Peak" over the folder Peak)
+                    t = box.load(base + '/' + name).get('t')
+                    if t != 'baja:PxView':
+                        raise BoxError('%s/%s exists and is a %s, not a view: choose another view name'
+                                       % (base, name, t))
                     box.remove(base + '/' + name)
                 box.add(path, name, {'nm': 'p', 't': 'baja:PxView',
                                      's': [{'nm': 'p', 'n': 'pxFile', 't': 'baja:Ord', 'v': ordv}]})

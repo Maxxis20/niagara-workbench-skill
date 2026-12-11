@@ -307,6 +307,27 @@ def BooleanWritable(name, fallback=False, trueText=None, falseText=None):
     return n
 
 
+def null_fallback(point):
+    """Give a writable point a NULL fallback: with nothing good on its inputs it reads `- {null} @ def` instead of
+    a healthy-looking fallback value. For every point that is fed by a link (a sensor, a driver point, a value
+    from logic or a Program): a writable skips an input with a bad status and falls to its fallback, so a fallback
+    VALUE hides a dead sensor or a link that was never made (reference/blocks.md). Not for set values an operator
+    owns. Returns the point."""
+    kind = {'control:NumericWritable': 'numeric', 'control:BooleanWritable': 'boolean',
+            'control:EnumWritable': 'enum', 'control:StringWritable': 'string'}[point.type]
+    old = point.get('fallback')
+    val = {'numeric': 0.0, 'boolean': False, 'enum': 0, 'string': ''}[kind]
+    fb = status_value(kind, val, st=status('null'))
+    fb.name = 'fallback'
+    if old is not None:
+        fb.flags = old.flags
+        point.children[point.children.index(old)] = fb
+        fb.parent = point
+    else:
+        point.add(fb)
+    return point
+
+
 def NumericPoint(name, units=None, precision=1):
     n = comp(name, 'control:NumericPoint')
     n.set('facets', facets(units=units, precision=precision), 'baja:Facets')

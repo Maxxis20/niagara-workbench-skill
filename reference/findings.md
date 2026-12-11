@@ -49,6 +49,10 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
 - **seen** A web-interface apply whose request ran into the client's 30 s time-out left the new components in
   the station without their links and not started (`out` 0 beside a fallback of 800). After any timed-out apply
   read one generated value back before going on; do not send the next apply on top.
+- **proven** (4.15) Over a slow link a large `apply` batch ran into the 30 s time-out and left the plant
+  half-applied: whole folders missing, the rest running. `NIA_HTTP_TIMEOUT` (seconds per request, default 30) in
+  `nweb.py`: 600 s worked. Recovery: `apply --replace` again, then write back the operator values saved before the
+  first try (the half-applied plant holds generated defaults, not the operator's values).
 - **proven** (4.15, Windows) The daemon listens on 5011 (TLS, all addresses) and on 3011 without TLS on the loopback
   address only. Over TLS (`-secure`) `plat` stops for ever on a fresh install: it waits for the "Identity
   Verification" question about the daemon's self-signed certificate, which has no place to show without a desktop.
@@ -221,6 +225,19 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   hand-made timer ("count >= settable time") does: latch the elapsed state, reset it on a new start edge.
 - **proven** (4.15) Programs that tick by themselves (`Clock.schedulePeriodically`), a model time factor, 54
   Programs generated and applied at once: blocks.md.
+- **proven** (4.15) Two Programs that tick separately (a plant model and a plausibility check on its meters) see
+  each other's steps out of phase: at a time factor one interval of the checker can hold two model steps, and a
+  change of the time factor leaves one big step behind. A limit on deltas needs a margin of two of the largest
+  recent steps plus 1 s: blocks.md, "A model time factor".
+- **seen** (4.15) A Program that latched "the first good reading" as a meter base took the 0 its input read before
+  the links arrived (after a slow apply) and judged every later reading implausible: blocks.md, "A Program with its own clock".
+- **proven** (4.15) Test timing over a slow link: the gap between two reads reached 8 s wall (45 model s at time
+  factor 5); a delay bound tighter than one read gap fails a correct station. blocks.md, "A test set".
+- **proven** (4.15) Operator values written back after an apply: running energy totals count on between the write
+  and the read back (no equality check on them); a write-back run later from an old file of saved values wrote stale values
+  (classes, totals, a peak period's energy). blocks.md, "Operator values over an apply --replace".
+- **untested** A Program taking text through a `baja:StatusString` input slot linked from a StringWritable (a JSON
+  message from an MQTT string point), parsed by hand in the one class.
 - **untested** A station restart with a generated Program (config.bog holds it complete after a save), signed
   Programs, inner classes, ProgramAction slots, Robots.
 
@@ -233,6 +250,11 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
 - **proven** (4.15) A Px view = a dynamic slot of type `baja:PxView` with `pxFile` = the file ord, on any
   component (`nweb.py pxview /Plant Overview file:^px/Plant.px`); its ord is `station:|slot:/Plant|view:Overview`.
   Relative ords in the Px (`slot:Setpoint`) resolve against that component.
+- **proven** (4.15) A view is a slot among the component's children: a view named like a child folder REPLACES
+  that folder (seen: `pxview /Site Peak ...` removed the folder `/Site/Peak` with its Programs and every link into
+  it; the plant ran on without it and tests failed later with "no writable Peak/..."). `nweb.py pxview` now refuses
+  to replace anything that is not a view. Name views apart from folders (`PeakPage`), or better put them in the
+  generated program (`nbog.PxView`), so the apply brings them and a name clash shows in the BOG.
 - **proven** (4.15) A generated Px renders in Workbench's Px Viewer with live values and working buttons
   (`scripts/npx.py`; everything that module writes was seen on screen and clicked).
 - **proven** (4.15) Px shapes: `<Rect|Ellipse geom="x,y,w,h">`, `<Line geom="x1,y1 x2,y2">`,

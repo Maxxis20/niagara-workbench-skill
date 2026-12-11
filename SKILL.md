@@ -42,6 +42,12 @@ wherever the user keeps them:
   one line on stdin, or `NIA_PLATFORM_PW_ENV=<variable name>`;
 - the **station** user's password for `scripts/nweb.py`: one line on stdin, or `--password-env <variable name>`.
 
+`NIA_HTTP_TIMEOUT` (seconds per web request, default 30): raise it over a slow link (600 worked). A large `apply`
+that runs into the time-out leaves the plant half-applied (whole folders missing, components without links).
+Recovery: apply again with `--replace` (with the longer time-out), then write back the operator values saved
+BEFORE the first try, never values read from the half-applied plant (`reference/blocks.md`, "Operator values over
+an apply --replace").
+
 Once, by hand (`scripts/nia.sh shot` to look, `scripts/vm.sh gui` to click):
 
 1. Niagara Workbench installed and licensed. Licence decisions and any licence agreement are the user's, never the
@@ -91,7 +97,9 @@ loop's trend during a test; `Page(fit=True)` for the pop-up page), `positions()`
 the screen), `el` (any other Px element). What makes a page read well, the symbol libraries and where their pipes
 connect: `reference/px.md`. Ords in a page are relative to the component the view sits on (`slot:TC1/TE1`): keep
 the page a view of the plant's top folder. The view slot can also be part of the generated program
-(`folder.add(nbog.PxView('Overview', 'file:^px/Plant.px'))`): then `apply` brings it along. A changed Px file:
+(`folder.add(nbog.PxView('Overview', 'file:^px/Plant.px'))`): then `apply` brings it along; prefer that. A view
+is a slot among the component's children: its name must differ from every child's name (a view named like a
+child folder replaced the folder and all its links; `pxview` now refuses that). A changed Px file:
 `station.sh put` again, then `nia.sh show` again (the viewer reloads it). Clicking a button of the page from a
 script: `scripts/vm.sh gui 'click x y'` with the position from `positions()`, checked against a fresh screenshot.
 

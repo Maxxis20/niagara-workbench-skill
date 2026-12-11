@@ -10,6 +10,7 @@ python3 make_hmi.py                                              # your page on 
                                                                  # the screen position of every button
 scripts/station.sh put Plant.px px/Plant.px                      # file:^px/Plant.px (again after every change)
 scripts/nia.sh web pxview /Plant Overview file:^px/Plant.px      # once; or nbog.PxView in the generated program
+                                                                 # a view name must differ from every child's name
 scripts/nia.sh show /Plant Overview                              # on the screen, then look: scripts/nia.sh shot
 ```
 

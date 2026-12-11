@@ -81,6 +81,14 @@ A plant model for a bench without I/O is the same material: `Add` / `Multiply` /
 `nbog.lag` for each time constant, writables for what the operator of the model sets (outdoor temperature, load,
 trips). Link the model's outputs into `in10` of the controller's input points.
 
+**Two sources read at different instants** (a main meter and the currents of the loads behind it): their
+difference jumps for one cycle when a load changes. A median over a few seconds removes the jump; a max over a
+window makes the opposite error (seen offline, in an emulator of the generated folder).
+
+**Hysteresis from compare blocks** (on below set - 5 K, off at set): `LessThan`, `GreaterThanEqual` and a
+reset-dominant latch (`nbog.latch`), with a `StatusDemux` on the sensor so a dead sensor reads "off": 11 blocks.
+`kitControl:Hysteresis` exists but its slots are not measured here (`nweb.py type kitControl:Hysteresis`).
+
 ## A template repeated per room or unit (**proven** 4.15: 8 conference rooms, 1600 components, 2029 links)
 
 - One Python function makes the whole folder: `room(parent, name, bindings, params)`; a JSON file lists the copies
@@ -106,10 +114,18 @@ trips). Link the model's outputs into `in10` of the controller's input points.
   Counters run on while you write: judge hours on "not less, at most a little more". A Program that keeps a
   counter in a Java field and reads its slot only in `onStart` overwrites the written value on its next tick
   (seen: free-cooling hours lost): each tick, take the slot when it differs from what the Program last wrote.
+  Running energy totals count on between the write and the read back: never assert equality on them, judge
+  "not less, at most what the plant can add in that time" (**proven** 4.15). The file of saved values belongs to ONE apply:
+  never run the write-back later from an old one, it writes stale values (seen: alarm classes, energy totals,
+  a peak period's energy). After an apply that timed out, write back the values saved before the first try, not
+  values read from the half-applied plant.
 - **Unit types** (pump, chiller, valve): the same function with the same block names per unit, a `PxView
   'Faceplate'` in every unit folder pointing at ONE Px file per type with relative ords: one faceplate serves
   every instance (**proven**: 5 pumps, 2 chillers; `px.md`, pop-ups). Put the interlock after the operator's
   point: `Cmd` (writable, an override goes there) AND the interlocks = `Cmd_Out` to the drive.
+- **Per-unit parts in the unit's folder.** A unit's test inputs, monitor outputs and model parts go into the
+  unit's own sub-folder (or one folder per unit), never into a shared `Test` or `Model` folder that grows with the
+  unit list (seen offline: 3 units fine, 12 units gave shared folders of 193 and 70 blocks).
 - Words for a page: chained `StringSwitch` (`inSwitch`, `inTrue`, `inFalse`) gives occupied / standby /
   unoccupied. A sensor's status into logic: `StatusDemux` (`fault`, `down`, `stale`, `nullStatus`).
 
@@ -175,12 +191,17 @@ of valve against the smallest load.
   unchanged). With every input null it gives min `nan`, max `-inf`, avg `nan` with status ok: switch the outputs to
   null yourself when no input is good. A `NumericSwitch` passes the status of the input it selects: a constant
   with status null on `inTrue` is how a faulted value is kept out of an aggregate.
+- **A null input is left out of `And` / `Or`**: an And of a dead command and a permissive is the permissive alone,
+  so `And(Cmd, Not(Shed))` switches a load ON when the link into `Cmd` is dead. For a final command use a switch
+  that passes the command's status: `BooleanSwitch(inSwitch = Shed, inTrue = false, inFalse = Cmd)`, and the
+  consumer reads null as off (the switch passing the null on is **untested**).
 - **A writable point SKIPS an input with a bad status, it does not pass it on.** A NumericWritable with `in10` =
   `21.0 {fault}` reads its next level, in the end the fallback: `21.0 {ok} @ def`. A sensor input with a fallback
   VALUE turns a dead sensor, or a link that was never made, into a healthy-looking number (seen: a room at "21.0
-  ok" with its sensor dead; a duct pressure at "80 Pa ok" with its link cut). Give EVERY analogue input a null
-  fallback (in nbog: `Node('status', value=nb.status('null'))` in the point's `fallback` node): it then reads
-  `- {null} @ def`. Make it the generator's default for sensor points, not a thing to remember: a later
+  ok" with its sensor dead; a duct pressure at "80 Pa ok" with its link cut; a main meter with a fault status read
+  "0 A ok" and would have given the car chargers the whole fuse). Give EVERY point that is fed by a link a null
+  fallback, booleans and strings too: `nbog.null_fallback(point)`; it then reads `- {null} @ def`. Only the set
+  values an operator owns keep a fallback value. Make it the generator's default for sensor points, not a thing to remember: a later
   plant was generated with value fallbacks again, and only its first bad-status test showed it (a pressure with a
   fault status read "0.00 ok @ def", the pump went to 100 % and no sensor alarm came). Test every sensor reaction
   once with a bad STATUS, not only with a value out of range: the out-of-range test passed on the same build. The stored number is still there under the null status (`watch` prints it), and kitControl
@@ -346,6 +367,15 @@ every check is one `wait` with a lower bound, an upper bound, a hold time and a 
   column turning to the next). A watch through a wrapper delivers its lines only when it ends: a fixed length,
   no kill. The watch must outlast the slowest effect (an airflow deviation after a fan start came 166 s later).
   A delay test has to show the delay exists and roughly fits: not there clearly before, there clearly after.
+- **A delay bound is no tighter than one read gap.** Over a slow link the gap between two reads reached 8 s wall
+  (45 model s at tf 5), and a bound tighter than that failed a correct station. Judge "the delay exists and
+  roughly fits": `lo` clearly above zero, `hi` within the limit plus one read gap. An event already true at the
+  first read after the write passes an "at once" check (**proven** 4.15).
+- **An offline run before the station**: the Programs' own Java compiled against small stub status classes, plus
+  a reader of the BOG that runs the writables, the common blocks (semantics from this page) and every link in
+  0.5 s steps, found three logic faults in an afternoon that would each have cost a station run (seen offline).
+  It is not the station: a writable whose every level is null must read null, status included, or a null
+  fallback looks healthy in it.
 - **A check that writes must look at the write's exit code.** A value outside the facets is refused by the `set`
   action AND as a property write; with the answer thrown away the check "passes" on the old value.
 - **A status word is tested for as long as its cause lasts** (minutes), not for its appearing only.
@@ -450,16 +480,38 @@ public void onExecute() throws Exception {
   timer and integrator uses it, and a test of hours writes `tf` alone (nothing shortened and restored). Let the
   tick period follow it (`0.5 s / tf`, at least 0.1 s) so a loop sees the same model step. A fast loop through
   several Programs needs some lag in the model (a 2 s transmitter damping), or it swings from tick to tick
-  (seen: +-30 %); plan tests with fast loops at tf 5 to 10 at most.
+  (seen: +-30 %); plan tests with fast loops at tf 5 to 10 at most. At tf 60 one 0.1 s tick is 6 model seconds:
+  a 1 s loop becomes a 6 s loop, and whatever a test judges in model seconds has a resolution of one step. Run
+  what is judged in seconds at tf 10 to 20, only the slow parts (a day of energy) at 60 to 120.
+- **Programs that tick separately see each other's steps out of phase** (a plant model and a plausibility check on
+  its meters): at a time factor one interval of the checker can hold two model steps, and a change of `tf` leaves
+  one big step behind. A plausibility limit on a delta needs a margin of two of the largest recent steps (a
+  decaying max of dt) plus 1 s, or a correct meter is judged implausible (**proven** 4.15).
 - Many Programs from a generator: compile once per class and slot list, copy the node per instance, **then write
   each instance's constants again** (a copy carries the first one's). One common source part (tick, time factor,
   helpers) in front of each small source. Read slots by name (`get("v_" + name)`) for a slot list made from data.
   Check offline that every slot name the Java reads exists: a typo is a NullPointerException on the station.
+  Name a data-driven slot as prefix + one variable per list (`"sh_" + stage`, `"p" + hour`) and give the Program
+  the list as a string property: the offline check then expands every prefix by that list (seen offline: a check
+  that knew only one list missed the others; one typo per list in a scratch copy is the negative test).
 - A slot name used twice (an input and an output `speed`): nprog refuses it (javac would say "getSpeed() is
-  already defined"). Write an output only when it changed. Status null out: `new BStatusNumeric(v,
+  already defined"): inputs and outputs share one namespace. Avoid slot names that clash with a component's own
+  getters (`name` -> `getName()`): use `cid` or the like (**untested** what the station does with it). Write an
+  output only when it changed. Status null out: `new BStatusNumeric(v,
   BStatus.nullStatus)`.
 - An apply adds the components first and the links some seconds later: Programs start at once on their default
-  inputs, so give every input a safe default.
+  inputs, so give every input a safe default. Its outputs read their default with status ok until its first
+  tick. Logic that latches a first value (a meter's base, a last good value) takes that default or the 0 of an
+  input not yet linked (seen 4.15: a meter base of 0 after a slow apply, every later reading "implausible", nothing
+  booked): treat 0 as "not started", and give it a start grace (60 s) in which a new value replaces the latched
+  one silently.
+- Text into a Program: a `baja:StatusString` input slot linked from a StringWritable (a JSON message from an MQTT
+  string point), parsed by hand in the one class (no libraries). Malformed text is a state, never an exception:
+  wrap the parse in try / catch (**untested** on a station).
+- With null fallbacks every linked input reads null for those seconds, so "data lost" logic is true after every
+  apply and station start. Keep the logic honest (lost = the safe budget, at once) and give only the ALARM a start
+  grace inside the Program: `alarm = lost && (wasGoodOnce || secondsSinceStart >= 60)` (**proven** 4.15: no alarm
+  record per apply, a real loss later alarms without the grace).
 - `watch` / `wait` see only components with an `out`: link what a test waits on into a writable. Program slots
   read by BQL: `select slotPath, runHours from program:Program`.
 - **A PI Program with tracking: hold through the gap of a changeover.** The loop tracked "the speed that really
