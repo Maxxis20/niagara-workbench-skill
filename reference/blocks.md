@@ -97,6 +97,19 @@ trips). Link the model's outputs into `in10` of the controller's input points.
 - Floor aggregates: `kitControl:MinMaxAvg` per quantity (inputs `inA`..`inJ`, `numberValues` = how many used;
   outputs `min`, `max`, `avg`, **no `out`**: link each into a NumericWritable to read or show it). A sum (occupied
   rooms, total airflow) = `avg x numberValues`.
+- **Operator values over an `apply --replace`** (**proven** 4.15, a chiller plant: 107 values): the apply puts
+  every set value back to the generated default and every Program counter to 0. A small script around the apply
+  reads them before (one BQL per type: `select slotPath, fallback.value from control:NumericWritable`, the
+  counters as Program slots), writes back what differs after (`set <point>/fallback`, `set <Program>/<slot>`),
+  reads again and fails on a mismatch. It must stop BEFORE the apply when a value does not parse. Keep only what
+  an operator owns (a `Set` folder, each unit's mode and limits, run hours and starts); never test inputs.
+  Counters run on while you write: judge hours on "not less, at most a little more". A Program that keeps a
+  counter in a Java field and reads its slot only in `onStart` overwrites the written value on its next tick
+  (seen: free-cooling hours lost): each tick, take the slot when it differs from what the Program last wrote.
+- **Unit types** (pump, chiller, valve): the same function with the same block names per unit, a `PxView
+  'Faceplate'` in every unit folder pointing at ONE Px file per type with relative ords: one faceplate serves
+  every instance (**proven**: 5 pumps, 2 chillers; `px.md`, pop-ups). Put the interlock after the operator's
+  point: `Cmd` (writable, an override goes there) AND the interlocks = `Cmd_Out` to the drive.
 - Words for a page: chained `StringSwitch` (`inSwitch`, `inTrue`, `inFalse`) gives occupied / standby /
   unoccupied. A sensor's status into logic: `StatusDemux` (`fault`, `down`, `stale`, `nullStatus`).
 
@@ -107,6 +120,22 @@ replaced by the set value while the damper is inside 70..90 % (a `NumericSwitch`
 the pressure limits (50..150 Pa), `disableAction` hold, enabled while the AHU runs; the output into the AHU's
 writable for an external set value, used there only with its enable on and inside its own limits. Empty floor:
 trimmed to 50 Pa; five crowded rooms (damper 94 %): raised to 69 Pa, damper back to 86 %.
+
+**Check a fixed output from the requirement against the model at part load.** A chiller plant's partial free
+cooling "valve 100 %, fans 100 %" would have cooled the return 5 K below the chillers' set value at part load and
+taken the exchanger's water under its frost limit on cold days (worked out from the model's formulas before the
+first run). What holds (**proven** 4.15 by test): fans 100 %, the valve by a PI on the mixed water temperature at
+the chillers' leaving set value (fully open whenever the exchanger cannot reach it, which is the requirement's
+case), starting from 0 % without a jump; and a guard that keeps the valve shut while the free-cooling source is
+not at least 0.5 K colder than the return (a mode with a minimum time can outlast the conditions that started it).
+
+**A limit given as "x %/K below a temperature" is taken off the command, not put on it as a cap.** A cap (100 % at
+the limit temperature, falling by x %/K) does nothing while the command is small, and a valve with a strong source
+behind it works in its lowest few % (seen: glycol at -19 degC, 1 % of valve = 9 kW, frost trip with the valve at
+3 % and the cap at 60 %). `Maximum(command + ramp - 100, 0)` with the same `Reset` ramp shuts a small opening
+within a fraction of a K (**proven** 4.15 by test: an hour at -25 degC, no trip); the loop's PI must track the
+real output, or it winds up against the cut. Work out the gain at the coldest case before the first run: kW per %
+of valve against the smallest load.
 
 ## The wire sheet (**proven**, measured by a fresh agent)
 
@@ -151,7 +180,10 @@ trimmed to 50 Pa; five crowded rooms (damper 94 %): raised to 69 Pa, damper back
   VALUE turns a dead sensor, or a link that was never made, into a healthy-looking number (seen: a room at "21.0
   ok" with its sensor dead; a duct pressure at "80 Pa ok" with its link cut). Give EVERY analogue input a null
   fallback (in nbog: `Node('status', value=nb.status('null'))` in the point's `fallback` node): it then reads
-  `- {null} @ def`. The stored number is still there under the null status (`watch` prints it), and kitControl
+  `- {null} @ def`. Make it the generator's default for sensor points, not a thing to remember: a later
+  plant was generated with value fallbacks again, and only its first bad-status test showed it (a pressure with a
+  fault status read "0.00 ok @ def", the pump went to 100 % and no sensor alarm came). Test every sensor reaction
+  once with a bad STATUS, not only with a value out of range: the out-of-range test passed on the same build. The stored number is still there under the null status (`watch` prints it), and kitControl
   math and logic leave a null input out instead of failing, so null alone protects nothing: per input a
   `StatusDemux` on the point's `out`, `Bad` = Or(`fault`, `down`, `stale`, `nullStatus`), a NumericSwitch(`Bad`,
   safe value, point) for the logic to read, and an alarm on `Bad`. Say for each input what the safe value is and
@@ -245,6 +277,31 @@ trimmed to 50 Pa; five crowded rooms (damper 94 %): raised to 69 Pa, damper back
   property on the running station, say so, test, put it back, read it back. A `BooleanDelay` keeps the delay it
   started with: after shortening, give the input a new edge.
 - A lag with a physical floor as `minimumOutput` (room 10 degC, CO2 400 ppm) starts there after a load, not at 0.
+- **BQL prints numbers its own way**: `out.value` always with 2 decimals whatever the facets (a counter in hours
+  steps by 36 s), a negative number with a leading space (` -2.00`), a slot the component does not have as
+  `NULL`. A script that parses BQL strips, lower-cases and refuses what is neither a number nor true / false
+  (seen: a negative set value read as an empty string, a missing slot read as the word null).
+- **The whole plant in one read**: `bql /Plant "select slotPath, out.value from baja:Component where out != null"`
+  costs the same as one folder (about 0.45 s for 770 values) and is one consistent snapshot: a test keeps its
+  stimulus and its effects in the same read.
+- **Nothing forced, as one query**: `select slotPath, in1.status, in8.status from control:ControlPoint`: a
+  writable shows `{null}` for a free level and `{ok}` for an active one (kitControl blocks show `NULL`: filter
+  on the braces). Run it in `base` and at the end of every verb.
+- A boolean writable is forced from a script with `emergencyActive` / `emergencyInactive` / `emergencyAuto`
+  (level 1, no argument). `invoke <BooleanWritable> active` fails: the override argument needs slots nweb does
+  not fill (**proven** 4.15). A numeric `override value=100` / `auto` works.
+- A value made by a Program arrives one tick after its cause (0.5 s): put it into the wait condition rather
+  than reading it in the read that first saw the cause.
+- **A delay measured from outside has two bounds** (one web call is about 0.4 s, and nobody knows where in it the
+  station acted): `lo` = return of the write to start of the read that saw the effect, `hi` = start of the write
+  to return of that read. Judge an upper limit on `hi`, a lower limit on `lo`; for a tight limit start reads
+  0.2 s apart in threads. Limits of a second or two need the station to themselves: with two other test streams
+  running, a 2 s check read 2.1 s; alone, 1.6 s (**seen** 4.15).
+- **A counter against 1 %** when BQL prints 2 decimals (hours step by 36 s): read at the moment the printed value
+  steps, with the model clock in the same read, before and after. Times of day to the minute from a text point,
+  not from an hour value.
+- `apply --replace` leaves the alarm records of the removed sources open for ever: count new records by source
+  and time, never "open alarms".
 - A clean trend after a load: `nweb.py box history deleteHistories` for the copy's histories; the extension starts a
   new one at once.
 
@@ -258,10 +315,28 @@ every check is one `wait` with a lower bound, an upper bound, a hold time and a 
   found the hard way: a 15 min occupancy hold left by the test before (end it: hold time 1 s, one edge, time
   back); a counter that had counted a few seconds during `base` (step the frozen value once so it is zero); a
   slow process value `base` cannot set (CO2 still high from the test before: the verb waits for it); a valve
-  still moving (wait until two readings 20 s apart agree before testing "unchanged").
+  still moving (wait until two readings 20 s apart agree before testing "unchanged"); a duty pump or lead chiller
+  taken out of Auto hands its role to the standby and does not take it back (select it, wait for the role, then
+  the selection back to automatic).
 - **Hold what another plant delivers.** A room test whose resting point depends on the air handling unit's supply
   air passed for days and failed when the unit ran 3 K warmer. Override that input at a stated value for the
   verb (the input is a writable: `override`, then `auto`), and print it as a stage line.
+- **The stage waits for a settled plant, by condition.** A fixed hold after "running" is not settled: a fault
+  test gave its fault 2 min after start-up, while the supply was still falling and the reset still frozen, and
+  failed "back within 1 K in 20 min" on the start-up, not on the fault. Put the settled state into the stage's
+  wait (past the start-up freeze, deviation within a band for 10 min, the loop within 5 % of its set value).
+  Band only the side the check judges, and work out where the plant rests first: a chiller whose primary flow
+  exceeds the secondary flow delivers its leaving set value, 0.5 K below the supply set value, and a stage that
+  asked for +-0.7 K while the reset moved the set value never held 10 min (timed out after 23 min of bench).
+- **Tests written offline get one independent read before their first run.** Give a reader the requirement, the
+  test and the plant and model sources (not your opinion of them) and ask: does every path exist, is the stage
+  reachable, will each check fail for the test's own reason or pass on nothing; with the arithmetic from the
+  model's formulas where it decides. On four never-run verbs of 10 to 45 min each this found two certain
+  failures and a control fault (a mode with fixed outputs that overcools at part load) before any bench time.
+- **Stand-in consumers must differ.** Ten stand-in valves with the same load share open together and request
+  together: a trim-and-respond reset then jumps between full trim and full respond (a 1 K sawtooth on the set
+  value) and every supply limit fails on the model. Give each consumer its own weight in the load split (rooms
+  0.8 to 1.2 of the mean): the reset then sees one or two requests, as on a real floor.
 - **Run the set once in reverse order.** It finds the verbs that only passed because of their place.
 - **Put the evidence into the result file.** A history of 500 records at 10 s is 83 minutes: when a check of an
   unattended run is read hours later the trend is gone. A stage that can fail for an outside reason records its
@@ -387,6 +462,13 @@ public void onExecute() throws Exception {
   inputs, so give every input a safe default.
 - `watch` / `wait` see only components with an `out`: link what a test waits on into a writable. Program slots
   read by BQL: `select slotPath, runHours from program:Program`.
+- **A PI Program with tracking: hold through the gap of a changeover.** The loop tracked "the speed that really
+  goes out"; between a duty pump's fault and the standby's command no pump is commanded for a tick, the tracked
+  speed is 0 and the standby started from the minimum (dp 50 % low a minute later). Track the loop's OWN output
+  while a pump is wanted and none is commanded (`trackVal` through a NumericSwitch), enable it by "wanted OR
+  commanded": the standby starts at the speed the duty pump had (**proven**: dp back within 10 % in 60 s).
+- A timer that starts "long ago" so that a minimum time does not block the first change (`t = 1e9`) shows 2778 h
+  on a page: give the page `min(time in state, time since start)`.
 - Size: the class file is in every instance (1.3 MB BOG for 956 components, 54 Programs; applied in 20 s).
 
 ### Traps

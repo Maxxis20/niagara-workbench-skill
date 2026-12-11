@@ -359,6 +359,8 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
 
 - **seen** A program started from `vm.sh ui` with a plain `Start-Process` gets a hidden window;
   `-WindowStyle Maximized` shows it.
+- **seen** (Windows) Windows Update's "restart at hh.mm" dialog came up over Workbench twice during one long test
+  on the bench machine; "Another time" puts it off. Look at a screenshot before clicking on positions.
 
 - **proven** (4.15) Any view opens from the keyboard: Ctrl+L is "open ord"; type the ord, Enter. A station on the
   same machine: `local:|foxs:|station:|slot:/Path|view:wiresheet:WireSheet` (wire sheet with live values),

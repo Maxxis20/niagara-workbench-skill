@@ -13,6 +13,10 @@ scripts/nia.sh web pxview /Plant Overview file:^px/Plant.px      # once; or nbog
 scripts/nia.sh show /Plant Overview                              # on the screen, then look: scripts/nia.sh shot
 ```
 
+After an `apply --replace` of the folder a view sits on, a Workbench that still shows that view says "Cannot
+display page: Target object has been removed" (the folder is a new object): `show` any other component once, then
+the view again (**proven** 4.15).
+
 A page is a view of one folder; its ords are relative to that folder (`slot:TC1/TE1`, a boolean block's output as
 `slot:TC1/Alarm/out`). Canvas up to about 1000 x 820 fits the viewer of a maximised Workbench on a 1400x1050
 screen without scrolling; the viewer centres a smaller canvas (`Page.origin()`).
@@ -127,6 +131,15 @@ Not tried: a turn rate or rotation by a value (one GIF per speed band would do),
   canvas scales to the window, so no scroll bars. Window `size` = page + about 64 x 98 (frame, title bar);
   `position` is on the screen: put each loop's trend over the other loop. Close it with its window's x (top
   right of the window).
+- **A pop-up's `position` is in screen pixels of the Workbench machine**: a value taken for a larger screen
+  (1300 on a 1400 wide one) opens the window almost off the screen. Keep position + size inside the real screen
+  (`vm.sh shot` shows its size); a window that did open outside is dragged back by its title bar
+  (`vm.sh gui 'drag x1 y1 x2 y2'`), then closed with its x. Put a faceplate over the cards of the page, not over
+  the schematic it belongs to.
+- **Faceplates**: one page per unit type, opened from the unit's name on the schematic
+  (`popup(.., 'station:|slot:/Plant/P11|view:Faceplate')`); a generator check that every ord of the faceplate
+  exists on EVERY instance keeps a slot one unit lacks from showing as an error box (**proven**: 448 ords, 7
+  units). Trends as their own pop-up page with two or three charts: a 452 x 330 chart shows its date line whole.
 - **One pop-up page for every copy of a template**: relative ords only (`slot:IO/T`, a chart on `slot:IO/T`
   too), each copy its own `PxView` to the same file (`nbog.PxView('Room', 'file:^px/floor/Room.px')` in the
   generated room), opened by `popup(.., 'station:|slot:/Floor1/CR103|view:Room')`: the page shows the room it is

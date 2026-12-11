@@ -144,6 +144,8 @@ Planned, in this order (each becomes a verb once it is proven):
 Things without an interface, done with `scripts/nia.sh shot` (look) and `scripts/vm.sh gui 'click x y' ...`
 (positions from the screenshot just taken; say what you click). Proven this way: the New Station wizard, the
 Station Copier, the platform's certificate question and log-on. Passwords: `scripts/vm.sh secret`, never `gui text`.
+Take a screenshot before any screen work: a Windows Update "restart at hh.mm" dialog can sit over Workbench (seen
+twice in one long test); put it off with its "Another time" button and say so.
 
 Workbench is Java Swing: Windows UI Automation (`scripts/win/uia.ps1`) likely sees little of it without the Java
 Access Bridge. Measure before building on it.
