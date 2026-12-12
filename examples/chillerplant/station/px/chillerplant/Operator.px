@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<ScrollPane>
+  <CanvasPane name="content" viewSize="1000.0,820.0" background="#f3f4f6">
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,984.0,50.0"/>
+    <Label layout="20.0,16.0,400.0,30.0" text="Chiller plant: operator settings" font="bold 16.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="440.0,21.0,200.0,24.0" font="bold 14.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/Banner" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="814.0,20.0,166.0,26.0" text="Plant schematic">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/ChillerPlant|view:Plant"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,64.0,320.0,168.0"/>
+    <Label layout="24.0,74.0,288.0,27.0" text="Reset limits" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="22.0,111.0,140.0,18.0" text="CHW set value min" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,110.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/CHW_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,106.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/CHW_Min" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="280.0,106.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/CHW_Min" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Label layout="22.0,141.0,140.0,18.0" text="CHW set value max" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,140.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/CHW_Max" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,136.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/CHW_Max" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="280.0,136.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/CHW_Max" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Label layout="22.0,171.0,140.0,18.0" text="dp set value min" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,170.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/DP_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,166.0,42.0,26.0" text="-5">
+      <IncrementSetPointBinding ord="slot:Set/DP_Min" widgetEvent="actionPerformed" increment="-5.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,166.0,42.0,26.0" text="+5">
+      <IncrementSetPointBinding ord="slot:Set/DP_Min" widgetEvent="actionPerformed" increment="5.0"/>
+    </ImageButton>
+    <Label layout="22.0,201.0,140.0,18.0" text="dp set value max" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,200.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/DP_Max" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,196.0,42.0,26.0" text="-5">
+      <IncrementSetPointBinding ord="slot:Set/DP_Max" widgetEvent="actionPerformed" increment="-5.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,196.0,42.0,26.0" text="+5">
+      <IncrementSetPointBinding ord="slot:Set/DP_Max" widgetEvent="actionPerformed" increment="5.0"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,240.0,320.0,52.0"/>
+    <Label layout="22.0,258.0,30.0,16.0" text="CHW" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="52.0,257.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Seq/CHW_SP" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="122.0,258.0,30.0,16.0" text="dp" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="152.0,257.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Seq/DP_SP" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="222.0,258.0,30.0,16.0" text="R" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="252.0,257.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Status/R" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,300.0,320.0,258.0"/>
+    <Label layout="24.0,310.0,288.0,27.0" text="Trim and respond" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="22.0,347.0,140.0,18.0" text="R at start" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,346.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/TR_Start" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,342.0,42.0,26.0" text="-5">
+      <IncrementSetPointBinding ord="slot:Set/TR_Start" widgetEvent="actionPerformed" increment="-5.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,342.0,42.0,26.0" text="+5">
+      <IncrementSetPointBinding ord="slot:Set/TR_Start" widgetEvent="actionPerformed" increment="5.0"/>
+    </ImageButton>
+    <Label layout="22.0,377.0,140.0,18.0" text="frozen after start" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,376.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/TR_Freeze" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,372.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/TR_Freeze" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,372.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/TR_Freeze" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Label layout="22.0,407.0,140.0,18.0" text="interval" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,406.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/TR_Interval" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,402.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/TR_Interval" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,402.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/TR_Interval" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Label layout="22.0,437.0,140.0,18.0" text="requests ignored" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,436.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/TR_Ignore" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,432.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/TR_Ignore" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,432.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/TR_Ignore" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="22.0,467.0,140.0,18.0" text="trim" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,466.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/TR_Trim" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,462.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/TR_Trim" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="280.0,462.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/TR_Trim" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Label layout="22.0,497.0,140.0,18.0" text="respond per request" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,496.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/TR_Respond" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,492.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/TR_Respond" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="280.0,492.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/TR_Respond" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Label layout="22.0,527.0,140.0,18.0" text="respond max" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,526.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/TR_MaxResp" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,522.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/TR_MaxResp" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,522.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/TR_MaxResp" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,566.0,320.0,168.0"/>
+    <Label layout="24.0,576.0,288.0,27.0" text="Demand" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="22.0,613.0,140.0,18.0" text="on: valve above" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,612.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Dem_On_Pct" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,608.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Dem_On_Pct" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,608.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Dem_On_Pct" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="22.0,643.0,140.0,18.0" text="on: delay" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,642.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Dem_On_Delay" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,638.0,42.0,26.0" text="-30">
+      <IncrementSetPointBinding ord="slot:Set/Dem_On_Delay" widgetEvent="actionPerformed" increment="-30.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,638.0,42.0,26.0" text="+30">
+      <IncrementSetPointBinding ord="slot:Set/Dem_On_Delay" widgetEvent="actionPerformed" increment="30.0"/>
+    </ImageButton>
+    <Label layout="22.0,673.0,140.0,18.0" text="off: valves below" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,672.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Dem_Off_Pct" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,668.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Dem_Off_Pct" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,668.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Dem_Off_Pct" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="22.0,703.0,140.0,18.0" text="off: delay" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="164.0,702.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Dem_Off_Delay" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="236.0,698.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/Dem_Off_Delay" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="280.0,698.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/Dem_Off_Delay" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="340.0,64.0,320.0,318.0"/>
+    <Label layout="356.0,74.0,288.0,27.0" text="Free cooling modes" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="354.0,111.0,140.0,18.0" text="partial in: return -" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,110.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Part_In" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,106.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/Part_In" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="612.0,106.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/Part_In" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Label layout="354.0,141.0,140.0,18.0" text="back: return -" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,140.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Part_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,136.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/Part_Out" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="612.0,136.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/Part_Out" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Label layout="354.0,171.0,140.0,18.0" text="full in: set value -" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,170.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Full_In" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,166.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/Full_In" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="612.0,166.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/Full_In" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Label layout="354.0,201.0,140.0,18.0" text="mode delay" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,200.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Mode_Delay" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,196.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/Mode_Delay" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,196.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/Mode_Delay" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Label layout="354.0,231.0,140.0,18.0" text="min time in mode" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,230.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Mode_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,226.0,42.0,26.0" text="-300">
+      <IncrementSetPointBinding ord="slot:Set/Mode_Min" widgetEvent="actionPerformed" increment="-300.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,226.0,42.0,26.0" text="+300">
+      <IncrementSetPointBinding ord="slot:Set/Mode_Min" widgetEvent="actionPerformed" increment="300.0"/>
+    </ImageButton>
+    <Label layout="354.0,261.0,140.0,18.0" text="fall back: SP +" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,260.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Fall_K" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,256.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/Fall_K" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="612.0,256.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/Fall_K" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Label layout="354.0,291.0,140.0,18.0" text="fall back delay" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,290.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Fall_Delay" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,286.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/Fall_Delay" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,286.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/Fall_Delay" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Label layout="354.0,321.0,140.0,18.0" text="no full free for" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,320.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Block_Time" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,316.0,42.0,26.0" text="-600">
+      <IncrementSetPointBinding ord="slot:Set/Block_Time" widgetEvent="actionPerformed" increment="-600.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,316.0,42.0,26.0" text="+600">
+      <IncrementSetPointBinding ord="slot:Set/Block_Time" widgetEvent="actionPerformed" increment="600.0"/>
+    </ImageButton>
+    <Label layout="354.0,351.0,140.0,18.0" text="unless OAT fell by" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,350.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Block_Fall" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,346.0,42.0,26.0" text="-0.5">
+      <IncrementSetPointBinding ord="slot:Set/Block_Fall" widgetEvent="actionPerformed" increment="-0.5"/>
+    </ImageButton>
+    <ImageButton layout="612.0,346.0,42.0,26.0" text="+0.5">
+      <IncrementSetPointBinding ord="slot:Set/Block_Fall" widgetEvent="actionPerformed" increment="0.5"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="340.0,390.0,320.0,258.0"/>
+    <Label layout="356.0,400.0,288.0,27.0" text="Timers" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="354.0,437.0,140.0,18.0" text="stage up delay" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,436.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Up_Delay" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,432.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/Up_Delay" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,432.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/Up_Delay" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Label layout="354.0,467.0,140.0,18.0" text="fast stage up delay" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,466.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Fast_Delay" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,462.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/Fast_Delay" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,462.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/Fast_Delay" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Label layout="354.0,497.0,140.0,18.0" text="stage down delay" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,496.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Down_Delay" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,492.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/Down_Delay" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,492.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/Down_Delay" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Label layout="354.0,527.0,140.0,18.0" text="min between stages" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,526.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Stage_Gap" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,522.0,42.0,26.0" text="-60">
+      <IncrementSetPointBinding ord="slot:Set/Stage_Gap" widgetEvent="actionPerformed" increment="-60.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,522.0,42.0,26.0" text="+60">
+      <IncrementSetPointBinding ord="slot:Set/Stage_Gap" widgetEvent="actionPerformed" increment="60.0"/>
+    </ImageButton>
+    <Label layout="354.0,557.0,140.0,18.0" text="start step timeout" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,556.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Step_Timeout" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,552.0,42.0,26.0" text="-10">
+      <IncrementSetPointBinding ord="slot:Set/Step_Timeout" widgetEvent="actionPerformed" increment="-10.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,552.0,42.0,26.0" text="+10">
+      <IncrementSetPointBinding ord="slot:Set/Step_Timeout" widgetEvent="actionPerformed" increment="10.0"/>
+    </ImageButton>
+    <Label layout="354.0,587.0,140.0,18.0" text="P21 and fans run-on" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,586.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/P21_RunOn" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,582.0,42.0,26.0" text="-30">
+      <IncrementSetPointBinding ord="slot:Set/P21_RunOn" widgetEvent="actionPerformed" increment="-30.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,582.0,42.0,26.0" text="+30">
+      <IncrementSetPointBinding ord="slot:Set/P21_RunOn" widgetEvent="actionPerformed" increment="30.0"/>
+    </ImageButton>
+    <Label layout="354.0,617.0,140.0,18.0" text="secondary run-on" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="496.0,616.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Sec_RunOn" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="568.0,612.0,42.0,26.0" text="-30">
+      <IncrementSetPointBinding ord="slot:Set/Sec_RunOn" widgetEvent="actionPerformed" increment="-30.0"/>
+    </ImageButton>
+    <ImageButton layout="612.0,612.0,42.0,26.0" text="+30">
+      <IncrementSetPointBinding ord="slot:Set/Sec_RunOn" widgetEvent="actionPerformed" increment="30.0"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="672.0,64.0,320.0,152.0"/>
+    <Label layout="688.0,74.0,288.0,27.0" text="Plant" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="686.0,106.0,90.0,18.0" text="plant" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="776.0,106.0,60.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Set/Plant_Auto/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AUTO"/>
+          <String name="falseValue" value="OFF"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="844.0,102.0,64.0,26.0" text="Auto">
+      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed" actionArg="true"/>
+    </ImageButton>
+    <ImageButton layout="914.0,102.0,64.0,26.0" text="Off">
+      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed" actionArg="false"/>
+    </ImageButton>
+    <Label layout="686.0,140.0,90.0,18.0" text="free cooling" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="776.0,140.0,66.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Set/FC_Enable/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="enabled"/>
+          <String name="falseValue" value="disabled"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#c0602a"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="844.0,136.0,64.0,26.0" text="Enable">
+      <ActionBinding ord="slot:Set/FC_Enable/set" widgetEvent="actionPerformed" actionArg="true"/>
+    </ImageButton>
+    <ImageButton layout="914.0,136.0,64.0,26.0" text="Disable">
+      <ActionBinding ord="slot:Set/FC_Enable/set" widgetEvent="actionPerformed" actionArg="false"/>
+    </ImageButton>
+    <Label layout="686.0,176.0,150.0,18.0" text="latched faults" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <ImageButton layout="844.0,172.0,134.0,26.0" text="Fault reset">
+      <ActionBinding ord="slot:Set/Fault_Reset/fire" widgetEvent="actionPerformed"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="672.0,224.0,320.0,164.0"/>
+    <Label layout="688.0,234.0,288.0,27.0" text="Lead chiller" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <ImageButton layout="686.0,264.0,64.0,26.0" text="Auto">
+      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed" actionArg="0"/>
+    </ImageButton>
+    <ImageButton layout="756.0,264.0,64.0,26.0" text="CH01">
+      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed" actionArg="1"/>
+    </ImageButton>
+    <ImageButton layout="826.0,264.0,64.0,26.0" text="CH02">
+      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed" actionArg="2"/>
+    </ImageButton>
+    <Label layout="900.0,269.0,28.0,16.0" text="set" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="928.0,268.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Status/Lead_Sel_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="686.0,297.0,84.0,16.0" text="lead now CH0" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="770.0,296.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/Lead" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="686.0,323.0,140.0,18.0" text="rotate at h more" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="828.0,322.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Rot_Thr" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="900.0,318.0,42.0,26.0" text="-10">
+      <IncrementSetPointBinding ord="slot:Set/Rot_Thr" widgetEvent="actionPerformed" increment="-10.0"/>
+    </ImageButton>
+    <ImageButton layout="944.0,318.0,42.0,26.0" text="+10">
+      <IncrementSetPointBinding ord="slot:Set/Rot_Thr" widgetEvent="actionPerformed" increment="10.0"/>
+    </ImageButton>
+    <Label layout="686.0,355.0,140.0,18.0" text="rotation hour" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="828.0,354.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Rot_Hour" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="900.0,350.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Rot_Hour" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="944.0,350.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Rot_Hour" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="672.0,396.0,320.0,228.0"/>
+    <Label layout="688.0,406.0,288.0,27.0" text="Secondary pumps" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <ImageButton layout="686.0,436.0,64.0,26.0" text="Auto">
+      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed" actionArg="0"/>
+    </ImageButton>
+    <ImageButton layout="756.0,436.0,64.0,26.0" text="P11">
+      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed" actionArg="1"/>
+    </ImageButton>
+    <ImageButton layout="826.0,436.0,64.0,26.0" text="P12">
+      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed" actionArg="2"/>
+    </ImageButton>
+    <Label layout="900.0,441.0,28.0,16.0" text="set" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="928.0,440.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Status/Duty_Sel_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="686.0,469.0,84.0,16.0" text="duty now P1" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="770.0,468.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sec/Duty" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="832.0,469.0,150.0,16.0" text="days: 0 Mon .. 6 Sun" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="686.0,495.0,140.0,18.0" text="changeover day" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="828.0,494.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Chg_Day" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="900.0,490.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Chg_Day" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="944.0,490.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Chg_Day" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="686.0,527.0,140.0,18.0" text="changeover hour" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="828.0,526.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Chg_Hour" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="900.0,522.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Chg_Hour" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="944.0,522.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Chg_Hour" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="686.0,559.0,140.0,18.0" text="exercise day" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="828.0,558.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Exe_Day" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="900.0,554.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Exe_Day" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="944.0,554.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Exe_Day" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="686.0,591.0,140.0,18.0" text="exercise hour" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="828.0,590.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Exe_Hour" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="900.0,586.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Exe_Hour" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="944.0,586.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Exe_Hour" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="672.0,632.0,320.0,180.0"/>
+    <Label layout="688.0,642.0,288.0,27.0" text="Requests from consumers" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="686.0,679.0,140.0,18.0" text="request above" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="828.0,678.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Req_Hi" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="900.0,674.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Req_Hi" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="944.0,674.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Req_Hi" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="686.0,711.0,140.0,18.0" text="release below" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="828.0,710.0,68.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Set/Req_Lo" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="900.0,706.0,42.0,26.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Set/Req_Lo" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="944.0,706.0,42.0,26.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Set/Req_Lo" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="686.0,745.0,96.0,16.0" text="requests now" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="782.0,744.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/Requests" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="686.0,772.0,292.0,16.0" text="Values are kept over a new apply." font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  </CanvasPane>
+</ScrollPane>
+</content>
+</px>

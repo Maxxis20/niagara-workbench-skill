@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<CanvasPane viewSize="960.0,720.0" scale="fitRatio" background="#f3f4f6">
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,944.0,352.0"/>
+  <Label layout="24.0,18.0,912.0,27.0" text="Supply TT01, set value CHW_SP, outdoor TT21" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <WebWidget layout="16.0,46.0,928.0,306.0" js="view:webChart:ChartWidget">
+    <Boolean name="enabled" f="3" value="true"/>
+    <WbViewBinding ord="file:^charts/chillerplant/Temps.chart"/>
+    <DisplayVisibility name="titleVisibility" f="3" value="hide"/>
+    <DisplayVisibility name="legendVisibility" f="3" value="responsive"/>
+  </WebWidget>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,368.0,468.0,344.0"/>
+  <Label layout="24.0,378.0,436.0,27.0" text="Stage and mode (0 mech., 1 partial, 2 free)" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <WebWidget layout="16.0,406.0,452.0,298.0" js="view:webChart:ChartWidget">
+    <Boolean name="enabled" f="3" value="true"/>
+    <WbViewBinding ord="file:^charts/chillerplant/Stage.chart"/>
+    <DisplayVisibility name="titleVisibility" f="3" value="hide"/>
+    <DisplayVisibility name="legendVisibility" f="3" value="responsive"/>
+  </WebWidget>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="484.0,368.0,468.0,344.0"/>
+  <Label layout="500.0,378.0,436.0,27.0" text="Cooling load (model)" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <WebWidget layout="492.0,406.0,452.0,298.0" js="view:webChart:ChartWidget">
+    <Boolean name="enabled" f="3" value="true"/>
+    <WbViewBinding ord="slot:Model/Load_Tot"/>
+    <DisplayVisibility name="titleVisibility" f="3" value="hide"/>
+    <DisplayVisibility name="legendVisibility" f="3" value="responsive"/>
+  </WebWidget>
+</CanvasPane>
+</content>
+</px>

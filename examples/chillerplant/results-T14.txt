@@ -1,0 +1,42 @@
+T14  no demand: shut-down, run-ons, restart
+OVERALL: PASS   (7 of 7 checks passed)
+run: 2026-12-10 23:02:11 .. 23:14:50, station Bench, /ChillerPlant, by tests.py t14 over BOX
+asks: valves < 5 % -> chillers off after 20 min, run-ons 120 s / 180 s / 5 min kept; restart on demand
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 40, OAT 20; TF 5; waited for step 4, mask 1 with exactly its chillers running and the test's own condition, held 120 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false; stage 1.00, lead 1.00, duty 1.00; TT01 12.89, CHW_SP 13.02, DP_SP 60.00, PDT01 53.32, R 57.00 %, load 40.00 kW, clock Mon 00:32
+
+checks
+ 1. [PASS] no demand after 20 min, not before
+      stimulus : Test/Load_kW 40 -> 0 (stand-in valves to 0 %), stage 1 on CH01 past min run; TF 5 until 1100 model s, then TF 1
+      pass if  : every valve < 5 %% and Demand true, CH01 running in every read up to 1100 s; Status/Demand false with lo >= 1198 and hi <= 1210 model s (20 min; 2 s for whole model seconds and one tick)
+      seen     : 0 / 0 early read(s) with a valve open / demand off; demand off after 1198..1203 model s
+ 2. [PASS] chillers off with the demand (min run already kept)
+      stimulus : as above
+      pass if  : CH01/Enable_Out true in every read while Demand is true; false with lo >= 1198 and hi <= 1215 model s
+      seen     : CH01 disabled after 1199..1205 model s (State 4.00)
+ 3. [PASS] primary pump runs on 120 s
+      stimulus : as above
+      pass if  : P01/Cmd_Out false lo >= 118 and hi <= 130 model s after CH01 was disabled
+      seen     : P01 off 119.0..122.0 model s after the disable
+ 4. [PASS] P21 and fans run on 180 s, V01 0 %
+      stimulus : as above
+      pass if  : P21/Cmd_Out false lo >= 178 and hi <= 190 model s after the last chiller stopped running; IO/Fans 0 in every read after it; IO/V01 0 in every read from step 5 on
+      seen     : P21 off 180.0..182.0 model s after CH01 stopped; fans before it 0.00, 0.01, 0.03, 0.04 %
+ 5. [PASS] secondary pump stops 5 min after the last chiller
+      stimulus : as above
+      pass if  : P11 and P12 Cmd_Out false lo >= 298 and hi <= 310 model s after the last chiller stopped; then step 0
+      seen     : secondary off 300.0..303.0 model s after CH01 stopped; step 0.00
+ 6. [PASS] restart on demand
+      stimulus : Test/Load_kW 0 -> 40 with the plant off (step 0), TF 5; CH01 Min_Off_Left 293 s
+      pass if  : step 4 and CH01 running with hi <= 120 (demand) + Min_Off_Left + 240 model s; Viol_MinOff false
+      seen     : demand after 112..125 model s; CH01 running after 361..374 model s; Viol_MinOff false
+ 7. [PASS] restore read back
+      stimulus : base: 76 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 5.00 (base 1.0); Test/Load_Mode = 1.00 (base 0.0); Sec/Duty = 2.00 (base 1) | all read back equal
+
+OVERALL: PASS

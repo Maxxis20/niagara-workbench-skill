@@ -1,0 +1,52 @@
+T13  frost protection of HX01 at -25 degC, 10 kW
+OVERALL: FAIL   (4 of 9 checks passed)
+run: 2026-12-11 08:24:17 .. 08:45:49, station Bench, /ChillerPlant, by tests_c.py t13 over BOX
+asks: -25 degC, 10 kW, full free: TT03 never < 2 degC; secondary flow fault -> V01 0 % within 5 s; forced TT03 1.5 degC -> trip latched, fans off
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 10, OAT 20; TF 5; waited for step 4, mask 1 with exactly its chillers running and the test's own condition, held 120 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false; stage 1.00, lead 1.00, duty 1.00; TT01 13.02, CHW_SP 14.00, DP_SP 27.80, PDT01 29.12, R 4.00 %, load 10.00 kW, clock Mon 00:32
+  - Set/CHW_Max 14 -> 10 degC for this test (base puts it back): at 10 kW the reset trims to R 0 %, i.e. set value 14 degC, and the stand-in consumers take nothing above 13 degC supply, so HX01 would carry no load and the frost checks would show nothing. With 10 degC about 8 kW is served.
+  - IO/Fans override 100 % before the trip, so "fans off" is shown against an operator override: Fans_Act 0.00
+
+checks
+ 1. [PASS] full free reached (over partial, at 0 degC)
+      stimulus : Test/OAT 20 -> 0 at 10 kW, plant Auto, TF 10
+      pass if  : Status/Mode 2 with no chiller running within 7200 model s (15 min delay each, 30 min minimum in partial); no frost trip on the way
+      seen     : mode 2.00 after 2726 model s; CH01 4.00 "STOPPING" running false, CH02 0.00 "OFF" running false; TT03 min 9.48 degC on the way
+ 2. [FAIL] TT03 never below 2 degC
+      stimulus : in full free: Test/OAT 0 -> -25 degC as a step, then 3600 model s
+      pass if  : Test/Monitor armed from the step for 3600 model s: Min_TT03 >= 2.0 degC (IO/TT03, every tick in the station); Status/Frost false and mode 2 kept in every read
+      seen     : Min_TT03 1.26 degC over 3647.00 model s; 38 read(s) with a frost trip; sampled TT03 min 2.79, V01 0.0..2.96 %, TT11 min -19.3 degC
+ 3. [FAIL] secondary flow lost -> V01 0 % within 5 s
+      stimulus : Test/Sec_Flow_Fault false -> true in full free (no secondary flow at all), TF 1; V01 0.00 % before
+      pass if  : V01 > 0.2 %% before; a read with FC/V01_Act 0 and hi <= 7.0 s (5 s + 2 s allowed for the read latency over BOX, no edge bracketing); FC/V01_Permit false then
+      seen     : V01_Act 0 after 0.0..1.0 s (Sec_Flow true, V01 command 0.00, permit false)
+ 4. [FAIL] flow back: V01 opens again, no frost trip from it
+      stimulus : Test/Sec_Flow_Fault true -> false, TF 10
+      pass if  : Status/Sec_Flow true and FC/V01_Act > 0.2 % within 3600 model s (the full-free PI restarts from 0 % and opens as the supply warms through the tank); Status/Frost false
+      seen     : Sec_Flow true, V01_Act 0.00, Frost true, mode 0.00
+ 5. [FAIL] TT03 1.5 degC -> frost trip after its 5 s
+      stimulus : Test/F_TT03 4 with FV_TT03 1.5 (IO/TT03 forced), full free, TF 1
+      pass if  : no trip in the reads that returned <= 3.0 s after the write (the delay exists); Status/Frost true with hi <= 8.0 s (5 s + allowance for read latency and two ticks)
+      seen     : 3 early read(s) clear; Frost true after 0.0..1.4 s; IO/TT03 1.50
+ 6. [FAIL] trip: V01 0 %, fans off, secondary pump keeps running, alarm A
+      stimulus : as above
+      pass if  : for 15 s in every read: Status/Frost, FC/V01_Act 0, FC/Fans_Act 0 (IO/Fans overridden to 100), P11 or P12 running, Alarms/Alm_Frost true; a new ChillerPlant_A record from Alm_Frost, Offnormal
+      seen     : 11 reads; last: Frost true, V01_Act 0.00, Fans_Act 0.00 (IO/Fans 100.00), P11 true, P12 false, banner "FROST TRIP", mode 0.00 reason 8.00; 0 new ChillerPlant_A record(s)
+ 7. [PASS] trip latched
+      stimulus : Test/F_TT03 4 -> 0 (TT03 back to its model value), no reset
+      pass if  : for 20 s in every read: IO/TT03 > 2 degC and still Status/Frost true, V01_Act 0, Fans_Act 0
+      seen     : 14 reads; last: TT03 12.98, Frost true, V01_Act 0.00, Fans_Act 0.00
+ 8. [PASS] manual reset clears the trip
+      stimulus : Set/Fault_Reset fire
+      pass if  : within 15 s: Status/Frost false, Alarms/Alm_Frost false, FC/Fans_Act back to the override 100 %
+      seen     : Frost false, Alm_Frost false, Fans_Act 100.00, banner "MECHANICAL"
+ 9. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Set/CHW_Max = 10.00 (base 14.0); Test/OAT = -25.00 (base 20.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 10.00 (base 40.0); Test/FV_TT03 = 1.50 (base 0.0) | all read back equal
+
+OVERALL: FAIL

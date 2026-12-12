@@ -1,0 +1,50 @@
+T15  sensor faults PDT01, TT01, TT21
+OVERALL: FAIL   (6 of 9 checks passed)
+run: 2026-12-11 09:09:40 .. 09:16:57, station Bench, /ChillerPlant, by tests_c.py t15 over BOX
+asks: TT21, TT01, PDT01 faults react as stated (TT21 -> mechanical only; TT01 -> hold the stage, chillers on their own set value; PDT01 -> pump fixed 80 %), each with a class B alarm; fault removed -> back to normal
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 40, OAT 20; TF 5; waited for step 4, mask 1 with exactly its chillers running and the test's own condition, held 120 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false; stage 1.00, lead 1.00, duty 1.00; TT01 11.68, CHW_SP 14.00, DP_SP 32.00, PDT01 23.56, R 10.00 %, load 40.00 kW, clock Mon 00:32
+
+checks
+ 1. [FAIL] PDT01 fault: pump fixed 80 %, alarm B
+      stimulus : Test/F_PDT01 0 -> 2 (bad status), P11 duty on dp control (Speed_Out 61.46 % before), TF 5
+      pass if  : Sens/PDT01_Bad true within 30 s; then for 120 model s in every read P11/Speed_Out 80 +-0.5 %, duty still P11, Alm_PumpCo false, Alarms/Alm_PDT01 true; a new ChillerPlant_B record from Alm_PDT01, Offnormal
+      seen     : 1 reads; last: Speed_Out 0.00, duty 2.00, Alm_PumpCo true, Alm_PDT01 false; 0 new ChillerPlant_B record(s)
+ 2. [PASS] PDT01 fault removed: dp control again
+      stimulus : Test/F_PDT01 2 -> 0
+      pass if  : within 600 model s: PDT01_Bad false, Alm_PDT01 false, P11/Speed_Out off 80 % in some read, PDT01 within +-10 % of Seq/DP_SP
+      seen     : Speed_Out 0.00, PDT01 40.39, DP_SP 36.90, Bad false, alarm false
+ 3. [PASS] TT01 fault: chillers on their own set value, alarm B
+      stimulus : Test/F_TT01 0 -> 1 (out of range, -99), stage 1 on CH01 at 40 kW (CH01 LWT_SP 13.50 before)
+      pass if  : within 30 s: Sens/TT01_Bad true, CH01 and CH02 LWT_SP = their LWT_Own (Own_SP true); Alarms/Alm_TT01 true; a new ChillerPlant_B record from Alm_TT01, Offnormal
+      seen     : TT01_Bad true; CH01 LWT_SP 7.00 (own 7.00), CH02 LWT_SP 7.00 (own 7.00); 1 new ChillerPlant_B record(s): "sensor fault TT01" Offnormal, priority 80
+ 4. [PASS] TT01 fault: the stage holds
+      stimulus : Test/Load_kW 40 -> 58 during the fault (CH01 at >= 90 % load: a stage-up on load after 10 min with the sensor good), TF 5
+      pass if  : for 900 model s in every read: Status/Mask 1 and Stage_Changes unchanged, Up_Timer 0
+      seen     : 74 reads; last: mask 1.00, changes 3.00, Up_Timer 0.00, CH01 load 98.20 %, Q 58.93 kW
+ 5. [PASS] TT01 fault removed: plant set value and staging again
+      stimulus : Test/F_TT01 1 -> 0, load still 58 kW
+      pass if  : within 700 model s: TT01_Bad false, Alm_TT01 false, CH01 LWT_SP = Seq/CHW_SP - 0.5 K, and staging counts again (Up_Timer > 0 or a new stage change)
+      seen     : TT01_Bad false, alarm false, LWT_SP 13.50, CHW_SP 14.00, Up_Timer 1.00, changes 3.0 -> 3.00, mask 1.00
+ 6. [FAIL] TT21 fault: mechanical at once, alarm B
+      stimulus : Test/F_TT21 0 -> 2 (bad status) at OAT 0 degC in mode 1.00, TF 5
+      pass if  : Status/Mode 0 with Reason 8 (safety) and Sens/TT21_Bad true, hi <= 30 model s (debounce 5 s, generous); no frost trip (the same reason word); Alarms/Alm_TT21 true; a new ChillerPlant_B record from Alm_TT21, Offnormal
+      seen     : mode 1.00 -> 0 after nan..nan model s, reason 1.00; 0 new ChillerPlant_B record(s)
+ 7. [FAIL] TT21 fault: stays mechanical
+      stimulus : as above, outdoor still 0 degC
+      pass if  : for 600 model s in every read: Status/Mode 0, V01 command 0 %
+      seen     : 1 reads; last: mode 1.00, V01 2.32, CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false
+ 8. [PASS] TT21 fault removed: free cooling allowed again
+      stimulus : Test/F_TT21 2 -> 0, TF 10
+      pass if  : TT21_Bad false, Alm_TT21 false and FC/FC_Safe true within 90 model s (reads are 25..30 model s apart at this TF); free cooling again (mode >= 1) within 2400 model s (min 30 min in mechanical from the fault, 15 min delay)
+      seen     : sensor good again after nan..14 model s; mode 1.00 after nan..14 model s
+ 9. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 10.00 (base 1.0); Test/OAT = 0.00 (base 20.0); Test/Load_Mode = 1.00 (base 0.0); Sec/Duty = 2.00 (base 1) | all read back equal
+
+OVERALL: FAIL

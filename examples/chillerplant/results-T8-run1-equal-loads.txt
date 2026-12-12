@@ -1,0 +1,34 @@
+T8  chiller fault: CH02 at 50 kW
+OVERALL: FAIL   (4 of 5 checks passed)
+run: 2026-12-10 23:14:50 .. 23:25:46, station Bench, /ChillerPlant, by tests.py t8 over BOX
+asks: CH02 faults at 50 kW -> CH01 running within 2 min (or its min off), alarm B, supply within set value + 1 K in 20 min
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 50, OAT 20; TF 5; waited for step 4, mask 2 with exactly its chillers running and the test's own condition, held 120 model s
+  - at the stimulus: CH01 0.00 "OFF" running false, CH02 3.00 "RUNNING" running true; stage 1.00, lead 2.00, duty 1.00; TT01 11.65, CHW_SP 10.08, DP_SP 60.00, PDT01 60.07, R 78.00 %, load 50.00 kW, clock Mon 00:56
+
+checks
+ 1. [PASS] CH02 leaves the table at once
+      stimulus : Test/CH02_Trip false -> true, CH02 running alone at 50 kW (lead fixed to CH02: Set/Lead_Sel 2), CH01 off past min off, TF 5
+      pass if  : CH02/Enable_Out false and Status/Mask 1 (CH01), hi <= 10 model s
+      seen     : after nan..6 model s
+ 2. [PASS] CH01 running within 2 min (or its min off)
+      stimulus : as above
+      pass if  : CH01/Running true, hi <= 120 + Min_Off_Left at the fault (0) model s
+      seen     : CH01 running after 71..80 model s; lead 1.00
+ 3. [PASS] alarm B
+      stimulus : as above
+      pass if  : CH02/Alm_Fault true; a new record of class ChillerPlant_B from CH02/Alm_Fault, Offnormal; Alarms/Alm_NoChiller (A) false in every read
+      seen     : Alm_Fault true; 1 new record(s): "CH02 chiller fault" Offnormal, priority 80; 0 read(s) with Alm_NoChiller
+ 4. [FAIL] supply within set value + 1 K in 20 min
+      stimulus : as above, 20 min of model time
+      pass if  : Test/Monitor armed from 20 min after the fault for 300 model s: Max_Dev (TT01 minus Seq/CHW_SP) <= 1.0 K
+      seen     : Max_Dev 3.38 K, Min_Dev 2.25 K over 300.00 model s; first back within + 1 K not seen; R 95.00 %, CHW_SP 7.70, CH01 3.00 "RUNNING" running true, CH02 5.00 "LOCKED OUT" running false
+ 5. [PASS] restore read back
+      stimulus : base: 76 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 5.00 (base 1.0); Set/Lead_Sel = 2.00 (base 0.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 50.00 (base 40.0); Test/CH02_Trip = true (base false) | all read back equal
+
+OVERALL: FAIL

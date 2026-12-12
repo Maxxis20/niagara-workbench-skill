@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<CanvasPane viewSize="460.0,700.0" scale="fitRatio" background="#f3f4f6">
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,444.0,40.0"/>
+  <BoundLabel layout="20.0,14.0,250.0,28.0" font="bold 14.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Name" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="276.0,18.0,170.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:State_Text" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,56.0,444.0,112.0"/>
+  <Label layout="24.0,66.0,412.0,27.0" text="Mode" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <ImageButton layout="22.0,96.0,64.0,26.0" text="Auto">
+    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed" actionArg="2"/>
+  </ImageButton>
+  <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="92.0,103.0,12.0,12.0">
+    <ValueBinding ord="slot:Is_Auto/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <ImageButton layout="120.0,96.0,64.0,26.0" text="Hand">
+    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed" actionArg="1"/>
+  </ImageButton>
+  <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="190.0,103.0,12.0,12.0">
+    <ValueBinding ord="slot:Is_Hand/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <ImageButton layout="218.0,96.0,64.0,26.0" text="Off">
+    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed" actionArg="0"/>
+  </ImageButton>
+  <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="288.0,103.0,12.0,12.0">
+    <ValueBinding ord="slot:Is_Off/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <ImageButton layout="22.0,132.0,90.0,26.0" text="Lock out">
+    <ActionBinding ord="slot:Lockout/set" widgetEvent="actionPerformed" actionArg="true"/>
+  </ImageButton>
+  <ImageButton layout="120.0,132.0,90.0,26.0" text="Release">
+    <ActionBinding ord="slot:Lockout/set" widgetEvent="actionPerformed" actionArg="false"/>
+  </ImageButton>
+  <BoundLabel layout="222.0,136.0,120.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Lockout/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="LOCKED OUT"/>
+        <String name="falseValue" value="not locked out"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#c0602a"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,176.0,444.0,104.0"/>
+  <Label layout="24.0,186.0,412.0,27.0" text="State" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <Label layout="22.0,214.0,70.0,18.0" text="waits on" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="92.0,213.0,344.0,20.0" font="bold 12.0pt SansSerif" foreground="#c0602a" halign="left">
+    <BoundLabelBinding ord="slot:Wait_Text" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="22.0,244.0,64.0,18.0" text="enable" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="86.0,244.0,70.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Enable/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="on"/>
+        <String name="falseValue" value="off"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="166.0,244.0,64.0,18.0" text="running" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="230.0,244.0,70.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Running/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="yes"/>
+        <String name="falseValue" value="no"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="310.0,244.0,64.0,18.0" text="available" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="374.0,244.0,70.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Available/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="yes"/>
+        <String name="falseValue" value="no"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,288.0,218.0,132.0"/>
+  <Label layout="24.0,298.0,186.0,27.0" text="Load" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <BoundLabel layout="22.0,324.0,110.0,32.0" font="bold 22.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Load" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Bargraph layout="22.0,362.0,190.0,10.0" min="0.0" max="100.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+    <ValueBinding ord="slot:Load">
+      <INumericToNumber name="value"/>
+    </ValueBinding>
+  </Bargraph>
+  <Label layout="22.0,379.0,60.0,16.0" text="cooling" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="82.0,378.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Q" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="22.0,399.0,60.0,16.0" text="flow" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="82.0,398.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Flow" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="234.0,288.0,218.0,132.0"/>
+  <Label layout="250.0,298.0,186.0,27.0" text="Leaving water" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <BoundLabel layout="248.0,324.0,120.0,32.0" font="bold 22.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:T_Leave" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="248.0,363.0,60.0,16.0" text="set" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="308.0,362.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:LWT_SP" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="248.0,383.0,60.0,16.0" text="entering" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="308.0,382.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:T_Enter" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,428.0,444.0,80.0"/>
+  <Label layout="24.0,438.0,412.0,27.0" text="Timers and counters" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <Label layout="22.0,465.0,90.0,18.0" text="run hours" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="114.0,464.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Run_Hours" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="242.0,465.0,90.0,18.0" text="starts" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="334.0,464.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Starts" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="22.0,485.0,90.0,18.0" text="min run left" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="114.0,484.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Min_Run_Left" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="242.0,485.0,90.0,18.0" text="min off left" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="334.0,484.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Min_Off_Left" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,516.0,444.0,176.0"/>
+  <Label layout="24.0,526.0,412.0,27.0" text="Alarms and interlock" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="22.0,557.0,12.0,12.0">
+    <ValueBinding ord="slot:Alm_Fault/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="40.0,554.0,182.0,18.0" text="Chiller fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="238.0,557.0,12.0,12.0">
+    <ValueBinding ord="slot:Alm_FailStart/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="256.0,554.0,182.0,18.0" text="Fail to start" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="22.0,577.0,12.0,12.0">
+    <ValueBinding ord="slot:Alm_NoFlow/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="40.0,574.0,182.0,18.0" text="No flow while running" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="238.0,577.0,12.0,12.0">
+    <ValueBinding ord="slot:Alm_Service/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="256.0,574.0,182.0,18.0" text="Service hours due" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#d93a32" stroke="#203040" pen="1.5" geom="22.0,601.0,12.0,12.0">
+    <ValueBinding ord="slot:Evap_OK/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#d93a32"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="40.0,598.0,190.0,18.0" text="evaporator flow (own pump)" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#d93a32" stroke="#203040" pen="1.5" geom="238.0,601.0,12.0,12.0">
+    <ValueBinding ord="slot:Gly_OK/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#d93a32"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="256.0,598.0,180.0,18.0" text="glycol flow (P21)" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="22.0,624.0,300.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Ilk_Act/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="INTERLOCK: enable held off"/>
+        <String name="falseValue" value="interlock: free"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="22.0,652.0,300.0,18.0" text="Reset clears a latched fault." font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <ImageButton layout="348.0,648.0,90.0,26.0" text="Reset">
+    <ActionBinding ord="slot:Reset_Pulse/fire" widgetEvent="actionPerformed"/>
+  </ImageButton>
+</CanvasPane>
+</content>
+</px>

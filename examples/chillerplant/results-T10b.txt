@@ -1,0 +1,30 @@
+T10b  partial free cooling: V01 only while the glycol is colder than the return
+OVERALL: PASS   (4 of 4 checks passed)
+run: 2026-12-11 05:51:33 .. 05:55:41, station Bench, /ChillerPlant, by tests_c.py t10b over BOX
+asks: (not in the full prompt; added after T10 showed warm glycol through HX01 in partial) partial: V01 by its PI with cold glycol, closed while the glycol is warmer than the return, open again after
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 40, OAT 20; TF 5; waited for step 4, mask 1 with exactly its chillers running and the test's own condition, held 120 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false; stage 1.00, lead 1.00, duty 1.00; TT01 12.38, CHW_SP 14.00, DP_SP 60.00, PDT01 30.54, R 50.00 %, load 40.00 kW, clock Mon 00:34
+
+checks
+ 1. [PASS] partial with cold glycol: V01 opens by its PI
+      stimulus : Test/OAT 20 -> 0 at 40 kW, plant Auto, TF 10
+      pass if  : within 3000 model s: Status/Mode 1, FC/V01_Act > 5 %, TT11 more than 1 K below TT02; no frost trip
+      seen     : mode 1.00 (in mode 213.00 s), V01_Act 5.68 %, fans 100.00 %, TT11 1.12, TT02 13.01, TT03 12.50 at set value 12.04
+ 2. [PASS] glycol warmer than the return: V01 closes, mode stays partial
+      stimulus : Test/OAT 0 -> 16 degC as a step
+      pass if  : within 500 model s: TT11 above TT02 - 0.5 K, FC/Part_PI_En false, FC/V01_Act 0 %; then for 200 model s in every read still Status/Mode 1 (its 30 min minimum), V01_Act 0 %, fans 100 %
+      seen     : TT11 13.33, TT02 13.01, V01_Act 0.00, PI enabled false; hold 9 reads, last: mode 1.00, V01_Act 0.00, fans 100.00
+ 3. [PASS] glycol cold again: V01 opens again from 0 %
+      stimulus : Test/OAT 16 -> 0 degC as a step
+      pass if  : within 600 model s: still Status/Mode 1, FC/Part_PI_En true, FC/V01_Act > 1 %, no frost trip
+      seen     : mode 1.00, V01_Act 1.70, TT11 9.63, TT02 13.01, TT03 12.98
+ 4. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 10.00 (base 1.0); Test/OAT = 0.00 (base 20.0); Test/Load_Mode = 1.00 (base 0.0) | all read back equal
+
+OVERALL: PASS

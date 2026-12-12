@@ -1,0 +1,63 @@
+{
+ "version": "1.0.0.0",
+ "type": "webChart",
+ "settings": {},
+ "model": {
+  "series": [
+   {
+    "ord": "station:|slot:/ChillerPlant/IO/TT01",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#1f5fbf"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   },
+   {
+    "ord": "station:|slot:/ChillerPlant/Seq/CHW_SP",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#1e8e3e"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   },
+   {
+    "ord": "station:|slot:/ChillerPlant/IO/TT21",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#e07020"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   }
+  ]
+ }
+}

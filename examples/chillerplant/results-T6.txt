@@ -1,0 +1,35 @@
+T6  stage down, 160 -> 30 kW
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-11 04:17:05 .. 04:24:58, station Bench, /ChillerPlant, by tests.py t6 over BOX
+asks: 160 -> 30 kW: in order, no run < 15 min, no restart < 10 min after a stop
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 160, OAT 25; TF 5; waited for step 4, mask 3 with exactly its chillers running and the test's own condition, held 60 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 3.00 "RUNNING" running true; stage 3.00, lead 1.00, duty 1.00; TT01 6.72, CHW_SP 7.00, DP_SP 60.00, PDT01 41.84, R 100.00 %, load 160.00 kW, clock Mon 00:31
+  - violation latches before the stimulus (then reset): none
+
+checks
+ 1. [PASS] stages down in order
+      stimulus : Test/Load_kW 160 -> 30, stage 3 (both), lead CH01, TF 5
+      pass if  : new Staging log entries (masks) exactly 2 (CH02 alone: CH01 stops), then 1 (CH01: starts again, CH02 stops), both normal changes; then stage 1, CH01 running, CH02 off, within 3600 model s
+      seen     : 2 change(s): 6607:2, 7508:1; CH01 stopped at 1105 s, ran again at 2080 s, CH02 stopped at 2080 s (model s after the load step); CH01 3.00 "RUNNING" running true, CH02 4.00 "STOPPING" running false
+ 2. [PASS] down delay 15 min, changes >= 10 min apart
+      stimulus : as above
+      pass if  : first change lo >= 900 model s after the load step (down delay 15 min); every gap between the new log entries >= 600 model s
+      seen     : first change after 1094..1105 model s; gaps 901 s
+ 3. [PASS] no run shorter than 15 min
+      stimulus : as above
+      pass if  : the station's latches CH01 / CH02 Viol_MinRun false (a run that ended before Min_Run 900 s, judged on the running feedback, not by a fault)
+      seen     : CH01 Viol_MinRun false, CH02 Viol_MinRun false; Starts CH01 23.0 -> 24.00, CH02 12.0 -> 12.00
+ 4. [PASS] no restart within 10 min of a stop
+      stimulus : as above
+      pass if  : the latches CH01 / CH02 Viol_MinOff false; CH01's off time between its stop and its restart lo >= 600 model s; CH01 Starts + 1, CH02 Starts + 0
+      seen     : Viol_MinOff CH01 false, CH02 false; CH01 off 967..982 model s
+ 5. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 5.00 (base 1.0); Test/OAT = 25.00 (base 20.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 30.00 (base 40.0) | all read back equal
+
+OVERALL: PASS

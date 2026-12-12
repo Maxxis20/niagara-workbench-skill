@@ -1,0 +1,38 @@
+T2  chiller type, interlock and start, on CH01 (60 kW) with P01
+OVERALL: PASS   (6 of 6 checks passed)
+run: 2026-12-10 04:18:42 .. 04:28:40, station Bench, /ChillerPlant, by tests.py t2 over BOX
+asks: enable with P01 stopped -> no start, "no flow" shown; P01 on -> running within 130 s, leaving water at its set value +-0.5 K within 10 min at 40 kW
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base, then plant Off (Set/Plant_Auto false), waited at TF 5 / 10 for sequence step 0, everything stopped and both chillers past min off; TF 1 again. Before the stage: Set/Plant_Auto = true (base false)
+  - Test/Load_Mode 1 with Load_kW 40; P11 Hand 70 % (flow 6.28 l/s, proven), P21 Hand (proven, CH01/Gly_OK true), IO/Fans override 100 %, tank preset 12 degC (TT01 12.10), CH01/Own_SP forced true: LWT_SP 7.00 degC; P01 HOA 0; CH01 HOA 2, State 0, Min_Off_Left 0
+
+checks
+ 1. [PASS] no start without evaporator flow, "no flow" shown
+      stimulus : CH01/HOA 2 -> 1 (Hand) with P01 HOA 0 (stopped), glycol flow proven
+      pass if  : for 20 s in every read: Wait_On 1 with Wait_Text "no evaporator flow", State 1 (waiting for flow), Running false, Enable false, Enable_Out false, P01/Cmd_Out false
+      seen     : 14 reads over 20 s; last: Wait_On 1.00 "no evaporator flow", State 1.00 "WAITING FOR FLOW", Running false, Enable_Out false, Evap_OK false
+ 2. [PASS] interlock holds against a forced enable
+      stimulus : CH01/Enable forced true (emergency override) with P01 stopped, released after 10 s
+      pass if  : for 10 s in every read: Enable true, Enable_Out false, Ilk_Act true, Running false; Enable false after the release
+      seen     : 8 reads; last: Enable true, Enable_Out false, Ilk_Act true, Running false; after release Enable false
+ 3. [PASS] P01 on: CH01 running within 130 s
+      stimulus : P01/HOA 0 -> 2 (Auto; CH01 requests its pump)
+      pass if  : nweb wait CH01/Running true (exit 0) returned <= 130.0 s after the start of the write; State 3; Starts +1
+      seen     : wait exit 0 (04:22:40 Running = true  in range 1 s), returned 76.0 s after the write; State 3.00, Starts 2.0 -> 3.00, P01/Flow_Proven true
+ 4. [PASS] leaving water at its set value +-0.5 K within 10 min at 40 kW
+      stimulus : as above; Test/Load_kW 40, tank from 12 degC
+      pass if  : nweb wait CH01/T_Leave within LWT_SP +-0.5 K (6.5..7.5) held 60 s (exit 0), the 60 s complete <= 600 s after P01 on; the load still 40 kW
+      seen     : wait exit 0 (04:28:14 T_Leave = 7.19  in range 60 s), complete 410 s after P01 on; LWT_SP 7.00, T_Leave 7.19, T_Enter 12.69, CH01 Q 55.34 kW (load 92.30 %), model load 40.00 kW, served 39.98 kW, TT01 10.31, TT02 12.48
+ 5. [PASS] no alarm, no violation flag
+      stimulus : -
+      pass if  : CH01 Alm_Fault, Alm_FailStart, Alm_NoFlow, Viol_MinRun, Viol_MinOff all false
+      seen     : Alm_Fault false, Alm_FailStart false, Alm_NoFlow false, Viol_MinRun false, Viol_MinOff false
+ 6. [PASS] restore read back
+      stimulus : base: 75 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: CH01/Own_SP forced (emergency); IO/Fans forced (override); Set/Plant_Auto = false (base true); Test/Load_Mode = 1.00 (base 0.0); P11/HOA = 1.00 (base 2.0); P11/Hand_Speed = 70.00 (base 50.0); P21/HOA = 1.00 (base 2.0); CH01/HOA = 1.00 (base 2.0); Sec/Duty = 2.00 (base 1); Status/Lead = 2.00 (base 1) | all read back equal
+
+OVERALL: PASS

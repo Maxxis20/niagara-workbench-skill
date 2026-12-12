@@ -1,0 +1,27 @@
+T9  interlock: P01 fault while CH01 runs
+OVERALL: PASS   (3 of 3 checks passed)
+run: 2026-12-10 22:36:07 .. 22:37:57, station Bench, /ChillerPlant, by tests.py t9 over BOX
+asks: P01 fault while CH01 runs -> CH01 off within 5 s, alarm A
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 40, OAT 20; TF 5; waited for step 4, mask 1 with exactly its chillers running and the test's own condition, held 120 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false; stage 1.00, lead 1.00, duty 1.00; TT01 12.44, CHW_SP 14.00, DP_SP 60.00, PDT01 36.34, R 50.00 %, load 40.00 kW, clock Mon 00:34
+  - TF 1 for the stimulus (limits of seconds): CH01 State 3.00, P01 Cmd_Out true, Flow_Proven true
+
+checks
+ 1. [PASS] CH01 off within 5 s
+      stimulus : Test/P01_Trip false -> true while CH01 runs (P01 drive trip: no evaporator flow)
+      pass if  : a read with CH01/Running false and Enable_Out false, hi <= 5.0 s
+      seen     : off after 0.9..2.1 s (State 3.00, Evap_OK false, P01 Flow_Proven false)
+ 2. [PASS] alarm A: no flow at a running chiller
+      stimulus : as above
+      pass if  : CH01/Alm_NoFlow false in every read that returned <= 4.5 s after the write (the 5 s delay); true with hi <= 8.0 s; a new record of class ChillerPlant_A from CH01/Alm_NoFlow, Offnormal
+      seen     : Alm_NoFlow true (true after hi 7.1 s); 12 early read(s) clear; 1 new A record(s); then CH01 State 5.00 "LOCKED OUT", Wait "fault: reset needed", Available false, No_Flow true; P01 Alm_Fault true; mask 2.00, CH02 State 1.00
+ 3. [PASS] restore read back
+      stimulus : base: 76 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Test/Load_Mode = 1.00 (base 0.0); Test/P01_Trip = true (base false); Status/Lead = 2.00 (base 1) | all read back equal
+
+OVERALL: PASS

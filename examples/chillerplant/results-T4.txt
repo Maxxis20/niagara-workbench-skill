@@ -1,0 +1,34 @@
+T4  plant start-up from Off, 40 kW at 20 degC
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-10 22:38:06 .. 22:45:11, station Bench, /ChillerPlant, by tests.py t4 over BOX
+asks: load 0 -> 40 kW at 20 degC: order secondary, P21, P01, CH01; CH01 running within 4 min
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base, Test/Load_Mode 1 with Load_kW 0, plant Off until everything stood still and both chillers were past min off, demand off (waited at TF 10); plant Auto again: step 0 held 10 s; TF 1 for the whole test (a start-up is 4 min). Before the stage: Set/Plant_Auto = true (base false)
+  - OAT 19.98 degC (mechanical, mode 0.00), duty 1.00, lead 1.00, CH01 Min_Off_Left 0.00, TT01 12.70
+
+checks
+ 1. [PASS] demand on after 2 min, not before
+      stimulus : Test/Load_kW 0 -> 40 (stand-in valves open, plant Off, TF 1)
+      pass if  : Status/Demand true; lo >= 118 s (2 min; 2 s for the whole model seconds and the valves one tick late)
+      seen     : Demand true after 121..123 model s, 282 reads
+ 2. [PASS] order: secondary, P21, P01, CH01, each after the previous one proven
+      stimulus : as above
+      pass if  : first reads with P11 (duty) running < P21 running < P01 running < CH01 running; in no read P21 runs without secondary flow proven, P01 without P21 proven, CH01 enabled without P01 proven
+      seen     : P11/Run_Fb at 124 s; Status/Sec_Flow at 133 s; P21/Run_Fb at 135 s; P21/Flow_Proven at 147 s; P01/Run_Fb at 150 s; P01/Flow_Proven at 162 s; CH01/Enable_Out at 163 s; CH01/Running at 223 s; 0 read(s) out of order
+ 3. [PASS] CH01 running within 4 min
+      stimulus : as above
+      pass if  : CH01/Running true, hi <= 240 model s after the load step
+      seen     : CH01 running after 221..223 model s (step 4 after 148 s)
+ 4. [PASS] a clean start: no step timeout, nothing else started
+      stimulus : as above
+      pass if  : Alarms/Alm_StepFail false in every read (step timeout 60 s); P12, P02 and CH02 never on; then step 4, stage 1 (mask 1), CH01 Starts + 1, V01 0 % (mechanical)
+      seen     : 0 read(s) with a step timeout, 0 with P12 / P02 / CH02; step 4.00, stage 1.00, mask 1.00, Starts 14.0 -> 15.00, V01 0.00
+ 5. [PASS] restore read back
+      stimulus : base: 76 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Test/Load_Mode = 1.00 (base 0.0) | all read back equal
+
+OVERALL: PASS

@@ -1,0 +1,34 @@
+T5  stage up, 40 -> 160 kW at 25 degC
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-11 03:58:43 .. 04:16:57, station Bench, /ChillerPlant, by tests.py t5 over BOX
+asks: 40 -> 160 kW at 25 degC: stages in order, >= 10 min apart, supply within set value + 1.5 K 30 min after the last
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 40, OAT 25; TF 5; waited for step 4, mask 1 with exactly its chillers running and the test's own condition, held 300 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false; stage 1.00, lead 1.00, duty 1.00; TT01 12.82, CHW_SP 14.00, DP_SP 60.00, PDT01 53.27, R 50.00 %, load 40.00 kW, clock Mon 00:38
+
+checks
+ 1. [PASS] stages in order
+      stimulus : Test/Load_kW 40 -> 160 at OAT 25 degC, lead CH01 at stage 1 (CH01), TF 5
+      pass if  : new Staging log entries (masks) exactly 2 (CH02 alone), then 3 (both), both normal changes; then stage 3 with CH01 and CH02 running, within 3600 model s
+      seen     : 2 change(s): 2266:2, 2942:3; stage 3.00, mask 3.00; CH01 3.00 "RUNNING" running true, CH02 3.00 "RUNNING" running true
+ 2. [PASS] stage changes >= 10 min apart
+      stimulus : as above
+      pass if  : first change lo >= 600 model s after the load step (up delay 10 min); every gap between the new log entries >= 600 model s (Staging's own clock)
+      seen     : first change after 1690..1703 model s; gaps 676 s
+ 3. [PASS] supply within set value + 1.5 K 30 min after the last stage
+      stimulus : as above, then 30 min of model time
+      pass if  : Test/Monitor armed from 30 min after the read that first saw mask 3, for 600 model s: Max_Dev (TT01 minus Seq/CHW_SP, every tick in the station) <= 1.5 K; Armed_S >= 600
+      seen     : Max_Dev -0.39 K, Min_Dev -0.51 K over 611.00 model s; at the end TT01 6.52, CHW_SP 7.00, R 100.00 %, CH01 3.00 "RUNNING" running true, CH02 3.00 "RUNNING" running true
+ 4. [PASS] min run / min off kept
+      stimulus : the whole test
+      pass if  : the station's latches CH01 / CH02 Viol_MinRun, Viol_MinOff all false
+      seen     : set: none
+ 5. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 5.00 (base 1.0); Test/OAT = 25.00 (base 20.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 160.00 (base 40.0) | all read back equal
+
+OVERALL: PASS

@@ -1,0 +1,27 @@
+T16  KPIs at a steady 100 kW
+OVERALL: FAIL   (2 of 3 checks passed)
+run: 2026-12-11 09:31:54 .. 09:43:56, station Bench, /ChillerPlant, by tests_c.py t16 over BOX
+asks: steady 100 kW: Q within +-3 % of the model, COP within +-5 % of the formula
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 100, OAT 25; TF 5; waited for step 4, mask 2 or 3 with exactly its chillers running and the test's own condition, held 600 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 3.00 "RUNNING" running true; stage 3.00, lead 1.00, duty 1.00; TT01 7.77, CHW_SP 8.40, DP_SP 60.00, PDT01 59.71, R 90.00 %, load 100.00 kW, clock Mon 01:19
+  - 8 samples over about 320 model s at TF 5, steady: mode 0, served within 3 kW of the load, supply within 1 K, settled 600 model s first
+
+checks
+ 1. [PASS] cooling Q within +-3 %% of the model
+      stimulus : steady 100 kW at OAT 25 degC, mechanical, CH01 3.00 "RUNNING" running true, CH02 3.00 "RUNNING" running true
+      pass if  : mean of KPI/Q_Cool (FT01 x 4.19 x (TT02 - TT01), from the sensors) within +-3 % of the mean of Model/Served (what the model's consumers take)
+      seen     : KPI 100.0 kW, model served 100.0 kW: +0.04 %; (load 100.0 kW, chillers' Q 94.3 kW)
+ 2. [FAIL] test aborted
+      stimulus : -
+      pass if  : the test runs to its end
+      seen     : TypeError: %o format: an integer is required, not float
+ 3. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 5.00 (base 1.0); Test/OAT = 25.00 (base 20.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 100.00 (base 40.0) | all read back equal
+
+OVERALL: FAIL

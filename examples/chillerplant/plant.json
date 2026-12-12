@@ -1,0 +1,29 @@
+{
+  "plant": "ChillerPlant",
+  "comment": "Office cooling plant: equipment with ids, sizes and bindings; the consumers. Adding a consumer = one entry in consumers, then ./apply.sh. 'weight' = the consumer's share of the model's load (they differ on purpose: rooms on the sunny side ask first, so the reset sees one or two requests, not all ten at once). Binding 'standin' = the model's stand-in valve; a slot path = the real valve point (linked with nbog.link_ext, resolved by nweb apply).",
+  "pumps": [
+    {"name": "P01", "label": "Primary pump CH01", "role": "primary", "design_flow": 2.4, "proof_flow": 1.2, "p_nom": 0.55, "fixed_speed": true},
+    {"name": "P02", "label": "Primary pump CH02", "role": "primary", "design_flow": 4.8, "proof_flow": 2.4, "p_nom": 1.1, "fixed_speed": true},
+    {"name": "P11", "label": "Secondary pump 1", "role": "secondary", "design_flow": 7.2, "proof_flow": 0.5, "p_nom": 2.2, "fixed_speed": false},
+    {"name": "P12", "label": "Secondary pump 2", "role": "secondary", "design_flow": 7.2, "proof_flow": 0.5, "p_nom": 2.2, "fixed_speed": false},
+    {"name": "P21", "label": "Glycol pump DC01", "role": "glycol", "design_flow": 10.0, "proof_flow": 5.0, "p_nom": 2.2, "fixed_speed": true}
+  ],
+  "chillers": [
+    {"name": "CH01", "label": "Chiller 60 kW", "q_nom": 60.0, "pump": "P01", "lwt_own": 7.0},
+    {"name": "CH02", "label": "Chiller 120 kW", "q_nom": 120.0, "pump": "P02", "lwt_own": 7.0}
+  ],
+  "consumers": [
+    {"name": "CR101", "label": "Room CR101", "q_des": 3.0, "weight": 2.5, "binding": "standin", "floor_valve": "/Floor1/CR101/IO/CV"},
+    {"name": "CR102", "label": "Room CR102", "q_des": 3.0, "weight": 2.7, "binding": "standin", "floor_valve": "/Floor1/CR102/IO/CV"},
+    {"name": "CR103", "label": "Room CR103", "q_des": 3.0, "weight": 2.9, "binding": "standin", "floor_valve": "/Floor1/CR103/IO/CV"},
+    {"name": "CR104", "label": "Room CR104", "q_des": 3.0, "weight": 3.1, "binding": "standin", "floor_valve": "/Floor1/CR104/IO/CV"},
+    {"name": "CR105", "label": "Room CR105", "q_des": 3.0, "weight": 3.3, "binding": "standin", "floor_valve": "/Floor1/CR105/IO/CV"},
+    {"name": "CR106", "label": "Room CR106", "q_des": 3.0, "weight": 3.5, "binding": "standin", "floor_valve": "/Floor1/CR106/IO/CV"},
+    {"name": "CR107", "label": "Room CR107", "q_des": 3.0, "weight": 2.8, "binding": "standin", "floor_valve": "/Floor1/CR107/IO/CV"},
+    {"name": "CR108", "label": "Room CR108", "q_des": 3.0, "weight": 3.2, "binding": "standin", "floor_valve": "/Floor1/CR108/IO/CV"},
+    {"name": "AHU01", "label": "AHU01 cooling coil", "q_des": 40.0, "weight": 42.0, "binding": "standin", "floor_valve": "/AHU01/Outputs/TV2", "double_on_supply_air": true},
+    {"name": "REST", "label": "Rest of building", "q_des": 117.0, "weight": 114.0, "binding": "standin"}
+  ],
+  "design": {"t_supply": 7.0, "t_return": 13.0, "secondary_flow": 7.2, "glycol_flow": 10.0, "tank_l": 1500.0},
+  "fans": {"count": 4, "kw_each": 1.0}
+}

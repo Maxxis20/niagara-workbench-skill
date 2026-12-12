@@ -1,0 +1,33 @@
+T11  reset (trim and respond)
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-11 04:34:07 .. 05:02:59, station Bench, /ChillerPlant, by tests.py t11 over BOX
+asks: one valve forced to 100 % -> dp rises, then the set value falls >= 1 K within 45 min; all valves < 50 % -> R reaches 0 % (14 degC, 25 kPa) within 2 h
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base, Test/Load_Mode 1 with 10 kW, plant Off then Auto (a fresh start-up: R 50.00 % at step 4), TF 5; trimmed to R 44.00 % (DP_SP 55.80 kPa, CHW_SP 14.00 degC), requests 0.00; before the stage: Set/Plant_Auto = true (base false)
+
+checks
+ 1. [PASS] AHU01 counts double, respond + 3 % per interval
+      stimulus : Cons/V_AHU01 override 100 %, Cons/AHU01_SA_Dev 0 -> 2 K (counts double after 5 min), 10 kW, R 44.00 %, DP_SP 55.8 kPa, CHW_SP 14.00 degC, TF 5
+      pass if  : Status/AHU_Double true with Status/Requests 2 (one ignored); every R change after that is + 3.00 % (respond 3 % per request above 1, at most 7 %)
+      seen     : double with 2 requests after 296..310 model s; R changes -2.00, +3.00, +3.00, +3.00, +3.00, +3.00, +3.00
+ 2. [PASS] dp set value rises first
+      stimulus : as above
+      pass if  : Seq/DP_SP rises by > 1 kPa and reaches DP_Max (60.00 kPa) ; in no read the chilled water set value is below CHW_Max (14.00) while DP_SP is below DP_Max (pressure first)
+      seen     : DP_SP 55.8 -> max 60.0 kPa; 0 read(s) out of order
+ 3. [PASS] then the set value falls >= 1 K within 45 min
+      stimulus : as above
+      pass if  : Seq/CHW_SP <= 13.00 (start - 1 K), hi <= 2700 model s after the valve was forced
+      seen     : CHW_SP 14.00 -> 12.60 after 2078..2094 model s; R 60.00 %
+ 4. [PASS] all valves < 50 %: R reaches 0 % (14 degC, 25 kPa)
+      stimulus : Cons/V_AHU01 released (auto), AHU01_SA_Dev 0; 10 kW (stand-in valves at about a third); R 60.00 %; TF 10
+      pass if  : every valve < 50 % and no request in every read; R steps all -2.00 % (the last one to 0 may be smaller); R 0 with hi <= 9300 model s (R / 2 intervals of 5 min, plus one: the full prompt's 2 h cannot hold from R 50 %, see the README, Deviations); then Seq/CHW_SP 14.00 and Seq/DP_SP 25.0
+      seen     : R 0 after 8957..8995 model s (2.50 h; full prompt 2 h: NOT within); 0 read(s) with a valve >= 50 % or a request; 30 steps, -2.00; CHW_SP 14.00, DP_SP 25.00
+ 5. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 10.00 (base 1.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 10.00 (base 40.0) | all read back equal
+
+OVERALL: PASS

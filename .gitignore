@@ -33,7 +33,23 @@ examples/*/keep*.txt
 !examples/confroom/page-popup-CR104.png
 !examples/confroom/page-popup-CR106.png
 !examples/confroom/page-popup-CR107.png
+!examples/chillerplant/pictures/page-mechanical.png
+!examples/chillerplant/pictures/page-partial.png
+!examples/chillerplant/pictures/page-full-free.png
+!examples/chillerplant/pictures/page-operator.png
+!examples/chillerplant/pictures/faceplate-chiller.png
+!examples/chillerplant/pictures/faceplate-pump.png
+!examples/chillerplant/pictures/page-trend.png
 # and the station files the generators wrote, as published
+!examples/chillerplant/station/AlarmClasses.bog
+!examples/chillerplant/station/ChillerPlant.bog
+!examples/chillerplant/station/charts/chillerplant/Stage.chart
+!examples/chillerplant/station/charts/chillerplant/Temps.chart
+!examples/chillerplant/station/px/chillerplant/Chiller.px
+!examples/chillerplant/station/px/chillerplant/Operator.px
+!examples/chillerplant/station/px/chillerplant/Plant.px
+!examples/chillerplant/station/px/chillerplant/Pump.px
+!examples/chillerplant/station/px/chillerplant/Trend.px
 !examples/confroom/station/AlarmClasses.bog
 !examples/confroom/station/Floor1.bog
 !examples/confroom/station/bindings_ext.txt

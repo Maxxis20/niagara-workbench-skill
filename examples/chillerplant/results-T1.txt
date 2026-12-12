@@ -1,0 +1,62 @@
+T1  pump type, on P11 (variable speed)
+OVERALL: PASS   (12 of 12 checks passed)
+run: 2026-12-09 23:38:02 .. 23:43:54, station Bench, /ChillerPlant, by tests.py t1 over BOX
+asks: start -> running within 10 s; run feedback removed -> fault alarm within 12 s, command dropped; Hand 50 % holds 50 %; 1 h model time counts 1.00 h +-1 %
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base, then plant Off (Set/Plant_Auto false), waited at TF 5 / 10 for sequence step 0 and every pump stopped; TF 1 again. Before the stage: Set/Plant_Auto = true (base false)
+  - P11 HOA 2, Run_Fb false, State 0.00, Starts 4.00, Run_Hours 2.73 h; timers as generated (fail-to-start 10 s)
+
+checks
+ 1. [PASS] start: running within 10 s
+      stimulus : P11/HOA 2 -> 1 (Hand) with the pump stopped
+      pass if  : P11/Run_Fb true, hi <= 10.0 s; Cmd_Out true; Starts +1
+      seen     : Run_Fb true after 0.0..1.1 s, Cmd_Out true, State 1.00
+ 2. [PASS] start: stays running, one start counted
+      stimulus : as above
+      pass if  : nweb wait Run_Fb true held 5 s (exit 0); Starts = before + 1; State 2
+      seen     : wait exit 0 (23:39:33 Run_Fb = true  in range 5 s); Starts 4.0 -> 5.00; State 2.00
+ 3. [PASS] hand speed followed (80 %)
+      stimulus : P11/Hand_Speed 50 -> 80 in Hand
+      pass if  : P11/Speed_Out = 80 +-0.1 % within 8 s
+      seen     : Speed_Out 80.00 %
+ 4. [PASS] Hand 50 % holds 50 %
+      stimulus : P11/Hand_Speed 80 -> 50 in Hand
+      pass if  : nweb wait P11/Speed_Out within 49.9..50.1 % held 30 s (exit 0); the drive in the model at 50 +-0.5 %
+      seen     : wait exit 0 (23:40:07 Speed_Out = 50.00  in range 30 s); model drive speed 50.0 %
+ 5. [PASS] run hours: 1 h of model time counts 1.00 h +-1 %
+      stimulus : P11 running in Hand; TF 1 -> 60 for 123 s real, then 1; P11/Run_Hours and Clock/Model_S read in the same read at two steps of the counter display (0.01 h), at TF 1
+      pass if  : counter delta / model clock delta within 0.99..1.01 h per h, over at least 1 h of model time; pump running throughout (Starts unchanged)
+      seen     : Run_Hours 2.75 -> 4.84 = 2.09 h; Model_S 10123 -> 17647 = 7524 s = 2.090 h; 1.0000 h counted per model hour; Starts 5.00
+ 6. [PASS] model clock against the wall clock at TF 60
+      stimulus : Clock/TF 60, two reads of Clock/Model_S 120.6 s apart
+      pass if  : model seconds per real second within 60 +-1 % (59.4..60.6); read timing +-0.25 s each
+      seen     : Model_S 10353.00 -> 17578.00 in 120.57 s real = 59.92 model s per s; so 2.09 h of model time in 160.2 s real, counted 2.09 h
+ 7. [PASS] run feedback lost: no alarm before the delay ends
+      stimulus : Test/P11_NoFb false -> true (the motor runs on, the feedback is gone)
+      pass if  : in every read started 8.0 s or more after the return of the write (lo >= 8.0): P11/Alm_Fault false, Cmd_Out true, Lock_Out false
+      seen     : 3 read(s) at lo 8.0, 8.2, 8.4 s: Alm_Fault false, false, false, Cmd_Out true, true, true
+ 8. [PASS] run feedback lost: fault alarm within 12 s, command dropped
+      stimulus : as above
+      pass if  : a read with P11/Alm_Fault true and Cmd_Out false, hi <= 12.0 s; State 3 (fail to start), Lock_Out true
+      seen     : Alm_Fault true and Cmd_Out false after 9.9..11.4 s, State 3.00, Speed_Out 0.00
+ 9. [PASS] fault is latched
+      stimulus : Test/P11_NoFb true -> false, no reset, HOA still Hand
+      pass if  : for 6 s in every read: Lock_Out true, Alm_Fault true, Cmd_Out false, Run_Fb false
+      seen     : 5 reads, last: Lock_Out true, Alm_Fault true, Cmd_Out false, Run_Fb false
+10. [PASS] reset: alarm gone, pump runs again
+      stimulus : P11/Reset_Pulse fire (HOA still Hand)
+      pass if  : P11/Run_Fb true, Alm_Fault false, State 2 and Starts = before + 2, hi <= 10 s
+      seen     : after 0.9..2.5 s: Run_Fb true, Alm_Fault false, Starts 6.00
+11. [PASS] Off stops the pump
+      stimulus : P11/HOA 1 -> 0 (Off)
+      pass if  : P11/Run_Fb false, Speed_Out 0 and State 0 within 5 s
+      seen     : Run_Fb false, Speed_Out 0.00, State 0.00
+12. [PASS] restore read back
+      stimulus : base: 75 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Set/Plant_Auto = false (base true); P11/HOA = 0.00 (base 2.0); Sec/Duty = 2.00 (base 1) | all read back equal
+
+OVERALL: PASS

@@ -1,0 +1,40 @@
+T7  lead rotation at 06:00
+OVERALL: PASS   (6 of 6 checks passed)
+run: 2026-12-11 04:25:02 .. 04:34:02, station Bench, /ChillerPlant, by tests.py t7 over BOX
+asks: run hours CH01 1200, CH02 1000, lead CH01, stage 1 -> at 06:00 lead CH02, supply within +-1 K
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 10, OAT 20; TF 5; waited for step 4, mask 1 with exactly its chillers running and the test's own condition, held 120 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false; stage 1.00, lead 1.00, duty 1.00; TT01 9.28, CHW_SP 10.08, DP_SP 60.00, PDT01 60.08, R 78.00 %, load 10.00 kW, clock Mon 00:46
+  - run hours set in the Programs (CH01/Core/runHours, CH02/Core/runHours): CH01 1200.00 h, CH02 1000.00 h (were 29.08, 14.20: put back at the end, plus what they counted); Set/Rot_Thr 100.00 h, Set/Lead_Sel 0.00 (auto)
+  - model clock to Monday 05:50 (Mon 05:50), Test/Arm true (the monitor runs until 06:15)
+
+checks
+ 1. [PASS] no rotation before 06:00
+      stimulus : run hours CH01 1200, CH02 1000 (difference 200 >= Rot_Thr 100), lead CH01, stage 1, 10 kW; model clock 05:50 -> 06:15 at TF 5
+      pass if  : in every read with Clock/Time_Text before Mon 06:00: Status/Lead 1, mask 1
+      seen     : 81 reads before 06:00, last Mon 05:59: lead 1.00
+ 2. [PASS] lead CH02 at 06:00
+      stimulus : as above
+      pass if  : the first read with Status/Lead 2 shows Mon 06:00 or 06:01; Status/Rot_Log changed and says "lead CH02"
+      seen     : lead 2 first at Mon 06:00; Rot_Log "9230: lead CH02" (before "")
+ 3. [PASS] CH02 takes over, CH01 stops after it runs
+      stimulus : as above
+      pass if  : by 06:15: mask 2, stage 1 (lead CH02: CH02 -> both), CH02 running, CH01 off, CH01 stopped only after CH02 ran; no violation latch
+      seen     : CH02 running from Mon 06:01, CH01 off from Mon 06:01; mask 2.00, stage 1.00; violations: none
+ 4. [PASS] supply within +-1 K through the rotation
+      stimulus : as above
+      pass if  : Test/Monitor armed 05:50 .. 06:15 (every tick in the station): Max_Dev <= 1.0 K and Min_Dev >= -1.0 K (TT01 minus Seq/CHW_SP); Armed_S >= 1440 model s
+      seen     : Max_Dev -0.38 K, Min_Dev -0.85 K over 1494.00 model s; CHW_SP 11.48, TT01 10.79
+ 5. [PASS] run hours put back
+      stimulus : CH01/Core/runHours, CH02/Core/runHours: the values before the test plus the hours counted during it
+      pass if  : CH01 / CH02 Run_Hours read back within 0.05 h
+      seen     : CH01 29.27 (want 29.27), CH02 14.43 (want 14.43)
+ 6. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 5.00 (base 1.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 10.00 (base 40.0); Status/Lead = 2.00 (base 1) | all read back equal
+
+OVERALL: PASS

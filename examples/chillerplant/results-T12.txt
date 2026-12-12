@@ -1,0 +1,40 @@
+T12  secondary pumps: changeover on fault and weekly
+OVERALL: PASS   (6 of 6 checks passed)
+run: 2026-12-10 22:54:21 .. 23:02:11, station Bench, /ChillerPlant, by tests.py t12 over BOX
+asks: P11 fault -> P12 running within 10 s, dp within +-10 % in 60 s; Monday 10:00 changeover happens
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 40, OAT 20; TF 5; waited for step 4, mask 1 with exactly its chillers running and the test's own condition, held 120 model s
+  - at the stimulus: CH01 3.00 "RUNNING" running true, CH02 0.00 "OFF" running false; stage 1.00, lead 1.00, duty 1.00; TT01 13.00, CHW_SP 14.00, DP_SP 60.00, PDT01 58.96, R 50.00 %, load 40.00 kW, clock Mon 00:41
+  - TF 1; dp before the fault over 30 s: Max_DpErr 1.70 % (PDT01 59.39, DP_SP 60.00 kPa), P11 speed 97.48 %
+  - P11 trip off, P11 reset and plant fault reset: P11 available as standby, duty P12 (kept); model clock to Mon 09:58, TF 1
+
+checks
+ 1. [PASS] P11 fault: P12 running within 10 s
+      stimulus : Test/P11_Trip false -> true (drive trip of the duty pump)
+      pass if  : P12/Run_Fb true, hi <= 10.0 s; P11/Cmd_Out false; Sec/Duty 2
+      seen     : P12 Run_Fb true after 2.1..3.1 s; P11 Cmd_Out false, duty 2.00, P12 Speed_Out 100.00
+ 2. [PASS] alarm B: pump fault with standby running
+      stimulus : as above
+      pass if  : P11/Alm_Fault and Alarms/Alm_PumpCo true; a new record of class ChillerPlant_B from Alarms/Alm_PumpCo, Offnormal
+      seen     : P11 Alm_Fault true, Alm_PumpCo true; 1 new record(s): "secondary pump fault, standby running" Offnormal
+ 3. [PASS] dp within +-10 % in 60 s
+      stimulus : as above
+      pass if  : Test/Monitor armed from 60 s after the fault for 60 s: Max_DpErr (|PDT01 - DP_SP| / DP_SP, every tick in the station) <= 10 %
+      seen     : Max_DpErr 4.40 % over 60.00 s; PDT01 58.50, DP_SP 60.00 kPa, P12 speed 96.95 %
+ 4. [PASS] no changeover before Monday 10:00
+      stimulus : model clock Mon 09:58 -> 10:00, duty P12, plant running
+      pass if  : in every read before Mon 10:00: P11 not running, Status/Chg_Active false
+      seen     : 154 reads before 10:00, last Mon 09:59
+ 5. [PASS] Monday 10:00: standby starts, duty stops 15 s later
+      stimulus : as above
+      pass if  : P11 (standby) running first at Mon 10:00 or 10:01 with P12 still running; P12 stops lo >= 14, hi <= 20 model s after P11 runs (overlap 15 s); then Sec/Duty 1, no Alm_ChgFail, Chg_Active false
+      seen     : P11 running from Mon 10:00, P12 off 16.0..17.0 model s later; duty 1.00, Alm_ChgFail false; dp error in the reads up to 2.5 %
+ 6. [PASS] restore read back
+      stimulus : base: 76 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Test/Load_Mode = 1.00 (base 0.0) | all read back equal
+
+OVERALL: PASS

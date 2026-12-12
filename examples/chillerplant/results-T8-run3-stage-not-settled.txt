@@ -1,0 +1,20 @@
+T8  chiller fault: CH02 at 50 kW
+OVERALL: FAIL   (1 of 2 checks passed)
+run: 2026-12-11 03:23:34 .. 03:48:10, station Bench, /ChillerPlant, by tests.py t8 over BOX
+asks: CH02 faults at 50 kW -> CH01 running within 2 min (or its min off), alarm B, supply within set value + 1 K in 20 min
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+
+checks
+ 1. [FAIL] test aborted
+      stimulus : -
+      pass if  : the test runs to its end
+      seen     : RuntimeError: stage: not settled in 7000 model s (step 4.00, mask 2.00, lead 2.00, CH01 0.00 "OFF" running false, CH02 3.00 "RUNNING" running true)
+ 2. [PASS] restore read back
+      stimulus : base: 76 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 5.00 (base 1.0); Set/Lead_Sel = 2.00 (base 0.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 50.00 (base 40.0); Status/Lead = 2.00 (base 1) | all read back equal
+
+OVERALL: FAIL

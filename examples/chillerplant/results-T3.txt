@@ -1,0 +1,51 @@
+T3  chiller type, fault during run, on CH01 (60 kW) with P01
+OVERALL: PASS   (9 of 9 checks passed)
+run: 2026-12-10 04:41:31 .. 04:51:04, station Bench, /ChillerPlant, by tests.py t3 over BOX
+asks: fault during run -> disabled within 2 s, alarm, P01 runs on 120 s then stops; no restart before reset and min off
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base, then plant Off (Set/Plant_Auto false), waited at TF 5 / 10 for sequence step 0, everything stopped and both chillers past min off; TF 1 again. Before the stage: Set/Plant_Auto = true (base false)
+  - Test/Load_Mode 1 with Load_kW 40; P11 Hand 70 % (flow 6.28 l/s, proven), P21 Hand (proven, CH01/Gly_OK true), IO/Fans override 100 %, tank preset 12 degC (TT01 12.12), CH01/Own_SP forced true: LWT_SP 7.00 degC; P01 HOA 2; CH01 HOA 2, State 0, Min_Off_Left 0
+  - CH01 HOA 1 (Hand): running (State 3.00, Starts 6.00), P01 running (Cmd_Out true); Min_Off 600.00 s, Run_On 120.00 s; the run is younger than min run (Min_Run_Left 894.00 s)
+
+checks
+ 1. [PASS] fault during run: disabled within 2 s
+      stimulus : Test/CH01_Trip false -> true while CH01 runs (unit fault)
+      pass if  : a read with CH01/Enable_Out false, hi <= 2.0 s
+      seen     : Enable_Out false after 0.6..1.6 s (Running false, State 5.00)
+ 2. [PASS] fault during run: alarm
+      stimulus : as above
+      pass if  : CH01/Alm_Fault true and State 5 (locked out) within 5 s; a new record of class ChillerPlant_B from CH01/Alm_Fault in state Offnormal; no min-run violation flagged (a fault is not one)
+      seen     : Alm_Fault true, State 5.00 "LOCKED OUT", Fault_Latched true, Viol_MinRun false; 1 new record(s): "CH01 chiller fault" Offnormal, priority 80, 10-Dec-26 4:47:22 AM EET
+ 3. [PASS] P01 runs on: still running 100 s after the fault
+      stimulus : as above (run-on 120.00 s)
+      pass if  : nweb wait P01/Cmd_Out true held without a break (exit 0) until lo >= 100 s after the fault
+      seen     : wait exit 0 (04:49:04 Cmd_Out = true  in range 97 s); held until 102.4 s after the return of the write
+ 4. [PASS] P01 stops after the run-on, by 130 s
+      stimulus : as above
+      pass if  : P01/Cmd_Out false, hi <= 130.0 s (and not before 100 s, the check above)
+      seen     : P01/Cmd_Out false after 121.0..122.1 s; CH01 Running false, State 5.00, Pump_Req false
+ 5. [PASS] no restart before the reset
+      stimulus : Test/CH01_Trip true -> false (the fault is gone), HOA still Hand (requesting), no reset
+      pass if  : for 20 s in every read: State 5, Running false, Enable_Out false, Alm_Fault true, Wait_On 4 (reset needed)
+      seen     : 15 reads; last: State 5.00, Running false, Enable_Out false, Alm_Fault true, Wait_On 4.00 "fault: reset needed"
+ 6. [PASS] reset: alarm gone, waits for min off
+      stimulus : CH01/Reset_Pulse fire, HOA still Hand
+      pass if  : within 6 s: State 0, Wait_On 3 (min off time), Alm_Fault false, Running false; Min_Off_Left = Min_Off - time since the fault, +-5 s (min off counts from the stop)
+      seen     : State 0.00, Wait_On 3.00 "min off time", Alm_Fault false; Min_Off_Left 457.00 s at 144 s after the fault (expected 456)
+ 7. [PASS] no restart before min off
+      stimulus : Clock/TF 1 -> 10 while waiting (min off 600.00 s of model time), then 1
+      pass if  : in every read with Min_Off_Left > 20 s: Running false, Enable_Out false, State < 2; the model clock between the fault and running again >= Min_Off (600 s)
+      seen     : 69 reads, 0 early; Clock/Model_S 38951 at the fault, 39633 running again: 682 s off
+ 8. [PASS] then running again, min off not violated
+      stimulus : as above
+      pass if  : CH01/Running true after min off; Starts = before + 1; the station's own latch Viol_MinOff false (start before min off, judged on the running feedback); TF 1 read back
+      seen     : Running true, State 3.00, Starts 6.0 -> 7.00, Viol_MinOff false, Viol_MinRun false, TF 1.00
+ 9. [PASS] restore read back
+      stimulus : base: 75 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: CH01/Own_SP forced (emergency); IO/Fans forced (override); Set/Plant_Auto = false (base true); Test/Load_Mode = 1.00 (base 0.0); P11/HOA = 1.00 (base 2.0); P11/Hand_Speed = 70.00 (base 50.0); P21/HOA = 1.00 (base 2.0); CH01/HOA = 1.00 (base 2.0); Sec/Duty = 2.00 (base 1); Status/Lead = 2.00 (base 1) | all read back equal
+
+OVERALL: PASS

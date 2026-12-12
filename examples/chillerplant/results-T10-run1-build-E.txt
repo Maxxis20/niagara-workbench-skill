@@ -1,0 +1,36 @@
+T10  free cooling modes over an outdoor sweep, 60 kW
+OVERALL: FAIL   (4 of 5 checks passed)
+run: 2026-12-11 05:03:27 .. 05:46:30, station Bench, /ChillerPlant, by tests_c.py t10 over BOX
+asks: 60 kW, outdoor 20 -> -10 degC over 6 h and back: mechanical -> partial -> full and back, each transition once per direction, none within 30 min of the last, supply within set value +-1.5 K
+delays: lo..hi = from the return of the write to the start of the read that saw it .. from the
+        start of the write to the return of that read; an upper limit is judged on hi, a lower on lo
+
+stage
+  - base (plant Auto), already at base; Test/Load_Mode 1, Load_kW 60, OAT 20; TF 10; waited for step 4, mask 2 with exactly its chillers running and the test's own condition, held 300 model s
+  - at the stimulus: CH01 0.00 "OFF" running false, CH02 3.00 "RUNNING" running true; stage 2.00, lead 1.00, duty 1.00; TT01 10.43, CHW_SP 8.26, DP_SP 60.00, PDT01 69.54, R 91.00 %, load 60.00 kW, clock Mon 01:34
+  - DEVIATION from the full prompt: outdoor 20 -> -10 degC as a ramp of 10 K/h (3 h model) and back (3 h), not over 6 h each way, with Test/OAT_Ramp (Weather ramps in model time); TF 10, so about 40 min real. Each mode still gets its 15 min delay and 30 min minimum (Set/Mode_Delay, Mode_Min as generated). At -10 degC the ramp turns when full free is reached (or after 2400 model s); after +20 degC the test waits up to 3600 model s for mechanical.
+  - turned at -10 degC after 10790 model s (mode 2.00); end of the sweep after 21555 model s; 393 reads
+
+checks
+ 1. [PASS] modes in order: mechanical -> partial -> full and back, each once per direction
+      stimulus : Test/OAT ramp 20 -> -10 -> 20 degC at 10 K/h, 60 kW, plant Auto, TF 10
+      pass if  : new entries of Status/Mode_Log (FCMode's own log) exactly 0>1, 1>2, 2>1, 1>0, none by safety ("s"); the sweep ends at +20 degC in mode 0
+      seen     : log: 33588:0>1, 35389:1>2, 45054:2>1, 46855:1>0 | at the first read in the new mode: 0>1 at OAT 2.15, return 12.19, set value 9.10; 1>2 at OAT -2.91, return 12.47, set value 10.78; 2>1 at OAT 9.82, return 12.63, set value 7.00; 1>0 at OAT 14.77, return 12.10, set value 8.68 | end: OAT 19.92, mode 0.00
+ 2. [PASS] no transition within 30 min of the last
+      stimulus : as above
+      pass if  : every gap between consecutive Mode_Log entries (the last one before the test included) >= 1800 model s
+      seen     : gaps 1801, 9665, 1801 model s (no entry before the test)
+ 3. [PASS] each mode drives its outputs
+      stimulus : as above
+      pass if  : in every read 600 model s or more into a mode (full free: 1000 s, a chiller keeps its 900 s min run): mechanical V01 command 0 %; partial fans command 100 % and V01 open, at 100 % unless HX01 already delivers the chillers' leaving set value (TT03 <= Seq/CHW_SP - 0.5 + 1 K: the partial PI is cutting back); full free no chiller running
+      seen     : 342 read(s) judged, 0 off
+ 4. [FAIL] supply within set value +-1.5 K
+      stimulus : as above
+      pass if  : Test/Monitor armed from the start of the ramp to the end of the sweep: Max_Dev <= 1.5 K and Min_Dev >= -1.5 K (TT01 minus Seq/CHW_SP)
+      seen     : Max_Dev 3.98 K, Min_Dev -2.19 K over 21529.00 model s; largest sampled Sup_Dev 3.97 K in mode 1.00 at OAT 10.01, set value 7.00, TT03 11.31
+ 5. [PASS] restore read back
+      stimulus : base: 77 writables to their base values (TF 1, plant Auto, every HOA 2, no test fault, load by the clock), overrides released, latches reset, duty P11, lead CH01, model clock Monday 00:30
+      pass if  : every fallback and every out reads its base value, no point forced, no unit locked out
+      seen     : restored: Clock/TF = 10.00 (base 1.0); Test/OAT_RampKph = 10.00 (base 5.0); Test/Load_Mode = 1.00 (base 0.0); Test/Load_kW = 60.00 (base 40.0) | all read back equal
+
+OVERALL: FAIL
