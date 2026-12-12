@@ -1,0 +1,40 @@
+T4  fair rotation, three chargers, 15 A
+OVERALL: PASS   (6 of 6 checks passed)
+run: 2026-12-11 20:27:40 .. 20:39:00, /EnergyEV, by tests.py t4
+asks: building 135 A, 15 A left for three cars -> two at 7 A, one paused; over 90 min every car charged 60 +- 15 min, no pause under 2 min, energies within 20 %
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T4.csv, 106 reads
+
+stage
+  - base: already at base
+  - cars plugged (CH01, CH02, CH03), every offer 13 A and every actual current within 0.5 A of it; A_L1..3 39.79 / 39.95 / 39.79 A, main 148.58 / 148.58 / 148.58 A
+  - Monitor armed; TF 10 (T4_TF): the rotation, min run / pause and the ramps all count model time; waiting 90 model min
+
+checks
+ 1. [PASS] two at 7 A, one paused
+      stimulus : Test/Bldg_A 110 -> 135 A (15 A left for three cars)
+      pass if  : offers 7 / 7 / 0 A with one charger in state 3 (paused), hi <= 60 model s (limit chosen here: the full prompt gives none; the increase from 6 to 7 A waits for 30 s of headroom above 2 A)
+      seen     : after nan..7 model s: offers [7.0, 7.0, 0.0], states ['2.00', '2.00', '3.00']
+ 2. [PASS] every car charged 60 +-15 min
+      stimulus : 90 model min with 15 A for three cars
+      pass if  : Monitor: charging time (state 2) of each car within 45..75 min
+      seen     : charged ['61.8', '61.8', '60.0'] min
+ 3. [PASS] no pause under 2 min
+      stimulus : as above
+      pass if  : Monitor: the shortest finished pause of each car >= 120 s (-1 = none)
+      seen     : pauses [2.0, 2.0, 2.0], shortest [900.0, 900.0, 894.0] s
+ 4. [PASS] energies within 20 % of each other
+      stimulus : as above
+      pass if  : Monitor: energy since arming, (highest - lowest) / highest <= 20 %
+      seen     : energies [4708.0, 4709.0, 4567.0] Wh: 3.0 %
+ 5. [PASS] fuse budget held throughout
+      stimulus : as above
+      pass if  : Monitor Max_Over (main - I_set, every tick) <= 1.0 A
+      seen     : Max_Over 0.29 A; LM log "rotation slot | rotation: pause CH03 (share 5.0 A) | rotation slot | rotation: pause CH01 (share 4.9 A) | rotation slot | rotation: pause CH02 (share 4.9 A) | rotation slot | rotation: pause CH03 (sha"
+ 6. [PASS] restore read back
+      stimulus : base: 78 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Test/Bldg_A = 135.00 (base 110.0); Test/Arm = true (base false); Test/CH01_Plug = true (base false); Test/CH02_Plug = true (base false); Test/CH03_Plug = true (base false) | all read back equal
+
+OVERALL: PASS

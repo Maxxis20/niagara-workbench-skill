@@ -1,0 +1,27 @@
+T11  departure infeasible
+OVERALL: PASS   (3 of 3 checks passed)
+run: 2026-12-11 20:49:31 .. 20:52:02, /EnergyEV, by tests_b.py t11
+asks: 40 kWh in 3 h: "at risk" within one cycle, the car charges at once
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T11.csv, 14 reads
+
+stage
+  - base: CH01/Class = 1.00 (base 2.0); CH02/Class = 1.00 (base 2.0)
+  - stage B: I_Set 150 A, Bldg_Mode 0, Price_Src 1, classes of chargers.json
+
+checks
+ 1. [PASS] "at risk" within one cycle
+      stimulus : CH06 plugged Mon 10:00, Departure_h 13 (3 h), Req_kWh 40 (33 kWh possible)
+      pass if  : At_Risk true and Cap_Sched 16; no read more than 2 model s after the write (one cycle: the charger and scheduler ticks of 0.5 s, + 1 s Model_S resolution) still without At_Risk
+      seen     : At_Risk after nan..4 s (read gap nan s); reads without it later than 2 s: []; Plan_Text "AT RISK: departure not reachable, charging at once"; Cap_Sched 16.00
+ 2. [PASS] charges at once
+      stimulus : as above
+      pass if  : state 2 (charging) with an offer >= 6 A within 90 s (the stage A start)
+      seen     : state 2.00, offer 6.00, Cap_Text FUSE
+ 3. [PASS] restore read back
+      stimulus : base: 274 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Clock/Jump_To = 10.00 (base -1.0); CH01/Class = 1.00 (base 2.0); CH02/Class = 1.00 (base 2.0); Test/CH06_Plug = true (base false); CH06/Departure_h = 13.00 (base -1.0); CH06/Req_kWh = 40.00 (base 0.0); Price/Price_Src = 1.00 (base 0.0) | all read back equal
+
+OVERALL: PASS

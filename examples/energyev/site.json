@@ -1,0 +1,85 @@
+{
+  "comment": "Stage B of the energy / EV site (the full prompt): everything that is not a charger. Read by make_program.py (make_site_b.py, make_sim_b.py), tests_b.py and keep.py. Adding a ladder stage, a sheddable load or a meter = one entry here, then ./apply.sh. Units: kW, kWh, Wh, c/kWh (EUR/MWh = 10 x c/kWh), s, hours of the model day.",
+  "tariff": {
+    "margin_c": 0.5, "network_fee_c": 3.2, "tax_c": 2.8, "export_fee_c": 0.3, "co2_g_kwh": 80.0,
+    "comment": "cost = spot + margin + network energy fee + electricity tax (c/kWh, without VAT, as the bridge's prices); export is credited at spot - export_fee. Parameters, examples only."
+  },
+  "peak": {
+    "limit_kw": 120.0, "period_min": 60, "shed_pct": 2.0, "shed_s": 60, "restore_pct": 5.0, "restore_s": 120,
+    "block_s": 120, "raise_to_month_peak": false, "plan_margin_pct": 5.0,
+    "comment": "limit about 70 % of the 173 kVA connection. Shed when the forecast > limit - 2 % for 60 s; restore one when forecast + its kW x t_rem / T < limit - 5 % for 120 s; no decision in the last 2 min. plan_margin_pct: the EV scheduler plans its hourly capacity against limit - 5 % (the restore line), not the limit itself."
+  },
+  "ladder": [
+    {"id": "S1", "name": "EV class 3 to 0", "kind": "ev3", "kw": 22.0, "min_off_s": 0, "max_off_s": 0, "min_on_s": 0},
+    {"id": "S2", "name": "all EV to 6 A", "kind": "ev6", "kw": 30.0, "min_off_s": 0, "max_off_s": 0, "min_on_s": 0},
+    {"id": "S3", "name": "hot water 2 x 9 kW", "kind": "loads", "loads": ["HW1", "HW2"], "kw": 18.0, "min_off_s": 300, "max_off_s": 3600, "min_on_s": 0},
+    {"id": "S4", "name": "electric heating 1", "kind": "loads", "loads": ["HEAT1"], "kw": 15.0, "min_off_s": 300, "max_off_s": 1800, "min_on_s": 600},
+    {"id": "S5", "name": "electric heating 2", "kind": "loads", "loads": ["HEAT2"], "kw": 15.0, "min_off_s": 300, "max_off_s": 1800, "min_on_s": 600},
+    {"id": "S6", "name": "electric heating 3", "kind": "loads", "loads": ["HEAT3"], "kw": 15.0, "min_off_s": 300, "max_off_s": 1800, "min_on_s": 600},
+    {"id": "S7", "name": "ventilation setback 70 %", "kind": "loads", "loads": ["VENT"], "kw": 10.0, "min_off_s": 0, "max_off_s": 1800, "min_on_s": 0}
+  ],
+  "ladder_comment": "max_off_s 0 = none. EV stages: kW is measured at the shed (offers x 3 x 230 V), the number here is only for the page. Heating: one stage per heater (one by one). Ventilation: 70 % fan speed takes about two thirds of the fan power (fan law, P ~ n^3), 10 of 15 kW.",
+  "loads": [
+    {"id": "HW1", "name": "hot water heater 1", "kw": 9.0, "demand": "hw"},
+    {"id": "HW2", "name": "hot water heater 2", "kw": 9.0, "demand": "hw"},
+    {"id": "HEAT1", "name": "electric heating 1", "kw": 15.0, "demand": "heat"},
+    {"id": "HEAT2", "name": "electric heating 2", "kw": 15.0, "demand": "heat"},
+    {"id": "HEAT3", "name": "electric heating 3", "kw": 15.0, "demand": "heat"},
+    {"id": "VENT", "name": "ventilation fans", "kw": 15.0, "demand": "vent", "setback_pct": 70.0}
+  ],
+  "never_shed": [
+    {"id": "LIFTS", "name": "lifts"}, {"id": "EMLIGHT", "name": "emergency lighting"},
+    {"id": "FIRE", "name": "fire and smoke systems"}, {"id": "SERVER", "name": "server room"},
+    {"id": "KITCHEN", "name": "kitchen"}
+  ],
+  "price": {
+    "lo_c": -50.0, "hi_c": 400.0, "beat_s": 60, "missing_at_h": 18.0,
+    "cheap_in": 6, "cheap_out": 8, "exp_in": 19, "exp_out": 17, "spread_min_c": 3.0,
+    "test_today": [4.1, 3.8, 3.5, 3.2, 3.4, 4.0, 6.5, 11.0, 14.2, 12.0, 9.5, 8.0, 7.2, 6.8, 7.0, 8.5, 11.5, 16.0, 19.5, 18.0, 13.0, 9.0, 6.0, 4.8],
+    "test_tomorrow": [3.9, 3.1, 2.4, 2.2, 2.6, 3.3, 7.0, 12.5, 15.0, 12.8, 10.0, 8.6, 7.5, -0.5, -1.2, 0.8, 10.5, 17.5, 21.0, 19.0, 14.0, 9.5, 6.2, 5.0],
+    "comment": "c/kWh without VAT. Plausibility -50..+400 c/kWh = the full prompt's -500..+4000 EUR/MWh. The test profile is the full prompt's ('Spot price'), spot only."
+  },
+  "hot_water": {"normal_c": 60.0, "cheap_c": 70.0, "expensive_c": 55.0, "hyst_k": 5.0, "tank_l": 1500.0, "loss_kw": 0.5, "draw_kw": 3.0, "t0_c": 52.0,
+                "comment": "storage 55..60 degC against Legionella (rule of thumb): expensive = the heater blocked while above 55. Thermostat: on below set - 5 K, off at set."},
+  "precool": {"cheap_k": -1.0, "expensive_k": 1.0},
+  "pv": {"kwp": 60.0, "loss": 0.85, "sunrise_h": 6.0, "day_h": 12.0, "cloud_s": 30.0,
+         "start_kw": 4.1, "start_kw_1ph": 1.4, "stop_kw": 3.5, "stop_kw_1ph": 1.2, "start_s": 300, "stop_s": 600,
+         "comment": "start 6 A x 3 x 230 V = 4.1 kW (1.4 kW single-phase) for 5 min, stop below 3.5 kW for 10 min; the single-phase stop (1.2 kW) is scaled the same way (the full prompt gives none)."},
+  "ev": {"kw_3ph": 11.0, "kw_1ph": 3.7},
+  "month": {"model_days": 30, "comment": "with the model clock a month is 30 model days (or Test/Month_Roll); with Clock/Clock_Station the calendar month"},
+  "meters": [
+    {"id": "MAIN_IMP", "name": "main meter import", "kind": "imp", "max_wh": 1000000000, "max_kw": 175.0, "start_wh": 41234567},
+    {"id": "MAIN_EXP", "name": "main meter export", "kind": "exp", "max_wh": 1000000000, "max_kw": 60.0, "start_wh": 2345678},
+    {"id": "PV", "name": "PV production", "kind": "pv", "max_wh": 1000000000, "max_kw": 60.0, "start_wh": 8765432},
+    {"id": "HVAC", "name": "HVAC sub-meter", "kind": "sub", "max_wh": 100000000, "max_kw": 160.0, "start_wh": 23456789},
+    {"id": "LIGHT", "name": "lighting sub-meter", "kind": "sub", "max_wh": 100000000, "max_kw": 40.0, "start_wh": 5678901},
+    {"id": "KITCHEN", "name": "kitchen sub-meter", "kind": "sub", "max_wh": 100000000, "max_kw": 60.0, "start_wh": 3456789},
+    {"id": "EV", "name": "EV chargers sub-meter", "kind": "sub", "max_wh": 100000000, "max_kw": 140.0, "start_wh": 1234567},
+    {"id": "LIFTS", "name": "lifts sub-meter", "kind": "sub", "max_wh": 100000000, "max_kw": 20.0, "start_wh": 456789}
+  ],
+  "meters_comment": "Registers in whole Wh; max_wh = where the register rolls over to 0; max_kw x 1.2 x time = the largest plausible increase. start_wh: the model's register at its start (any number). Unmetered = consumption (import - export + PV) - the sub-meters.",
+  "building": {
+    "night_kw": 25.0, "day_kw": 90.0, "day_from_h": 8.0, "day_to_h": 17.0, "kitchen_kw": 30.0, "kitchen_from_h": 11.0, "kitchen_to_h": 13.0,
+    "lift_kw": 8.0, "lift_s": 20.0, "lift_per_h": 20.0, "unmetered_kw": 2.0, "noise_pct": 5.0, "noise_s": 60.0, "cos_phi": 0.95,
+    "skew_pct": [10.0, 0.0, -10.0], "light_day_kw": 25.0, "light_night_kw": 3.0, "kitchen_day_kw": 10.0, "kitchen_night_kw": 2.0,
+    "comment": "weekday model (the full prompt, 'Plant model'): 25 kW night, 90 kW 08..17 (lighting, kitchen base, unmetered and HVAC in it), kitchen +30 kW 11..13, lifts 8 kW pulses of 20 s (20 per hour by day, 4 by night), 2 kW unmetered; Sat / Sun at the night level. The scheduler's forecast is this profile plus the lifts' mean (make_site_b.forecast)."
+  },
+  "cars": [
+    {"id": "CH01", "arr_h": 6.0, "dep_h": 10.0, "soc": 30, "phases": 3, "kwh": 20.0, "pv_mode": 0},
+    {"id": "CH02", "arr_h": 13.0, "dep_h": 17.0, "soc": 40, "phases": 3, "kwh": 15.0, "pv_mode": 0},
+    {"id": "CH03", "arr_h": 7.5, "dep_h": 16.5, "soc": 20, "phases": 3, "kwh": 25.0, "pv_mode": 0},
+    {"id": "CH04", "arr_h": 8.0, "dep_h": 17.0, "soc": 35, "phases": 1, "kwh": 15.0, "pv_mode": 0},
+    {"id": "CH05", "arr_h": 8.25, "dep_h": 16.0, "soc": 25, "phases": 3, "kwh": 20.0, "pv_mode": 0},
+    {"id": "CH06", "arr_h": 8.5, "dep_h": 17.5, "soc": 30, "phases": 3, "kwh": 18.0, "pv_mode": 0},
+    {"id": "CH07", "arr_h": 8.75, "dep_h": 16.75, "soc": 50, "phases": 3, "kwh": 10.0, "pv_mode": 0},
+    {"id": "CH08", "arr_h": 9.0, "dep_h": 15.5, "soc": 45, "phases": 1, "kwh": 12.0, "pv_mode": 0},
+    {"id": "CH09", "arr_h": 9.25, "dep_h": 18.0, "soc": 20, "phases": 3, "kwh": 22.0, "pv_mode": 0},
+    {"id": "CH10", "arr_h": 7.75, "dep_h": 12.0, "soc": 40, "phases": 3, "kwh": 15.0, "pv_mode": 0},
+    {"id": "CH11", "arr_h": 8.0, "dep_h": 17.0, "soc": 30, "phases": 3, "kwh": 0.0, "pv_mode": 1},
+    {"id": "CH12", "arr_h": 8.5, "dep_h": 17.0, "soc": 30, "phases": 1, "kwh": 0.0, "pv_mode": 1}
+  ],
+  "cars_comment": "The weekday scenario of test 9 (Test/Arrivals true): per charger the car's arrival and departure (model hour), SOC at arrival, phases, the kWh its driver enters (0 = none: no departure entered either) and the PV mode. The two class-3 chargers have no departure: cheap hours or PV surplus only.",
+  "mqtt": {"area": "FI", "prefix": "spot", "host": "192.0.2.10", "host_env": "EEV_MQTT_HOST", "port": 1883,
+           "network": "EnergyEV_Mqtt", "device": "SpotBroker", "points": {"Spot_Today": "today", "Spot_Tomorrow": "tomorrow", "Spot_Now": "now"},
+           "comment": "the external price bridge's retained topics spot/<AREA>/today, /tomorrow, /now (the message format: the full prompt in PROMPT.md, 'Spot price'). host: a documentation placeholder; the real broker comes from the environment variable EEV_MQTT_HOST when Mqtt.bog is generated."}
+}

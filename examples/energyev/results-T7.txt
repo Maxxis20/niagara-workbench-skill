@@ -1,0 +1,47 @@
+T7  fault: main meter frozen
+OVERALL: PASS   (8 of 8 checks passed)
+run: 2026-12-11 14:19:18 .. 14:22:56, /EnergyEV, by tests.py t7
+asks: main meter value frozen -> fallback budget within 8 s, alarm; good again -> dynamic after 30 s
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T7.csv, 130 reads
+
+stage
+  - base: already at base
+  - cars plugged (CH01, CH02, CH03), every offer 13 A and every actual current within 0.5 A of it; A_L1..3 40.56 / 40.17 / 40.37 A, main 147.71 / 147.71 / 147.71 A
+
+checks
+ 1. [PASS] frozen meter: fallback budget within 8 s
+      stimulus : Test/Meter_Freeze false -> true (no new reading: value and update counter stand still)
+      pass if  : Status/Static true with hi <= 8 model s (5 s stale + margin); lower bound: no read with Meter_Lost before 4 s (stale time 5 s)
+      seen     : static after 4..5 model s; 0 early reads
+ 2. [PASS] alarm
+      stimulus : as above
+      pass if  : Alarms/Alm_Meter true with hi <= 8 model s
+      seen     : alarm after 4..5 model s
+ 3. [PASS] static budget used
+      stimulus : as above
+      pass if  : the offers sum <= Static_A (35 A) on every phase (three-phase cars: 11 A each) within 30 s
+      seen     : offers [11.0, 11.0, 11.0], A_L1 35.00
+ 4. [PASS] good again: dynamic after 30 s
+      stimulus : Test/Meter_Freeze true -> false
+      pass if  : Status/Static false, not before 25 and by 40 model s (Meter_Good_S 30 s)
+      seen     : dynamic after 30..31 model s
+ 5. [PASS] back with the slow-up ramp
+      stimulus : as above
+      pass if  : every offer 13 A again within 120 s; Monitor: no single offer increase above Ramp_Step_A (2 A); Alm_Meter false
+      seen     : offers [13.0, 13.0, 13.0], largest steps [0.0, 0.0, 0.0] A, alarm false
+ 6. [PASS] bad status: fallback budget
+      stimulus : Test/Meter_Bad false -> true (the three currents with status fault, the update counter still moving)
+      pass if  : within 30 s: Status/Static and Alm_Meter true, Meter/Meter_Bad true, IO/Main_L1 not ok, the offers sum <= Static_A
+      seen     : static true, alarm true, Meter_Bad true, IO/Main_L1 reads "0.00", offers [11.0, 11.0, 11.0]
+ 7. [PASS] status good again: dynamic
+      stimulus : Test/Meter_Bad true -> false
+      pass if  : Status/Static and Alm_Meter false within 60 s
+      seen     : static false, alarm false
+ 8. [PASS] restore read back
+      stimulus : base: 78 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Test/Arm = true (base false); Test/CH01_Plug = true (base false); Test/CH02_Plug = true (base false); Test/CH03_Plug = true (base false) | all read back equal
+
+OVERALL: PASS

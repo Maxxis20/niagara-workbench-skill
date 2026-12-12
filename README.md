@@ -49,6 +49,7 @@ fresh generation.
 |---|---|
 | `examples/confroom` | A floor of eight conference rooms from one room template: sensors, VAV box, heating and cooling valves, modes, PI sequence with tracking, condensation guard, alarms with inhibits, weekly schedule with holidays, aggregates, duct pressure reset for the air handling unit, a floor plan and one shared room pop-up; 38 scripted tests |
 | `examples/chillerplant` | A chiller plant with free cooling: two chillers on a buffer tank, duty / standby secondary pumps on differential pressure, a dry cooler with a plate exchanger; one pump type and one chiller type instantiated from `plant.json`; staging with rotation, trim and respond reset, free-cooling modes, frost protection, alarms in three classes, KPIs; the step logic, timers, PI loops and the plant model as Program objects (Java); scripted tests |
+| `examples/energyev` | Energy management and EV charging for an office building: twelve chargers from one charger type in `chargers.json`, dynamic load management per phase on the main fuse, an hourly peak limit with a shedding ladder, charging in the cheapest spot-price hours (prices over MQTT), PV surplus charging, metering with roll-over and meter swap, KPIs; Program objects with an offline emulator; scripted tests |
 
 ## What you need
 

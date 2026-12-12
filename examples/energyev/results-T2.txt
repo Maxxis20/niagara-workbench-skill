@@ -1,0 +1,27 @@
+T2  equal share, three chargers
+OVERALL: PASS   (3 of 3 checks passed)
+run: 2026-12-11 14:13:40 .. 14:15:32, /EnergyEV, by tests.py t2
+asks: three three-phase cars, 40 A available -> 13 A each within 60 s, phase sum <= 40 A
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T2.csv, 94 reads
+
+stage
+  - base: already at base
+  - Test/Monitor armed; Bldg_A 110.0 A per phase, I_Set 150.0 A: A = 40 A per phase
+
+checks
+ 1. [PASS] 13 A each within 60 s
+      stimulus : three three-phase cars plugged (CH03 last), 40 A available per phase
+      pass if  : every Offer_Out 13 A with hi <= 60 model s after the last plug-in; then every I1 within 13 +-0.5 A
+      seen     : offers 13 / 13 / 13 after 43..45 model s; actual ['12.59', '12.59', '12.59'] A
+ 2. [PASS] phase sum <= 40 A
+      stimulus : as above, then held 30 s
+      pass if  : in every read the offers sum <= 40 A; the station's Monitor (every tick): highest main current per phase <= I_set (150 A) + 0.0 A, i.e. EV <= 40 A on every phase (tolerance 0); offers still 13 A each for 30 s
+      seen     : 0 reads over 40 A; held 21 reads; Monitor Max_Main 149.00 A (Max_Over -1.00 A)
+ 3. [PASS] restore read back
+      stimulus : base: 78 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Test/Arm = true (base false); Test/CH01_Plug = true (base false); Test/CH02_Plug = true (base false); Test/CH03_Plug = true (base false) | all read back equal
+
+OVERALL: PASS

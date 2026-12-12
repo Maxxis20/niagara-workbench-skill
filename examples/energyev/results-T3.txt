@@ -1,0 +1,36 @@
+T3  building step +30 A per phase
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-11 14:15:32 .. 14:19:18, /EnergyEV, by tests.py t3
+asks: main <= I_set again within 10 s, never above the fuse rating; no hunting (<= 2 reversals)
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T3.csv, 100 reads
+
+stage
+  - base: already at base
+  - cars plugged (CH01, CH02, CH03), every offer 13 A and every actual current within 0.5 A of it; A_L1..3 40.37 / 40.33 / 40.40 A, main 147.95 / 147.95 / 147.95 A
+  - Monitor armed 1.0 s before the step (Tol_A 1.00 A)
+
+checks
+ 1. [PASS] main <= I_set again within 10 s
+      stimulus : Test/Bldg_Step_A 0 -> 30 A per phase with three cars at 13 A
+      pass if  : the step arrived (Monitor Max_Main >= I_set + 20 A, an over-limit moment after the step) and the station's Monitor: the last moment any phase was above I_set + 1.0 A is <= 10 model s after the step (tolerance 1.0 A: the car model's 3 s lag reaches the new value only asymptotically)
+      seen     : last over 8.5 model s after the step (Last_Over_S 9.50, armed 1.0 s before the step, Max_Main 179.00 A); main now 149.00 / 149.00 / 149.00 A
+ 2. [PASS] never above the fuse rating
+      stimulus : as above
+      pass if  : Monitor Max_Main <= 250 A (the fuse)
+      seen     : Max_Main 179.00 A
+ 3. [PASS] no hunting
+      stimulus : as above, 120 model s
+      pass if  : Monitor: reversals of each charger's offer direction <= 2
+      seen     : reversals [0.0, 0.0, 0.0]; offers now [9.0, 0.0, 0.0]; LM log "episode start | forced: pause CH02 (share 5.0 A) | forced: pause CH03 (share 3.3 A) | arrival CH03 | arrival CH02 | arrival CH01 | leave CH03 | leave CH02 | leave CH01 | arrival CH03 | arrival CH02 | "
+ 4. [PASS] after the step: within the budget
+      stimulus : as above
+      pass if  : each phase: main <= I_set + 1.0 A; A_L1 10 +-2 A (the step is in the budget); the offers sum <= A_L1 + 0.5 A
+      seen     : offers [9.0, 0.0, 0.0], A_L1 9.95 A, charging 1.00, paused 2.00
+ 5. [PASS] restore read back
+      stimulus : base: 78 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Test/Bldg_Step_A = 30.00 (base 0.0); Test/Arm = true (base false); Test/CH01_Plug = true (base false); Test/CH02_Plug = true (base false); Test/CH03_Plug = true (base false) | all read back equal
+
+OVERALL: PASS

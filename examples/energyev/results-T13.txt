@@ -1,0 +1,27 @@
+T13  interlock: ladder exhausted, fuse wins
+OVERALL: PASS   (3 of 3 checks passed)
+run: 2026-12-11 21:07:03 .. 21:14:33, /EnergyEV, by tests_b.py t13
+asks: ladder exhausted -> safety loads on, alarm; fuse budget tight -> a peak restore adds no EV current
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T13.csv, 75 reads
+
+stage
+  - base: already at base
+  - stage B: I_Set 150 A, Bldg_Mode 0, Price_Src 0, classes of chargers.json
+
+checks
+ 1. [PASS] ladder exhausted: alarm, safety loads on
+      stimulus : Peak/Limit_kW 120 -> 70 with 83 kW
+      pass if  : Alm_Peak true within 300 model s (60 s per stage shed + 60 s); in every read every never-shed load (LIFTS, EMLIGHT, FIRE, SERVER, KITCHEN) Out true; CH05 at 6 A (stage 2)
+      seen     : alarm after 158..205 model s; peak log "S2+@1906 S3+@1966"; safety loads ['true', 'true', 'true', 'true', 'true']; offer 6.00
+ 2. [PASS] fuse budget tight: a peak restore adds no EV current
+      stimulus : Test/Bldg_A 110 -> 143.5 A (A = 6.5 A), then Peak/Limit_kW 70 -> 150
+      pass if  : every stage back and Cap_Peak 16 within 200 s; in every read then and for 30 s after: Offer_Out <= 6 A (the fuse share), Cap_Text FUSE at the end; Monitor main - I_set <= 1.0 A
+      seen     : highest offer 6.0 A; Cap_Peak 16.00, Cap_Text FUSE, A_L1 6.70, Max_Over -0.50, peak log "S2+@1906 S3+@1966 S3-@2386 S2-@2506"
+ 3. [PASS] restore read back
+      stimulus : base: 274 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Clock/TF = 5.00 (base 1.0); Clock/Jump_To = 10.10 (base -1.0); Test/Bldg_A = 143.50 (base 110.0); Test/Arm = true (base false); CH01/Class = 1.00 (base 2.0); CH02/Class = 1.00 (base 2.0); Test/CH05_Plug = true (base false); Peak/Limit_kW = 150.00 (base 120.0); Meters/MAIN_IMP held (replacement entered: old 41263159, new 41288760.00); Meters/HVAC held (replacement entered: old 23486961, new 23487680.00); Meters/LIGHT held (replacement entered: old 5686679, new 5693598.00) | all read back equal
+
+OVERALL: PASS

@@ -1,0 +1,53 @@
+T9  a weekday with 12 cars at warp 60
+OVERALL: PASS   (3 of 3 checks passed)
+run: 2026-12-11 23:15:09 .. 23:45:31, /EnergyEV, by tests_b.py t9
+asks: phase sums hold as in test 3, every feasible departure met
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T9.csv, 237 reads
+
+stage
+  - base: already at base
+  - stage B: I_Set 225 A, Bldg_Mode 1, Price_Src 1, classes of chargers.json
+  - Mon 00:00 (Mon 00:02:02), weekday profile + PV, profile prices (profile valid, today profile, tomorrow profile), cars of site.json on the clock (arrival / departure / kWh: CH01 6-10 20 kWh 3ph, CH02 13-17 15 kWh 3ph, CH03 7.5-16.5 25 kWh 3ph, CH04 8-17 15 kWh 1ph, CH05 8.25-16 20 kWh 3ph, CH06 8.5-17.5 18 kWh 3ph, CH07 8.75-16.75 10 kWh 3ph, CH08 9-15.5 12 kWh 1ph, CH09 9.25-18 22 kWh 3ph, CH10 7.75-12 15 kWh 3ph, CH11 8-17 0 kWh 3ph, CH12 8.5-17 0 kWh 1ph)
+  - Mon 01:05:46: charging 0, main L1 72.84 A (A_L1 152.51), main 43.49 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal CHEAP, at risk 0.00
+  - Mon 02:07:36: charging 0, main L1 41.38 A (A_L1 183.57), main 24.62 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal CHEAP, at risk 0.00
+  - Mon 03:04:16: charging 0, main L1 41.77 A (A_L1 183.40), main 24.96 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal CHEAP, at risk 0.00
+  - Mon 04:05:36: charging 0, main L1 41.49 A (A_L1 183.49), main 24.70 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal CHEAP, at risk 0.00
+  - Mon 05:07:54: charging 0, main L1 42.62 A (A_L1 182.03), main 25.36 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal CHEAP, at risk 0.00
+  - Mon 06:06:44: charging 1, main L1 58.37 A (A_L1 182.81), main 36.28 kW, PV 0.25 kW, EV 11.04 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - Mon 07:07:54: charging 1, main L1 46.85 A (A_L1 194.10), main 28.32 kW, PV 8.02 kW, EV 11.04 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - Mon 08:06:14: charging 0, main L1 118.04 A (A_L1 107.06), main 67.73 kW, PV 19.29 kW, EV 0.00 kW, ladder shed 0.00, signal EXPENSIVE, at risk 0.00
+  - Mon 09:04:51: charging 2, main L1 138.56 A (A_L1 117.93), main 73.67 kW, PV 31.26 kW, EV 14.72 kW, ladder shed 0.00, signal EXPENSIVE, at risk 1.00
+  - Mon 10:00:54: charging 4, main L1 117.73 A (A_L1 122.76), main 58.63 kW, PV 41.22 kW, EV 3.68 kW, ladder shed 0.00, signal NORMAL, at risk 1.00
+  - Mon 11:03:22: charging 2, main L1 147.34 A (A_L1 94.06), main 79.10 kW, PV 48.68 kW, EV 7.36 kW, ladder shed 0.00, signal NORMAL, at risk 2.00
+  - Mon 12:06:21: charging 0, main L1 124.31 A (A_L1 87.05), main 66.93 kW, PV 50.97 kW, EV 0.00 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - Mon 13:07:56: charging 4, main L1 134.95 A (A_L1 138.28), main 74.89 kW, PV 47.71 kW, EV 29.44 kW, ladder shed 0.00, signal NORMAL, at risk 1.00
+  - Mon 14:06:28: charging 3, main L1 124.89 A (A_L1 131.66), main 75.46 kW, PV 40.09 kW, EV 25.76 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - Mon 15:02:58: charging 4, main L1 152.49 A (A_L1 120.23), main 94.92 kW, PV 29.76 kW, EV 36.80 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - Mon 16:03:13: charging 3, main L1 176.68 A (A_L1 66.36), main 86.76 kW, PV 17.39 kW, EV 12.42 kW, ladder shed 1.00, signal NORMAL, at risk 0.00
+  - Mon 17:08:40: charging 0, main L1 35.12 A (A_L1 190.02), main 20.26 kW, PV 5.35 kW, EV 0.00 kW, ladder shed 0.00, signal EXPENSIVE, at risk 0.00
+  - Mon 18:02:55: charging 0, main L1 42.35 A (A_L1 182.68), main 25.18 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal EXPENSIVE, at risk 0.00
+  - Mon 19:01:48: charging 0, main L1 40.57 A (A_L1 184.30), main 24.24 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal EXPENSIVE, at risk 0.00
+  - Mon 20:06:54: charging 0, main L1 40.47 A (A_L1 184.46), main 24.19 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal EXPENSIVE, at risk 0.00
+  - Mon 21:05:06: charging 0, main L1 73.16 A (A_L1 151.90), main 43.57 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - Mon 22:08:46: charging 0, main L1 71.89 A (A_L1 153.57), main 42.91 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - Mon 23:07:25: charging 0, main L1 41.34 A (A_L1 184.22), main 24.79 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - Tue 00:06:00: charging 0, main L1 41.61 A (A_L1 183.05), main 24.69 kW, PV 0.00 kW, EV 0.00 kW, ladder shed 0.00, signal NORMAL, at risk 0.00
+  - scheduler log: earnt | CH04 at risk: 14.048 kWh, 13.781 possible | CH04 at risk: 11.378 kWh, 11.097 possible | CH10 at risk: 0.145 kWh, 0.0 possible | CH08 phases unknown, not feasible single-phase: charging until learnt | CH04 at risk: 7.701 kWh, 7.4 possible | CH08 at risk: 11.99 kWh, 9.249 possible | CH04 at risk: 7.648 kWh, 7.399 possible | CH08 at risk: 11.899 kWh, 9.249 possible | CH04 at risk: 7.546 kWh, ; peak log: S1+@1529 S3+@1589 S3-@2879 S1-@3381 S2+@225734 S2-@226032
+
+checks
+ 1. [PASS] phase sums hold as in test 3
+      stimulus : a weekday of 12 cars, I_set 225 A
+      pass if  : Monitor (every tick, armed the whole day): main never above the fuse (250 A), and no run above I_set + 1 A longer than 10 s + four model steps at TF 60 (24 s: the load management reacts in ticks, a 20 s lift pulse is a third of a bench second here)
+      seen     : Max_Main 235.75 A, Max_Over 10.75 A, 121.00 s above in all, longest run 23.00 s
+ 2. [PASS] every feasible departure met
+      stimulus : as above, the session log at the end (only the 12 lines this run wrote)
+      pass if  : every car with a departure and kWh has a line of this run starting on Mon; every car whose departure is physically feasible (kWh <= (dep - arr) h x 11 kW three-phase / 3.7 kW single-phase x 0.9: CH01, CH02, CH03, CH04, CH05, CH06, CH07, CH08, CH09, CH10) says "dep met", whether or not the scheduler called it at risk; at least one feasible car
+      seen     : lines 10, missing [], feasible not met [], at risk ['CH04 met', 'CH08 met', 'CH10 met']; CH01 Mon 06:00:05 - Mon 10:00:11 kWh 20.031 spot 171.5 c cost 301.7 c unpriced 0.0 kWh pauses 0 dep met || CH02 Mon 13:00:11 - Mon 17:00:12 kWh 15.035 spot 140.6 c cost 238.3 c unpriced 0.0 kWh pauses 0 dep met || CH03 Mon 07:30:10 - Mon 16:30:08 kWh 25.018 spot 184.1 c cost 346.7 c unpriced 0.0 kWh pauses 0 dep met || CH04 Mon 08:00:08 - Mon 17:00:12 kWh 15.006 spot 136.0 c cost 233.5 c unpriced 0.0 kWh pauses 0 dep met risk || CH05 Mon 08:15:12 - Mon 16:00:08 kWh 20.034 spot 139.3 c cost 269.5 c unpriced 0.0 kWh pauses 0 dep met || CH06 Mon 08:30:12 - Mon 17:30:08 kWh 18.036 spot 172.1 c cost 289.3 c unpriced 0.0 kWh pauses 0 dep met || CH07 Mon 08:45:06 - Mon 16:45:08 kWh 10.021 spot 85.0 c cost 150.1 c unpriced 0.0 kWh pauses 0 dep met || CH08 Mon 09:00:09 - Mon 15:30:10 kWh 12.009 spot 88.6 c cost 166.7 c unpriced 0.0 kWh pauses 0 dep met risk || CH09 Mon 09:15:05 - Mon 18:00:08 kWh 22.022 spot 242.3 c cost 385.5 c unpriced 0.0 kWh pauses 0 dep met || CH10 Mon 07:45:11 - Mon 12:00:08 kWh 15.082 spot 150.5 c cost 248.6 c unpriced 0.0 kWh pauses 0 dep met risk
+ 3. [PASS] restore read back
+      stimulus : base: 274 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Clock/Jump_To = 0.00 (base -1.0); Test/Arm = true (base false); Set/I_Set = 225.00 (base 150.0); CH01/Class = 1.00 (base 2.0); CH01/Departure_h = 10.00 (base -1.0); CH01/Req_kWh = 20.00 (base 0.0); CH02/Class = 1.00 (base 2.0); CH02/Departure_h = 17.00 (base -1.0); CH02/Req_kWh = 15.00 (base 0.0); CH03/Departure_h = 16.50 (base -1.0); CH03/Req_kWh = 25.00 (base 0.0); CH04/Departure_h = 17.00 (base -1.0); CH04/Req_kWh = 15.00 (base 0.0); CH05/Departure_h = 16.00 (base -1.0); CH05/Req_kWh = 20.00 (base 0.0); CH06/Departure_h = 17.50 (base -1.0); CH06/Req_kWh = 18.00 (base 0.0); CH07/Departure_h = 16.75 (base -1.0); CH07/Req_kWh = 10.00 (base 0.0); CH08/Departure_h = 15.50 (base -1.0); CH08/Req_kWh = 12.00 (base 0.0); CH09/Departure_h = 18.00 (base -1.0); CH09/Req_kWh = 22.00 (base 0.0); CH10/Departure_h = 12.00 (base -1.0); CH10/Req_kWh = 15.00 (base 0.0); Test/Bldg_Mode = 1.00 (base 0.0); Test/Arrivals = true (base false); Price/Price_Src = 1.00 (base 0.0); CH11/Budget/PV_Mode = 1.00 (base 0.0); CH12/Budget/PV_Mode = 1.00 (base 0.0) | all read back equal
+
+OVERALL: PASS

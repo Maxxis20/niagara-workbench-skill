@@ -1,0 +1,2355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<ScrollPane>
+  <CanvasPane name="content" viewSize="1000.0,820.0" background="#f3f4f6">
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,984.0,50.0"/>
+    <Label layout="20.0,16.0,300.0,30.0" text="Car park" font="bold 16.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="330.0,23.0,180.0,20.0" font="11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Clock/Time_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="520.0,20.0,108.0,26.0" text="Power flow">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:Site"/>
+    </ImageButton>
+    <ImageButton layout="636.0,20.0,108.0,26.0" text="Car park">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:CarPark"/>
+    </ImageButton>
+    <ImageButton layout="752.0,20.0,108.0,26.0" text="Prices">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:Prices"/>
+    </ImageButton>
+    <ImageButton layout="868.0,20.0,108.0,26.0" text="Peak">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:PeakPage"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,64.0,984.0,106.0"/>
+    <Label layout="104.0,73.0,60.0,16.0" text="L1" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="172.0,73.0,60.0,16.0" text="L2" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="240.0,73.0,60.0,16.0" text="L3" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="20.0,91.0,80.0,18.0" text="available" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="104.0,90.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/A_L1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="172.0,90.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/A_L2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="240.0,90.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/A_L3" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,113.0,80.0,18.0" text="EV current" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="104.0,112.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/EV_L1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="172.0,112.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/EV_L2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="240.0,112.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/EV_L3" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,135.0,80.0,18.0" text="headroom" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="104.0,134.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/Headroom_L1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="172.0,134.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/Headroom_L2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="240.0,134.0,64.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/Headroom_L3" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="320.0,90.0,160.0,18.0" font="10.0pt SansSerif" foreground="#6b7178" halign="left">
+      <BoundLabelBinding ord="slot:Status/Budget_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="320.0,113.0,60.0,16.0" text="EV total" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="320.0,128.0,140.0,32.0" font="bold 22.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:PV/EV_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="486.0,75.0,70.0,16.0" text="charging" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="556.0,74.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/N_Charging" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="486.0,97.0,70.0,16.0" text="paused" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="556.0,96.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/N_Paused" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="486.0,119.0,70.0,16.0" text="at risk" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="556.0,118.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sched/N_At_Risk" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="486.0,141.0,70.0,16.0" text="rotation in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="556.0,140.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/Slot_Left" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="660.0,72.0,200.0,20.0" text="Strategy" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <ImageButton layout="660.0,100.0,104.0,26.0" text="First come">
+      <ActionBinding ord="slot:Set/Strategy/set" widgetEvent="actionPerformed" actionArg="0"/>
+    </ImageButton>
+    <Ellipse fill="#1e8e3e" stroke="#203040" pen="1.5" geom="772.0,107.0,12.0,12.0">
+      <ValueBinding ord="slot:Status/Is_EDF/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#c8ccd0"/>
+          <Brush name="falseValue" value="#1e8e3e"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <ImageButton layout="796.0,100.0,160.0,26.0" text="Earliest departure">
+      <ActionBinding ord="slot:Set/Strategy/set" widgetEvent="actionPerformed" actionArg="1"/>
+    </ImageButton>
+    <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="964.0,107.0,12.0,12.0">
+      <ValueBinding ord="slot:Status/Is_EDF/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#c8ccd0"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="660.0,136.0,320.0,20.0" font="11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Status/Strategy_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,178.0,984.0,634.0"/>
+    <Label layout="24.0,188.0,952.0,27.0" text="Chargers" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Rect fill="#d9dce0" stroke="#d9dce0" pen="1.0" geom="24.0,484.0,952.0,38.0"/>
+    <Line stroke="white" pen="3.0" geom="40.0,503.0 70.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="100.0,503.0 130.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="160.0,503.0 190.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="220.0,503.0 250.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="280.0,503.0 310.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="340.0,503.0 370.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="400.0,503.0 430.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="460.0,503.0 490.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="520.0,503.0 550.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="580.0,503.0 610.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="640.0,503.0 670.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="700.0,503.0 730.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="760.0,503.0 790.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="820.0,503.0 850.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="880.0,503.0 910.0,503.0"/>
+    <Line stroke="white" pen="3.0" geom="940.0,503.0 970.0,503.0"/>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="24.0,218.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH01/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH01/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH01/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH01/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH01/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="30.0,224.0,52.0,24.0" text="CH01">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH01|view:Faceplate" title="Charger CH01" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="86.0,228.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="120.0,227.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH01/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="30.0,254.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH01/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="153.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH01/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="153.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH01/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="36.0,280.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="40.0,286.0,10.0,9.0">
+      <ValueBinding ord="slot:CH01/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="41.0,304.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="62.0,324.12 66.16,309.0 84.88,304.68 99.44,288.48 132.72,288.48 147.28,304.68 162.88,309.0 166.0,324.12 ">
+      <ValueBinding ord="slot:CH01/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="76.24,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH01/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="132.40000000000003,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH01/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="30.0,346.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH01/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="90.0,350.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH01/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="30.0,367.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="68.0,366.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH01/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="30.0,387.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="76.0,386.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH01/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="30.0,407.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="78.0,406.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH01/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="30.0,427.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="94.0,426.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH01/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH01/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="94.0,426.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH01/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="30.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH01/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="100.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH01/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="184.0,218.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH02/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH02/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH02/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH02/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH02/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="190.0,224.0,52.0,24.0" text="CH02">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH02|view:Faceplate" title="Charger CH02" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="246.0,228.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="280.0,227.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH02/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="190.0,254.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH02/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="313.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH02/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="313.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH02/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="196.0,280.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="200.0,286.0,10.0,9.0">
+      <ValueBinding ord="slot:CH02/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="201.0,304.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="222.0,324.12 226.16,309.0 244.88,304.68 259.44,288.48 292.72,288.48 307.28,304.68 322.88,309.0 326.0,324.12 ">
+      <ValueBinding ord="slot:CH02/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="236.24,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH02/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="292.40000000000003,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH02/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="190.0,346.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH02/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="250.0,350.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH02/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="190.0,367.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="228.0,366.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH02/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="190.0,387.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="236.0,386.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH02/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="190.0,407.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="238.0,406.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH02/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="190.0,427.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="254.0,426.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH02/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH02/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="254.0,426.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH02/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="190.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH02/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="260.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH02/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="344.0,218.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH03/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH03/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH03/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH03/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH03/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="350.0,224.0,52.0,24.0" text="CH03">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH03|view:Faceplate" title="Charger CH03" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="406.0,228.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="440.0,227.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH03/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="350.0,254.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH03/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="473.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH03/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="473.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH03/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="356.0,280.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="360.0,286.0,10.0,9.0">
+      <ValueBinding ord="slot:CH03/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="361.0,304.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="382.0,324.12 386.16,309.0 404.88,304.68 419.44,288.48 452.72,288.48 467.28,304.68 482.88,309.0 486.0,324.12 ">
+      <ValueBinding ord="slot:CH03/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="396.24,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH03/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="452.40000000000003,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH03/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="350.0,346.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH03/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="410.0,350.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH03/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="350.0,367.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="388.0,366.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH03/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="350.0,387.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="396.0,386.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH03/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="350.0,407.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="398.0,406.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH03/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="350.0,427.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="414.0,426.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH03/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH03/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="414.0,426.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH03/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="350.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH03/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="420.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH03/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="504.0,218.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH04/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH04/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH04/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH04/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH04/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="510.0,224.0,52.0,24.0" text="CH04">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH04|view:Faceplate" title="Charger CH04" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="566.0,228.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="600.0,227.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH04/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="510.0,254.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH04/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="633.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH04/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="633.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH04/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="516.0,280.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="520.0,286.0,10.0,9.0">
+      <ValueBinding ord="slot:CH04/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="521.0,304.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="542.0,324.12 546.16,309.0 564.88,304.68 579.44,288.48 612.72,288.48 627.28,304.68 642.88,309.0 646.0,324.12 ">
+      <ValueBinding ord="slot:CH04/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="556.24,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH04/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="612.4,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH04/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="510.0,346.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH04/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="570.0,350.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH04/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="510.0,367.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="548.0,366.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH04/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="510.0,387.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="556.0,386.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH04/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="510.0,407.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="558.0,406.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH04/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="510.0,427.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="574.0,426.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH04/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH04/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="574.0,426.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH04/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="510.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH04/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="580.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH04/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="664.0,218.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH05/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH05/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH05/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH05/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH05/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="670.0,224.0,52.0,24.0" text="CH05">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH05|view:Faceplate" title="Charger CH05" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="726.0,228.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="760.0,227.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH05/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="670.0,254.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH05/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="793.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH05/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="793.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH05/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="676.0,280.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="680.0,286.0,10.0,9.0">
+      <ValueBinding ord="slot:CH05/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="681.0,304.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="702.0,324.12 706.16,309.0 724.88,304.68 739.44,288.48 772.72,288.48 787.28,304.68 802.88,309.0 806.0,324.12 ">
+      <ValueBinding ord="slot:CH05/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="716.24,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH05/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="772.4,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH05/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="670.0,346.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH05/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="730.0,350.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH05/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="670.0,367.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="708.0,366.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH05/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="670.0,387.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="716.0,386.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH05/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="670.0,407.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="718.0,406.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH05/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="670.0,427.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="734.0,426.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH05/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH05/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="734.0,426.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH05/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="670.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH05/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="740.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH05/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="824.0,218.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH06/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH06/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH06/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH06/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,218.0,152.0,262.0">
+      <ValueBinding ord="slot:CH06/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="830.0,224.0,52.0,24.0" text="CH06">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH06|view:Faceplate" title="Charger CH06" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="886.0,228.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="920.0,227.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH06/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="830.0,254.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH06/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="953.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH06/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="953.0,257.0,14.0,14.0">
+      <ValueBinding ord="slot:CH06/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="836.0,280.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="840.0,286.0,10.0,9.0">
+      <ValueBinding ord="slot:CH06/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="841.0,304.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="862.0,324.12 866.16,309.0 884.88,304.68 899.44,288.48 932.72,288.48 947.28,304.68 962.88,309.0 966.0,324.12 ">
+      <ValueBinding ord="slot:CH06/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="876.24,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH06/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="932.4,315.48,17.28,17.28">
+      <ValueBinding ord="slot:CH06/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="830.0,346.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH06/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="890.0,350.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH06/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="830.0,367.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="868.0,366.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH06/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="830.0,387.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="876.0,386.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH06/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="830.0,407.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="878.0,406.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH06/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="830.0,427.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="894.0,426.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH06/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH06/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="894.0,426.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH06/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="830.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH06/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="900.0,446.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH06/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="24.0,526.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH07/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH07/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH07/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH07/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="24.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH07/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="30.0,532.0,52.0,24.0" text="CH07">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH07|view:Faceplate" title="Charger CH07" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="86.0,536.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="120.0,535.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH07/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="30.0,562.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH07/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="153.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH07/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="153.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH07/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="36.0,588.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="40.0,594.0,10.0,9.0">
+      <ValueBinding ord="slot:CH07/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="41.0,612.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="62.0,632.12 66.16,617.0 84.88,612.68 99.44,596.48 132.72,596.48 147.28,612.68 162.88,617.0 166.0,632.12 ">
+      <ValueBinding ord="slot:CH07/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="76.24,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH07/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="132.40000000000003,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH07/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="30.0,654.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH07/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="90.0,658.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH07/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="30.0,675.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="68.0,674.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH07/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="30.0,695.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="76.0,694.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH07/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="30.0,715.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="78.0,714.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH07/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="30.0,735.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="94.0,734.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH07/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH07/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="94.0,734.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH07/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="30.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH07/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="100.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH07/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="184.0,526.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH08/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH08/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH08/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH08/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="184.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH08/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="190.0,532.0,52.0,24.0" text="CH08">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH08|view:Faceplate" title="Charger CH08" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="246.0,536.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="280.0,535.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH08/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="190.0,562.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH08/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="313.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH08/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="313.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH08/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="196.0,588.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="200.0,594.0,10.0,9.0">
+      <ValueBinding ord="slot:CH08/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="201.0,612.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="222.0,632.12 226.16,617.0 244.88,612.68 259.44,596.48 292.72,596.48 307.28,612.68 322.88,617.0 326.0,632.12 ">
+      <ValueBinding ord="slot:CH08/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="236.24,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH08/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="292.40000000000003,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH08/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="190.0,654.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH08/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="250.0,658.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH08/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="190.0,675.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="228.0,674.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH08/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="190.0,695.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="236.0,694.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH08/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="190.0,715.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="238.0,714.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH08/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="190.0,735.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="254.0,734.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH08/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH08/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="254.0,734.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH08/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="190.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH08/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="260.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH08/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="344.0,526.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH09/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH09/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH09/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH09/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="344.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH09/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="350.0,532.0,52.0,24.0" text="CH09">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH09|view:Faceplate" title="Charger CH09" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="406.0,536.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="440.0,535.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH09/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="350.0,562.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH09/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="473.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH09/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="473.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH09/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="356.0,588.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="360.0,594.0,10.0,9.0">
+      <ValueBinding ord="slot:CH09/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="361.0,612.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="382.0,632.12 386.16,617.0 404.88,612.68 419.44,596.48 452.72,596.48 467.28,612.68 482.88,617.0 486.0,632.12 ">
+      <ValueBinding ord="slot:CH09/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="396.24,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH09/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="452.40000000000003,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH09/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="350.0,654.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH09/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="410.0,658.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH09/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="350.0,675.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="388.0,674.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH09/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="350.0,695.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="396.0,694.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH09/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="350.0,715.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="398.0,714.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH09/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="350.0,735.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="414.0,734.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH09/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH09/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="414.0,734.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH09/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="350.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH09/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="420.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH09/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="504.0,526.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH10/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH10/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH10/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH10/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="504.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH10/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="510.0,532.0,52.0,24.0" text="CH10">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH10|view:Faceplate" title="Charger CH10" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="566.0,536.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="600.0,535.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH10/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="510.0,562.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH10/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="633.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH10/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="633.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH10/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="516.0,588.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="520.0,594.0,10.0,9.0">
+      <ValueBinding ord="slot:CH10/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="521.0,612.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="542.0,632.12 546.16,617.0 564.88,612.68 579.44,596.48 612.72,596.48 627.28,612.68 642.88,617.0 646.0,632.12 ">
+      <ValueBinding ord="slot:CH10/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="556.24,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH10/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="612.4,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH10/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="510.0,654.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH10/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="570.0,658.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH10/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="510.0,675.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="548.0,674.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH10/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="510.0,695.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="556.0,694.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH10/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="510.0,715.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="558.0,714.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH10/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="510.0,735.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="574.0,734.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH10/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH10/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="574.0,734.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH10/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="510.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH10/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="580.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH10/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="664.0,526.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH11/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH11/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH11/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH11/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="664.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH11/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="670.0,532.0,52.0,24.0" text="CH11">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH11|view:Faceplate" title="Charger CH11" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="726.0,536.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="760.0,535.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH11/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="670.0,562.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH11/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="793.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH11/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="793.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH11/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="676.0,588.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="680.0,594.0,10.0,9.0">
+      <ValueBinding ord="slot:CH11/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="681.0,612.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="702.0,632.12 706.16,617.0 724.88,612.68 739.44,596.48 772.72,596.48 787.28,612.68 802.88,617.0 806.0,632.12 ">
+      <ValueBinding ord="slot:CH11/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="716.24,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH11/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="772.4,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH11/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="670.0,654.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH11/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="730.0,658.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH11/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="670.0,675.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="708.0,674.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH11/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="670.0,695.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="716.0,694.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH11/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="670.0,715.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="718.0,714.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH11/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="670.0,735.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="734.0,734.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH11/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH11/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="734.0,734.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH11/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="670.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH11/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="740.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH11/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="824.0,526.0,152.0,262.0"/>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH12/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d3e2f7"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH12/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#bfe5c6"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH12/Paused/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH12/Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#6b7178" pen="1.0" geom="824.0,526.0,152.0,262.0">
+      <ValueBinding ord="slot:CH12/Comms_Lost/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f4b6b2"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <ImageButton layout="830.0,532.0,52.0,24.0" text="CH12">
+      <PopupBinding ord="station:|slot:/EnergyEV/CH12|view:Faceplate" title="Charger CH12" position="420.0,110.0" size="956.0,830.0"/>
+    </ImageButton>
+    <Label layout="886.0,536.0,34.0,16.0" text="class" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="920.0,535.0,50.0,18.0" font="bold 10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH12/Class" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="830.0,562.0,112.0,20.0" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CH12/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="953.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH12/Alm_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#203040" pen="1.5" geom="953.0,565.0,14.0,14.0">
+      <ValueBinding ord="slot:CH12/Alm_Comms/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="836.0,588.0,18.0,56.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="840.0,594.0,10.0,9.0">
+      <ValueBinding ord="slot:CH12/Enable_Out/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa0a6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="841.0,612.0,8.0,8.0"/>
+    <Polygon fill="null" stroke="#7d858c" pen="1.5" geom="862.0,632.12 866.16,617.0 884.88,612.68 899.44,596.48 932.72,596.48 947.28,612.68 962.88,617.0 966.0,632.12 ">
+      <ValueBinding ord="slot:CH12/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#9fb8dc"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Polygon>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="876.24,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH12/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="null" stroke="#7d858c" pen="1.2" geom="932.4,623.48,17.28,17.28">
+      <ValueBinding ord="slot:CH12/Plugged/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#444b52"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="830.0,654.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH12/I1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="890.0,658.0,80.0,10.0" min="0.0" max="16.0" fill="#1e8e3e" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CH12/I1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="830.0,675.0,38.0,16.0" text="offer" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="868.0,674.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH12/Offer_Out" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="830.0,695.0,46.0,16.0" text="phases" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="876.0,694.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH12/Phases_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="830.0,715.0,48.0,16.0" text="session" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="878.0,714.0,88.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH12/Session_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="830.0,735.0,64.0,16.0" text="departs in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="894.0,734.0,74.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CH12/Dep_Left_h" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CH12/Has_Dep/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="true"/>
+          <Boolean name="falseValue" value="false"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="894.0,734.0,74.0,18.0" font="11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH12/Has_Dep/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value=""/>
+          <String name="falseValue" value="none"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#6b7178"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="830.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH12/Budget/At_Risk/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AT RISK"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="900.0,754.0,66.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CH12/Budget/Planned_Now/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="planned"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#2b2f33"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#e3e5e8" stroke="#6b7178" pen="1.0" geom="24.0,792.0,22.0,14.0"/>
+    <Label layout="52.0,791.0,118.0,16.0" text="available" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="#d3e2f7" stroke="#6b7178" pen="1.0" geom="174.0,792.0,22.0,14.0"/>
+    <Label layout="202.0,791.0,118.0,16.0" text="car waiting / full" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="#bfe5c6" stroke="#6b7178" pen="1.0" geom="324.0,792.0,22.0,14.0"/>
+    <Label layout="352.0,791.0,118.0,16.0" text="charging" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="#f7e08a" stroke="#6b7178" pen="1.0" geom="474.0,792.0,22.0,14.0"/>
+    <Label layout="502.0,791.0,118.0,16.0" text="paused" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="#f4b6b2" stroke="#6b7178" pen="1.0" geom="624.0,792.0,22.0,14.0"/>
+    <Label layout="652.0,791.0,118.0,16.0" text="fault / comms lost" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="774.0,791.0,210.0,16.0" text="Click a charger name." font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  </CanvasPane>
+</ScrollPane>
+</content>
+</px>

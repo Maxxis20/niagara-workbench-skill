@@ -1,0 +1,37 @@
+T14  PV surplus
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-11 22:11:28 .. 22:25:46, /EnergyEV, by tests_b.py t14
+asks: clear-sky noon, building 30 kW: charging starts after 5 min; cloud 0.9 -> stops after 10 min (blend: holds 6 A); without blend EV grid import <= 2 % of EV energy
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T14.csv, 160 reads
+
+stage
+  - base: already at base
+  - stage B: I_Set 225 A, Bldg_Mode 2, Price_Src 0, classes of chargers.json
+  - 15 min on surplus: offer 16.00, PV 50.96 kW, main -9.92 kW, EV import 0.00 of 2806.40 Wh
+  - CH08 blend, clear: offer 16.00, Cap_PV 16.00, surplus 16.70 kW
+
+checks
+ 1. [PASS] charging starts after 5 min of surplus
+      stimulus : CH07 (PV_Mode 1) plugged at noon, surplus 20.61 kW
+      pass if  : Offer_Out >= 6 A: still none at 240 model s or later (lo: the delay exists; a read takes up to 45 model s at TF 5) and by 300 s + 90 s (hi: the start timer, the 6 A restart, reads)
+      seen     : after 275..324 model s
+ 2. [PASS] cloud 0.9: stops after 10 min
+      stimulus : Test/Cloud 0 -> 0.9 (filtered 30 s)
+      pass if  : PV_State 3 (surplus low, no current) first, then 1 (stopped, waiting for surplus) with lo >= 540 s (reads up to 45 model s apart) and hi <= 600 + 120 s (the cloud filter, the stop timer)
+      seen     : low at read 0, stopped after 604..649 model s
+ 3. [PASS] without blend: EV grid import <= 2 % of EV energy
+      stimulus : the whole surplus-only part
+      pass if  : ModelB/EV_Imp_Wh (EV energy covered by import, armed at the plug) <= 2 % of ModelB/EV_Wh, and EV_Wh >= 1000 Wh (so it cannot pass on nothing)
+      seen     : 15.4 Wh of 2962.8 Wh (0.52 %)
+ 4. [PASS] blend holds 6 A
+      stimulus : CH08 PV_Mode 2 at clear sky 10 min, then cloud 0.9
+      pass if  : from 120 model s after the cloud, for 120 real s (600 model s): Offer_Out 6 A and charging in every read
+      seen     : 24 reads; offer 6.00, Cap_PV 6.00, surplus -17.75 kW, main 17.75 kW
+ 5. [PASS] restore read back
+      stimulus : base: 274 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Loads/HW1_Cmd forced (emergency); Loads/HW2_Cmd forced (emergency); Clock/TF = 5.00 (base 1.0); Clock/Jump_To = 11.50 (base -1.0); Test/Arm = true (base false); Set/I_Set = 225.00 (base 150.0); CH01/Class = 1.00 (base 2.0); CH02/Class = 1.00 (base 2.0); Test/CH08_Plug = true (base false); Test/Bldg_Mode = 2.00 (base 0.0); Test/Bldg_kW = 30.00 (base 50.0); Test/Cloud = 0.90 (base 0.0); CH07/Budget/PV_Mode = 1.00 (base 0.0); CH08/Budget/PV_Mode = 2.00 (base 0.0) | all read back equal
+
+OVERALL: PASS

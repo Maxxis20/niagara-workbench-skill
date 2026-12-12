@@ -1,0 +1,36 @@
+T15  fault: price array not valid
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-11 20:59:46 .. 21:06:59, /EnergyEV, by tests_b.py t15
+asks: not valid -> alarm, normal signals, EV at once; a valid one restores the plan
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T15.csv, 81 reads
+
+stage
+  - base: already at base
+  - stage B: I_Set 150 A, Bldg_Mode 0, Price_Src 1, classes of chargers.json
+  - planned: "Tue 02:00 11.0 | Tue 03:00 11.0", Cap_Sched 0.00, signal EXPENSIVE
+
+checks
+ 1. [PASS] not valid: alarm, normal, at once
+      stimulus : Test/Price_Invalid false -> true (CH05 planned for Tue 02:00)
+      pass if  : Alm_Price true, Signal_Text NORMAL, Cap_Sched 16 with hi <= 5 model s, or already at the first read after the write (lo nan: the read itself took longer than 5 s)
+      seen     : after nan..7 s; Price_Text "profile NOT VALID, today profile, tomorrow profile, test: invalid", HW_Set 60.00
+ 2. [PASS] EV charges at once
+      stimulus : as above
+      pass if  : state 2 (charging) within 90 s
+      seen     : state 2.00, offer 6.00
+ 3. [PASS] a valid array restores the plan
+      stimulus : Test/Price_Invalid true -> false
+      pass if  : within 10 s Cap_Sched 0 and Alm_Price false; the plan in the same hours as before (the kWh less what was charged meanwhile); Offer_Out 0 within 20 s
+      seen     : Plan_Text "Tue 02:00 11.0 | Tue 03:00 11.0" (before "Tue 02:00 11.0 | Tue 03:00 11.0"), offer 0.00
+ 4. [PASS] tomorrow missing at 18:00: alarm, at once
+      stimulus : Test/Tomorrow_Ok false, the clock at 17:57, CH05 plugged
+      pass if  : before 18:00 Alm_Tomorrow false; 75 s after 18:00 Alm_Tomorrow true, Plan_Ok false, Signal NORMAL, Cap_Sched 16
+      seen     : before: alarm false, plan "Mon 22:00 11.0 | Mon 23:00 11.0"; after: alarm true, Plan_Ok false, signal NORMAL, Cap_Sched 16.00
+ 5. [PASS] restore read back
+      stimulus : base: 274 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Clock/Jump_To = 17.95 (base -1.0); CH01/Class = 1.00 (base 2.0); CH02/Class = 1.00 (base 2.0); Test/CH05_Plug = true (base false); CH05/Departure_h = 31.00 (base -1.0); CH05/Req_kWh = 22.00 (base 0.0); Test/Tomorrow_Ok = false (base true); Price/Price_Src = 1.00 (base 0.0) | all read back equal
+
+OVERALL: PASS

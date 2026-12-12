@@ -1,0 +1,46 @@
+{
+  "site": "EnergyEV",
+  "comment": "Building energy management: the CHARGER type and the dynamic load management (stage A, tests 1-8 on CH01..CH03) and the site's 12 chargers (stage B, site.json for everything else). Adding a charger = one entry in chargers, then ./apply.sh. rotation: how the charger's phases 1/2/3 are wired to grid L1/L2/L3 (cycling). class 1 fleet / urgent, 2 normal, 3 surplus or cheap hours only. binding 'model' = the bench model (Model/EV_<id>); a dict = driver points by slot path (inputs linked with nbog.link_ext, outputs linked by apply.sh from links.txt).",
+  "grid": {
+    "fuse_a": 250.0,
+    "i_set_a": 150.0,
+    "i_set_site_a": 225.0,
+    "static_a": 35.0,
+    "design_max_a": 190.0,
+    "volts": 230.0,
+    "comment": "i_set_a is the bench's test limit (the full prompt, 'Bench for tests 1-8'); the site value is i_set_site_a (250 A less 10 %). static_a = 225 - 190 A (the site value less the building's design maximum) for a lost main meter."
+  },
+  "meter": {
+    "name": "Main",
+    "binding": "model"
+  },
+  "bench": {
+    "building_a": 110.0,
+    "noise_a": 0.3,
+    "class": {
+      "CH01": 2,
+      "CH02": 2,
+      "CH03": 2
+    },
+    "comment": "stage A's bench: tests 1-8 run on the first three chargers at class 2 (tests.py base writes these classes; stage B's verbs write the classes of the list)"
+  },
+  "defaults": {
+    "max_a": 16.0,
+    "failsafe_a": 6.0,
+    "class": 2
+  },
+  "chargers": [
+    {"id": "CH01", "name": "Charger 01", "rotation": "L1L2L3", "max_a": 16.0, "failsafe_a": 6.0, "class": 1, "binding": "model"},
+    {"id": "CH02", "name": "Charger 02", "rotation": "L2L3L1", "max_a": 16.0, "failsafe_a": 6.0, "class": 1, "binding": "model"},
+    {"id": "CH03", "name": "Charger 03", "rotation": "L3L1L2", "max_a": 16.0, "failsafe_a": 6.0, "class": 2, "binding": "model"},
+    {"id": "CH04", "name": "Charger 04", "rotation": "L1L2L3", "max_a": 16.0, "failsafe_a": 6.0, "class": 2, "binding": "model"},
+    {"id": "CH05", "name": "Charger 05", "rotation": "L2L3L1", "max_a": 16.0, "failsafe_a": 6.0, "class": 2, "binding": "model"},
+    {"id": "CH06", "name": "Charger 06", "rotation": "L3L1L2", "max_a": 16.0, "failsafe_a": 6.0, "class": 2, "binding": "model"},
+    {"id": "CH07", "name": "Charger 07", "rotation": "L1L2L3", "max_a": 16.0, "failsafe_a": 6.0, "class": 2, "binding": "model"},
+    {"id": "CH08", "name": "Charger 08", "rotation": "L2L3L1", "max_a": 16.0, "failsafe_a": 6.0, "class": 2, "binding": "model"},
+    {"id": "CH09", "name": "Charger 09", "rotation": "L3L1L2", "max_a": 16.0, "failsafe_a": 6.0, "class": 2, "binding": "model"},
+    {"id": "CH10", "name": "Charger 10", "rotation": "L1L2L3", "max_a": 16.0, "failsafe_a": 6.0, "class": 2, "binding": "model"},
+    {"id": "CH11", "name": "Charger 11", "rotation": "L2L3L1", "max_a": 16.0, "failsafe_a": 6.0, "class": 3, "binding": "model"},
+    {"id": "CH12", "name": "Charger 12", "rotation": "L3L1L2", "max_a": 16.0, "failsafe_a": 6.0, "class": 3, "binding": "model"}
+  ]
+}

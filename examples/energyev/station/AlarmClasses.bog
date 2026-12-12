@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajaObjectGraph version="4.0" reversibleEncodingKeySource="none">
+<p h="1" m="b=baja" t="b:UnrestrictedFolder">
+ <!-- /EnergyEV_A -->
+ <p n="EnergyEV_A" h="2" m="a=alarm" t="a:AlarmClass">
+  <p n="ackRequired" t="a:AlarmTransitionBits" v="3"/>
+  <p n="priority" t="a:AlarmPriorities" v="toOffnormal=20;toFault=20;toNormal=250;toAlert=20;"/>
+ </p>
+ <!-- /EnergyEV_B -->
+ <p n="EnergyEV_B" h="3" t="a:AlarmClass">
+  <p n="ackRequired" t="a:AlarmTransitionBits" v="3"/>
+  <p n="priority" t="a:AlarmPriorities" v="toOffnormal=80;toFault=80;toNormal=250;toAlert=80;"/>
+ </p>
+ <!-- /EnergyEV_C -->
+ <p n="EnergyEV_C" h="4" t="a:AlarmClass">
+  <p n="ackRequired" t="a:AlarmTransitionBits" v="1"/>
+  <p n="priority" t="a:AlarmPriorities" v="toOffnormal=150;toFault=150;toNormal=250;toAlert=150;"/>
+ </p>
+ <!-- /EnergyEVConsole -->
+ <p n="EnergyEVConsole" h="5" t="a:ConsoleRecipient">
+  <p n="Link" t="b:Link">
+   <p n="sourceOrd" v="h:2"/>
+   <p n="relationTags" v=""/>
+   <p n="relationId" v="n:dataLink"/>
+   <p n="sourceSlotName" v="alarm"/>
+   <p n="targetSlotName" v="routeAlarm"/>
+  </p>
+  <p n="Link1" t="b:Link">
+   <p n="sourceOrd" v="h:3"/>
+   <p n="relationTags" v=""/>
+   <p n="relationId" v="n:dataLink"/>
+   <p n="sourceSlotName" v="alarm"/>
+   <p n="targetSlotName" v="routeAlarm"/>
+  </p>
+  <p n="Link2" t="b:Link">
+   <p n="sourceOrd" v="h:4"/>
+   <p n="relationTags" v=""/>
+   <p n="relationId" v="n:dataLink"/>
+   <p n="sourceSlotName" v="alarm"/>
+   <p n="targetSlotName" v="routeAlarm"/>
+  </p>
+ </p>
+</p>
+</bajaObjectGraph>

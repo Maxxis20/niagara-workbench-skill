@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajaObjectGraph version="4.0" reversibleEncodingKeySource="none">
+<p h="1" m="b=baja" t="b:UnrestrictedFolder">
+ <!-- /EnergyEV_Mqtt -->
+ <p n="EnergyEV_Mqtt" h="2" m="abstractMqttDriver=abstractMqttDriver" t="abstractMqttDriver:AbstractMqttDriverNetwork">
+  <!-- /EnergyEV_Mqtt/SpotBroker -->
+  <p n="SpotBroker" h="3" t="abstractMqttDriver:AbstractMqttDevice">
+   <!-- /EnergyEV_Mqtt/SpotBroker/authenticator -->
+   <p n="authenticator" h="4" t="abstractMqttDriver:GenericMqttAuthenticator">
+    <p n="brokerEndpoint" v="192.0.2.10"/>
+    <p n="brokerPort" t="b:Integer" v="1883"/>
+    <p n="connectionType" v="Anonymous"/>
+   </p>
+   <!-- /EnergyEV_Mqtt/SpotBroker/points -->
+   <p n="points" h="5">
+    <!-- /EnergyEV_Mqtt/SpotBroker/points/Spot_Today -->
+    <p n="Spot_Today" h="6" m="c=control" t="c:StringPoint">
+     <!-- /EnergyEV_Mqtt/SpotBroker/points/Spot_Today/proxyExt -->
+     <p n="proxyExt" h="7" t="abstractMqttDriver:MqttStringObjectSubscribeExt">
+      <p n="topic" v="spot/FI/today"/>
+     </p>
+    </p>
+    <!-- /EnergyEV_Mqtt/SpotBroker/points/Spot_Tomorrow -->
+    <p n="Spot_Tomorrow" h="8" t="c:StringPoint">
+     <!-- /EnergyEV_Mqtt/SpotBroker/points/Spot_Tomorrow/proxyExt -->
+     <p n="proxyExt" h="9" t="abstractMqttDriver:MqttStringObjectSubscribeExt">
+      <p n="topic" v="spot/FI/tomorrow"/>
+     </p>
+    </p>
+    <!-- /EnergyEV_Mqtt/SpotBroker/points/Spot_Now -->
+    <p n="Spot_Now" h="a" t="c:StringPoint">
+     <!-- /EnergyEV_Mqtt/SpotBroker/points/Spot_Now/proxyExt -->
+     <p n="proxyExt" h="b" t="abstractMqttDriver:MqttStringObjectSubscribeExt">
+      <p n="topic" v="spot/FI/now"/>
+     </p>
+    </p>
+   </p>
+  </p>
+ </p>
+</p>
+</bajaObjectGraph>

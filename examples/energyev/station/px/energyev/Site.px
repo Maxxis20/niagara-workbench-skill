@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<ScrollPane>
+  <CanvasPane name="content" viewSize="1000.0,820.0" background="#f3f4f6">
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,984.0,50.0"/>
+    <Label layout="20.0,16.0,300.0,30.0" text="Power flow" font="bold 16.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="330.0,23.0,180.0,20.0" font="11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Clock/Time_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="520.0,20.0,108.0,26.0" text="Power flow">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:Site"/>
+    </ImageButton>
+    <ImageButton layout="636.0,20.0,108.0,26.0" text="Car park">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:CarPark"/>
+    </ImageButton>
+    <ImageButton layout="752.0,20.0,108.0,26.0" text="Prices">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:Prices"/>
+    </ImageButton>
+    <ImageButton layout="868.0,20.0,108.0,26.0" text="Peak">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:PeakPage"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,64.0,648.0,748.0"/>
+    <Label layout="24.0,74.0,616.0,27.0" text="Power now" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Path stroke="#5b6670" pen="6.0 capRound" geom="M196.0,255.0 L326.0,255.0"/>
+    <Path stroke="#e0a100" pen="6.0 capRound" geom="M196.0,525.0 L326.0,525.0"/>
+    <Path stroke="#c0602a" pen="6.0 capRound" geom="M338.0,255.0 L468.0,255.0"/>
+    <Path stroke="#1f5fd0" pen="6.0 capRound" geom="M338.0,525.0 L468.0,525.0"/>
+    <Rect fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="326.0,180.0,12.0,420.0"/>
+    <Polygon fill="#e0a100" stroke="#e0a100" pen="1.0" geom="319.0,525.0 305.0,518.0 305.0,532.0 "/>
+    <Polygon fill="#c0602a" stroke="#c0602a" pen="1.0" geom="463.0,255.0 449.0,248.0 449.0,262.0 "/>
+    <Polygon fill="#1f5fd0" stroke="#1f5fd0" pen="1.0" geom="463.0,525.0 449.0,518.0 449.0,532.0 "/>
+    <Label layout="204.0,211.0,56.0,16.0" text="export" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="264.0,211.0,56.0,16.0" text="import" font="9.0pt SansSerif" foreground="#6b7178" halign="right"/>
+    <Bargraph layout="204.0,230.0,58.0,12.0" min="-60.0" max="0.0" fill="white" background="#2e9e5b" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/Main_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="204.5,229.0 204.5,243.0"/>
+    <Line stroke="white" pen="2.5" geom="261.5,229.0 261.5,243.0"/>
+    <Line stroke="white" pen="2.5" geom="203.0,230.5 263.0,230.5"/>
+    <Line stroke="white" pen="2.5" geom="203.0,241.5 263.0,241.5"/>
+    <Bargraph layout="262.0,230.0,58.0,12.0" min="0.0" max="180.0" fill="#5b6670" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/Main_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="262.5,229.0 262.5,243.0"/>
+    <Line stroke="white" pen="2.5" geom="319.5,229.0 319.5,243.0"/>
+    <Line stroke="white" pen="2.5" geom="261.0,230.5 321.0,230.5"/>
+    <Line stroke="white" pen="2.5" geom="261.0,241.5 321.0,241.5"/>
+    <Bargraph layout="204.0,500.0,116.0,12.0" min="0.0" max="60.0" fill="#e0a100" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/PV_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="204.5,499.0 204.5,513.0"/>
+    <Line stroke="white" pen="2.5" geom="319.5,499.0 319.5,513.0"/>
+    <Line stroke="white" pen="2.5" geom="203.0,500.5 321.0,500.5"/>
+    <Line stroke="white" pen="2.5" geom="203.0,511.5 321.0,511.5"/>
+    <Bargraph layout="346.0,230.0,116.0,12.0" min="0.0" max="180.0" fill="#c0602a" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:PV/Bldg_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="346.5,229.0 346.5,243.0"/>
+    <Line stroke="white" pen="2.5" geom="461.5,229.0 461.5,243.0"/>
+    <Line stroke="white" pen="2.5" geom="345.0,230.5 463.0,230.5"/>
+    <Line stroke="white" pen="2.5" geom="345.0,241.5 463.0,241.5"/>
+    <Bargraph layout="346.0,500.0,116.0,12.0" min="0.0" max="140.0" fill="#1f5fd0" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:PV/EV_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="346.5,499.0 346.5,513.0"/>
+    <Line stroke="white" pen="2.5" geom="461.5,499.0 461.5,513.0"/>
+    <Line stroke="white" pen="2.5" geom="345.0,500.5 463.0,500.5"/>
+    <Line stroke="white" pen="2.5" geom="345.0,511.5 463.0,511.5"/>
+    <Label layout="204.0,265.0,116.0,16.0" text="-60 .. 180 kW" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="204.0,535.0,116.0,16.0" text="0 .. 60 kW" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="346.0,265.0,116.0,16.0" text="0 .. 180 kW" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="346.0,535.0,116.0,16.0" text="0 .. 140 kW" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Rect fill="#f7f8fa" stroke="#2b2f33" pen="2.0" geom="24.0,170.0,172.0,170.0"/>
+    <Line stroke="#5b6670" pen="2.0" geom="62.0,182.0 46.0,234.0"/>
+    <Line stroke="#5b6670" pen="2.0" geom="62.0,182.0 78.0,234.0"/>
+    <Line stroke="#5b6670" pen="2.0" geom="42.0,194.0 82.0,194.0"/>
+    <Line stroke="#5b6670" pen="2.0" geom="46.0,206.0 78.0,206.0"/>
+    <Line stroke="#5b6670" pen="2.0" geom="56.0,194.0 72.0,206.0"/>
+    <Line stroke="#5b6670" pen="2.0" geom="68.0,194.0 52.0,206.0"/>
+    <Line stroke="#5b6670" pen="2.0" geom="52.0,206.0 74.0,234.0"/>
+    <Line stroke="#5b6670" pen="2.0" geom="72.0,206.0 50.0,234.0"/>
+    <Label layout="100.0,184.0,90.0,22.0" text="Grid" font="bold 14.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="100.0,209.0,90.0,16.0" text="import +" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="34.0,244.0,152.0,36.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:IO/Main_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="34.0,289.0,40.0,16.0" text="price" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="74.0,288.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Price/Cost_Now_c" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="132.0,289.0,50.0,16.0" text="c/kWh" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="34.0,310.0,150.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Meter/Meter_Lost/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="METER LOST"/>
+          <String name="falseValue" value="meter ok"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#1e8e3e"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#f7f8fa" stroke="#2b2f33" pen="2.0" geom="24.0,440.0,172.0,170.0"/>
+    <Ellipse fill="#f2c94c" stroke="#d9a400" pen="1.2" geom="70.0,450.0,18.0,18.0"/>
+    <Polygon fill="#2f5d8a" stroke="#2b2f33" pen="1.5" geom="36.0,502.0 46.0,472.0 84.0,472.0 74.0,502.0 "/>
+    <Line stroke="#a9c4e0" pen="1.0" geom="41.0,487.0 79.0,487.0"/>
+    <Line stroke="#a9c4e0" pen="1.0" geom="55.0,502.0 65.0,472.0"/>
+    <Label layout="100.0,454.0,90.0,22.0" text="PV" font="bold 14.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="100.0,479.0,90.0,16.0" text="60 kWp" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="34.0,514.0,152.0,36.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:IO/PV_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="34.0,559.0,52.0,16.0" text="surplus" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="86.0,558.0,70.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:PV/Surplus_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="34.0,581.0,70.0,16.0" text="cars on PV" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="104.0,580.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:PV/N_PV" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#f7f8fa" stroke="#2b2f33" pen="2.0" geom="468.0,170.0,172.0,170.0"/>
+    <Polygon fill="#e9d3c4" stroke="#2b2f33" pen="1.5" geom="480.0,206.0 506.0,184.0 532.0,206.0 "/>
+    <Rect fill="white" stroke="#2b2f33" pen="1.5" geom="486.0,206.0,40.0,28.0"/>
+    <Rect fill="#d3e2f7" stroke="#2b2f33" pen="1.0" geom="491.0,211.0,9.0,8.0"/>
+    <Rect fill="#d3e2f7" stroke="#2b2f33" pen="1.0" geom="513.0,211.0,9.0,8.0"/>
+    <Rect fill="#c8ccd0" stroke="#2b2f33" pen="1.0" geom="502.0,220.0,9.0,14.0"/>
+    <Label layout="544.0,184.0,90.0,22.0" text="Building" font="bold 14.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="544.0,209.0,90.0,16.0" text="without EV" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="478.0,244.0,152.0,36.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:PV/Bldg_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="478.0,289.0,62.0,16.0" text="hot water" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="540.0,288.0,70.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Loads/HW_T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="478.0,311.0,74.0,16.0" text="stages shed" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="552.0,310.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/N_Shed" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#f7f8fa" stroke="#2b2f33" pen="2.0" geom="468.0,440.0,172.0,170.0"/>
+    <Rect fill="#5b6670" stroke="#2b2f33" pen="1.2" geom="480.0,452.0,18.0,50.0"/>
+    <Rect fill="#9aa0a6" stroke="#2b2f33" pen="1.0" geom="484.0,458.0,10.0,9.0"/>
+    <Ellipse fill="#2b2f33" stroke="#2b2f33" pen="1.0" geom="485.0,476.0,8.0,8.0"/>
+    <Line stroke="#2b2f33" pen="1.5" geom="498.0,480.0 504.0,490.0"/>
+    <Polygon fill="#d3e2f7" stroke="#2b2f33" pen="1.5" geom="502.0,495.4 503.28,487.0 509.04,484.6 513.52,475.6 523.76,475.6 528.24,484.6 533.04,487.0 534.0,495.4 "/>
+    <Ellipse fill="#444b52" stroke="#2b2f33" pen="1.2" geom="504.24,490.59999999999997,9.6,9.6"/>
+    <Ellipse fill="#444b52" stroke="#2b2f33" pen="1.2" geom="521.5200000000001,490.59999999999997,9.6,9.6"/>
+    <Label layout="544.0,454.0,90.0,22.0" text="EV" font="bold 14.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="544.0,479.0,90.0,16.0" text="12 chargers" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="478.0,514.0,152.0,36.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:PV/EV_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="478.0,559.0,58.0,16.0" text="charging" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="536.0,558.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/N_Charging" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="478.0,581.0,58.0,16.0" text="paused" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="536.0,580.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/N_Paused" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="24.0,630.0,300.0,20.0" text="Currents per phase" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="24.0,657.0,90.0,16.0" text="phase" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="80.0,657.0,300.0,16.0" text="main meter, bar to the 250 A fuse" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="420.0,657.0,90.0,16.0" text="EV" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="520.0,657.0,90.0,16.0" text="available" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="24.0,679.0,40.0,18.0" text="L1" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="80.0,678.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:IO/Main_L1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="156.0,682.0,120.0,12.0" min="-50.0" max="0.0" fill="white" background="#2e9e5b" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/Main_L1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="156.5,681.0 156.5,695.0"/>
+    <Line stroke="white" pen="2.5" geom="275.5,681.0 275.5,695.0"/>
+    <Line stroke="white" pen="2.5" geom="155.0,682.5 277.0,682.5"/>
+    <Line stroke="white" pen="2.5" geom="155.0,693.5 277.0,693.5"/>
+    <Bargraph layout="276.0,682.0,120.0,12.0" min="0.0" max="250.0" fill="#5b6670" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/Main_L1">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="276.5,681.0 276.5,695.0"/>
+    <Line stroke="white" pen="2.5" geom="395.5,681.0 395.5,695.0"/>
+    <Line stroke="white" pen="2.5" geom="275.0,682.5 397.0,682.5"/>
+    <Line stroke="white" pen="2.5" geom="275.0,693.5 397.0,693.5"/>
+    <BoundLabel layout="420.0,678.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/EV_L1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="520.0,678.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/A_L1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="24.0,705.0,40.0,18.0" text="L2" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="80.0,704.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:IO/Main_L2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="156.0,708.0,120.0,12.0" min="-50.0" max="0.0" fill="white" background="#2e9e5b" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/Main_L2">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="156.5,707.0 156.5,721.0"/>
+    <Line stroke="white" pen="2.5" geom="275.5,707.0 275.5,721.0"/>
+    <Line stroke="white" pen="2.5" geom="155.0,708.5 277.0,708.5"/>
+    <Line stroke="white" pen="2.5" geom="155.0,719.5 277.0,719.5"/>
+    <Bargraph layout="276.0,708.0,120.0,12.0" min="0.0" max="250.0" fill="#5b6670" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/Main_L2">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="276.5,707.0 276.5,721.0"/>
+    <Line stroke="white" pen="2.5" geom="395.5,707.0 395.5,721.0"/>
+    <Line stroke="white" pen="2.5" geom="275.0,708.5 397.0,708.5"/>
+    <Line stroke="white" pen="2.5" geom="275.0,719.5 397.0,719.5"/>
+    <BoundLabel layout="420.0,704.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/EV_L2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="520.0,704.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/A_L2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="24.0,731.0,40.0,18.0" text="L3" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="80.0,730.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:IO/Main_L3" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="156.0,734.0,120.0,12.0" min="-50.0" max="0.0" fill="white" background="#2e9e5b" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/Main_L3">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="156.5,733.0 156.5,747.0"/>
+    <Line stroke="white" pen="2.5" geom="275.5,733.0 275.5,747.0"/>
+    <Line stroke="white" pen="2.5" geom="155.0,734.5 277.0,734.5"/>
+    <Line stroke="white" pen="2.5" geom="155.0,745.5 277.0,745.5"/>
+    <Bargraph layout="276.0,734.0,120.0,12.0" min="0.0" max="250.0" fill="#5b6670" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:IO/Main_L3">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="276.5,733.0 276.5,747.0"/>
+    <Line stroke="white" pen="2.5" geom="395.5,733.0 395.5,747.0"/>
+    <Line stroke="white" pen="2.5" geom="275.0,734.5 397.0,734.5"/>
+    <Line stroke="white" pen="2.5" geom="275.0,745.5 397.0,745.5"/>
+    <BoundLabel layout="420.0,730.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/EV_L3" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="520.0,730.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Status/A_L3" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="24.0,760.0,620.0,16.0" text="Flow bars: import and consumption grow to the right, export to the left of zero." font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="24.0,780.0,620.0,16.0" text="Budget per phase: setting I_set less the building current (the EV current excluded)." font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="664.0,64.0,328.0,250.0"/>
+    <Label layout="680.0,74.0,296.0,27.0" text="This period (hourly peak)" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <BoundLabel layout="676.0,100.0,150.0,34.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Fc_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="832.0,103.0,70.0,16.0" text="forecast" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="832.0,119.0,40.0,16.0" text="limit" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="872.0,118.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Limit_Eff_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="676.0,146.0,300.0,18.0" min="0.0" max="180.0" fill="#1f5fd0" background="#eceef0" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:Peak/Fc_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="676.5,145.0 676.5,165.0"/>
+    <Line stroke="white" pen="2.5" geom="975.5,145.0 975.5,165.0"/>
+    <Line stroke="white" pen="2.5" geom="675.0,146.5 977.0,146.5"/>
+    <Line stroke="white" pen="2.5" geom="675.0,163.5 977.0,163.5"/>
+    <Bargraph layout="676.0,166.0,300.0,8.0" min="0.0" max="180.0" fill="#d93a32" background="#eceef0" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:Peak/Limit_Eff_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="676.5,165.0 676.5,175.0"/>
+    <Line stroke="white" pen="2.5" geom="975.5,165.0 975.5,175.0"/>
+    <Line stroke="white" pen="2.5" geom="675.0,166.5 977.0,166.5"/>
+    <Line stroke="white" pen="2.5" geom="675.0,173.5 977.0,173.5"/>
+    <Label layout="676.0,177.0,40.0,16.0" text="0" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="756.0,177.0,40.0,16.0" text="60" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="856.0,177.0,40.0,16.0" text="120" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="936.0,177.0,40.0,16.0" text="180" font="9.0pt SansSerif" foreground="#6b7178" halign="right"/>
+    <Label layout="676.0,193.0,300.0,16.0" text="blue: forecast, red bar ends at the limit (kW)" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="676.0,215.0,130.0,18.0" text="energy this period" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="808.0,214.0,90.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/E_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,236.0,130.0,18.0" text="1 min mean" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="808.0,235.0,90.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/P1_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,257.0,130.0,18.0" text="time left" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="808.0,256.0,90.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/T_Rem_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="676.0,280.0,300.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Over/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="OVER: shedding"/>
+          <String name="falseValue" value="under the limit"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#1e8e3e"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="664.0,322.0,328.0,236.0"/>
+    <Label layout="680.0,332.0,296.0,27.0" text="Today" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="676.0,361.0,124.0,18.0" text="consumption" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="802.0,360.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Cons_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,384.0,124.0,18.0" text="import" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="802.0,383.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/MAIN_IMP_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,407.0,124.0,18.0" text="export" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="802.0,406.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/MAIN_EXP_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,430.0,124.0,18.0" text="PV" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="802.0,429.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/PV_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,453.0,124.0,18.0" text="EV" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="802.0,452.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/EV_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,476.0,124.0,18.0" text="cost" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="802.0,475.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Cost_Today_EUR" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="914.0,476.0,36.0,16.0" text="EUR" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="676.0,499.0,124.0,18.0" text="self-consumption" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="802.0,498.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Self_Cons_Pct" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,522.0,124.0,18.0" text="self-sufficiency" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="802.0,521.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Self_Suff_Pct" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="664.0,566.0,328.0,246.0"/>
+    <Label layout="680.0,576.0,296.0,27.0" text="Alarms" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="676.0,607.0,12.0,12.0">
+      <ValueBinding ord="slot:Alarms/Alm_Meter/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="694.0,604.0,282.0,18.0" text="Main meter lost: static budget" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="676.0,628.0,12.0,12.0">
+      <ValueBinding ord="slot:Alarms/Alm_Imbalance/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="694.0,625.0,282.0,18.0" text="Phase imbalance" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="676.0,649.0,12.0,12.0">
+      <ValueBinding ord="slot:Alarms/Alm_Peak/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="694.0,646.0,282.0,18.0" text="Peak limit not reachable" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="676.0,670.0,12.0,12.0">
+      <ValueBinding ord="slot:Alarms/Alm_Price/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="694.0,667.0,282.0,18.0" text="Price array not valid" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="676.0,691.0,12.0,12.0">
+      <ValueBinding ord="slot:Alarms/Alm_Tomorrow/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="694.0,688.0,282.0,18.0" text="Tomorrow's prices missing" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="676.0,714.0,300.0,18.0" text="Meter registers (roll-over, swap)" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="676.0,741.0,12.0,12.0">
+      <ValueBinding ord="slot:Meters/MAIN_IMP_Alm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="694.0,738.0,56.0,18.0" text="Imp" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="752.0,741.0,12.0,12.0">
+      <ValueBinding ord="slot:Meters/MAIN_EXP_Alm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="770.0,738.0,56.0,18.0" text="Exp" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="828.0,741.0,12.0,12.0">
+      <ValueBinding ord="slot:Meters/PV_Alm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="846.0,738.0,56.0,18.0" text="Pv" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="904.0,741.0,12.0,12.0">
+      <ValueBinding ord="slot:Meters/HVAC_Alm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="922.0,738.0,56.0,18.0" text="Hvac" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="676.0,763.0,12.0,12.0">
+      <ValueBinding ord="slot:Meters/LIGHT_Alm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="694.0,760.0,56.0,18.0" text="Light" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="752.0,763.0,12.0,12.0">
+      <ValueBinding ord="slot:Meters/KITCHEN_Alm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="770.0,760.0,56.0,18.0" text="Kitchen" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="828.0,763.0,12.0,12.0">
+      <ValueBinding ord="slot:Meters/EV_Alm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="846.0,760.0,56.0,18.0" text="Ev" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="904.0,763.0,12.0,12.0">
+      <ValueBinding ord="slot:Meters/LIFTS_Alm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="922.0,760.0,56.0,18.0" text="Lifts" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  </CanvasPane>
+</ScrollPane>
+</content>
+</px>

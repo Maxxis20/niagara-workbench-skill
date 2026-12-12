@@ -1,0 +1,46 @@
+T6  single-phase cars on rotated chargers
+OVERALL: FAIL   (7 of 8 checks passed)
+run: 2026-12-11 14:27:37 .. 14:36:18, /EnergyEV, by tests.py t6
+asks: per-phase limits hold, imbalance <= 20 A; at a test limit of 10 A two cars on one phase trip it
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T6.csv, 256 reads
+
+stage
+  - base: already at base
+
+checks
+ 1. [FAIL] phase mapping: one single-phase car per grid phase
+      stimulus : three single-phase cars on CH01, CH02, CH03 (L1L2L3, L2L3L1, L3L1L2)
+      pass if  : each charger's Session_Phases = the grid phase its phase 1 is wired to ([1, 2, 4]), its current on that grid phase >= 15.5 A and <= 0.5 A on the others; offers 16 A
+      seen     : Session_Phases ['1.00', '2.00', '4.00']; Grid_L1..3 {'CH01': [13.85, 0.0, 0.0], 'CH02': [0.0, 13.85, 0.0], 'CH03': [0.0, 0.0, 13.85]}; EV_True 13.88 / 13.88 / 13.88 A
+ 2. [PASS] per-phase limits hold
+      stimulus : Test/Bldg_A 130 A, Skew_Pct 10 (143 / 130 / 117 A: A = 7 / 20 / 33 A)
+      pass if  : for 60 s in every read: EV current on each grid phase <= A on that phase + 0.5 A; Monitor (armed 20 s after the change): main - I_set <= 1.0 A on every phase; a single-phase car is limited only by its own phase: the cars on the looser phases at 16 A
+      seen     : 41 reads; EV 0.00 / 16.00 / 16.00 A against A 6.83 / 19.81 / 33.03 A; offers [0.0, 16.0, 16.0]; Max_Over -4.00 A
+ 3. [PASS] imbalance <= 20 A, no alarm
+      stimulus : CH03 unplugged: CH01 on one phase, CH02 on another at 16 A, the third phase empty (16 A imbalance)
+      pass if  : for 30 s: Imb_A <= 20 A, Imb_Act false, Alm_Imbalance false; Monitor Max_Imb <= 20 A
+      seen     : Imb_A 16.00 A, Max_Imb 16.00 A, offers [16.0, 16.0, 0.0], 21 reads
+ 4. [PASS] two single-phase cars on one phase within the 20 A limit
+      stimulus : CH01 and CH02 single-phase, 6 A cars, both on grid phase L1 (CH02 car on its charger phase 3)
+      pass if  : both charging on the same grid phase (Session_Phases 1), Imb_A >= 11 A (12 A), for 20 s no imbalance pause
+      seen     : states ['2.00', '2.00'], Session_Phases ['1.00', '1.00'], Imb_A 12.00 A, 14 reads
+ 5. [PASS] a 10 A limit trips: alarm, not before its delay
+      stimulus : Set/Imb_Limit 20 -> 10 A with 12 A imbalance (Imb_Delay_S 10 s)
+      pass if  : Alm_Imbalance true with hi <= 15 model s and lo >= 9 s (no read with the alarm before 9 s)
+      seen     : alarm after 9..11 model s; Imb_Act true
+ 6. [PASS] one of the two pauses
+      stimulus : as above
+      pass if  : within 20 s: measured Imb_A <= 10 A, exactly one of the two paused (state 3), the other charging, Imb_Act true
+      seen     : Imb_A 6.00 A, states [2.0, 3.0], LM log "episode start | imbalance pause CH02 | arrival CH02 | arrival CH01 | episode end | leave CH02 | leave CH01 | all fit: resume | leave CH03 | episode start | forc"
+ 7. [PASS] limit back to 20 A: the paused car resumes, alarm clears
+      stimulus : Set/Imb_Limit 10 -> 20 A
+      pass if  : both cars charging and Alm_Imbalance false within 300 s (min pause 120 s + all-fit hold 30 s)
+      seen     : states ['2.00', '2.00'], alarm false
+ 8. [PASS] restore read back
+      stimulus : base: 78 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Test/Arm = true (base false); Test/CH01_Plug = true (base false); Test/CH01_Phases = 1.00 (base 3.0); Test/CH01_CarMax = 6.00 (base 16.0); Test/CH02_Plug = true (base false); Test/CH02_Phases = 1.00 (base 3.0); Test/CH02_CarMax = 6.00 (base 16.0); Test/CH02_Car_Ph = 3.00 (base 1.0); Test/CH03_Phases = 1.00 (base 3.0) | all read back equal
+
+OVERALL: FAIL

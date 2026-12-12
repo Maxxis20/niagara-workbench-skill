@@ -1,0 +1,46 @@
+T5  priority and strategy
+OVERALL: PASS   (6 of 6 checks passed)
+run: 2026-12-11 19:41:54 .. 20:24:58, /EnergyEV, by tests.py t5
+asks: a class-1 car is never paused while a class-2 car charges; earliest-departure-first keeps the earliest departure charging, first-come keeps the first arrival
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T5.csv, 183 reads
+
+stage
+  - base: already at base
+  - cars plugged (CH01, CH02, CH03), every offer 13 A and every actual current within 0.5 A of it; A_L1..3 40.17 / 40.22 / 40.24 A, main 148.59 / 148.59 / 148.59 A
+  - (a) Strategy 1 (earliest departure first); departures in [6.0, 2.0, 4.0] h (['5.98', '1.98', '3.98']), plugged in the order CH01, CH02, CH03
+  - base: Test/Bldg_A = 140.00 (base 110.0); Set/Strategy = 1.00 (base 0.0); Test/CH01_Plug = true (base false); CH01/Departure_h = 11.48 (base -1.0); Test/CH02_Plug = true (base false); CH02/Departure_h = 7.48 (base -1.0); Test/CH03_Plug = true (base false); CH03/Departure_h = 9.48 (base -1.0)
+  - cars plugged (CH03, CH01, CH02), every offer 13 A and every actual current within 0.5 A of it; A_L1..3 40.10 / 40.02 / 39.88 A, main 148.79 / 148.79 / 148.79 A
+  - (b) Strategy 0 (first come), plugged in the order CH03, CH01, CH02 3 s apart: Arrival_S [19915.0, 19921.0, 19926.0]
+  - base: Test/Bldg_A = 140.00 (base 110.0); Test/CH01_Plug = true (base false); Test/CH02_Plug = true (base false); Test/CH03_Plug = true (base false)
+  - cars plugged (CH01, CH02, CH03), every offer 13 A and every actual current within 0.5 A of it; A_L1..3 40.34 / 40.16 / 40.40 A, main 148.44 / 148.44 / 148.44 A
+  - (c) CH03 (the LAST arrival: first-come alone would pause it first) class 1, the others class 2; Monitor armed; Bldg_A 135 A (two fit), TF 1, 17 model min (one rotation slot and 2 min)
+
+checks
+ 1. [PASS] earliest-departure-first keeps the earliest departure charging
+      stimulus : Test/Bldg_A 110 -> 140 A (10 A left: one car) with three cars at 13 A
+      pass if  : within 30 model s exactly one car charging and it is CH02, the other two paused (state 3); held 60 s
+      seen     : one charging after nan..7 model s; states ['3.00', '2.00', '3.00'], offers [0.0, 9.0, 0.0]; held 15 reads; LM log "episode start | forced: pause CH03 (share 4.9 A) | forced: pause CH01 (share 3.3 A) | arrival CH03 | arrival CH02 | arrival CH01 | leave CH03 | leave CH02 | lea"
+ 2. [PASS] first-come keeps the first arrival charging
+      stimulus : Test/Bldg_A 110 -> 140 A (10 A left: one car) with three cars at 13 A
+      pass if  : within 30 model s exactly one car charging and it is CH03, the other two paused (state 3); held 60 s
+      seen     : one charging after nan..10 model s; states ['3.00', '3.00', '2.00'], offers [0.0, 0.0, 9.0]; held 15 reads; LM log "episode start | forced: pause CH01 (share 5.0 A) | forced: pause CH02 (share 3.3 A) | arrival CH02 | arrival CH01 | arrival CH03 | episode end | leave CH03 | le"
+ 3. [PASS] class 1 never paused while a class-2 car charges (two fit)
+      stimulus : as above
+      pass if  : Monitor Viol_Class false (latched in the station when a car waits or is paused for longer than Grace_S (5 s) while a car of a higher class number charges); CH03 charging in every read
+      seen     : Viol_Class false; 0 of 76 reads with CH03 not charging; class-2 cars that both charged and paused in the window: ['CH01', 'CH02']
+ 4. [PASS] class 1 keeps charging when only one car fits
+      stimulus : Test/Bldg_A 110 -> 140 A (10 A left: one car) with three cars at 13 A
+      pass if  : within 30 model s exactly one car charging and it is CH03, the other two paused (state 3); held 60 s
+      seen     : one charging after nan..15 model s; states ['3.00', '3.00', '2.00'], offers [0.0, 0.0, 9.0]; held 3 reads; LM log "rotation slot | rotation: pause CH02 (share 4.9 A) | rotation: pause CH01 (share 3.3 A) | forced: pause CH02 (share 5.0 A) | rotation slot | rotation: pause CH0"
+ 5. [PASS] class 1 rule latched clean to the end
+      stimulus : as above
+      pass if  : Monitor Viol_Class still false
+      seen     : Viol_Class false
+ 6. [PASS] restore read back
+      stimulus : base: 78 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Test/Bldg_A = 140.00 (base 110.0); Test/Arm = true (base false); Test/CH01_Plug = true (base false); Test/CH02_Plug = true (base false); Test/CH03_Plug = true (base false); CH03/Class = 1.00 (base 2.0) | all read back equal
+
+OVERALL: PASS

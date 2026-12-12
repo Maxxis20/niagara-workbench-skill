@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<ScrollPane>
+  <CanvasPane name="content" viewSize="1000.0,820.0" background="#f3f4f6">
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,984.0,50.0"/>
+    <Label layout="20.0,16.0,300.0,30.0" text="Peak power" font="bold 16.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="330.0,23.0,180.0,20.0" font="11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Clock/Time_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="520.0,20.0,108.0,26.0" text="Power flow">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:Site"/>
+    </ImageButton>
+    <ImageButton layout="636.0,20.0,108.0,26.0" text="Car park">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:CarPark"/>
+    </ImageButton>
+    <ImageButton layout="752.0,20.0,108.0,26.0" text="Prices">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:Prices"/>
+    </ImageButton>
+    <ImageButton layout="868.0,20.0,108.0,26.0" text="Peak">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/EnergyEV|view:PeakPage"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,64.0,640.0,200.0"/>
+    <Label layout="24.0,74.0,608.0,27.0" text="Forecast of the running period" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <BoundLabel layout="20.0,102.0,150.0,36.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Fc_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="176.0,107.0,40.0,16.0" text="limit" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="216.0,102.0,130.0,28.0" font="bold 16.0pt SansSerif" foreground="#d93a32" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Limit_Eff_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="380.0,102.0,256.0,20.0" font="bold 12.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Over/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="OVER: shedding"/>
+          <String name="falseValue" value="under the limit"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#1e8e3e"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="380.0,124.0,256.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Blocked/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="last minutes: no decisions"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Bargraph layout="20.0,148.0,600.0,22.0" min="0.0" max="180.0" fill="#1f5fd0" background="#eceef0" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:Peak/Fc_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="20.5,147.0 20.5,171.0"/>
+    <Line stroke="white" pen="2.5" geom="619.5,147.0 619.5,171.0"/>
+    <Line stroke="white" pen="2.5" geom="19.0,148.5 621.0,148.5"/>
+    <Line stroke="white" pen="2.5" geom="19.0,169.5 621.0,169.5"/>
+    <Bargraph layout="20.0,172.0,600.0,8.0" min="0.0" max="180.0" fill="#d93a32" background="#eceef0" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:Peak/Limit_Eff_kW">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Line stroke="white" pen="2.5" geom="20.5,171.0 20.5,181.0"/>
+    <Line stroke="white" pen="2.5" geom="619.5,171.0 619.5,181.0"/>
+    <Line stroke="white" pen="2.5" geom="19.0,172.5 621.0,172.5"/>
+    <Line stroke="white" pen="2.5" geom="19.0,179.5 621.0,179.5"/>
+    <Label layout="20.0,185.0,40.0,16.0" text="0" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="100.0,185.0,40.0,16.0" text="30" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="200.0,185.0,40.0,16.0" text="60" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="300.0,185.0,40.0,16.0" text="90" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="400.0,185.0,40.0,16.0" text="120" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="500.0,185.0,40.0,16.0" text="150" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="600.0,185.0,40.0,16.0" text="180" font="9.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="560.0,201.0,60.0,16.0" text="kW" font="9.0pt SansSerif" foreground="#6b7178" halign="right"/>
+    <Label layout="20.0,215.0,124.0,18.0" text="energy this period" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="146.0,214.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/E_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="330.0,215.0,124.0,18.0" text="previous period" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="456.0,214.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/E_Prev_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,237.0,124.0,18.0" text="1 min mean" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="146.0,236.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/P1_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="330.0,237.0,124.0,18.0" text="time left" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="456.0,236.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/T_Rem_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="656.0,64.0,336.0,200.0"/>
+    <Label layout="672.0,74.0,304.0,27.0" text="Settings" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="668.0,105.0,60.0,18.0" text="limit" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="730.0,104.0,86.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Limit_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="824.0,100.0,40.0,24.0" text="-5">
+      <IncrementSetPointBinding ord="slot:Peak/Limit_kW" widgetEvent="actionPerformed" increment="-5.0"/>
+    </ImageButton>
+    <ImageButton layout="870.0,100.0,40.0,24.0" text="+5">
+      <IncrementSetPointBinding ord="slot:Peak/Limit_kW" widgetEvent="actionPerformed" increment="5.0"/>
+    </ImageButton>
+    <Label layout="668.0,137.0,60.0,18.0" text="period" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="730.0,136.0,86.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Period_min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="824.0,132.0,72.0,24.0" text="60 min">
+      <ActionBinding ord="slot:Peak/Period_min/set" widgetEvent="actionPerformed" actionArg="60"/>
+    </ImageButton>
+    <ImageButton layout="902.0,132.0,72.0,24.0" text="15 min">
+      <ActionBinding ord="slot:Peak/Period_min/set" widgetEvent="actionPerformed" actionArg="15"/>
+    </ImageButton>
+    <Label layout="668.0,169.0,150.0,18.0" text="raise to month peak" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <ImageButton layout="824.0,164.0,72.0,24.0" text="Raise">
+      <ActionBinding ord="slot:Peak/Raise_To_Month_Peak/set" widgetEvent="actionPerformed" actionArg="true"/>
+    </ImageButton>
+    <ImageButton layout="902.0,164.0,72.0,24.0" text="Fixed">
+      <ActionBinding ord="slot:Peak/Raise_To_Month_Peak/set" widgetEvent="actionPerformed" actionArg="false"/>
+    </ImageButton>
+    <BoundLabel layout="668.0,190.0,150.0,16.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Raise_To_Month_Peak/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="raised to month peak"/>
+          <String name="falseValue" value="fixed limit"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="668.0,215.0,100.0,16.0" text="shed at limit -" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="768.0,214.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Shed_Pct" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="668.0,235.0,118.0,16.0" text="restore at limit -" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="786.0,234.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Restore_Pct" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="856.0,215.0,36.0,16.0" text="after" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="892.0,214.0,90.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Shed_S" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="856.0,235.0,36.0,16.0" text="after" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="892.0,234.0,90.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Restore_S" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,272.0,984.0,254.0"/>
+    <Label layout="24.0,282.0,952.0,27.0" text="Shedding ladder" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="220.0,282.0,400.0,20.0" text="shed from the left, restore from the right" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="700.0,283.0,76.0,16.0" text="stages shed" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="776.0,282.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/N_Shed" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#bfe5c6" stroke="#6b7178" pen="1.0" geom="24.0,312.0,128.0,184.0">
+      <ValueBinding ord="slot:Peak/Ladder/S1_Shed/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="#bfe5c6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Label layout="32.0,318.0,40.0,22.0" text="S1" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="76.0,322.0,70.0,16.0" text="22 kW" font="10.0pt SansSerif" foreground="#2b2f33" halign="right"/>
+    <Label layout="32.0,344.0,112.0,16.0" text="EV class 3 to 0" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="32.0,378.0,112.0,24.0" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S1_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="32.0,405.0,60.0,16.0" text="time left" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="32.0,420.0,112.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S1_Left_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="32.0,443.0,112.0,16.0" text="min off -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="32.0,459.0,112.0,16.0" text="max off -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="32.0,475.0,112.0,16.0" text="min on -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Polygon fill="#6b7178" stroke="#6b7178" pen="1.0" geom="163.0,404.0 149.0,397.0 149.0,411.0 "/>
+    <Rect fill="#bfe5c6" stroke="#6b7178" pen="1.0" geom="160.0,312.0,128.0,184.0">
+      <ValueBinding ord="slot:Peak/Ladder/S2_Shed/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="#bfe5c6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Label layout="168.0,318.0,40.0,22.0" text="S2" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="212.0,322.0,70.0,16.0" text="30 kW" font="10.0pt SansSerif" foreground="#2b2f33" halign="right"/>
+    <Label layout="168.0,344.0,112.0,16.0" text="all EV to 6 A" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="168.0,378.0,112.0,24.0" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S2_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="168.0,405.0,60.0,16.0" text="time left" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="168.0,420.0,112.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S2_Left_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="168.0,443.0,112.0,16.0" text="min off -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="168.0,459.0,112.0,16.0" text="max off -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="168.0,475.0,112.0,16.0" text="min on -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Polygon fill="#6b7178" stroke="#6b7178" pen="1.0" geom="299.0,404.0 285.0,397.0 285.0,411.0 "/>
+    <Rect fill="#bfe5c6" stroke="#6b7178" pen="1.0" geom="296.0,312.0,128.0,184.0">
+      <ValueBinding ord="slot:Peak/Ladder/S3_Shed/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="#bfe5c6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Label layout="304.0,318.0,40.0,22.0" text="S3" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="348.0,322.0,70.0,16.0" text="18 kW" font="10.0pt SansSerif" foreground="#2b2f33" halign="right"/>
+    <Label layout="304.0,344.0,112.0,16.0" text="hot water 2 x 9" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="304.0,360.0,112.0,16.0" text="kW" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="304.0,378.0,112.0,24.0" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S3_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="304.0,405.0,60.0,16.0" text="time left" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="304.0,420.0,112.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S3_Left_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="304.0,443.0,112.0,16.0" text="min off 5 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="304.0,459.0,112.0,16.0" text="max off 60 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="304.0,475.0,112.0,16.0" text="min on -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Polygon fill="#6b7178" stroke="#6b7178" pen="1.0" geom="435.0,404.0 421.0,397.0 421.0,411.0 "/>
+    <Rect fill="#bfe5c6" stroke="#6b7178" pen="1.0" geom="432.0,312.0,128.0,184.0">
+      <ValueBinding ord="slot:Peak/Ladder/S4_Shed/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="#bfe5c6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Label layout="440.0,318.0,40.0,22.0" text="S4" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="484.0,322.0,70.0,16.0" text="15 kW" font="10.0pt SansSerif" foreground="#2b2f33" halign="right"/>
+    <Label layout="440.0,344.0,112.0,16.0" text="electric heating" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="440.0,360.0,112.0,16.0" text="1" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="440.0,378.0,112.0,24.0" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S4_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="440.0,405.0,60.0,16.0" text="time left" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="440.0,420.0,112.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S4_Left_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="440.0,443.0,112.0,16.0" text="min off 5 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="440.0,459.0,112.0,16.0" text="max off 30 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="440.0,475.0,112.0,16.0" text="min on 10 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Polygon fill="#6b7178" stroke="#6b7178" pen="1.0" geom="571.0,404.0 557.0,397.0 557.0,411.0 "/>
+    <Rect fill="#bfe5c6" stroke="#6b7178" pen="1.0" geom="568.0,312.0,128.0,184.0">
+      <ValueBinding ord="slot:Peak/Ladder/S5_Shed/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="#bfe5c6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Label layout="576.0,318.0,40.0,22.0" text="S5" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="620.0,322.0,70.0,16.0" text="15 kW" font="10.0pt SansSerif" foreground="#2b2f33" halign="right"/>
+    <Label layout="576.0,344.0,112.0,16.0" text="electric heating" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="576.0,360.0,112.0,16.0" text="2" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="576.0,378.0,112.0,24.0" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S5_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="576.0,405.0,60.0,16.0" text="time left" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="576.0,420.0,112.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S5_Left_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="576.0,443.0,112.0,16.0" text="min off 5 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="576.0,459.0,112.0,16.0" text="max off 30 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="576.0,475.0,112.0,16.0" text="min on 10 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Polygon fill="#6b7178" stroke="#6b7178" pen="1.0" geom="707.0,404.0 693.0,397.0 693.0,411.0 "/>
+    <Rect fill="#bfe5c6" stroke="#6b7178" pen="1.0" geom="704.0,312.0,128.0,184.0">
+      <ValueBinding ord="slot:Peak/Ladder/S6_Shed/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="#bfe5c6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Label layout="712.0,318.0,40.0,22.0" text="S6" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="756.0,322.0,70.0,16.0" text="15 kW" font="10.0pt SansSerif" foreground="#2b2f33" halign="right"/>
+    <Label layout="712.0,344.0,112.0,16.0" text="electric heating" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="712.0,360.0,112.0,16.0" text="3" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="712.0,378.0,112.0,24.0" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S6_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="712.0,405.0,60.0,16.0" text="time left" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="712.0,420.0,112.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S6_Left_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="712.0,443.0,112.0,16.0" text="min off 5 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="712.0,459.0,112.0,16.0" text="max off 30 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="712.0,475.0,112.0,16.0" text="min on 10 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Polygon fill="#6b7178" stroke="#6b7178" pen="1.0" geom="843.0,404.0 829.0,397.0 829.0,411.0 "/>
+    <Rect fill="#bfe5c6" stroke="#6b7178" pen="1.0" geom="840.0,312.0,128.0,184.0">
+      <ValueBinding ord="slot:Peak/Ladder/S7_Shed/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f7e08a"/>
+          <Brush name="falseValue" value="#bfe5c6"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Label layout="848.0,318.0,40.0,22.0" text="S7" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="892.0,322.0,70.0,16.0" text="10 kW" font="10.0pt SansSerif" foreground="#2b2f33" halign="right"/>
+    <Label layout="848.0,344.0,112.0,16.0" text="ventilation" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="848.0,360.0,112.0,16.0" text="setback 70 %" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="848.0,378.0,112.0,24.0" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S7_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="848.0,405.0,60.0,16.0" text="time left" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="848.0,420.0,112.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Ladder/S7_Left_s" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="848.0,443.0,112.0,16.0" text="min off -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="848.0,459.0,112.0,16.0" text="max off 30 min" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="848.0,475.0,112.0,16.0" text="min on -" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="24.0,505.0,12.0,12.0">
+      <ValueBinding ord="slot:Alarms/Alm_Peak/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="42.0,502.0,502.0,18.0" text="Peak limit not reachable: ladder exhausted, safety loads stay on" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="556.0,503.0,428.0,16.0" text="Never shed: lifts, emergency lighting, fire and smoke, server room, kitchen" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,534.0,320.0,278.0"/>
+    <Label layout="24.0,544.0,288.0,27.0" text="Month's peak" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <BoundLabel layout="20.0,572.0,160.0,34.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Month_Peak_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="186.0,585.0,120.0,16.0" text="highest period" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="20.0,613.0,20.0,16.0" text="at" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="40.0,611.0,276.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Month_Peak_Time" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,637.0,260.0,16.0" text="three highest, different days" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="20.0,654.0,296.0,16.0" font="10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Top3" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,681.0,130.0,18.0" text="mean of the three" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="152.0,680.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Top3_Mean_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,703.0,130.0,18.0" text="import this hour" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="152.0,702.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Import_Hour_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,725.0,130.0,18.0" text="month" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="152.0,724.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Month" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,747.0,130.0,18.0" text="raised limit now" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="152.0,746.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Peak/Limit_Eff_kW" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,774.0,296.0,16.0" text="Energy of a clock hour = its mean power." font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="336.0,534.0,320.0,278.0"/>
+    <Label layout="352.0,544.0,288.0,27.0" text="Energy today" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="348.0,573.0,120.0,18.0" text="consumption" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,572.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Cons_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,595.0,120.0,18.0" text="import" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,594.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/MAIN_IMP_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,617.0,120.0,18.0" text="export" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,616.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/MAIN_EXP_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,639.0,120.0,18.0" text="PV" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,638.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/PV_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,661.0,120.0,18.0" text="EV" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,660.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/EV_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,683.0,120.0,18.0" text="HVAC" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,682.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/HVAC_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,705.0,120.0,18.0" text="lighting" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,704.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/LIGHT_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,727.0,120.0,18.0" text="kitchen" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,726.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/KITCHEN_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,749.0,120.0,18.0" text="lifts" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,748.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/LIFTS_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="348.0,771.0,120.0,18.0" text="unmetered" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="470.0,770.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Unmetered_Day_Wh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="664.0,534.0,328.0,278.0"/>
+    <Label layout="680.0,544.0,296.0,27.0" text="Cost and month" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="676.0,573.0,118.0,18.0" text="cost this hour" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,572.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Cost_Hour_c" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="908.0,573.0,36.0,16.0" text="c" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="676.0,595.0,118.0,18.0" text="previous hour" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,594.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Cost_Prev_Hour_c" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="908.0,595.0,36.0,16.0" text="c" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="676.0,617.0,118.0,18.0" text="cost today" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,616.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Cost_Today_EUR" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="908.0,617.0,36.0,16.0" text="EUR" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="676.0,639.0,118.0,18.0" text="cost this month" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,638.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Cost_Month_EUR" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="908.0,639.0,36.0,16.0" text="EUR" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="676.0,661.0,118.0,18.0" text="CO2 today" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,660.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/CO2_Today_kg" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="908.0,661.0,36.0,16.0" text="kg" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="676.0,683.0,118.0,18.0" text="self-consumption" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,682.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Self_Cons_Month_Pct" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,705.0,118.0,18.0" text="self-sufficiency" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,704.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/Self_Suff_Month_Pct" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,727.0,118.0,18.0" text="import month" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,726.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/MAIN_IMP_Month_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,749.0,118.0,18.0" text="PV month" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,748.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/PV_Month_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="676.0,771.0,118.0,18.0" text="EV month" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="796.0,770.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:KPI/EV_Month_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+  </CanvasPane>
+</ScrollPane>
+</content>
+</px>

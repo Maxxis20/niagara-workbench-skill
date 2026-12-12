@@ -1,0 +1,34 @@
+T16  counters
+OVERALL: PASS   (4 of 4 checks passed)
+run: 2026-12-11 22:56:56 .. 23:14:55, /EnergyEV, by tests_b.py t16
+asks: sub-meters + unmetered against consumption within 0.5 % per day; an injected register wrap books the right hourly delta; an injected meter swap books nothing negative
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T16.csv, 251 reads
+
+stage
+  - base: already at base
+  - stage B: I_Set 225 A, Bldg_Mode 1, Price_Src 1, classes of chargers.json
+  - clean day: Sun 23:58:48 -> Mon 00:01:15 (Metering and the model start the day at Mon 00:00)
+  - Mon 05:57:33 HVAC: replacement entered (old 24473734.0, new 99996000), register set to 99996000
+  - replacement entered: old 6120488, new 1000: alarm cleared True; log "HVAC replacement armed@102218 | HVAC new meter (armed replacement)@102230 | HVAC roll-over@103034 | LIGHT implausible -6119397 Wh: not booked@125581 | LIGHT replacement booked 91 + 32044 Wh@130196"
+
+checks
+ 1. [PASS] an injected register wrap books the right hourly delta
+      stimulus : HVAC register near its maximum (replacement armed, register jumped at week hour 5.961), rolled over at week hour 6.184 (Metering log stamps)
+      pass if  : the swap booked by the armed replacement in an EARLIER hour than the roll-over; Metering ph_HVAC (the roll-over hour, booked) within 0.5 %% of the model's true HVAC energy of that hour; the hour not flagged
+      seen     : hour 06:00: booked 18014 Wh, model 18022 Wh (-0.044 %), flag false; log "HVAC replacement armed@102218 | HVAC new meter (armed replacement)@102230 | HVAC roll-over@103034"
+ 2. [PASS] an injected meter swap books nothing negative
+      stimulus : LIGHT register 1000 Wh at 12:00 (swap), no replacement
+      pass if  : Meters/LIGHT_Alm true within 30 s; the LIGHT total at the alarm not lower than before the swap, and unchanged while held (1710 model s between the two reads); this hour >= 0 and flagged; alarm still on
+      seen     : alarm True; total before the swap 441548, at the alarm 449529, 1710 model s later 449529 Wh; hour 0.00 Wh, flag true
+ 3. [PASS] sub-meters + unmetered against consumption within 0.5 % per day
+      stimulus : the model day Mon 00:00-24:00 (clean start; profile, PV, the wrap, the swap and its replacement; the minutes before 05:57 skipped by the jump)
+      pass if  : |sum of the sub-meters' booked day + the model's unmetered energy - booked consumption (import - export + PV)| <= 0.5 % of the consumption; consumption > 100 kWh
+      seen     : sub-meters 1269914 + unmetered 47647 = 1317561 Wh against 1317550 Wh (0.001 %); HVAC 805786.00, LIGHT 269459.00, KITCHEN 179699.00, EV 0.00, LIFTS 14970.00
+ 4. [PASS] restore read back
+      stimulus : base: 274 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Clock/Jump_To = 5.95 (base -1.0); Set/I_Set = 225.00 (base 150.0); CH01/Class = 1.00 (base 2.0); CH02/Class = 1.00 (base 2.0); Test/Bldg_Mode = 1.00 (base 0.0); Test/Reg_Set_Meter = 5.00 (base 0.0); Test/Reg_Set_Wh = 1000.00 (base 0.0); Price/Price_Src = 1.00 (base 0.0); Meters/HVAC_Repl_Old = 24473734.00 (base 0.0); Meters/HVAC_Repl_New = 99996000.00 (base 0.0); Meters/LIGHT_Repl_Old = 6120488.00 (base 0.0); Meters/LIGHT_Repl_New = 1000.00 (base 0.0) | all read back equal
+
+OVERALL: PASS

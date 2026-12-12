@@ -1,0 +1,33 @@
+T12  peak limit 100 kW
+OVERALL: PASS   (4 of 4 checks passed)
+run: 2026-12-11 21:44:58 .. 21:56:33, /EnergyEV, by tests_b.py t12
+asks: EV, hot water, heating; 115 kW at minute 10: stages shed in order, hour <= 100.0 kWh; load falls at minute 40: restored in reverse, min / max times kept
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T12.csv, 119 reads
+
+stage
+  - base: CH01/Class = 1.00 (base 2.0); CH02/Class = 1.00 (base 2.0)
+  - stage B: I_Set 225 A, Bldg_Mode 0, Price_Src 0, classes of chargers.json
+  - Mon 10:00: main 85.04 kW, CH11 offer 16.00 A, HW1/HW2 true/true, heaters true/true/true
+  - minute 40: S1+@1529 S3+@1589 S3-@2879
+
+checks
+ 1. [PASS] stages shed in order
+      stimulus : Bldg_Step_kW 0 -> 30 at minute 10 (85 -> 115 kW), limit 100 kW
+      pass if  : at least two stages shed; in ladder order (S1, S2, S3, S4, S5, S6, S7, a stage with nothing to shed skipped); the first not before 60 model s after the step (shed after 60 s over limit - 2 %)
+      seen     : this test's entries (model s >= 668) [('S1', '+', 1529.0), ('S3', '+', 1589.0), ('S3', '-', 2879.0), ('S1', '-', 3381.0)]; step at model s 1457; whole log "S1+@1529 S3+@1589 S3-@2879 S1-@3381"
+ 2. [PASS] clock-hour energy <= 100.0 kWh
+      stimulus : as above, the hour Mon 10:00-11:00
+      pass if  : Peak/E_Prev_kWh (the closed hour, read at 11:01) <= 100.0
+      seen     : E_Prev_kWh 87.85
+ 3. [PASS] restored in reverse, min / max times kept
+      stimulus : the load back at minute 40
+      pass if  : every shed stage restored by 11:01, in the reverse order of shedding; off time >= min off and <= max off (+2 s); no stage shed again inside its min on time; Alm_Peak false
+      seen     : restores [('S3', 2879.0), ('S1', 3381.0)], sheds [('S1', 1529.0), ('S3', 1589.0)], times ok True, re-shed inside min on [], N_Shed 0.00
+ 4. [PASS] restore read back
+      stimulus : base: 274 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : restored: Loads/HW1_Cmd forced (emergency); Loads/HW2_Cmd forced (emergency); Clock/Jump_To = 9.97 (base -1.0); Set/I_Set = 225.00 (base 150.0); CH01/Class = 1.00 (base 2.0); CH02/Class = 1.00 (base 2.0); Test/CH11_Plug = true (base false); Test/Bldg_Mode = 2.00 (base 0.0); Test/Bldg_kW = 11.00 (base 50.0); Test/PV_kWp = 0.00 (base 60.0); Test/Heat_Dem = true (base false); Test/Price_Invalid = true (base false); Peak/Limit_kW = 100.00 (base 120.0); Meters/MAIN_IMP held (replacement entered: old 41243787, new 41334217.00); Meters/HVAC held (replacement entered: old 23463137, new 23543405.00) | all read back equal
+
+OVERALL: PASS

@@ -1,0 +1,36 @@
+T1  single car on CH01
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-11 14:04:11 .. 14:10:40, /EnergyEV, by tests.py t1
+asks: plug -> waiting -> charging, 16 A within 90 s; unplug -> one log line; session kWh within 1 %
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T1.csv, 210 reads
+
+stage
+  - base: already at base
+  - CH01 available (state 0.00), Sessions 0.00, Bldg_A 110.00 A, I_Set 150.00 A, car: 3 phases, 16 A, SOC 20 %
+  - charged on 5 model min: model session 1036.26 Wh, Session_Wh 1034.00, Est_Wh 1034.50
+
+checks
+ 1. [PASS] 16 A within 90 s
+      stimulus : Test/CH01_Plug false -> true (a three-phase car, 16 A, 40 A available)
+      pass if  : Offer_Out 16 A and I1..I3 >= 15.5 A (tolerance 0.5 A) with hi <= 90 model s
+      seen     : after 67..69 model s; Offer_Out 16.00, I1..I3 15.53 / 15.53 / 15.53 A
+ 2. [PASS] plug -> waiting -> charging
+      stimulus : as above
+      pass if  : Core trail (latched in the station) after the plug-in starts 1 (waiting), then 2 (charging)
+      seen     : State_Trail "6@0 0@7 1@130 2@131"; after the plug (model s >= 129): [1, 2]
+ 3. [PASS] unplug: one log line
+      stimulus : Test/CH01_Plug true -> false
+      pass if  : Sessions = before + 1 within 15 s and still before + 1 (no second line) for 10 s; state 0; Log names CH01 and has "kWh"
+      seen     : Sessions 0.0 -> 1.00, 8 reads; Log "CH01 plug Mon 00:02:10 unplug Mon 00:08:20 kWh 1.038 est 1.038 pauses 0"
+ 4. [PASS] session kWh within 1 %
+      stimulus : as above
+      pass if  : the log line's kWh (the charger's register) and the Core's own estimate (sum of I x 230 V) each within 1 % of the model's session energy; at least 0.5 kWh charged (so 1 % is 5 Wh, the log resolution 1 Wh)
+      seen     : model 1.038 kWh; log 1.038 kWh (0.02 %), estimate 1.038 kWh (0.02 %)
+ 5. [PASS] restore read back
+      stimulus : base: 78 writables to their base values (TF 1, cars unplugged, no test fault, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every charger available with offer 0, budget dynamic, no episode
+      seen     : nothing differed | all read back equal
+
+OVERALL: PASS
