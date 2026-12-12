@@ -367,6 +367,23 @@ every check is one `wait` with a lower bound, an upper bound, a hold time and a 
   column turning to the next). A watch through a wrapper delivers its lines only when it ends: a fixed length,
   no kill. The watch must outlast the slowest effect (an airflow deviation after a fan start came 166 s later).
   A delay test has to show the delay exists and roughly fits: not there clearly before, there clearly after.
+- **Latch the evidence in the station** (**proven** 4.15, housing yard: 16 tests over a remote link at TF up to 120):
+  the Program records the time of its own edges (hour of day, model s; cleared by a clock jump) and the model
+  records when it applied a stimulus; a check is effect minus cause, +-2 ticks within one Program, 3 ticks between
+  two (an edge in one Program against the edge it caused in another: lux -> lighting group came 3 s at TF 10, 30 s
+  at TF 120; a bound of 2 ticks failed a correct station, and at TF 120 a lux fault -> group off pair came 30 s in
+  one run and 43 s in the next: give a cross-Program check at a high TF half a second of real time, **seen**). Then a
+  3 h model run at TF 60 is judged to the minute although one read takes 2-8 s (2-8 model minutes). Read a latched
+  value only after it exists (wait for it): it arrives one tick after the edge.
+- **A check must move a value**: a roll-over check of "last month = this month before, this month restarts at 0"
+  passed with 0 kWh before and after (nothing had heated in that month). Give the stimulus something to carry (one
+  heated morning before the roll-over) and require it in the check (> 0) (**seen** 4.15).
+- **The offline dry run models the link** (the emulator of "An offline run before the station" below): an emulated
+  station that takes 2-8 s per call (seeded), and ONE emulator run for the tests in the station's order (state
+  carries from test to test). Bounds sized to a 1 s gap passed offline, and 17 of them would have failed on the
+  station (**seen**).
+- **A test set split over parts**: each part's test module adds its base values at import; apply the build before
+  running a set whose base grew (base stops at once on a writable the station lacks: good, nothing half-done).
 - **A delay bound is no tighter than one read gap.** Over a slow link the gap between two reads reached 8 s wall
   (45 model s at tf 5), and a bound tighter than that failed a correct station. Judge "the delay exists and
   roughly fits": `lo` clearly above zero, `hi` within the limit plus one read gap. An event already true at the
@@ -476,6 +493,10 @@ public void onExecute() throws Exception {
 - Where kitControl is weak (step sequences, staging, trim and respond, a PI with a tracking input, timers a test
   must speed up, a plant model with layers), use small single-purpose Programs with their inputs and outputs as
   slots linked on the sheet; PI loops, points and alarms that need none of that stay kitControl.
+- **A model clock with a date** (**proven** 4.15, housing yard: a small clock Program): hours since 1 Jan of a
+  non-leap year, day of year, weekday, month, day of month, EU summer time, a text; a test jumps by writing hours
+  since 1 Jan to `Jump_To` (the clock jumps on a CHANGE: write -1 first). Departures, astronomical clocks, bookings
+  and month roll-overs run on it, and a test of a month jumps from morning to morning.
 - **A model time factor**: every Program has an input `tf` linked from one point; `dt_model = dt x tf`, every
   timer and integrator uses it, and a test of hours writes `tf` alone (nothing shortened and restored). Let the
   tick period follow it (`0.5 s / tf`, at least 0.1 s) so a loop sees the same model step. A fast loop through
@@ -505,6 +526,18 @@ public void onExecute() throws Exception {
   input not yet linked (seen 4.15: a meter base of 0 after a slow apply, every later reading "implausible", nothing
   booked): treat 0 as "not started", and give it a start grace (60 s) in which a new value replaces the latched
   one silently.
+- **A linked input reads its slot DEFAULT until the link arrives** (**seen** 4.15: after an apply all 24 outlets of
+  the housing yard stood in OVERLOAD, because their limits `ovlA`, `ovlS` read 0 for the first ticks). Give a linked
+  input the source's value as its default in the generator (the generator copies the operator writable's fallback
+  into the linked input's default), and give every latch and supervision a start grace (10 s) plus a check that its
+  limits are sane (> 0). The offline emulator ("An offline run before the station") cannot show this: it delivers
+  every link from the first step.
+- **A chain of Programs costs one tick per hop** (**seen** 4.15): request -> grant (another Program) -> And block ->
+  contactor point -> feedback came 36 model s after the requested minute at TF 60 (6 model s per tick). Budget it,
+  or keep a decision and its latch in one Program.
+- **A Program that latches a session or a window ends it when the model clock jumps** (**proven** 4.15: a test
+  jumped back a day; the next departure was the same one, so a heating session stayed on 21 h early). Detect the
+  jump as "the clock moved by more than this tick" and plan from the new time.
 - Text into a Program: a `baja:StatusString` input slot linked from a StringWritable (a JSON message from an MQTT
   string point), parsed by hand in the one class (no libraries). Malformed text is a state, never an exception:
   wrap the parse in try / catch (**untested** on a station).
