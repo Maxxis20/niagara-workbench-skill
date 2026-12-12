@@ -1,0 +1,13 @@
+== D6: the clock. The station clock is shared and is not changed: the platform's own schedule objects
+   are asked for their next change (nextTime) on chosen dates instead (scratch folder /Floor1/ClockTest, removed after)
+ok: Saturday before the last Sunday of March: 07:00 local = UTC+2 (winter time): next change 2027-03-27T07:00:00.000+02:00
+ok: last Sunday of March: 07:00 local = UTC+3 (summer time from 03:00 that night): next change 2027-03-28T07:00:00.000+03:00
+ok: Saturday before the last Sunday of October: UTC+3: next change 2027-10-30T07:00:00.000+03:00
+ok: last Sunday of October: back to UTC+2: next change 2027-10-31T07:00:00.000+02:00
+ok: holiday range from today to 31 December (crosses a month end): first opening Friday 1 January 07:00: next change 2027-01-01T07:00:00.000+02:00
+ok: holiday range to 31 January (crosses the year end): first opening Monday 1 February 07:00: next change 2027-02-01T07:00:00.000+02:00
+ok: an empty holiday list is legal: the week schedule runs: next change 2026-12-11T07:00:00.000+02:00
+  outSource                  Default Output                 baja:String
+  out                        false {ok}                     baja:StatusBoolean
+ok: scratch folder removed
+PASSED

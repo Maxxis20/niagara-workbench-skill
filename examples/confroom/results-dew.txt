@@ -1,0 +1,35 @@
+== A8: condensation guard (chilled water 15.00 degC): cooling, then moist air
+ok: cooling running  (19:51:59 CV_Out = 54.06  in range 20 s)
+ok: dew point 6.73 degC = Magnus 6.74 degC from 26.66 degC / 28.19 %RH (+-0.3 K)
+ok: guard off before the moist air  (19:52:02 DP_Limit = false  in range 2 s)
+source true at 19:58:18, target at 19:59:18: 60 s (set 60 s)
+ok: moist air: guard on 60 s after the dew point came within 2 K of the chilled water (one watch of both)
+ok: dew point 13.43 degC = Magnus 13.44 degC from 24.52 degC / 50.09 %RH (+-0.3 K)
+ok: cooling valve held shut (asked: 2.34 %)  (19:59:31 CV_Out = 0.00  in range 6 s)
+ok: the plan's word for it is GUARD (cooling wanted and held back)  (19:59:34 Guard_Act = true  in range 2 s)
+ok:   and not INTERLOCK (no valve holds the other)  (19:59:36 Ilk_Act = false  in range 2 s)
+ok: condensation-risk alarm (cooling wanted and held)  (19:59:39 Alm_Cond = true  in range 2 s)
+source false at 20:00:26, target at 20:01:26: 60 s (set 60 s)
+ok: drier air: guard off 60 s after the dew point fell 0.5 K below the limit (hysteresis)
+ok: cooling back  (20:02:17 CV_Out = 26.63  in range 20 s)
+-- D5: the guard fails safe on a sensor FAULT (5 s), not on a 3 s spike
+RH spike seen in 3 samples (highest 120 %RH), guard on in 0 samples, cooling valve 27.0..28.1 %
+ok: a 3 s spike of 120 %RH: the guard stays off, the cooling valve does not move by more than 3 %
+ok: RH 120 %: faulted  (20:02:45 RH_Bad = true  in range 2 s)
+ok: guard on after the 5 s debounce (the dew point is not known)  (20:02:51 DP_Limit = true  in range 2 s)
+ok: cooling valve shut  (20:02:58 CV_Out = 0.00  in range 6 s)
+ok:   GUARD shown (cooling wanted and held)  (20:03:01 Guard_Act = true  in range 2 s)
+ok: no condensation-risk alarm for a faulted RH sensor: the sensor alarm says it (E4; it used to raise both)  (20:03:11 Alm_Cond = false  in range 10 s)
+ok: RH good again: guard off  (20:03:14 DP_Limit = false  in range 2 s)
+ok: temperature faulted (5 s debounce): guard on  (20:03:23 DP_Limit = true  in range 2 s)
+ok: cooling valve shut  (20:03:26 CV_Out = 0.00  in range 2 s)
+ok: temperature good again: guard off  (20:03:29 DP_Limit = false  in range 2 s)
+-- E4: a humid room that asks for no cooling is not in alarm (the guard is on, nothing is held back)
+ok: the room no longer asks for cooling (more than 0.3 K below its cooling set value)  (20:03:59 Cool_Want = false  in range 10 s)
+ok: moist air: guard on  (20:11:29 DP_Limit = true  in range 6 s)
+ok: no condensation-risk alarm: no cooling is wanted  (20:11:50 Alm_Cond = false  in range 20 s)
+ok:   the plan does not say GUARD  (20:11:53 Guard_Act = false  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+20:11:54         1.00        false        20.15        21.00        24.00        63.02         0.00       502.39        62.21        38.00        51.12        59.59        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

@@ -1,0 +1,18 @@
+== A3: after hours: a room occupied starts AHU01, run-on 900 -> 60 s
+ok: closed, nobody in: AHU01 stopped  (21:23:26 Run = false  in range 6 s)
+ok: a room occupied after hours  (21:23:29 After_Hours = true  in range 2 s)
+ok: AHU01 starts  (21:23:32 Run = true  in range 2 s)
+ok: the room gets air  (21:23:42 Flow = 13.07  in range 10 s)
+After_Hours false at 21:23:51, Occ_Run_On at 21:24:52: 61 s (set 60 s, allowed 59..64)
+ok: run-on: AHU01's request ends 60 s (test value) after the last room emptied, not before
+ok: room empty: unoccupied  (21:25:15 Mode = 3.00  in range 2 s)
+ok:   AHU01 stopped after the run-on  (21:25:17 Run = false  in range 2 s)
+-- D4: a room FORCED to occupied by the operator at night (nobody in) also starts AHU01
+ok: room forced to occupied, PIR false  (21:25:21 Mode = 1.00  in range 2 s)
+ok: counts as after-hours use  (21:25:23 After_Hours = true  in range 2 s)
+ok: AHU01 starts  (21:25:26 Run = true  in range 2 s)
+ok: force released: AHU01 runs on, still running at 50 s  (21:26:18 Run = true  in range 51 s)
+ok:   stopped after the run-on  (21:26:30 Run = false  in range 2 s)
+ok: the elapsed run-on stays elapsed when its time is raised again (60 s -> 15 min: AHU01 stays stopped 15 s)  (21:26:48 Run = false  in range 16 s)
+restored and read back: 16 properties x 8 room(s), 3 floor
+PASSED

@@ -1,0 +1,32 @@
+== D9: operator values and trend history survive a regenerate that adds a ninth room
+CR103_T history before: 3 records
+wrote Floor1.bog: 4364 components, 6028 links, 9 rooms
+operator values saved (3340 points read)
+kept: override /Floor1/CR103/IO/HV 35.00
+kept: set /Floor1/CR103/Set/CO2_SP 850.00
+kept: set /Floor1/CR104/Set/H_Occ 21.50
+kept: set /Floor1/CR104/Set/Mode_Ovr 2.00
+operator values: 180 checked, 0 not kept
+ok: regenerate with CR109: apply.sh ended without an error
+ok: the ninth room CR109 is there and runs  (14:35:06 Mode = 2.00  in range 2 s)
+ok: kept over the regenerate: /Floor1/CR103/Set/CO2_SP = 850.00
+ok: kept: /Floor1/CR104/Set/H_Occ = 21.50
+ok: kept: /Floor1/CR104/Set/Mode_Ovr = 2.00
+ok: operator override kept: /Floor1/CR103/IO/HV = 35.00
+ok: CR104 still forced to standby  (14:35:10 Mode = 2.00  in range 2 s)
+ok: CR103_T history kept and going on: 3 -> 18 records
+wrote Floor1.bog: 3887 components, 5360 links, 8 rooms
+operator values saved (3756 points read)
+kept: override /Floor1/CR103/IO/HV 35.00
+kept: set /Floor1/CR103/Set/CO2_SP 850.00
+kept: set /Floor1/CR104/Set/H_Occ 21.50
+kept: set /Floor1/CR104/Set/Mode_Ovr 2.00
+operator values: 200 checked, 0 not kept
+ok: regenerate without CR109: apply.sh ended without an error
+ok: CR109 gone again (8 rooms)
+ok: kept over the second regenerate: /Floor1/CR103/Set/CO2_SP = 850.00
+ok: restored: /Floor1/CR103/Set/CO2_SP = 800.00
+ok: restored: /Floor1/CR104/Set/H_Occ = 21.00
+ok: restored: /Floor1/CR104/Set/Mode_Ovr = 0.00
+(the models start from their floors after an apply: run ./test.sh settle next)
+PASSED

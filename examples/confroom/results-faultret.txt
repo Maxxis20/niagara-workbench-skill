@@ -1,0 +1,15 @@
+== E1: back from the fault position a valve without demand shuts at once (the release rule)
+ok: stage: no fault-return blend running (weight 1)  (21:06:13 Ret_W = 1.00  in range 2 s)
+ok: cooling running: the room is far above its heating set value, no heating asked  (21:06:58 CV_Out = 74.91  in range 20 s)
+ok:   heating command 0 % before the fault  (21:07:01 HV = 0.00  in range 2 s)
+ok: temperature faulted: heating valve at its fault position 30 %  (21:07:12 HV_Out = 30.00  in range 2 s)
+ok:   cooling valve shut  (21:07:14 CV_Out = 0.00  in range 2 s)
+ok:   the plan's valve word is empty: a fault position is not called INTERLOCK (the tile says SENSOR FAULT)  (21:07:17 Status_Text =   in range 2 s)
+T_Bad_D false at 21:07:46, Heat_On at 21:07:46: 0 s (set 0 s, allowed 0..5)
+ok: the heating valve is shut within 5 s of the fault clearing (no demand: it used to fall from 30 % over a minute)
+34 samples from 6 s after the fault cleared: heating 0.0..0.0 %; cooling back from 0.0 to 5.0 %, largest step up 3.2 %
+ok:   heating stays shut, the cooling comes back without a step above 6 % (20 s blend towards open only)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:08:28         1.00         true        31.57        21.00        24.00         0.00         5.05       715.86        25.00        38.00        38.00        37.91        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

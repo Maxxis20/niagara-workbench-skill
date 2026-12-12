@@ -1,0 +1,30 @@
+== B3 floor: CR101 12 people, CR106 3; aggregates against the rooms' own values (all sensors good)
+ok: 2 rooms occupied  (21:51:00 Occupied = 2.00  in range 6 s)
+ok: CR101 mode 1  (21:51:02 Mode = 1.00  in range 2 s)
+ok: CR102 mode 2  (21:51:05 Mode = 2.00  in range 2 s)
+ok: CR103 mode 2  (21:51:07 Mode = 2.00  in range 2 s)
+ok: CR104 mode 2  (21:51:10 Mode = 2.00  in range 2 s)
+ok: CR105 mode 2  (21:51:12 Mode = 2.00  in range 2 s)
+ok: CR106 mode 1  (21:51:15 Mode = 1.00  in range 2 s)
+ok: CR107 mode 2  (21:51:17 Mode = 2.00  in range 2 s)
+ok: CR108 mode 2  (21:51:20 Mode = 2.00  in range 2 s)
+ok: CR105 temperature = the Modbus room sensor (22.6 degC)  (21:51:27 T = 22.60  in range 6 s)
+ok:     T   Min        floor    17.32  from the rooms    17.32  
+ok:     T   Avg        floor    18.80  from the rooms    18.81  
+ok:     T   Max        floor    22.60  from the rooms    22.60  
+ok:     T   Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     CO2 Min        floor   431.60  from the rooms   431.60  
+ok:     CO2 Avg        floor   489.32  from the rooms   489.32  
+ok:     CO2 Max        floor   621.24  from the rooms   621.24  
+ok:     CO2 Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     RH  Min        floor    40.73  from the rooms    40.73  
+ok:     RH  Avg        floor    45.77  from the rooms    45.78  
+ok:     RH  Max        floor    64.18  from the rooms    64.18  
+ok:     RH  Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     Occupied       floor     2.00  sum of the rooms     2.00
+ok:     Flow_Total     floor   201.37  sum of the rooms   201.36
+ok:     Flow_SP_Total  floor   209.55  sum of the rooms   209.56
+ok:     Rooms_In_Alarm floor     0.00  sum of the rooms     0.00
+ok: snapshot 1: every aggregate within 0.1 of the value computed from the rooms
+restored and read back: 16 properties x 0 room(s), 3 floor
+PASSED

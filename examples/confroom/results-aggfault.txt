@@ -1,0 +1,22 @@
+== B3 aggfault: CR106 temperature sensor broken, CR107 CO2 stuck at 6000 ppm
+ok: CR106 temperature faulted  (21:47:24 T_Bad = true  in range 2 s)
+ok: CR107 CO2 faulted  (21:47:27 CO2_Bad = true  in range 2 s)
+ok:     T   Min        floor    17.07  from the rooms    17.07  
+ok:     T   Avg        floor    18.61  from the rooms    18.61  
+ok:     T   Max        floor    22.60  from the rooms    22.60  
+ok:     T   Sensors_OK floor     7.00  from the rooms     7.00  
+ok:     CO2 Min        floor   426.92  from the rooms   426.92  
+ok:     CO2 Avg        floor   462.92  from the rooms   462.92  
+ok:     CO2 Max        floor   543.04  from the rooms   543.04  
+ok:     CO2 Sensors_OK floor     7.00  from the rooms     7.00  
+ok:     RH  Min        floor    40.75  from the rooms    40.75  
+ok:     RH  Avg        floor    45.33  from the rooms    45.33  
+ok:     RH  Max        floor    63.88  from the rooms    63.88  
+ok:     RH  Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     Occupied       floor     0.00  sum of the rooms     0.00
+ok:     Flow_Total     floor   178.98  sum of the rooms   178.97
+ok:     Flow_SP_Total  floor   128.31  sum of the rooms   128.31
+ok:     Rooms_In_Alarm floor     0.00  sum of the rooms     0.00
+ok: snapshot 1: every aggregate within 0.1 of the value computed from the rooms
+restored and read back: 16 properties x 0 room(s), 3 floor
+PASSED

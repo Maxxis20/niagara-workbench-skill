@@ -1,0 +1,26 @@
+== A7: mode override as an enumeration, with expiry (schedule in use, nobody in: auto = standby 2)
+ok: auto: standby  (20:26:04 Mode = 2.00  in range 2 s)
+ok: mode override outside 0..3: set 7 refused (nweb invoke: The value is too high: 7 > 3 [0 - 3])
+ok: mode override outside 0..3: set -1 refused (nweb invoke: The value is too low: -1 < 0 [0 - 3])
+ok: Mode_Ovr 1.5 (accepted by the action): not a mode  (20:26:10 Ovr_Act = false  in range 4 s)
+ok:   mode stays auto  (20:26:12 Mode = 2.00  in range 2 s)
+ok: mode override 7 written as a property (past the set action): refused by the station too (nweb set: The value is too high: 7 > 3 [0 - 3])
+ok:   Mode_Ovr after the attempt with 7: no force  (20:26:17 Ovr_Act = false  in range 4 s)
+ok:   mode stays auto  (20:26:20 Mode = 2.00  in range 2 s)
+ok: mode override -1 written as a property (past the set action): refused by the station too (nweb set: The value is too low: -1 < 0 [0 - 3])
+ok:   Mode_Ovr after the attempt with -1: no force  (20:26:25 Ovr_Act = false  in range 4 s)
+ok:   mode stays auto  (20:26:27 Mode = 2.00  in range 2 s)
+ok: Mode_Ovr 3: unoccupied forced  (20:26:30 Mode = 3.00  in range 2 s)
+ok:   forced shown  (20:26:33 Ovr_Act = true  in range 2 s)
+ok: stage: no force before the expiry test  (20:26:36 Ovr_Act = false  in range 2 s)
+Ovr_Act true at 20:26:41, Ovr_Expired at 20:27:19: 38 s (set 39 s, allowed 38..43)
+ok: expiry 0.01 h: the force ends 39 s after it began (36 s + the 3 s start pulse of the counter), not before
+ok:   back to auto after the expiry  (20:27:38 Mode = 2.00  in range 2 s)
+ok: an expired force stays expired when its time is raised again (0.01 -> 4 h with Mode_Ovr still 3; auto held 15 s)  (20:27:55 Mode = 2.00  in range 16 s)
+ok: a new force after the expiry (3 -> 1, not through auto) is taken  (20:28:03 Mode = 1.00  in range 6 s)
+ok:   forced shown  (20:28:05 Ovr_Act = true  in range 2 s)
+ok: expiry 0 = never: still forced after 60 s  (20:29:08 Mode = 3.00  in range 61 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+20:29:08         3.00        false        15.62        16.00        28.00        31.24         0.00       421.40        51.01         0.00         0.00         2.67        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

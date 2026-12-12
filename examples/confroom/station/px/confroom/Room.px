@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<CanvasPane viewSize="680.0,790.0" scale="fitRatio" background="#f5f6f6">
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,664.0,34.0"/>
+  <BoundLabel layout="20.0,12.0,300.0,26.0" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Name" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="340.0,15.0,120.0,20.0" font="bold 12.0pt SansSerif" foreground="#1e8e3e" halign="left">
+    <BoundLabelBinding ord="slot:Ctrl/Mode_Text" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="470.0,15.0,190.0,20.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Alarms/Any_Alarm/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="ALARM"/>
+        <String name="falseValue" value="no alarm"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,50.0,326.0,128.0"/>
+  <Label layout="24.0,60.0,294.0,27.0" text="Occupancy" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <Ellipse fill="#c8ccd0" stroke="#2b2f33" pen="1.0" geom="303.0,96.0,10.0,10.0">
+    <ValueBinding ord="slot:Ctrl/Occ/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Polygon fill="#c8ccd0" stroke="#2b2f33" pen="1.0" geom="299.0,119.0 299.0,112.0 303.0,108.0 313.0,108.0 317.0,112.0 317.0,119.0 ">
+    <ValueBinding ord="slot:Ctrl/Occ/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Polygon>
+  <Label layout="22.0,90.0,70.0,18.0" text="PIR" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="92.0,90.0,120.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:IO/PIR/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="movement"/>
+        <String name="falseValue" value="no movement"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="22.0,112.0,70.0,18.0" text="Mode" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="92.0,111.0,110.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Ctrl/Mode_Text" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="204.0,112.0,70.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Ctrl/Ovr_Act/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="FORCED"/>
+        <String name="falseValue" value=""/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#c0602a"/>
+        <Brush name="falseValue" value="#ffffff"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="22.0,142.0,56.0,26.0" text="Auto">
+    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed" actionArg="0"/>
+  </ImageButton>
+  <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="81.0,150.0,10.0,10.0">
+    <ValueBinding ord="slot:Ctrl/Ovr_Auto/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <ImageButton layout="98.0,142.0,56.0,26.0" text="Occ.">
+    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed" actionArg="1"/>
+  </ImageButton>
+  <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="157.0,150.0,10.0,10.0">
+    <ValueBinding ord="slot:Ctrl/Ovr_1/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <ImageButton layout="174.0,142.0,56.0,26.0" text="Stby">
+    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed" actionArg="2"/>
+  </ImageButton>
+  <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="233.0,150.0,10.0,10.0">
+    <ValueBinding ord="slot:Ctrl/Ovr_2/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <ImageButton layout="250.0,142.0,56.0,26.0" text="Unocc">
+    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed" actionArg="3"/>
+  </ImageButton>
+  <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="309.0,150.0,10.0,10.0">
+    <ValueBinding ord="slot:Ctrl/Ovr_3/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c8ccd0"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,186.0,326.0,196.0"/>
+  <Label layout="24.0,196.0,294.0,27.0" text="Air quality" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <Label layout="22.0,234.0,60.0,18.0" text="CO2" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="78.0,228.0,120.0,30.0" font="bold 20.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:IO/CO2" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="204.0,234.0,30.0,18.0" text="RH" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="234.0,231.0,90.0,24.0" font="bold 15.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:IO/RH" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="22.0,272.0,100.0,18.0" text="CO2 set value" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="124.0,271.0,84.0,20.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/CO2_SP" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="214.0,268.0,50.0,26.0" text="-50">
+    <IncrementSetPointBinding ord="slot:Set/CO2_SP" widgetEvent="actionPerformed" increment="-50.0"/>
+  </ImageButton>
+  <ImageButton layout="270.0,268.0,50.0,26.0" text="+50">
+    <IncrementSetPointBinding ord="slot:Set/CO2_SP" widgetEvent="actionPerformed" increment="50.0"/>
+  </ImageButton>
+  <Label layout="22.0,308.0,100.0,18.0" text="CO2 limit" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="124.0,307.0,84.0,20.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/CO2_Lim" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="214.0,304.0,50.0,26.0" text="-50">
+    <IncrementSetPointBinding ord="slot:Set/CO2_Lim" widgetEvent="actionPerformed" increment="-50.0"/>
+  </ImageButton>
+  <ImageButton layout="270.0,304.0,50.0,26.0" text="+50">
+    <IncrementSetPointBinding ord="slot:Set/CO2_Lim" widgetEvent="actionPerformed" increment="50.0"/>
+  </ImageButton>
+  <Label layout="22.0,344.0,100.0,18.0" text="RH limit" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="124.0,343.0,84.0,20.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/RH_Lim" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="214.0,340.0,50.0,26.0" text="-5">
+    <IncrementSetPointBinding ord="slot:Set/RH_Lim" widgetEvent="actionPerformed" increment="-5.0"/>
+  </ImageButton>
+  <ImageButton layout="270.0,340.0,50.0,26.0" text="+5">
+    <IncrementSetPointBinding ord="slot:Set/RH_Lim" widgetEvent="actionPerformed" increment="5.0"/>
+  </ImageButton>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,390.0,326.0,146.0"/>
+  <Label layout="24.0,400.0,294.0,27.0" text="Ventilation (VAV)" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <Label layout="22.0,430.0,90.0,18.0" text="Airflow" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="112.0,427.0,96.0,24.0" font="bold 15.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:IO/Flow" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="212.0,430.0,30.0,18.0" text="set" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="240.0,429.0,84.0,20.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:IO/VAV_SP" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Bargraph layout="22.0,458.0,298.0,10.0" min="0.0" max="100.0" fill="#5b8fd6" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+    <ValueBinding ord="slot:Air/Flow_Pct">
+      <INumericToNumber name="value"/>
+    </ValueBinding>
+  </Bargraph>
+  <Label layout="22.0,476.0,132.0,18.0" text="Supply air (AHU01)" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="158.0,475.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:IO/T_Sup" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="22.0,502.0,30.0,16.0" text="min" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="50.0,501.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Air/Q_Min" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="116.0,502.0,30.0,16.0" text="max" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="146.0,501.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/Q_Max" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="214.0,502.0,50.0,16.0" text="damper" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="264.0,501.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:IO/Damper" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,544.0,326.0,238.0"/>
+  <Label layout="24.0,554.0,294.0,27.0" text="Alarms" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="22.0,591.0,12.0,12.0">
+    <ValueBinding ord="slot:Alarms/Alm_CO2/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="40.0,588.0,134.0,18.0" text="CO2 high" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="178.0,591.0,12.0,12.0">
+    <ValueBinding ord="slot:Alarms/Alm_Temp/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="196.0,588.0,134.0,18.0" text="Temp. deviation" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="22.0,615.0,12.0,12.0">
+    <ValueBinding ord="slot:Alarms/Alm_Sensor/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="40.0,612.0,134.0,18.0" text="Sensor fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="178.0,615.0,12.0,12.0">
+    <ValueBinding ord="slot:Alarms/Alm_VAV/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="196.0,612.0,134.0,18.0" text="Airflow deviation" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="22.0,639.0,12.0,12.0">
+    <ValueBinding ord="slot:Alarms/Alm_HV/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="40.0,636.0,134.0,18.0" text="Heating valve fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="178.0,639.0,12.0,12.0">
+    <ValueBinding ord="slot:Alarms/Alm_CV/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="196.0,636.0,134.0,18.0" text="Cooling valve fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="22.0,663.0,12.0,12.0">
+    <ValueBinding ord="slot:Alarms/Alm_Cond/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="40.0,660.0,134.0,18.0" text="Condensation risk" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="178.0,663.0,12.0,12.0">
+    <ValueBinding ord="slot:Alarms/Alm_Link/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="196.0,660.0,134.0,18.0" text="Input fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Label layout="22.0,688.0,298.0,16.0" text="Also in the alarm console." font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="342.0,50.0,330.0,222.0"/>
+  <Label layout="358.0,60.0,298.0,27.0" text="Temperature" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <BoundLabel layout="356.0,90.0,120.0,34.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:IO/T" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="482.0,98.0,176.0,20.0" font="bold 11.0pt SansSerif" foreground="#6b7178" halign="left">
+    <BoundLabelBinding ord="slot:Ctrl/Comfort_Text" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="356.0,130.0,80.0,18.0" text="heating set" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="436.0,129.0,70.0,20.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+    <BoundLabelBinding ord="slot:Ctrl/H_SP" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="512.0,130.0,80.0,18.0" text="cooling set" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="592.0,129.0,70.0,20.0" font="bold 11.0pt SansSerif" foreground="#3b7dd8" halign="left">
+    <BoundLabelBinding ord="slot:Ctrl/C_SP" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="356.0,160.0,80.0,18.0" text="Offset" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="436.0,159.0,70.0,20.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/Offset" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="512.0,156.0,60.0,26.0" text="-0.5">
+    <IncrementSetPointBinding ord="slot:Set/Offset" widgetEvent="actionPerformed" increment="-0.5"/>
+  </ImageButton>
+  <ImageButton layout="578.0,156.0,60.0,26.0" text="+0.5">
+    <IncrementSetPointBinding ord="slot:Set/Offset" widgetEvent="actionPerformed" increment="0.5"/>
+  </ImageButton>
+  <BoundLabel layout="356.0,198.0,96.0,18.0" font="11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Out/HV_Man/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="Heating MANUAL"/>
+        <String name="falseValue" value="Heating valve"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#c0602a"/>
+        <Brush name="falseValue" value="#2b2f33"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="452.0,197.0,60.0,20.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Out/HV_Out" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Bargraph layout="518.0,202.0,140.0,10.0" min="0.0" max="100.0" fill="#d9534f" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+    <ValueBinding ord="slot:Out/HV_Out">
+      <INumericToNumber name="value"/>
+    </ValueBinding>
+  </Bargraph>
+  <BoundLabel layout="356.0,230.0,96.0,18.0" font="11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Out/CV_Man/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="Cooling MANUAL"/>
+        <String name="falseValue" value="Cooling valve"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#c0602a"/>
+        <Brush name="falseValue" value="#2b2f33"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="452.0,229.0,60.0,20.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Out/CV_Out" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Bargraph layout="518.0,234.0,140.0,10.0" min="0.0" max="100.0" fill="#3b7dd8" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+    <ValueBinding ord="slot:Out/CV_Out">
+      <INumericToNumber name="value"/>
+    </ValueBinding>
+  </Bargraph>
+  <BoundLabel layout="356.0,251.0,302.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+    <BoundLabelBinding ord="slot:Out/Hold_Text" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="342.0,280.0,330.0,148.0"/>
+  <Label layout="358.0,290.0,298.0,27.0" text="Comfort set values" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <Label layout="452.0,316.0,100.0,16.0" text="heating" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Label layout="562.0,316.0,100.0,16.0" text="cooling" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Label layout="356.0,340.0,90.0,18.0" text="occupied" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="446.0,340.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/H_Occ" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="500.0,336.0,24.0,24.0" text="-">
+    <IncrementSetPointBinding ord="slot:Set/H_Occ" widgetEvent="actionPerformed" increment="-0.5"/>
+  </ImageButton>
+  <ImageButton layout="526.0,336.0,24.0,24.0" text="+">
+    <IncrementSetPointBinding ord="slot:Set/H_Occ" widgetEvent="actionPerformed" increment="0.5"/>
+  </ImageButton>
+  <BoundLabel layout="556.0,340.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/C_Occ" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="610.0,336.0,24.0,24.0" text="-">
+    <IncrementSetPointBinding ord="slot:Set/C_Occ" widgetEvent="actionPerformed" increment="-0.5"/>
+  </ImageButton>
+  <ImageButton layout="636.0,336.0,24.0,24.0" text="+">
+    <IncrementSetPointBinding ord="slot:Set/C_Occ" widgetEvent="actionPerformed" increment="0.5"/>
+  </ImageButton>
+  <Label layout="356.0,368.0,90.0,18.0" text="standby" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="446.0,368.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/H_Stby" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="500.0,364.0,24.0,24.0" text="-">
+    <IncrementSetPointBinding ord="slot:Set/H_Stby" widgetEvent="actionPerformed" increment="-0.5"/>
+  </ImageButton>
+  <ImageButton layout="526.0,364.0,24.0,24.0" text="+">
+    <IncrementSetPointBinding ord="slot:Set/H_Stby" widgetEvent="actionPerformed" increment="0.5"/>
+  </ImageButton>
+  <BoundLabel layout="556.0,368.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/C_Stby" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="610.0,364.0,24.0,24.0" text="-">
+    <IncrementSetPointBinding ord="slot:Set/C_Stby" widgetEvent="actionPerformed" increment="-0.5"/>
+  </ImageButton>
+  <ImageButton layout="636.0,364.0,24.0,24.0" text="+">
+    <IncrementSetPointBinding ord="slot:Set/C_Stby" widgetEvent="actionPerformed" increment="0.5"/>
+  </ImageButton>
+  <Label layout="356.0,396.0,90.0,18.0" text="unoccupied" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="446.0,396.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/H_Unocc" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="500.0,392.0,24.0,24.0" text="-">
+    <IncrementSetPointBinding ord="slot:Set/H_Unocc" widgetEvent="actionPerformed" increment="-0.5"/>
+  </ImageButton>
+  <ImageButton layout="526.0,392.0,24.0,24.0" text="+">
+    <IncrementSetPointBinding ord="slot:Set/H_Unocc" widgetEvent="actionPerformed" increment="0.5"/>
+  </ImageButton>
+  <BoundLabel layout="556.0,396.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Set/C_Unocc" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="610.0,392.0,24.0,24.0" text="-">
+    <IncrementSetPointBinding ord="slot:Set/C_Unocc" widgetEvent="actionPerformed" increment="-0.5"/>
+  </ImageButton>
+  <ImageButton layout="636.0,392.0,24.0,24.0" text="+">
+    <IncrementSetPointBinding ord="slot:Set/C_Unocc" widgetEvent="actionPerformed" increment="0.5"/>
+  </ImageButton>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="342.0,436.0,330.0,346.0"/>
+  <Label layout="358.0,446.0,298.0,27.0" text="Trend: temperature" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+  <WebWidget layout="350.0,476.0,314.0,278.0" js="view:webChart:ChartWidget">
+    <Boolean name="enabled" f="3" value="true"/>
+    <WbViewBinding ord="slot:IO/T"/>
+    <DisplayVisibility name="titleVisibility" f="3" value="hide"/>
+    <DisplayVisibility name="legendVisibility" f="3" value="hide"/>
+  </WebWidget>
+</CanvasPane>
+</content>
+</px>

@@ -1,0 +1,12 @@
+== A5 freeze: AHU01 stopped, then started (start-up time 300 -> 60 s); dampers read wide open meanwhile
+ok: AHU01 runs  (21:10:49 Run = true  in range 2 s)
+ok: AHU01 past its start-up time  (21:10:52 Run_D = true  in range 2 s)
+ok: AHU01 stopped  (21:10:58 Run = false  in range 2 s)
+ok: reset frozen at 50.00 Pa while AHU01 is stopped (2 min)  (21:13:00 P_Int = 50.00  in range 122 s)
+AHU_Run true at 21:13:04, Run_D at 21:14:04: 60 s (set 60 s, allowed 59..64)
+ok: start-up time: the reset is released 60 s (test value) after AHU01 runs, not before
+59 samples before the release: reset 50.00..50.00 Pa (frozen at 50.00)
+ok:   frozen within 0.3 Pa until the release
+ok: moves after the start-up time  (21:14:28 P_Int = 50.78  in range 2 s)
+restored and read back: 16 properties x 0 room(s), 3 floor
+PASSED

@@ -1,0 +1,25 @@
+== D7: guards an operator (or a driver) can trip
+ok: AHU01 runs  (21:35:53 Run = true  in range 2 s)
+ok: AHU01 past its start-up time  (21:35:55 Run_D = true  in range 2 s)
+-- the CO2 limit in force is at least the set value + 50 ppm
+ok: CO2_Lim written 600.0 (below the set value 800.00): limit in force 850.0  (21:35:59 CO2_Lim_Eff = 850.00  in range 2 s)
+ok: CO2 halfway up the 50 ppm ramp: demand halfway between 38.00 and 96.00 l/s  (21:36:03 D_CO2 = 67.00  in range 2 s)
+ok: CO2_Lim restored (1000.00), read back
+-- not-a-number from a driver counts as out of range
+ok: CO2 = NaN (reads nan): sensor faulted  (21:36:09 CO2_Bad = true  in range 2 s)
+ok: left out of the floor aggregates (7 of 8)  (21:36:11 CO2_Sensors_OK = 7.00  in range 2 s)
+ok: released: good again  (21:36:14 CO2_Bad = false  in range 2 s)
+-- no good room: the aggregate shows no value; all rooms rogue: the reset holds (integrator 10 times faster for the test)
+ok: stage: the reset raised above 65 Pa by two crowded rooms  (21:37:42 P_Int = 66.01  in range 2 s)
+ok: all eight temperature sensors faulted: 0 of 8 count  (21:37:53 T_Sensors_OK = 0.00  in range 2 s)
+ok: Agg/T_Avg has no value (- {null} @ def)
+ok: Agg/T_Min has no value (- {null} @ def)
+ok: Agg/T_Max has no value (- {null} @ def)
+ok: all eight rooms rogue (sensor-fault alarm)  (21:38:00 Rogue_N = 8.00  in range 2 s)
+ok: all-rogue hold  (21:38:02 All_Rogue = true  in range 2 s)
+ok: no damper drives the reset (it reads 0: without the hold it would trim down)  (21:38:05 Damper_Max = 0.00  in range 2 s)
+ok: the reset holds at 67.40 Pa for 60 s (a trim would be 10 Pa in that time)  (21:39:07 P_Int = 67.40  in range 61 s)
+ok: seven rooms good again: no hold  (21:39:17 All_Rogue = false  in range 2 s)
+ok: and the reset trims down again (below 64.4 Pa)  (21:40:54 P_Int = 64.01  in range 2 s)
+restored and read back: 16 properties x 8 room(s), 3 floor
+PASSED

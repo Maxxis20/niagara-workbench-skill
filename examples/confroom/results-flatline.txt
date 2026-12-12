@@ -1,0 +1,31 @@
+== F2: a flat line is a maintenance warning only, counted on occupied time (8 h -> 0.01 h = 36 s for the test)
+ok: stage: the room aired before its values are frozen (CO2 below 1000 ppm)  (21:01:07 CO2 = 648.39  in range 6 s)
+ok: stage: no alarm in the room before the test  (21:01:09 Any_Alarm = false  in range 2 s)
+-- part 1: standby (schedule in use, nobody in); T, CO2 and RH held dead steady for 2 min (the full prompt: 2 h against 8 h)
+ok: standby  (21:01:15 Mode = 2.00  in range 2 s)
+ok: stage: the CO2 count is 0 after one step of the frozen value (standby: it does not count)  (21:01:23 CO2_Flat_Age = 0.00  in range 2 s)
+24 samples in 2 min: rows with a fault or a warning: 0; hours counted: 0.0
+ok: steady values in standby for 3 warning times: no sensor fault, no warning, no hours counted
+-- part 2: the room occupied (forced), CO2 still frozen at 650.51 ppm, T and RH live again
+source true at 21:03:26, target at 21:04:01: 35 s (set 36 s)
+ok: maintenance warning 36 s after the room became occupied with its CO2 value frozen, edge to edge
+ok: occupied  (21:04:10 Mode = 1.00  in range 2 s)
+ok:   it is the CO2 sensor's  (21:04:13 CO2_Flat_W = true  in range 2 s)
+ok: NOT a sensor fault  (21:04:19 CO2_Bad = false  in range 6 s)
+ok:   no sensor-fault alarm  (21:04:22 Alm_Sensor = false  in range 2 s)
+ok: no fallback airflow: the CO2 demand in force is the ramp's own (38.00 l/s)
+ok:   no safe valve position  (21:04:25 T_Bad_D = false  in range 2 s)
+ok:   nothing held at the valves  (21:04:27 Ilk_Act = false  in range 2 s)
+ok:   no guard word either  (21:04:30 Guard_Act = false  in range 2 s)
+ok: still in the floor aggregates (8 of 8)  (21:04:32 CO2_Sensors_OK = 8.00  in range 2 s)
+ok: not a rogue zone  (21:04:35 Rogue = false  in range 2 s)
+ok: the room is not in alarm (the warning is not one of the alarms)  (21:04:37 Any_Alarm = false  in range 2 s)
+-- part 3: standby again: the hours are not counted; then the value moves
+ok: standby  (21:04:40 Mode = 2.00  in range 2 s)
+ok: 20 s in standby: the count stands at 0.02 h
+ok: released: the value moves, the warning clears by itself  (21:05:04 Wrn_Sensor = false  in range 2 s)
+ok:   hours back to 0  (21:05:07 CO2_Flat_Age = 0.00  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:05:07         2.00        false        16.28        19.00        26.00        40.48         0.00       522.10        48.84        12.00        12.00        24.27        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

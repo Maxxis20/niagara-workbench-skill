@@ -1,0 +1,1981 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<ScrollPane>
+  <CanvasPane name="content" viewSize="1000.0,820.0" background="#f3f4f6">
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,984.0,56.0"/>
+    <Label layout="24.0,18.0,330.0,30.0" text="Floor 1  conference rooms" font="bold 16.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="380.0,22.0,120.0,20.0" text="Building schedule" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="500.0,21.0,90.0,22.0" font="bold 12.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Schedules/Building/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="in use"/>
+          <String name="falseValue" value="closed"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="620.0,22.0,110.0,20.0" text="Outdoor (model)" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="730.0,21.0,70.0,22.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:SIM/OT" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="806.0,19.0,40.0,26.0" text="-5">
+      <IncrementSetPointBinding ord="slot:SIM/OT" widgetEvent="actionPerformed" increment="-5.0"/>
+    </ImageButton>
+    <ImageButton layout="850.0,19.0,40.0,26.0" text="+5">
+      <IncrementSetPointBinding ord="slot:SIM/OT" widgetEvent="actionPerformed" increment="5.0"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,72.0,736.0,740.0"/>
+    <Label layout="24.0,82.0,704.0,27.0" text="Floor plan" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Rect fill="#eceef1" stroke="#2b2f33" pen="3.0" geom="24.0,120.0,704.0,672.0"/>
+    <Rect fill="#d3d7dc" stroke="#6b7178" pen="1.5" geom="204.0,356.0,344.0,200.0"/>
+    <Line stroke="#6b7178" pen="1.0" geom="226.0,366.0 226.0,420.0"/>
+    <Line stroke="#6b7178" pen="1.0" geom="238.0,366.0 238.0,420.0"/>
+    <Line stroke="#6b7178" pen="1.0" geom="250.0,366.0 250.0,420.0"/>
+    <Line stroke="#6b7178" pen="1.0" geom="262.0,366.0 262.0,420.0"/>
+    <Line stroke="#6b7178" pen="1.0" geom="274.0,366.0 274.0,420.0"/>
+    <Rect stroke="#6b7178" pen="1.0" geom="214.0,366.0,84.0,54.0"/>
+    <Rect stroke="#6b7178" pen="1.0" geom="470.0,366.0,68.0,54.0"/>
+    <Line stroke="#6b7178" pen="1.0" geom="470.0,366.0 538.0,420.0"/>
+    <Line stroke="#6b7178" pen="1.0" geom="470.0,420.0 538.0,366.0"/>
+    <Label layout="306.0,426.0,140.0,18.0" text="core" font="bold 12.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="266.0,448.0,220.0,18.0" text="stairs, lifts, WC, shafts" font="11.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Rect fill="#f7f3ea" stroke="#6b7178" pen="1.5" geom="588.0,356.0,140.0,200.0"/>
+    <Label layout="598.0,446.0,120.0,18.0" text="lounge" font="11.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="16.0,334.0,712.0,12.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="178.0,346.0,12.0,214.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="178.0,560.0,550.0,12.0"/>
+    <Picture layout="17.0,335.0,710.0,10.0" scale="none">
+      <ValueBinding ord="slot:AhuReset/AHU_Run/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/duct_n.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/duct_n_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="179.0,347.0,10.0,212.0" scale="none">
+      <ValueBinding ord="slot:AhuReset/AHU_Run/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/duct_r.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/duct_r_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="190.0,561.0,537.0,10.0" scale="none">
+      <ValueBinding ord="slot:AhuReset/AHU_Run/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/duct_s.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/duct_s_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Polygon fill="#9db6d3" stroke="#9db6d3" pen="1.0" geom="4.0,333.0 4.0,347.0 15.0,340.0 "/>
+    <Label layout="30.0,317.0,200.0,16.0" text="supply air duct from AHU01" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="380.0,317.0,80.0,16.0" text="corridor" font="11.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Label layout="424.0,577.0,62.0,16.0" text="corridor" font="11.0pt SansSerif" foreground="#6b7178" halign="center"/>
+    <Rect fill="#dcefdc" stroke="#2b2f33" pen="1.0" geom="26.0,122.0,276.0,192.0">
+      <ValueBinding ord="slot:CR101/Ctrl/Too_Cold/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#cfe1f7"/>
+          <Brush name="falseValue" value="#dcefdc"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#2b2f33" pen="1.0" geom="26.0,122.0,276.0,192.0">
+      <ValueBinding ord="slot:CR101/Ctrl/Too_Warm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f8dcc0"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#9aa3ab" pen="3.0" geom="29.0,125.0,270.0,186.0">
+      <ValueBinding ord="slot:CR101/Ctrl/Occ/out">
+        <IBooleanToSimple name="stroke">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa3ab"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Picture layout="26.0,122.0,276.0,192.0" scale="none">
+      <ValueBinding ord="slot:CR101/Alarms/Any_Alarm/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/alarm_276x192.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/alarm_276x192_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="238.0,132.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR101/Out/Heat_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_heat.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_heat_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="238.0,146.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR101/Out/Cool_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_cool.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_cool_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="289.0,162.0,10.0,144.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="289.0,305.0,10.0,29.0"/>
+    <Picture layout="290.0,306.0,8.0,28.0" scale="none">
+      <ValueBinding ord="slot:CR101/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/br_up_28.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/br_up_28_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="290.0,163.0,8.0,142.0" scale="none">
+      <ValueBinding ord="slot:CR101/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/diff_up_142.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/diff_up_142_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="286.0,318.0,16.0,14.0" scale="none">
+      <ValueBinding ord="slot:CR101/Air/Damper_Open/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/damper_v_open.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/damper_v_shut.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="305.0,318.0,52.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR101/IO/Damper" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="34.0,130.0,60.0,24.0" text="CR101">
+      <PopupBinding ord="station:|slot:/Floor1/CR101|view:Room" title="CR101  Fjord" position="640.0,96.0" size="736.0,888.0"/>
+    </ImageButton>
+    <Picture layout="262.0,132.0,22.0,26.0" scale="none">
+      <ValueBinding ord="slot:CR101/Ctrl/Occ/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/person.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/person_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="34.0,158.0,92.0,28.0" font="bold 18.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CR101/IO/T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR101/Sensors/T_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,158.0,92.0,28.0" font="bold 14.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR101/Sensors/T_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,188.0,92.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR101/IO/CO2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR101/Sensors/CO2_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,188.0,92.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR101/Sensors/CO2_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,208.0,260.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR101/Ctrl/Mode_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="85.0,208.0,51.0,18.0" font="bold 11.0pt SansSerif" halign="right">
+      <BoundLabelBinding ord="slot:CR101/Ctrl/Ovr_Act/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="FORCED"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="85.0,246.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR101/Alarms/Rogue/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ROGUE"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,226.0,260.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR101/Ctrl/Comfort_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,246.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR101/Alarms/Any_Alarm/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ALARM"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,266.0,248.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+      <BoundLabelBinding ord="slot:CR101/Alarms/Status_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="140.0,188.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR101/IO/RH" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR101/Sensors/RH_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="140.0,188.0,80.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR101/Sensors/RH_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="140.0,208.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR101/IO/Flow" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="140.0,228.0,32.0,15.0" text="heat" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="174.0,231.0,108.0,8.0" min="0.0" max="100.0" fill="#d9534f" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR101/Out/HV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="140.0,244.0,32.0,15.0" text="cool" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="174.0,247.0,108.0,8.0" min="0.0" max="100.0" fill="#3b7dd8" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR101/Out/CV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="34.0,288.0,248.0,18.0" text="Fjord, 20 seats" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#dcefdc" stroke="#2b2f33" pen="1.0" geom="306.0,122.0,220.0,192.0">
+      <ValueBinding ord="slot:CR102/Ctrl/Too_Cold/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#cfe1f7"/>
+          <Brush name="falseValue" value="#dcefdc"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#2b2f33" pen="1.0" geom="306.0,122.0,220.0,192.0">
+      <ValueBinding ord="slot:CR102/Ctrl/Too_Warm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f8dcc0"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#9aa3ab" pen="3.0" geom="309.0,125.0,214.0,186.0">
+      <ValueBinding ord="slot:CR102/Ctrl/Occ/out">
+        <IBooleanToSimple name="stroke">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa3ab"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Picture layout="306.0,122.0,220.0,192.0" scale="none">
+      <ValueBinding ord="slot:CR102/Alarms/Any_Alarm/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/alarm_220x192.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/alarm_220x192_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="462.0,132.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR102/Out/Heat_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_heat.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_heat_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="462.0,146.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR102/Out/Cool_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_cool.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_cool_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="513.0,162.0,10.0,144.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="513.0,305.0,10.0,29.0"/>
+    <Picture layout="514.0,306.0,8.0,28.0" scale="none">
+      <ValueBinding ord="slot:CR102/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/br_up_28.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/br_up_28_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="514.0,163.0,8.0,142.0" scale="none">
+      <ValueBinding ord="slot:CR102/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/diff_up_142.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/diff_up_142_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="510.0,318.0,16.0,14.0" scale="none">
+      <ValueBinding ord="slot:CR102/Air/Damper_Open/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/damper_v_open.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/damper_v_shut.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="529.0,318.0,52.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR102/IO/Damper" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="314.0,130.0,60.0,24.0" text="CR102">
+      <PopupBinding ord="station:|slot:/Floor1/CR102|view:Room" title="CR102  Lake" position="640.0,96.0" size="736.0,888.0"/>
+    </ImageButton>
+    <Picture layout="486.0,132.0,22.0,26.0" scale="none">
+      <ValueBinding ord="slot:CR102/Ctrl/Occ/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/person.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/person_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="314.0,158.0,92.0,28.0" font="bold 18.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CR102/IO/T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR102/Sensors/T_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="314.0,158.0,92.0,28.0" font="bold 14.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR102/Sensors/T_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="314.0,188.0,92.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR102/IO/CO2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR102/Sensors/CO2_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="314.0,188.0,92.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR102/Sensors/CO2_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="314.0,208.0,204.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR102/Ctrl/Mode_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="365.0,208.0,51.0,18.0" font="bold 11.0pt SansSerif" halign="right">
+      <BoundLabelBinding ord="slot:CR102/Ctrl/Ovr_Act/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="FORCED"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="365.0,246.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR102/Alarms/Rogue/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ROGUE"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="314.0,226.0,204.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR102/Ctrl/Comfort_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="314.0,246.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR102/Alarms/Any_Alarm/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ALARM"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="314.0,266.0,192.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+      <BoundLabelBinding ord="slot:CR102/Alarms/Status_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="420.0,188.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR102/IO/RH" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR102/Sensors/RH_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="420.0,188.0,80.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR102/Sensors/RH_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="420.0,208.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR102/IO/Flow" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="420.0,228.0,32.0,15.0" text="heat" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="454.0,231.0,52.0,8.0" min="0.0" max="100.0" fill="#d9534f" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR102/Out/HV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="420.0,244.0,32.0,15.0" text="cool" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="454.0,247.0,52.0,8.0" min="0.0" max="100.0" fill="#3b7dd8" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR102/Out/CV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="314.0,288.0,192.0,18.0" text="Lake, 16 seats" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#dcefdc" stroke="#2b2f33" pen="1.0" geom="530.0,122.0,196.0,192.0">
+      <ValueBinding ord="slot:CR103/Ctrl/Too_Cold/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#cfe1f7"/>
+          <Brush name="falseValue" value="#dcefdc"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#2b2f33" pen="1.0" geom="530.0,122.0,196.0,192.0">
+      <ValueBinding ord="slot:CR103/Ctrl/Too_Warm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f8dcc0"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#9aa3ab" pen="3.0" geom="533.0,125.0,190.0,186.0">
+      <ValueBinding ord="slot:CR103/Ctrl/Occ/out">
+        <IBooleanToSimple name="stroke">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa3ab"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Picture layout="530.0,122.0,196.0,192.0" scale="none">
+      <ValueBinding ord="slot:CR103/Alarms/Any_Alarm/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/alarm_196x192.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/alarm_196x192_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="662.0,132.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR103/Out/Heat_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_heat.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_heat_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="662.0,146.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR103/Out/Cool_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_cool.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_cool_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="713.0,162.0,10.0,144.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="713.0,305.0,10.0,29.0"/>
+    <Picture layout="714.0,306.0,8.0,28.0" scale="none">
+      <ValueBinding ord="slot:CR103/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/br_up_28.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/br_up_28_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="714.0,163.0,8.0,142.0" scale="none">
+      <ValueBinding ord="slot:CR103/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/diff_up_142.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/diff_up_142_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="710.0,318.0,16.0,14.0" scale="none">
+      <ValueBinding ord="slot:CR103/Air/Damper_Open/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/damper_v_open.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/damper_v_shut.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="657.0,318.0,52.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR103/IO/Damper" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="538.0,130.0,60.0,24.0" text="CR103">
+      <PopupBinding ord="station:|slot:/Floor1/CR103|view:Room" title="CR103  Pine" position="640.0,96.0" size="736.0,888.0"/>
+    </ImageButton>
+    <Picture layout="686.0,132.0,22.0,26.0" scale="none">
+      <ValueBinding ord="slot:CR103/Ctrl/Occ/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/person.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/person_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="538.0,158.0,92.0,28.0" font="bold 18.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CR103/IO/T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR103/Sensors/T_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="538.0,158.0,92.0,28.0" font="bold 14.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR103/Sensors/T_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="538.0,188.0,92.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR103/IO/CO2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR103/Sensors/CO2_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="538.0,188.0,92.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR103/Sensors/CO2_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="538.0,208.0,180.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR103/Ctrl/Mode_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="589.0,208.0,51.0,18.0" font="bold 11.0pt SansSerif" halign="right">
+      <BoundLabelBinding ord="slot:CR103/Ctrl/Ovr_Act/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="FORCED"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="589.0,246.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR103/Alarms/Rogue/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ROGUE"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="538.0,226.0,180.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR103/Ctrl/Comfort_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="538.0,246.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR103/Alarms/Any_Alarm/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ALARM"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="538.0,266.0,168.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+      <BoundLabelBinding ord="slot:CR103/Alarms/Status_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="644.0,188.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR103/IO/RH" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR103/Sensors/RH_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="644.0,188.0,80.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR103/Sensors/RH_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="644.0,208.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR103/IO/Flow" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="644.0,228.0,32.0,15.0" text="heat" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="678.0,231.0,28.0,8.0" min="0.0" max="100.0" fill="#d9534f" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR103/Out/HV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="644.0,244.0,32.0,15.0" text="cool" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="678.0,247.0,28.0,8.0" min="0.0" max="100.0" fill="#3b7dd8" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR103/Out/CV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="538.0,288.0,168.0,18.0" text="Pine, 8 seats" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#dcefdc" stroke="#2b2f33" pen="1.0" geom="26.0,598.0,196.0,192.0">
+      <ValueBinding ord="slot:CR104/Ctrl/Too_Cold/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#cfe1f7"/>
+          <Brush name="falseValue" value="#dcefdc"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#2b2f33" pen="1.0" geom="26.0,598.0,196.0,192.0">
+      <ValueBinding ord="slot:CR104/Ctrl/Too_Warm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f8dcc0"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#9aa3ab" pen="3.0" geom="29.0,601.0,190.0,186.0">
+      <ValueBinding ord="slot:CR104/Ctrl/Occ/out">
+        <IBooleanToSimple name="stroke">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa3ab"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Picture layout="26.0,598.0,196.0,192.0" scale="none">
+      <ValueBinding ord="slot:CR104/Alarms/Any_Alarm/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/alarm_196x192.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/alarm_196x192_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="158.0,608.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR104/Out/Heat_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_heat.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_heat_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="158.0,622.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR104/Out/Cool_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_cool.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_cool_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="209.0,638.0,10.0,144.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="209.0,572.0,10.0,67.0"/>
+    <Picture layout="210.0,572.0,8.0,67.0" scale="none">
+      <ValueBinding ord="slot:CR104/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/br_dn_67.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/br_dn_67_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="210.0,639.0,8.0,142.0" scale="none">
+      <ValueBinding ord="slot:CR104/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/diff_dn_142.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/diff_dn_142_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="206.0,576.0,16.0,14.0" scale="none">
+      <ValueBinding ord="slot:CR104/Air/Damper_Open/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/damper_v_open.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/damper_v_shut.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="225.0,576.0,52.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR104/IO/Damper" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="34.0,606.0,60.0,24.0" text="CR104">
+      <PopupBinding ord="station:|slot:/Floor1/CR104|view:Room" title="CR104  Birch" position="640.0,96.0" size="736.0,888.0"/>
+    </ImageButton>
+    <Picture layout="182.0,608.0,22.0,26.0" scale="none">
+      <ValueBinding ord="slot:CR104/Ctrl/Occ/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/person.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/person_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="34.0,634.0,92.0,28.0" font="bold 18.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CR104/IO/T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR104/Sensors/T_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,634.0,92.0,28.0" font="bold 14.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR104/Sensors/T_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,664.0,92.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR104/IO/CO2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR104/Sensors/CO2_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,664.0,92.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR104/Sensors/CO2_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,684.0,180.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR104/Ctrl/Mode_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="85.0,684.0,51.0,18.0" font="bold 11.0pt SansSerif" halign="right">
+      <BoundLabelBinding ord="slot:CR104/Ctrl/Ovr_Act/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="FORCED"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="85.0,722.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR104/Alarms/Rogue/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ROGUE"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,702.0,180.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR104/Ctrl/Comfort_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,722.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR104/Alarms/Any_Alarm/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ALARM"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,742.0,168.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+      <BoundLabelBinding ord="slot:CR104/Alarms/Status_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="140.0,664.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR104/IO/RH" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR104/Sensors/RH_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="140.0,664.0,80.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR104/Sensors/RH_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="140.0,684.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR104/IO/Flow" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="140.0,704.0,32.0,15.0" text="heat" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="174.0,707.0,28.0,8.0" min="0.0" max="100.0" fill="#d9534f" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR104/Out/HV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="140.0,720.0,32.0,15.0" text="cool" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="174.0,723.0,28.0,8.0" min="0.0" max="100.0" fill="#3b7dd8" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR104/Out/CV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="34.0,764.0,168.0,18.0" text="Birch, 8 seats" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#dcefdc" stroke="#2b2f33" pen="1.0" geom="226.0,598.0,136.0,192.0">
+      <ValueBinding ord="slot:CR105/Ctrl/Too_Cold/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#cfe1f7"/>
+          <Brush name="falseValue" value="#dcefdc"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#2b2f33" pen="1.0" geom="226.0,598.0,136.0,192.0">
+      <ValueBinding ord="slot:CR105/Ctrl/Too_Warm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f8dcc0"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#9aa3ab" pen="3.0" geom="229.0,601.0,130.0,186.0">
+      <ValueBinding ord="slot:CR105/Ctrl/Occ/out">
+        <IBooleanToSimple name="stroke">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa3ab"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Picture layout="226.0,598.0,136.0,192.0" scale="none">
+      <ValueBinding ord="slot:CR105/Alarms/Any_Alarm/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/alarm_136x192.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/alarm_136x192_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="298.0,608.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR105/Out/Heat_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_heat.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_heat_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="298.0,622.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR105/Out/Cool_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_cool.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_cool_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="349.0,638.0,10.0,144.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="349.0,572.0,10.0,67.0"/>
+    <Picture layout="350.0,572.0,8.0,67.0" scale="none">
+      <ValueBinding ord="slot:CR105/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/br_dn_67.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/br_dn_67_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="350.0,639.0,8.0,142.0" scale="none">
+      <ValueBinding ord="slot:CR105/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/diff_dn_142.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/diff_dn_142_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="346.0,576.0,16.0,14.0" scale="none">
+      <ValueBinding ord="slot:CR105/Air/Damper_Open/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/damper_v_open.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/damper_v_shut.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="365.0,576.0,52.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR105/IO/Damper" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="234.0,606.0,60.0,24.0" text="CR105">
+      <PopupBinding ord="station:|slot:/Floor1/CR105|view:Room" title="CR105  Moss" position="640.0,96.0" size="736.0,888.0"/>
+    </ImageButton>
+    <Picture layout="322.0,608.0,22.0,26.0" scale="none">
+      <ValueBinding ord="slot:CR105/Ctrl/Occ/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/person.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/person_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="234.0,634.0,92.0,28.0" font="bold 18.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CR105/IO/T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR105/Sensors/T_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="234.0,634.0,92.0,28.0" font="bold 14.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR105/Sensors/T_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="234.0,664.0,92.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR105/IO/CO2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR105/Sensors/CO2_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="234.0,664.0,92.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR105/Sensors/CO2_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="234.0,684.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR105/Ctrl/Mode_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="285.0,684.0,51.0,18.0" font="bold 11.0pt SansSerif" halign="right">
+      <BoundLabelBinding ord="slot:CR105/Ctrl/Ovr_Act/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="FORCED"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="285.0,722.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR105/Alarms/Rogue/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ROGUE"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="234.0,702.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR105/Ctrl/Comfort_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="234.0,722.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR105/Alarms/Any_Alarm/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ALARM"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="234.0,742.0,108.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+      <BoundLabelBinding ord="slot:CR105/Alarms/Status_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="234.0,764.0,108.0,18.0" text="Moss, 4 seats" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#dcefdc" stroke="#2b2f33" pen="1.0" geom="366.0,598.0,136.0,192.0">
+      <ValueBinding ord="slot:CR106/Ctrl/Too_Cold/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#cfe1f7"/>
+          <Brush name="falseValue" value="#dcefdc"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#2b2f33" pen="1.0" geom="366.0,598.0,136.0,192.0">
+      <ValueBinding ord="slot:CR106/Ctrl/Too_Warm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f8dcc0"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#9aa3ab" pen="3.0" geom="369.0,601.0,130.0,186.0">
+      <ValueBinding ord="slot:CR106/Ctrl/Occ/out">
+        <IBooleanToSimple name="stroke">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa3ab"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Picture layout="366.0,598.0,136.0,192.0" scale="none">
+      <ValueBinding ord="slot:CR106/Alarms/Any_Alarm/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/alarm_136x192.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/alarm_136x192_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="438.0,608.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR106/Out/Heat_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_heat.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_heat_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="438.0,622.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR106/Out/Cool_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_cool.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_cool_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="489.0,638.0,10.0,144.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="489.0,572.0,10.0,67.0"/>
+    <Picture layout="490.0,572.0,8.0,67.0" scale="none">
+      <ValueBinding ord="slot:CR106/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/br_dn_67.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/br_dn_67_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="490.0,639.0,8.0,142.0" scale="none">
+      <ValueBinding ord="slot:CR106/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/diff_dn_142.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/diff_dn_142_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="486.0,576.0,16.0,14.0" scale="none">
+      <ValueBinding ord="slot:CR106/Air/Damper_Open/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/damper_v_open.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/damper_v_shut.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="505.0,576.0,52.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR106/IO/Damper" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="374.0,606.0,60.0,24.0" text="CR106">
+      <PopupBinding ord="station:|slot:/Floor1/CR106|view:Room" title="CR106  Stone" position="640.0,96.0" size="736.0,888.0"/>
+    </ImageButton>
+    <Picture layout="462.0,608.0,22.0,26.0" scale="none">
+      <ValueBinding ord="slot:CR106/Ctrl/Occ/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/person.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/person_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="374.0,634.0,92.0,28.0" font="bold 18.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CR106/IO/T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR106/Sensors/T_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="374.0,634.0,92.0,28.0" font="bold 14.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR106/Sensors/T_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="374.0,664.0,92.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR106/IO/CO2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR106/Sensors/CO2_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="374.0,664.0,92.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR106/Sensors/CO2_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="374.0,684.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR106/Ctrl/Mode_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="425.0,684.0,51.0,18.0" font="bold 11.0pt SansSerif" halign="right">
+      <BoundLabelBinding ord="slot:CR106/Ctrl/Ovr_Act/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="FORCED"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="425.0,722.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR106/Alarms/Rogue/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ROGUE"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="374.0,702.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR106/Ctrl/Comfort_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="374.0,722.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR106/Alarms/Any_Alarm/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ALARM"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="374.0,742.0,108.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+      <BoundLabelBinding ord="slot:CR106/Alarms/Status_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="374.0,764.0,108.0,18.0" text="Stone, 4 seats" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#dcefdc" stroke="#2b2f33" pen="1.0" geom="506.0,598.0,220.0,192.0">
+      <ValueBinding ord="slot:CR107/Ctrl/Too_Cold/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#cfe1f7"/>
+          <Brush name="falseValue" value="#dcefdc"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#2b2f33" pen="1.0" geom="506.0,598.0,220.0,192.0">
+      <ValueBinding ord="slot:CR107/Ctrl/Too_Warm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f8dcc0"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#9aa3ab" pen="3.0" geom="509.0,601.0,214.0,186.0">
+      <ValueBinding ord="slot:CR107/Ctrl/Occ/out">
+        <IBooleanToSimple name="stroke">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa3ab"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Picture layout="506.0,598.0,220.0,192.0" scale="none">
+      <ValueBinding ord="slot:CR107/Alarms/Any_Alarm/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/alarm_220x192.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/alarm_220x192_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="662.0,608.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR107/Out/Heat_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_heat.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_heat_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="662.0,622.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR107/Out/Cool_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_cool.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_cool_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="713.0,638.0,10.0,144.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="713.0,572.0,10.0,67.0"/>
+    <Picture layout="714.0,572.0,8.0,67.0" scale="none">
+      <ValueBinding ord="slot:CR107/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/br_dn_67.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/br_dn_67_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="714.0,639.0,8.0,142.0" scale="none">
+      <ValueBinding ord="slot:CR107/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/diff_dn_142.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/diff_dn_142_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="710.0,576.0,16.0,14.0" scale="none">
+      <ValueBinding ord="slot:CR107/Air/Damper_Open/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/damper_v_open.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/damper_v_shut.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="657.0,576.0,52.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR107/IO/Damper" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="514.0,606.0,60.0,24.0" text="CR107">
+      <PopupBinding ord="station:|slot:/Floor1/CR107|view:Room" title="CR107  Aurora" position="640.0,96.0" size="736.0,888.0"/>
+    </ImageButton>
+    <Picture layout="686.0,608.0,22.0,26.0" scale="none">
+      <ValueBinding ord="slot:CR107/Ctrl/Occ/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/person.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/person_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="514.0,634.0,92.0,28.0" font="bold 18.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CR107/IO/T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR107/Sensors/T_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="514.0,634.0,92.0,28.0" font="bold 14.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR107/Sensors/T_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="514.0,664.0,92.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR107/IO/CO2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR107/Sensors/CO2_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="514.0,664.0,92.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR107/Sensors/CO2_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="514.0,684.0,204.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR107/Ctrl/Mode_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="565.0,684.0,51.0,18.0" font="bold 11.0pt SansSerif" halign="right">
+      <BoundLabelBinding ord="slot:CR107/Ctrl/Ovr_Act/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="FORCED"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="565.0,722.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR107/Alarms/Rogue/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ROGUE"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="514.0,702.0,204.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR107/Ctrl/Comfort_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="514.0,722.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR107/Alarms/Any_Alarm/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ALARM"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="514.0,742.0,192.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+      <BoundLabelBinding ord="slot:CR107/Alarms/Status_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="620.0,664.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR107/IO/RH" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR107/Sensors/RH_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="620.0,664.0,80.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR107/Sensors/RH_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="620.0,684.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR107/IO/Flow" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="620.0,704.0,32.0,15.0" text="heat" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="654.0,707.0,52.0,8.0" min="0.0" max="100.0" fill="#d9534f" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR107/Out/HV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="620.0,720.0,32.0,15.0" text="cool" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Bargraph layout="654.0,723.0,52.0,8.0" min="0.0" max="100.0" fill="#3b7dd8" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+      <ValueBinding ord="slot:CR107/Out/CV_Out">
+        <INumericToNumber name="value"/>
+      </ValueBinding>
+    </Bargraph>
+    <Label layout="514.0,764.0,192.0,18.0" text="Aurora, 10 seats" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#dcefdc" stroke="#2b2f33" pen="1.0" geom="26.0,358.0,136.0,196.0">
+      <ValueBinding ord="slot:CR108/Ctrl/Too_Cold/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#cfe1f7"/>
+          <Brush name="falseValue" value="#dcefdc"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#2b2f33" pen="1.0" geom="26.0,358.0,136.0,196.0">
+      <ValueBinding ord="slot:CR108/Ctrl/Too_Warm/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#f8dcc0"/>
+          <Brush name="falseValue" value="null"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Rect fill="null" stroke="#9aa3ab" pen="3.0" geom="29.0,361.0,130.0,190.0">
+      <ValueBinding ord="slot:CR108/Ctrl/Occ/out">
+        <IBooleanToSimple name="stroke">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#9aa3ab"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Rect>
+    <Picture layout="26.0,358.0,136.0,196.0" scale="none">
+      <ValueBinding ord="slot:CR108/Alarms/Any_Alarm/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/alarm_136x196.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/alarm_136x196_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="98.0,368.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR108/Out/Heat_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_heat.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_heat_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="98.0,382.0,20.0,10.0" scale="none">
+      <ValueBinding ord="slot:CR108/Out/Cool_Act/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/wave_cool.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/wave_cool_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="149.0,398.0,10.0,148.0"/>
+    <Rect fill="#e6f0fb" stroke="#9db6d3" pen="1.0" geom="159.0,451.0,19.0,10.0"/>
+    <Picture layout="159.0,452.0,19.0,8.0" scale="none">
+      <ValueBinding ord="slot:CR108/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/br_lt_19.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/br_lt_19_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="150.0,399.0,8.0,146.0" scale="none">
+      <ValueBinding ord="slot:CR108/Air/Air_On/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/diff_dn_146.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/diff_dn_146_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <Picture layout="160.0,448.0,14.0,16.0" scale="none">
+      <ValueBinding ord="slot:CR108/Air/Damper_Open/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/damper_h_open.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/damper_h_shut.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="200.0,448.0,52.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR108/IO/Damper" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="34.0,366.0,60.0,24.0" text="CR108">
+      <PopupBinding ord="station:|slot:/Floor1/CR108|view:Room" title="CR108  Reef" position="640.0,96.0" size="736.0,888.0"/>
+    </ImageButton>
+    <Picture layout="122.0,368.0,22.0,26.0" scale="none">
+      <ValueBinding ord="slot:CR108/Ctrl/Occ/out">
+        <IBooleanToSimple name="image">
+          <Image name="trueValue" value="file:^px/confroom/person.gif"/>
+          <Image name="falseValue" value="file:^px/confroom/person_off.gif"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Picture>
+    <BoundLabel layout="34.0,394.0,92.0,28.0" font="bold 18.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:CR108/IO/T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR108/Sensors/T_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,394.0,92.0,28.0" font="bold 14.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR108/Sensors/T_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,424.0,92.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR108/IO/CO2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+      <ValueBinding ord="slot:CR108/Sensors/CO2_Bad/out">
+        <IBooleanToSimple name="visible">
+          <Boolean name="trueValue" value="false"/>
+          <Boolean name="falseValue" value="true"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,424.0,92.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR108/Sensors/CO2_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="fault"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,444.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR108/Ctrl/Mode_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="85.0,444.0,51.0,18.0" font="bold 11.0pt SansSerif" halign="right">
+      <BoundLabelBinding ord="slot:CR108/Ctrl/Ovr_Act/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="FORCED"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="85.0,482.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR108/Alarms/Rogue/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ROGUE"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,462.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:CR108/Ctrl/Comfort_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,482.0,51.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:CR108/Alarms/Any_Alarm/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="ALARM"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="34.0,502.0,108.0,18.0" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left">
+      <BoundLabelBinding ord="slot:CR108/Alarms/Status_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="34.0,524.0,108.0,18.0" text="Reef, 6 seats" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="752.0,72.0,240.0,740.0"/>
+    <Label layout="768.0,82.0,208.0,27.0" text="Floor 1" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="824.0,110.0,50.0,16.0" text="avg" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="878.0,110.0,50.0,16.0" text="min" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="932.0,110.0,50.0,16.0" text="max" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="764.0,130.0,58.0,18.0" text="Temp." font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="824.0,130.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/T_Avg" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="878.0,130.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/T_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="932.0,130.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/T_Max" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,152.0,58.0,18.0" text="CO2" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="824.0,152.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/CO2_Avg" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="878.0,152.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/CO2_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="932.0,152.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/CO2_Max" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,174.0,58.0,18.0" text="RH" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="824.0,174.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/RH_Avg" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="878.0,174.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/RH_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="932.0,174.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/RH_Max" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,202.0,70.0,18.0" text="counted" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="824.0,202.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Agg/T_Sensors_OK" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="878.0,202.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Agg/CO2_Sensors_OK" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="932.0,202.0,54.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Agg/RH_Sensors_OK" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,220.0,216.0,18.0" text="of 8 rooms (faulted: left out)" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="764.0,244.0,130.0,18.0" text="Occupied rooms" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="902.0,244.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/Occupied" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,268.0,130.0,18.0" text="Rooms in alarm" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="902.0,268.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/Rooms_In_Alarm" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,292.0,130.0,18.0" text="Floor airflow" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="902.0,292.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/Flow_Total" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,316.0,130.0,18.0" text="Airflow set values" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="902.0,316.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/Flow_SP_Total" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,340.0,130.0,18.0" text="Rogue zones" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="902.0,340.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/Rogue_N" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="764.0,364.0,216.0,18.0" font="bold 11.0pt SansSerif" foreground="#d93a32" halign="left">
+      <BoundLabelBinding ord="slot:Use/Rogue_Name_CR101" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,384.0,216.0,18.0" text="= the 8 VAV boxes, measured" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="764.0,406.0,216.0,20.0" text="Supply air from AHU01" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="764.0,428.0,110.0,30.0" font="bold 20.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="station:|slot:/AHU01/Inputs/TE2" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="878.0,434.0,30.0,18.0" text="set" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="908.0,433.0,70.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="station:|slot:/AHU01/ST/Active_SP" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="764.0,464.0,110.0,26.0" text="AHU01 page">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/AHU01|view:Overview"/>
+    </ImageButton>
+    <BoundLabel layout="882.0,468.0,96.0,20.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="station:|slot:/AHU01/Operation/Run/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="running"/>
+          <String name="falseValue" value="STOPPED"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="764.0,494.0,216.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Use/After_Hours_Run/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="AFTER HOURS: rooms in use"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,518.0,150.0,18.0" text="Duct pressure set" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="914.0,517.0,70.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:AhuReset/P_Reset_SP" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,540.0,150.0,18.0" text="AHU01 PE1" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="914.0,539.0,70.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="station:|slot:/AHU01/Inputs/PE1" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,562.0,150.0,18.0" text="Most open damper" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="914.0,561.0,70.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Agg/Damper_Max" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="764.0,594.0,216.0,20.0" text="Legend" font="bold 12.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#cfe1f7" stroke="#6b7178" pen="1.0" geom="766.0,620.0,22.0,16.0"/>
+    <Label layout="796.0,619.0,184.0,18.0" text="below heating set value" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#dcefdc" stroke="#6b7178" pen="1.0" geom="766.0,642.0,22.0,16.0"/>
+    <Label layout="796.0,641.0,184.0,18.0" text="comfortable" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="#f8dcc0" stroke="#6b7178" pen="1.0" geom="766.0,664.0,22.0,16.0"/>
+    <Label layout="796.0,663.0,184.0,18.0" text="above cooling set value" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="white" stroke="#1e8e3e" pen="3.0" geom="766.0,686.0,22.0,16.0"/>
+    <Label layout="796.0,685.0,184.0,18.0" text="occupied (PIR)" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="764.0,708.0,74.0,15.0" text="FORCED" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left"/>
+    <Label layout="838.0,708.0,142.0,15.0" text="mode set by hand" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="764.0,723.0,74.0,15.0" text="MANUAL" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left"/>
+    <Label layout="838.0,723.0,142.0,15.0" text="valve set by hand" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="764.0,738.0,74.0,15.0" text="INTERLOCK" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left"/>
+    <Label layout="838.0,738.0,142.0,15.0" text="other valve is open" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="764.0,753.0,74.0,15.0" text="GUARD" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left"/>
+    <Label layout="838.0,753.0,142.0,15.0" text="condensation risk" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="764.0,768.0,74.0,15.0" text="ROGUE" font="bold 11.0pt SansSerif" foreground="#c0602a" halign="left"/>
+    <Label layout="838.0,768.0,142.0,15.0" text="out of duct reset" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="764.0,788.0,216.0,18.0" text="Click a room name for its page." font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  </CanvasPane>
+</ScrollPane>
+</content>
+</px>

@@ -1,0 +1,26 @@
+== A2: operator overrides against the interlock (the final values are Out/HV_Out, CV_Out)
+ok: stage: dry air (RH forced 25 %), condensation guard off  (19:34:09 DP_Limit = false  in range 2 s)
+ok: cooling running on its own  (19:35:18 CV_Out = 40.48  in range 20 s)
+ok: heating forced open by the operator reaches the valve  (19:35:27 HV_Out = 100.00  in range 6 s)
+ok: cooling valve shut by the interlock (cooling still asked: 3.37 %)  (19:35:34 CV_Out = 0.00  in range 6 s)
+ok: interlock shown  (19:35:37 Ilk_Act = true  in range 2 s)
+ok: the plan says INTERLOCK MANUAL (a valve set by the operator, the other held)  (19:35:39 Status_Text = INTERLOCK MANUAL  in range 2 s)
+ok:   the pop-up marks the heating valve MANUAL  (19:35:42 HV_Man = true  in range 2 s)
+ok: interlock still shown for 2 min of the forced valve (cooling command by now 4.59 %)  (19:37:43 Ilk_Act = true  in range 121 s)
+ok:   cooling valve still shut  (19:37:46 CV_Out = 0.00  in range 2 s)
+ok: release rule: heating valve shut at once and for 20 s (room 38.81 degC, above its set values)  (19:38:08 HV_Out = 0.00  in range 20 s)
+ok: force released: cooling back  (19:45:46 CV_Out = 21.38  in range 20 s)
+ok:   heating valve still shut  (19:45:49 HV_Out = 0.00  in range 2 s)
+ok: interlock gone  (19:45:55 Ilk_Act = false  in range 6 s)
+ok: heating running on its own  (19:47:28 HV_Out = 32.26  in range 20 s)
+ok: cooling forced open by the operator reaches the valve  (19:47:37 CV_Out = 100.00  in range 6 s)
+ok: heating valve shut by the interlock  (19:47:43 HV_Out = 0.00  in range 6 s)
+ok: interlock shown  (19:47:46 Ilk_Act = true  in range 2 s)
+ok: interlock still shown for 1 min of the forced valve (heating command by now 3.88 %)  (19:48:47 Ilk_Act = true  in range 61 s)
+ok: release rule: cooling valve shut at once and for 20 s (room 14.15 degC, below its set values)  (19:49:09 CV_Out = 0.00  in range 20 s)
+ok: force released: heating back  (19:49:30 HV_Out = 35.00  in range 20 s)
+ok: both-open latch false through all of it  (19:49:32 Both_Open = false  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+19:49:33         1.00         true        13.60        21.00        24.00        35.38         0.00       793.77        25.00        38.00        38.00        53.35        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

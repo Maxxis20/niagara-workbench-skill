@@ -1,0 +1,73 @@
+== D1: 24 people (three times the 8 seats): a crowded room is NOT a sensor fault
+   time scale: CO2-high delay 600 -> 60 s; flat-line warning time 8 h -> 6 min; held 10 min
+ok: CO2 above 1200 ppm  (16:51:26 CO2 = 1211.76  in range 6 s)
+ok: VAV set value at the room's maximum 96.00 l/s  (16:51:33 VAV_SP = 96.00  in range 6 s)
+time           VAV_SP          CO2      CO2_Bad        T_Bad       RH_Bad   Alm_Sensor   Wrn_Sensor      Alm_CO2
+16:51:33        96.00      1223.85        false        false        false        false        false        false
+16:51:43        96.00      1239.41        false        false        false        false        false        false
+16:51:53        96.00      1254.22        false        false        false        false        false        false
+16:52:03        96.00      1268.40        false        false        false        false        false        false
+16:52:13        96.00      1282.11        false        false        false        false        false        false
+16:52:23        96.00      1295.06        false        false        false        false        false         true
+16:52:33        96.00      1307.06        false        false        false        false        false         true
+16:52:43        96.00      1319.00        false        false        false        false        false         true
+16:52:53        96.00      1329.80        false        false        false        false        false         true
+16:53:03        96.00      1341.26        false        false        false        false        false         true
+16:53:14        96.00      1351.45        false        false        false        false        false         true
+16:53:24        96.00      1361.73        false        false        false        false        false         true
+16:53:34        96.00      1371.59        false        false        false        false        false         true
+16:53:44        96.00      1380.96        false        false        false        false        false         true
+16:53:54        96.00      1389.44        false        false        false        false        false         true
+16:54:04        96.00      1398.35        false        false        false        false        false         true
+16:54:14        96.00      1406.81        false        false        false        false        false         true
+16:54:24        96.00      1415.31        false        false        false        false        false         true
+16:54:34        96.00      1423.55        false        false        false        false        false         true
+16:54:44        96.00      1431.12        false        false        false        false        false         true
+16:54:54        96.00      1438.84        false        false        false        false        false         true
+16:55:04        96.00      1446.18        false        false        false        false        false         true
+16:55:14        96.00      1453.51        false        false        false        false        false         true
+16:55:24        96.00      1460.92        false        false        false        false        false         true
+16:55:34        96.00      1468.03        false        false        false        false        false         true
+16:55:44        96.00      1474.82        false        false        false        false        false         true
+16:55:54        96.00      1481.55        false        false        false        false        false         true
+16:56:04        96.00      1488.33        false        false        false        false        false         true
+16:56:14        96.00      1494.66        false        false        false        false        false         true
+16:56:24        96.00      1501.05        false        false        false        false        false         true
+16:56:34        96.00      1507.32        false        false        false        false        false         true
+16:56:44        96.00      1513.72        false        false        false        false        false         true
+16:56:54        96.00      1519.53        false        false        false        false        false         true
+16:57:04        96.00      1525.56        false        false        false        false        false         true
+16:57:15        96.00      1531.32        false        false        false        false        false         true
+16:57:25        96.00      1536.71        false        false        false        false        false         true
+16:57:35        96.00      1541.98        false        false        false        false        false         true
+16:57:45        96.00      1547.41        false        false        false        false        false         true
+16:57:55        96.00      1552.48        false        false        false        false        false         true
+16:58:05        96.00      1556.93        false        false        false        false        false         true
+16:58:15        96.00      1561.71        false        false        false        false        false         true
+16:58:25        96.00      1565.94        false        false        false        false        false         true
+16:58:35        96.00      1570.28        false        false        false        false        false         true
+16:58:45        96.00      1574.16        false        false        false        false        false         true
+16:58:55        96.00      1578.03        false        false        false        false        false         true
+16:59:05        96.00      1581.58        false        false        false        false        false         true
+16:59:15        96.00      1584.98        false        false        false        false        false         true
+16:59:25        96.00      1588.18        false        false        false        false        false         true
+16:59:35        96.00      1591.30        false        false        false        false        false         true
+16:59:45        96.00      1594.20        false        false        false        false        false         true
+16:59:55        96.00      1596.83        false        false        false        false        false         true
+17:00:05        96.00      1599.45        false        false        false        false        false         true
+17:00:15        96.00      1601.76        false        false        false        false        false         true
+17:00:25        96.00      1604.12        false        false        false        false        false         true
+17:00:35        96.00      1606.21        false        false        false        false        false         true
+17:00:45        96.00      1608.71        false        false        false        false        false         true
+17:00:55        96.00      1610.73        false        false        false        false        false         true
+17:01:05        96.00      1612.50        false        false        false        false        false         true
+17:01:15        96.00      1614.43        false        false        false        false        false         true
+17:01:25        96.00      1616.25        false        false        false        false        false         true
+60 samples in 10 min: VAV set value 96.0..96.0 l/s, CO2 1223.85..1616.25 ppm, rows off: 0, CO2-high alarm in the last row: true
+ok: 10 min: maximum airflow throughout, no sensor fault and no sensor warning of any kind, CO2-high alarm on
+ok: the room still counts in the floor aggregates (8 of 8)  (17:01:28 CO2_Sensors_OK = 8.00  in range 2 s)
+ok: floor CO2 max is this room's value (1617.01 ppm)  (17:01:31 CO2_Max = 1617.30  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+17:01:32         1.00         true        24.77        21.00        24.00         0.00        68.75      1617.57        40.88        38.00        96.00        96.07         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

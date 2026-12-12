@@ -1,0 +1,8 @@
+== 3. 8 people: CO2 rises; VAV set value from 38.00 (CO2 800 ppm) to 96.00 l/s (1000 ppm)
+ok: CO2 demand above the occupied minimum  (16:13:25 D_CO2 = 60.13  in range 30 s)
+ok: CO2 held between set value 800 and limit 1000 ppm (180 s)  (16:16:27 CO2 = 936.21  in range 181 s)
+ok: VAV set value raised by the CO2 demand  (16:16:57 VAV_SP = 77.96  in range 30 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+16:16:58         1.00         true        22.02        21.00        24.00         0.00         0.00       937.82        38.82        38.00        77.96        77.27        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

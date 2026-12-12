@@ -1,0 +1,10 @@
+== A6: CO2 sensor stuck high (6000 ppm, out of range) while occupied
+ok: CO2 demand working  (16:48:37 D_CO2 = 50.78  in range 10 s)
+ok: CO2 sensor faulted  (16:48:40 CO2_Bad = true  in range 2 s)
+ok: CO2 demand replaced by the fixed 67.0 l/s (minimum + half the span)  (16:48:47 D_CO2_F = 67.00  in range 6 s)
+ok: VAV not pinned at the maximum 96.00  (16:48:57 VAV_SP = 67.00  in range 10 s)
+ok: RH faulted in standby: its demand = the standby minimum  (16:49:07 D_RH_F = 12.00  in range 6 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+16:49:08         2.00        false        20.12        19.00        26.00         0.00         0.00       809.62        42.92        12.00        16.32        44.40        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

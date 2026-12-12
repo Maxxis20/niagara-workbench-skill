@@ -1,0 +1,29 @@
+== F1, F3: a sensor fault from the source's STATUS alone (the value stays plausible): T, CO2, RH in turn
+ok: stage: all eight rooms count  (21:32:03 T_Sensors_OK = 8.00  in range 2 s)
+ok: T arrives with a bad status: IO/T reads - {null} @ def  (21:32:06 T_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (21:32:09 T_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (21:32:19 T_Bad = true  in range 10 s)
+ok:   heating valve at its fault position 30 % (after the 5 s debounce)  (21:32:22 HV_Out = 30.00  in range 2 s)
+ok:   cooling valve shut  (21:32:24 CV_Out = 0.00  in range 2 s)
+ok:   left out of the floor aggregates (7 of 8)  (21:32:27 T_Sensors_OK = 7.00  in range 2 s)
+ok:   status good again: the fault is gone  (21:32:30 T_Bad = false  in range 2 s)
+ok:   back in the aggregates  (21:32:32 T_Sensors_OK = 8.00  in range 2 s)
+ok: CO2 arrives with a bad status: IO/CO2 reads - {null} @ def  (21:32:36 CO2_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (21:32:38 CO2_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (21:32:49 CO2_Bad = true  in range 10 s)
+ok:   CO2 demand = the fallback 67.0 l/s  (21:32:51 D_CO2_F = 67.00  in range 2 s)
+ok:   left out of the floor aggregates (7 of 8)  (21:32:54 CO2_Sensors_OK = 7.00  in range 2 s)
+ok:   status good again: the fault is gone  (21:32:57 CO2_Bad = false  in range 2 s)
+ok:   back in the aggregates  (21:32:59 CO2_Sensors_OK = 8.00  in range 2 s)
+ok: RH arrives with a bad status: IO/RH reads - {null} @ def  (21:33:03 RH_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (21:33:05 RH_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (21:33:16 RH_Bad = true  in range 10 s)
+ok:   RH demand = the fallback 67.0 l/s  (21:33:18 D_RH_F = 67.00  in range 2 s)
+ok:   condensation guard on  (21:33:21 DP_Limit = true  in range 2 s)
+ok:   left out of the floor aggregates (7 of 8)  (21:33:23 RH_Sensors_OK = 7.00  in range 2 s)
+ok:   status good again: the fault is gone  (21:33:26 RH_Bad = false  in range 2 s)
+ok:   back in the aggregates  (21:33:29 RH_Sensors_OK = 8.00  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:33:30         1.00        false        17.47        21.00        24.00        40.11         0.00       434.01        43.94        38.00        38.00        57.21        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

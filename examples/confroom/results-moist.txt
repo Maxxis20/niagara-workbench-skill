@@ -1,0 +1,10 @@
+== D12 (the MODEL): a room keeps its moisture CONTENT: warmer -> lower RH, the same dew point
+ok: room between 15 and 30 degC before the first sample (nobody in, moisture input + 15 %RH)  (17:08:53 T = 17.74  in range 6 s)
+ok: room warmed by 5 K or more (heating valve forced to 100 %, from 17.74 degC)  (17:11:11 T = 23.13  in range 6 s)
+ok: the moisture content did not change while the room warmed (+-0.5 %RH at 21 degC)  (moisture at 21 degC: 50.05 -> 50.03 %RH)
+ok: RH fell with the temperature by the Magnus ratio (+-1 %RH at both samples, and by more than 3 %RH)  (17.74 degC: RH 61.45, Magnus 61.30; 23.16 degC: RH 43.78, Magnus 43.86)
+ok: the dew point from the sensor's T and RH stayed where it was (+-0.5 K)  (dew point 10.23 degC at 17.74 degC / 61.45 %RH, 10.16 degC at 23.16 degC / 43.78 %RH)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+17:11:13         2.00        false        23.22        19.00        26.00         0.00         0.00       595.63        43.70        12.00        12.00        12.64        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

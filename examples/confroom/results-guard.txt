@@ -1,0 +1,12 @@
+== D2: condensation guard on for 10 min with the room above its cooling set value, then off
+ok: cooling running  (16:17:18 CV_Out = 52.29  in range 20 s)
+ok: guard on  (16:19:21 DP_Limit = true  in range 2 s)
+ok: cooling valve shut for 10 min  (16:29:22 CV_Out = 0.00  in range 600 s)
+ok: room above its cooling set value (31.58 degC, set 24.00)  (16:29:30 T = 31.58  in range 6 s)
+ok: the loop did not wind up behind the guard (command 0.98 %)  (16:29:37 CV = 0.94  in range 6 s)
+guard off at sample 87 (16:31:08), valve there 0.0 %; valve after 30 s 12.8 %, at the end 34.6 %; largest step 0.7 %
+ok: guard off: the cooling valve opens from 0 at the loop's pace, no step above 10 % between 1 s samples
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+16:39:38         1.00         true        25.96        21.00        24.00         0.00        34.69       833.34        30.60        38.00        47.67        48.24        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

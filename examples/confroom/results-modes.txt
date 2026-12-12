@@ -1,0 +1,21 @@
+== mode override and offset
+ok: Mode_Ovr 1: mode 1  (16:58:38 Mode = 1.00  in range 2 s)
+ok:   heating 21  (16:58:41 H_SP = 21.00  in range 2 s)
+ok:   cooling 24  (16:58:43 C_SP = 24.00  in range 2 s)
+ok: Mode_Ovr 2: mode 2  (16:58:46 Mode = 2.00  in range 2 s)
+ok:   heating 19  (16:58:49 H_SP = 19.00  in range 2 s)
+ok:   cooling 26  (16:58:51 C_SP = 26.00  in range 2 s)
+ok: Mode_Ovr 3: mode 3  (16:58:54 Mode = 3.00  in range 2 s)
+ok:   heating 16  (16:58:57 H_SP = 16.00  in range 2 s)
+ok:   cooling 28  (16:58:59 C_SP = 28.00  in range 2 s)
+ok: occupied, offset +2: heating 23  (16:59:02 H_SP = 23.00  in range 2 s)
+ok:   cooling 26  (16:59:05 C_SP = 26.00  in range 2 s)
+ok: offset outside -3..+3 K: set 5 refused (nweb invoke: The value is too high: 5.0 K > 3.0 K [-3.0 K - 3.0 K])
+ok:   heating stays 23  (16:59:08 H_SP = 23.00  in range 2 s)
+ok: offset 5 written as a property (past the set action): refused by the station too (nweb set: The value is too high: 5.0 K > 3.0 K [-3.0 K - 3.0 K])
+ok:   heating stays 23 (the logic's own limit Ofs_Lim was NOT provoked: no route for a value outside the facets)  (16:59:11 H_SP = 23.00  in range 2 s)
+ok: unoccupied: no offset (16)  (16:59:15 H_SP = 16.00  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+16:59:15         3.00        false        19.60        16.00        28.00         0.01         0.00       751.86        43.18         0.00         0.00        28.12        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

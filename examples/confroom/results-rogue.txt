@@ -1,0 +1,13 @@
+== A5 rogue zone: CR101 branch undersized (Restrict 0.3) and crowded: damper > 95 % with its airflow alarm
+ok: AHU01 runs  (21:17:50 Run = true  in range 2 s)
+ok: AHU01 past its start-up time  (21:17:53 Run_D = true  in range 2 s)
+ok: CR101 airflow deviation (its alarm follows after 20 s)  (21:18:08 VAV_Dev = true  in range 2 s)
+Rogue_C true at 21:18:25, Rogue_Dmp at 21:18:55: 30 s (set 30 s, allowed 29..34)
+ok: a rogue zone 30 s (test value for 30 min) after damper > 95 % with its airflow alarm, not before
+ok: CR101 airflow alarm  (21:19:25 Alm_VAV = true  in range 2 s)
+ok: CR101 a rogue zone  (21:19:28 Rogue = true  in range 2 s)
+ok: card: 1 rogue zone  (21:19:30 Rogue_N = 1.00  in range 2 s)
+ok: card names CR101  (21:19:33 Rogue_Name_CR101 = CR101  in range 2 s)
+ok: reset sees the other rooms' most open damper (95.41 %), not CR101's 100.00 %  (21:19:36 Damper_Max = 95.30  in range 2 s)
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

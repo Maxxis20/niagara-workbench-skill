@@ -1,0 +1,13 @@
+== 5. everybody leaves: PIR off-delay 900 -> 30 s
+ok: occupied before  (20:12:59 Mode = 1.00  in range 2 s)
+PIR false at 20:13:03, PIR_Hold at 20:13:34: 31 s (set 30 s, allowed 29..34)
+ok: the hold ends 30 s after the last movement (one watch of PIR and the hold)
+ok: PIR: no movement  (20:13:56 PIR = false  in range 2 s)
+ok: standby after the off-delay  (20:14:00 Mode = 2.00  in range 4 s)
+ok: heating set value 19  (20:14:03 H_SP = 19.00  in range 2 s)
+ok: cooling set value 26  (20:14:05 C_SP = 26.00  in range 2 s)
+ok: the elapsed hold stays elapsed when its time is raised again (30 s -> 15 min: standby held 15 s)  (20:14:23 Mode = 2.00  in range 16 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+20:14:23         2.00        false        19.21        19.00        26.00        40.90         0.00       480.81        55.40        12.00        12.00        17.07        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

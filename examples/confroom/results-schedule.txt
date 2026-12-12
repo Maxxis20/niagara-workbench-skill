@@ -1,0 +1,22 @@
+== building schedule forced closed, then released
+ok: CR101 unoccupied  (18:11:40 Mode = 3.00  in range 2 s)
+ok: CR102 unoccupied  (18:11:43 Mode = 3.00  in range 2 s)
+ok: CR103 unoccupied  (18:11:45 Mode = 3.00  in range 2 s)
+ok: CR104 unoccupied  (18:11:48 Mode = 3.00  in range 2 s)
+ok: CR105 unoccupied  (18:11:50 Mode = 3.00  in range 2 s)
+ok: CR106 unoccupied  (18:11:53 Mode = 3.00  in range 2 s)
+ok: CR107 unoccupied  (18:11:55 Mode = 3.00  in range 2 s)
+ok: CR108 unoccupied  (18:11:58 Mode = 3.00  in range 2 s)
+ok: AHU01 sees the building closed  (18:12:00 Bldg_Schedule = false  in range 2 s)
+ok: AHU01 stopped  (18:12:03 Run = false  in range 2 s)
+ok: AHU01 runs again  (18:12:06 Run = true  in range 2 s)
+ok: CR101 standby  (18:12:08 Mode = 2.00  in range 2 s)
+ok: CR102 standby  (18:12:11 Mode = 2.00  in range 2 s)
+ok: CR103 standby  (18:12:13 Mode = 2.00  in range 2 s)
+ok: CR104 standby  (18:12:16 Mode = 2.00  in range 2 s)
+ok: CR105 standby  (18:12:18 Mode = 2.00  in range 2 s)
+ok: CR106 standby  (18:12:21 Mode = 2.00  in range 2 s)
+ok: CR107 standby  (18:12:23 Mode = 2.00  in range 2 s)
+ok: CR108 standby  (18:12:26 Mode = 2.00  in range 2 s)
+restored and read back: 16 properties x 8 room(s), 3 floor
+PASSED

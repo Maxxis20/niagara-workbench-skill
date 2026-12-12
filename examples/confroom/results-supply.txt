@@ -1,0 +1,11 @@
+== supply air: AHU01 supply curve 21.50 / 16.00 -> 4 K lower, three rooms (CR101 CR103 CR107)
+ok: CR101 settled at 21 degC  (17:40:42 T = 21.11  in range 31 s)
+ok: CR103 settled at 21 degC  (17:42:47 T = 20.61  in range 31 s)
+ok: CR107 settled at 21 degC  (17:51:08 T = 21.34  in range 30 s)
+ok: supply air down by 2.5 K or more (from 21.56)  (17:59:04 T_Sup = 18.86  in range 30 s)
+ok: CR101 heating valve opens further (from 38.63 %)  (17:59:35 HV_Out = 46.36  in range 30 s)
+ok: CR103 heating valve opens further (from 21.33 %)  (18:00:06 HV_Out = 31.59  in range 30 s)
+ok: CR107 heating valve opens further (from 27.48 %)  (18:00:37 HV_Out = 37.04  in range 30 s)
+ok: AHU01 curve restored (21.50 / 16.00), read back
+restored and read back: 16 properties x 3 room(s), 3 floor
+PASSED

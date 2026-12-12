@@ -1,0 +1,17 @@
+== A9: temperature fault debounce 5 s, bumpless return
+stage: supply air of this room held at 18 degC (IO/T_Sup overridden for the test)
+ok: heating running  (20:58:12 HV_Out = 29.86  in range 30 s)
+ok: stage: heating valve settled (within 1 % over 20 s)  (Out/HV_Out 29.81 -> 28.84 in 20 s)
+ok: a 2-3 s glitch: no fault reaction  (20:58:47 T_Bad_D = false  in range 10 s)
+ok:   heating valve unchanged (28.82 %)  (20:58:53 HV_Out = 29.32  in range 6 s)
+T_Bad true at 20:58:58, T_Bad_D at 20:59:03: 5 s (set 5 s, allowed 4..9)
+ok: the fault counts 5 s after the sensor went bad (one watch of both), not before
+9 samples before the fault counted: valve 29.3..30.7 %
+ok:   valve unchanged until the fault counted
+ok: fault for 5 s: valve at its fault position 30 %  (20:59:16 HV_Out = 30.00  in range 2 s)
+58 samples from 30.2 to 32.6 %, largest step 0.3 %
+ok: return without a jump (no step above 6 % between 1 s samples)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:00:17         1.00         true        20.45        21.00        24.00        32.60         0.00       669.80        39.58        38.00        38.00        37.97        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

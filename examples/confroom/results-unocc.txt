@@ -1,0 +1,11 @@
+== 1. unoccupied: schedule forced closed, nobody in, outdoor 0 degC
+ok: mode 3 unoccupied  (17:12:18 Mode = 3.00  in range 2 s)
+ok: heating set value 16  (17:12:21 H_SP = 16.00  in range 2 s)
+ok: cooling set value 28  (17:12:23 C_SP = 28.00  in range 2 s)
+ok: room held at 16 degC (+-0.3 K for 60 s)  (17:25:32 T = 15.78  in range 61 s)
+ok: cooling valve shut  (17:25:38 CV_Out = 0.00  in range 6 s)
+ok: VAV at the unoccupied minimum 0 l/s  (17:25:45 VAV_SP = 0.00  in range 6 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+17:25:45         3.00        false        15.80        16.00        28.00        54.25         0.00       433.60        48.57         0.00         0.00         0.00        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

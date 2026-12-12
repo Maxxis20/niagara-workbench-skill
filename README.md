@@ -38,6 +38,17 @@ Sister skills: [Siemens TIA Portal](https://github.com/Maxxis20/tia-portal-skill
 [Schneider EcoStruxure Building Operation](https://github.com/Maxxis20/ebo-workstation-skill),
 [Phoenix Contact PLCnext](https://github.com/Maxxis20/plcnext-engineer-skill).
 
+## Examples
+
+Each example is a finished build with the prompt that asked for it (`PROMPT.md`), its generators, its tests and the
+result files of its last test runs, and the station files its generators wrote (`station/`: BOG, Px pages, charts,
+GIFs), ready to load in Workbench without running anything; its README says how, and how to check them against a
+fresh generation.
+
+| Folder | What |
+|---|---|
+| `examples/confroom` | A floor of eight conference rooms from one room template: sensors, VAV box, heating and cooling valves, modes, PI sequence with tracking, condensation guard, alarms with inhibits, weekly schedule with holidays, aggregates, duct pressure reset for the air handling unit, a floor plan and one shared room pop-up; 38 scripted tests |
+
 ## What you need
 
 - A Windows machine with Niagara Workbench 4.15 and a licence for Workbench and a station. No Tridium software is
@@ -54,7 +65,7 @@ git clone https://github.com/Maxxis20/niagara-workbench-skill ~/.claude/skills/n
 ## Limits, plainly
 
 - Proven on one soft station on a Windows machine. A JACE, a Supervisor with many stations, Niagara 5, the browser
-  side of the pages, schedules, Program objects, driver servers and serial drivers are not.
+  side of the pages, Program objects, driver servers and serial drivers are not.
 - A bench station is not a controller on site. Check what the agent built before it goes anywhere near a live
   building; the skill tells the agent never to write to a live station unless the user named it and asked for it.
 

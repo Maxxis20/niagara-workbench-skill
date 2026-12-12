@@ -1,0 +1,30 @@
+== A4: alarm inhibits
+-- airflow: AHU01 stopped, the damper stuck shut
+ok: AHU01 stopped  (20:44:29 Run = false  in range 2 s)
+ok: airflow collapsed: below half its set value 38.00 l/s for 30 s (AHU01's model leaves 1.5 Pa in the duct, the wide open damper passes some air)  (20:45:00 Flow = 13.99  in range 30 s)
+ok: no airflow deviation while AHU01 is stopped (set value 38.00 l/s)  (20:46:02 VAV_Dev = false  in range 61 s)
+AHU_Run true at 20:46:07, Fan_Ok_D at 20:47:07: 60 s (set 60 s, allowed 59..64)
+ok: start-up time: the airflow alarm is enabled 60 s (test value) after AHU01 runs, not before
+VAV_Dev true at 20:48:52, Alm_VAV at 20:49:13: 21 s (set 20 s, allowed 19..24)
+ok: airflow alarm 20 s (test value) after the deviation counts (stuck damper), not before
+ok: airflow alarm on  (20:51:34 Alm_VAV = true  in range 2 s)
+ok: airflow back: normal  (20:52:32 Alm_VAV = false  in range 2 s)
+-- temperature: held off 60 min (90 s for the test) after a mode change
+ok: standby, room cooled below 18.5 degC  (20:52:44 T = 18.11  in range 2 s)
+Occ true at 20:52:49, Occ_Held at 20:54:18: 89 s (set 90 s, allowed 89..94)
+ok: mode hold-off: the temperature alarm is enabled 90 s (test value) after the mode change, not before
+Temp_Dev true at 20:54:18, Alm_Temp at 20:54:39: 21 s (set 20 s, allowed 19..24)
+ok: temperature alarm 20 s (test value) after the deviation counts, not before
+ok: more than 2 K below the new set value 21  (20:55:17 T_Dev = true  in range 2 s)
+ok: temperature alarm on  (20:55:19 Alm_Temp = true  in range 2 s)
+-- CO2: 50 ppm hysteresis, never from a faulted value (delay 600 -> 10 s)
+ok: 1210 ppm: alarm  (20:55:34 Alm_CO2 = true  in range 2 s)
+ok: 1170 ppm: still in alarm (hysteresis)  (20:55:55 Alm_CO2 = true  in range 20 s)
+ok: 1140 ppm: normal  (20:55:58 Alm_CO2 = false  in range 2 s)
+ok: 1210 ppm again: alarm  (20:56:11 Alm_CO2 = true  in range 2 s)
+ok: 6000 ppm (faulted): no CO2-high alarm  (20:56:14 Alm_CO2 = false  in range 2 s)
+ok: and it does not come back from the faulted value  (20:56:35 CO2_Hi_L = false  in range 20 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+20:56:38         1.00        false        20.20        21.00        24.00        32.74         0.00       427.10        37.23        38.00        38.00        79.28        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

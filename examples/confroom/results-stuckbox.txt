@@ -1,0 +1,9 @@
+== the VAV damper stuck (VAV_Fail) while the room fills
+ok: AHU01 runs  (17:35:40 Run = true  in range 2 s)
+ok: AHU01 past its start-up time  (17:35:42 Run_D = true  in range 2 s)
+ok: damper stays at 15.60 % for 120 s  (17:37:45 Damper = 15.44  in range 120 s)
+ok: airflow deviation shows (set value 96.00, flow 16.11 l/s)  (17:37:48 VAV_Dev = true  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+17:37:49         1.00         true        21.96        21.00        24.00         0.00         0.00      1216.26        41.78        38.00        96.00        16.10         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

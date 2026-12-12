@@ -1,0 +1,7 @@
+== RH demand: moist air above the RH limit
+ok: RH above its limit 60 %  (17:06:49 RH = 61.22  in range 6 s)
+ok: RH demand above the minimum  (17:06:56 D_RH = 46.32  in range 6 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+17:06:57         1.00         true        20.32        21.00        24.00        24.02         0.00       832.58        61.45        38.00        47.45        47.21        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

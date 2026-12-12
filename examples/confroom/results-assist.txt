@@ -1,0 +1,8 @@
+== cooling assist: a large heat gain, cooling valve above 80 %
+ok: cooling valve above 85 %  (17:00:55 CV = 100.00  in range 10 s)
+ok: cooling assist raises the airflow demand  (17:01:03 D_Cool = 96.00  in range 6 s)
+ok: VAV set value above the minimum  (17:01:10 VAV_SP = 96.00  in range 6 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+17:01:10         1.00         true        33.66        21.00        24.00         0.00       100.00       770.35        18.64        38.00        96.00        59.22        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

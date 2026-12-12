@@ -1,0 +1,11 @@
+== holiday: today's week entry (thursday 07:00:00.000..18:00:00.000) stretched to 00:00..23:59 for the test, then today a holiday
+ok: week schedule: in use  (18:16:36 Building = true  in range 2 s)
+ok: the building schedule's special event points to the calendar (slot:/Floor1/Schedules/Holidays)
+ok: a holiday today: closed  (18:16:40 Building = false  in range 2 s)
+  outSource                  Special Event: Holidays        baja:String
+ok: CR101 unoccupied  (18:16:43 Mode = 3.00  in range 2 s)
+ok: CR105 unoccupied  (18:16:46 Mode = 3.00  in range 2 s)
+ok: holiday removed: in use again  (18:16:48 Building = true  in range 2 s)
+ok: week entry restored to 07:00:00.000..18:00:00.000, read back
+restored and read back: 16 properties x 0 room(s), 3 floor
+PASSED

@@ -1,0 +1,17 @@
+== 6. alarms with their delays' lower bound (B2): CO2 high 600 -> 30 s, sensor fault 30 s
+source true at 21:29:48, target at 21:30:19: 31 s (set 30 s)
+ok: CO2-high alarm 30 s after the CO2 went above 1200 ppm (latched), edge to edge
+ok: CO2 back below 1150 ppm: normal  (21:30:27 Alm_CO2 = false  in range 2 s)
+source true at 21:30:32, target at 21:31:02: 30 s (set 30 s)
+ok: sensor-fault alarm 30 s after the temperature went out of range, edge to edge
+ok: heating valve at its fault position 30 %  (21:31:10 HV_Out = 30.00  in range 2 s)
+ok: cooling valve shut  (21:31:13 CV_Out = 0.00  in range 2 s)
+ok: sensor-fault alarm back to normal  (21:31:16 Alm_Sensor = false  in range 2 s)
+Timestamp,Source,Alarm Class,Source State,Ack State
+10-Dec-26 8:56:55 PM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_VAV/AlarmExt,ConfRoomFault,Normal,Unacked
+10-Dec-26 9:30:16 PM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_CO2/AlarmExt,ConfRoomComfort,Normal,Unacked
+10-Dec-26 9:31:00 PM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_Sensor/AlarmExt,ConfRoomFault,Normal,Unacked
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:31:18         2.00        false        18.00        19.00        26.00        28.58         0.00       437.38        42.69        12.00        12.00        26.03        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED
