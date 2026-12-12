@@ -1,0 +1,43 @@
+T11  garage NO2 sensor fault -> stage 2, alarm
+OVERALL: PASS   (7 of 7 checks passed)
+run: 2026-12-12 03:06:31 .. 03:13:02, /Yard, by test.sh t11
+asks: the full prompt, TESTS (11): NO2 sensor fault -> stage 2, alarm; GARAGE: steady entrance lamp on a fault
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T11.csv, 88 reads
+
+stage
+  - base: already at base
+  - 1 Dec 23:00 (no minimum air change before 06:00), CO 0.2 / NO2 0.02 ppm held in both zones, stage 0, TF 10
+
+checks
+ 1. [PASS] NO2 status fault
+      stimulus : GarageSim/Z1_NO2_Fault: reading with status fault
+      pass if  : fault within 2 ticks of the stimulus (Fault_Edge_S - Fault_S), fan 100 %, stage 2, Alm_Sensor; lamp steady on (4 reads, Lamp_Mode 1); no gas alarm; zone 2 stage 0
+      seen     : 1.0 s: SENSOR FAULT (NO2), NO2_ppm 0.00, lamp ['true']
+ 2. [PASS] NO2 status fault: cleared
+      stimulus : sensor good again
+      pass if  : fault gone within 2 ticks, Alm_Sensor false
+      seen     : 2.0 s; STAGE 2
+ 3. [PASS] NO2 status fault: back to stage 0
+      stimulus : sensor good
+      pass if  : stage 2 -> 1 -> 0, each after its 10 min: stage 0 1200 s (+- 2 ticks) after the fault start
+      seen     : stage 0 1203 s after the fault start
+ 4. [PASS] NO2 out of range
+      stimulus : GarageSim/Z1_NO2_Hold 25 ppm (range 0..20)
+      pass if  : fault within 2 ticks of the stimulus (Fault_Edge_S - NO2_Set_S), fan 100 %, stage 2, Alm_Sensor; lamp steady on (4 reads, Lamp_Mode 1); no gas alarm; zone 2 stage 0
+      seen     : 2.0 s: SENSOR FAULT (NO2), NO2_ppm 25.00, lamp ['true']
+ 5. [PASS] NO2 out of range: cleared
+      stimulus : sensor good again
+      pass if  : fault gone within 2 ticks, Alm_Sensor false
+      seen     : 3.0 s; STAGE 2
+ 6. [PASS] NO2 out of range: back to stage 0
+      stimulus : sensor good
+      pass if  : stage 2 -> 1 -> 0, each after its 10 min: stage 0 1200 s (+- 2 ticks) after the fault start
+      seen     : stage 0 1202 s after the fault start
+ 7. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/TF = 60.00 (base 1.0); Clock/Jump_To = 8039.00 (base -1.0) | all read back equal
+
+OVERALL: PASS

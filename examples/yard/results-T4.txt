@@ -1,0 +1,40 @@
+T4  OUTLET P01: load supervision and the overload interlock
+OVERALL: PASS   (6 of 6 checks passed)
+run: 2026-12-12 02:42:19 .. 02:45:43, /Yard, by test.sh t4
+asks: no load -> note within 70 s, share freed; overload -> off within 6 s, alarm, off until reset
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T4.csv, 38 reads
+
+stage
+  - base: already at base
+  - P01 plugged and forced on at TF 1: Heat_Out true, I 2.39 A, planned 0.00 kW
+  - load back: note false, I 2.39 A
+
+checks
+ 1. [PASS] no-load note within 70 s
+      stimulus : Flt_P01 = 1 (plugged, nothing drawn)
+      pass if  : NoLoad_Note true, hi <= 70 s and lo >= 55 s (the 60 s delay exists)
+      seen     : 56..68 model s, state NO LOAD
+ 2. [PASS] share freed
+      stimulus : same
+      pass if  : planned kW 0 while the note stands (the group limit gets its share back)
+      seen     : Kw_Plan 0.00
+ 3. [PASS] overload off within 6 s
+      stimulus : Flt_P01 = 2 (13 A)
+      pass if  : contactor off: the model latched delay Trip_S <= 6 s (and >= 4.5 s: the 5 s delay exists); outside reads 3..12 s
+      seen     : Trip_S 5.7 s, alarm true
+ 4. [PASS] off until reset (interlock)
+      stimulus : fault gone, no reset, 30 s
+      pass if  : Heat_Out false and Ovl_Alm true in every read while Manual_On still asks for heat
+      seen     : 8 reads, state OVERLOAD
+ 5. [PASS] reset
+      stimulus : Reset pulse
+      pass if  : Heat_Out true, alarm normal within 10 s
+      seen     : HEATING, alarm false
+ 6. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8505.00 (base -1.0); Wx/Tout_Set = -7.00 (base -5.0); OutletSim/Plug_P01 = true (base false); Outlets/P01/Manual_On = true (base false) | all read back equal
+
+OVERALL: PASS

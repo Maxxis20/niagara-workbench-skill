@@ -1,0 +1,35 @@
+T5  Group limit: 24 places on an 18 kW feeder
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-12 02:30:02 .. 02:42:09, /Yard, by test.sh t5
+asks: all 24 plugged, departure 07:00, -25 degC, limit 18 kW -> outlet power never over the limit longer than 10 s, at most 2 starts per 10 s, every place heated >= 60 min before 07:00, rotation log kept
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T5.csv, 89 reads
+
+stage
+  - base: already at base
+  - -25 degC (lead 2 h), every Dep_Mon 07:00, 24 plugged (12 with a cabin socket), armed at Mon 21.12. 04:52:37
+
+checks
+ 1. [PASS] never over the limit > 10 s
+      stimulus : 05:00 -> 07:00 at TF 20
+      pass if  : Max_Over_S <= 10 (the model's actual outlet kW over Limit_kW, longest run)
+      seen     : Max_Over_S 0.00 s, Max_kW 17.70
+ 2. [PASS] <= 2 starts per 10 s
+      stimulus : same
+      pass if  : Group Max_Starts_10s <= 2
+      seen     : 2.00
+ 3. [PASS] every place heated >= 60 min
+      stimulus : same
+      pass if  : Heated_S >= 3600 for all 24 at 07:00
+      seen     : lowest P23 119 min, P24 119 min, P21 119 min
+ 4. [PASS] rotation log
+      stimulus : same
+      pass if  : Rotations > 0 and the log line names it
+      seen     : 2.00 rotations, last: rotation 2: 2 unit(s) off, 10 waiting
+ 5. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8500.83 (base -1.0); Wx/Tout_Set = -25.00 (base -5.0); OutletSim/Arm = true (base false); OutletSim/Plug_P01 = true (base false); OutletSim/Plug_P02 = true (base false); Outlets/P02/Dep_Mon = 7.00 (base 7.25); OutletSim/Plug_P03 = true (base false); Outlets/P03/Dep_Mon = 7.00 (base 7.5); OutletSim/Plug_P04 = true (base false); Outlets/P04/Dep_Mon = 7.00 (base 7.75); OutletSim/Plug_P05 = true (base false); Outlets/P05/Dep_Mon = 7.00 (base 8.0); OutletSim/Plug_P06 = true (base false); Outlets/P06/Dep_Mon = 7.00 (base 6.75); OutletSim/Plug_P07 = true (base false); Outlets/P07/Dep_Mon = 7.00 (base 8.25); OutletSim/Plug_P08 = true (base false); Outlets/P08/Dep_Mon = 7.00 (base 6.5); OutletSim/Plug_P09 = true (base false); OutletSim/Plug_P10 = true (base false); Outlets/P10/Dep_Mon = 7.00 (base 7.25); OutletSim/Plug_P11 = true (base false); Outlets/P11/Dep_Mon = 7.00 (base 7.5); OutletSim/Plug_P12 = true (base false); Outlets/P12/Dep_Mon = 7.00 (base 7.75); OutletSim/Plug_P13 = true (base false); Outlets/P13/Dep_Mon = 7.00 (base 8.0); OutletSim/Plug_P14 = true (base false); Outlets/P14/Dep_Mon = 7.00 (base 6.75); OutletSim/Plug_P15 = true (base false); Outlets/P15/Dep_Mon = 7.00 (base 8.25); OutletSim/Plug_P16 = true (base false); Outlets/P16/Dep_Mon = 7.00 (base 6.5); OutletSim/Plug_P17 = true (base false); OutletSim/Plug_P18 = true (base false); Outlets/P18/Dep_Mon = 7.00 (base 7.25); OutletSim/Plug_P19 = true (base false); Outlets/P19/Dep_Mon = 7.00 (base 7.5); OutletSim/Plug_P20 = true (base false); Outlets/P20/Dep_Mon = 7.00 (base 7.75); OutletSim/Plug_P21 = true (base false); Outlets/P21/Dep_Mon = 7.00 (base 8.0); OutletSim/Plug_P22 = true (base false); Outlets/P22/Dep_Mon = 7.00 (base 6.75); OutletSim/Plug_P23 = true (base false); Outlets/P23/Dep_Mon = 7.00 (base 8.25); OutletSim/Plug_P24 = true (base false); Outlets/P24/Dep_Mon = 7.00 (base 6.5) | all read back equal
+
+OVERALL: PASS

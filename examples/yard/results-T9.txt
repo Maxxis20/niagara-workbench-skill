@@ -1,0 +1,139 @@
+T9  lighting: astro clock, lux, night dim, stair, lamp fault, 30 days
+OVERALL: PASS   (16 of 16 checks passed)
+run: 2026-12-12 09:26:40 .. 10:30:16, /Yard, by test.sh t9
+asks: the full prompt, TESTS (9)
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T9.csv, 1030 reads
+
+stage
+  - base: already at base
+  - cloud 1 at noon 21 Dec: IO/Lux reads 3416.50 lx (the full prompt, PLANT MODEL: (400 + 120000 sin 6.4 deg) x 0.25 = about 3.4 klx, so cloud alone cannot give < 20 lx; the dark sensor is made by Wx/Lux_Fault, 2 lx; no stuck-dark fault while the sun is below +10 deg)
+  - on day  74: ref 18:35, edge 18:32
+  - off day  75: ref 06:23, edge 06:31
+  - on day  75: ref 18:38, edge 18:34
+  - off day  76: ref 06:20, edge 06:28
+  - on day  76: ref 18:40, edge 18:37
+  - off day  77: ref 06:17, edge 06:25
+  - on day  77: ref 18:43, edge 18:40
+  - off day  78: ref 06:14, edge 06:22
+  - on day  78: ref 18:45, edge 18:42
+  - off day  79: ref 06:11, edge 06:19
+  - on day  79: ref 18:48, edge 18:44
+  - off day  80: ref 06:08, edge 06:16
+  - on day  80: ref 18:50, edge 18:47
+  - off day  81: ref 06:05, edge 06:13
+  - on day  81: ref 18:52, edge 18:50
+  - off day  82: ref 06:01, edge 06:10
+  - on day  82: ref 18:55, edge 18:52
+  - off day  83: ref 05:58, edge 06:07
+  - on day  83: ref 18:57, edge 18:54
+  - off day  84: ref 05:55, edge 06:03
+  - on day  84: ref 19:00, edge 18:57
+  - off day  85: ref 05:52, edge 06:00
+  - on day  85: ref 19:02, edge 18:59
+  - off day  86: ref 05:49, edge 05:57
+  - on day  86: ref 19:05, edge 19:02
+  - off day  87: ref 05:46, edge 05:54
+  - on day  87: ref 19:07, edge 19:04
+  - off day  88: ref 06:43, edge 06:50
+  - on day  88: ref 20:10, edge 20:07
+  - off day  89: ref 06:40, edge 06:47
+  - on day  89: ref 20:12, edge 20:10
+  - off day  90: ref 06:37, edge 06:44
+  - on day  90: ref 20:15, edge 20:12
+  - off day  91: ref 06:34, edge 06:41
+  - on day  91: ref 20:17, edge 20:14
+  - off day  92: ref 06:31, edge 06:38
+  - on day  92: ref 20:19, edge 20:17
+  - off day  93: ref 06:28, edge 06:35
+  - on day  93: ref 20:22, edge 20:19
+  - off day  94: ref 06:25, edge 06:31
+  - on day  94: ref 20:24, edge 20:22
+  - off day  95: ref 06:22, edge 06:28
+  - on day  95: ref 20:27, edge 20:25
+  - off day  96: ref 06:19, edge 06:25
+  - on day  96: ref 20:29, edge 20:27
+  - off day  97: ref 06:15, edge 06:22
+  - on day  97: ref 20:32, edge 20:29
+  - off day  98: ref 06:12, edge 06:19
+  - on day  98: ref 20:34, edge 20:32
+  - off day  99: ref 06:09, edge 06:16
+  - on day  99: ref 20:36, edge 20:35
+  - off day 100: ref 06:06, edge 06:13
+  - on day 100: ref 20:39, edge 20:37
+  - off day 101: ref 06:03, edge 06:09
+  - on day 101: ref 20:41, edge 20:40
+  - off day 102: ref 06:00, edge 06:06
+  - on day 102: ref 20:44, edge 20:42
+  - off day 103: ref 05:57, edge 06:03
+  - on day 103: ref 20:46, edge 20:45
+  - off day 104: ref 05:54, edge 06:00
+
+checks
+ 1. [PASS] (a) astro clock 21 Dec
+      stimulus : 60.17 N 24.94 E, UTC+2, 21 Dec
+      pass if  : sunrise 09:24, sunset 15:13 (+-5 min)
+      seen     : controller 09:24 / 15:13 (NOAA reference 09:23 / 15:13)
+ 2. [PASS] (e) yard 100 -> 30 % at 23:00
+      stimulus : clock 22:30 -> 23:06 (TF 60)
+      pass if  : yard demand changed at 23:00 (Chg_H within 2 ticks) from 100 to 30; facade 100, stair 10
+      seen     : Chg_H 23.0000 (23:00), 100.00 -> 30.00; levels 30.0 / 100.0 / 10.0
+ 3. [PASS] (e) yard 30 -> 100 % at 05:00
+      stimulus : clock 04:30 -> 05:06 (TF 60)
+      pass if  : yard demand changed at 05:00 (Chg_H within 2 ticks) from 30 to 100; facade 100, stair 10
+      seen     : Chg_H 5.0000 (05:00), 30.00 -> 100.00; levels 100.0 / 100.0 / 10.0
+ 4. [PASS] (f) stair hold 3 min at 05:12
+      stimulus : push button pressed and released
+      pass if  : level 10 -> 100, back to 10; hold from the release to the end 180 s (+- 2 ticks)
+      seen     : hold 179.0 s, level 10.0
+ 5. [PASS] (f) stair hold 3 min at 12:00
+      stimulus : push button pressed and released
+      pass if  : level 0 -> 100, back to 0; hold from the release to the end 180 s (+- 2 ticks)
+      seen     : hold 180.0 s, level 0.0
+ 6. [PASS] (g) lamp fault alarm
+      stimulus : half of the facade lamps dark (current 50 %), Nom_A 3.48 A
+      pass if  : current judged low (Low_Start_S after the write), fault 60 s later (+- 2 ticks), Alm_Lamp
+      seen     : 60.0 s, Current_A 1.74
+ 7. [PASS] (g) lamp fault clears
+      stimulus : current back
+      pass if  : Alm_Lamp false (after 60 s of good current)
+      seen     : false
+ 8. [PASS] (c) darker wins: lux dark at noon -> yard on
+      stimulus : lux 2 lx, 21 Dec 12:00 (Clock_Dark false)
+      pass if  : dark judged 120 s after the lux went below 20 lx (+- 2 ticks), yard on within 3 ticks of it, facade on, Clock_Dark false
+      seen     : dark after 120.0 s, yard on 3.0 s later, lux fault false
+ 9. [PASS] (c) light again after 300 s
+      stimulus : lux back (3437.90 lx)
+      pass if  : light judged 300 s after the lux went above 40 lx (+- 2 ticks), yard off within 3 ticks
+      seen     : light after 300.0 s, yard off 2.0 s later
+10. [PASS] (d) stuck dark: lights on first
+      stimulus : Wx/Lux_Fault (2 lx) on 21 Mar 10:00, sun 29.31 deg
+      pass if  : dark judged 120 s after the drop (+- 2 ticks at TF 120), yard on within xtick (60 model s)
+      seen     : dark after 111 s, yard on 30 s later
+11. [PASS] (d) stuck dark: fault after 2 h
+      stimulus : lux 2 lx with the sun above +10 deg
+      pass if  : fault 2 h (+- 2 ticks) after the stuck count started, Alm_Lux
+      seen     : fault 7189 s after the count start
+12. [PASS] (d) clock alone after the fault
+      stimulus : fault on, 21 Mar about 12:00
+      pass if  : yard off after the fault, within xtick (60 model s at TF 120) of the fault (the clock says day)
+      seen     : 28 s; OFF
+13. [PASS] (d) fault clears with light
+      stimulus : lux back (59028.20 lx)
+      pass if  : Alm_Lux false (300 s above 40 lx)
+      seen     : LIGHT
+14. [PASS] (b) 30 days: on at sunset + 15 min
+      stimulus : clock jumps, day 74 on, TF 120, cloud 0
+      pass if  : every latched on edge (facade On_Edge_H) within 10 min of the NOAA reference plus the offset
+      seen     : 30 of 30 within; edge - ref: worst 3.6 min, mean -2.6 min
+15. [PASS] (b) 30 days: off at sunrise - 15 min
+      stimulus : clock jumps, day 74 on, TF 120, cloud 0
+      pass if  : every latched off edge (facade Off_Edge_H) within 10 min of the NOAA reference plus the offset
+      seen     : 30 of 30 within; edge - ref: worst 8.5 min, mean +7.2 min
+16. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/TF = 120.00 (base 1.0); Clock/Jump_To = 2476.91 (base -1.0) | all read back equal
+
+OVERALL: PASS

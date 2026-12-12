@@ -1,0 +1,41 @@
+{
+ "note": "Parts S4 / S5 of the housing yard: sauna, laundry and drying room, the site power budget, the price signal and the four EV points (minimal). Numbers from the full prompt (PROMPT.md: SAUNA and LAUNDRY, SITE, PLANT MODEL); 'design' marks a choice of this build, not a number of the prompt.",
+ "site": {
+  "p_max_kw": 120.0,
+  "shed_s": 10,
+  "shed_s_note": "design: over P_max this long -> the next step is shed (one step per shed_s)",
+  "restore_s": 30,
+  "min_off_s": 300,
+  "snow_max_s": 1800,
+  "margin_kw": 2.0,
+  "mem_s": 120,
+  "mem_note": "design: outlets, snow (and sauna / drying without a demand link) count as demand while they drew power within mem_s",
+  "margin_note": "design: a restore needs P_site + the step's kW <= P_max - margin",
+  "ladder": ["EV6", "EVP", "DRY", "SAUNA", "OUT", "SNOW"],
+  "ladder_note": "shed order (the full prompt, SITE: from the bottom): EV 16 -> 6 A, EV paused, drying heater, sauna, outlets in their lead window (Outlet_kW_Max), snow melting to 50 % for at most 30 min; restored in reverse. Garage fans and lighting are not on the ladder.",
+  "no_limit_kw": 999.0,
+  "flexible": ["Outlets", "Snow_Ramp", "Snow_Entr", "Sauna", "Dry_Heat", "EV"],
+  "powers": ["Outlets", "Snow_Ramp", "Snow_Entr", "Sauna", "Dry_Heat", "EV", "Laundry", "Lights", "Garage", "Base"],
+  "base_kw": 20.0,
+  "base_note": "the main meter model: P_site = sum of every registered load + this base load (apartments, lifts, pumps): a test input"
+ },
+ "price": {"stale_s": 7200, "normal": 1, "expensive_ev_a": 6, "dry_delay_max_min": 120,
+           "note": "0 cheap, 1 normal, 2 expensive, written from outside into Site/Price_In together with Site/Price_Beat + 1; no write for 2 h -> normal (1). dry_delay_max_min: design, how long expensive may hold the drying heater back"},
+ "ev": {"points": ["EV1", "EV2", "EV3", "EV4"], "max_a": 16, "min_a": 6, "phases": 3, "volt": 230,
+        "note": "minimal: a plugged input, the set current 16 / 6 / 0 A from the budget and the price; the model draws 3 x 230 V x the set current"},
+ "sauna": {"heater_kw": 9.0, "set_c": 80.0, "hyst_k": 2.0, "heatup_min": 50.0, "max_on_h": 6.0, "trip_c": 100.0,
+           "model": {"c_kj_k": 290.0, "ua_w_k": 75.0, "ua_door_w_k": 150.0, "ambient_c": 20.0},
+           "model_note": "C dT/dt = P - UA (T - 20); an open door adds ua_door (design: about the same again twice)"},
+ "laundry": {
+  "machines": [
+   {"id": "W1", "name": "Washer 1", "prog_min": 60, "high_a": 9.0, "high_min": 20, "low_a": 1.5},
+   {"id": "W2", "name": "Washer 2", "prog_min": 60, "high_a": 9.0, "high_min": 20, "low_a": 1.5},
+   {"id": "D1", "name": "Tumble dryer", "prog_min": 50, "high_a": 11.0, "high_min": 50, "low_a": 11.0},
+   {"id": "C1", "name": "Drying cabinet", "prog_min": 90, "high_a": 9.0, "high_min": 90, "low_a": 9.0}
+  ],
+  "machines_note": "model only: current profile of one program (high_a for high_min, then low_a), 230 V single phase",
+  "run_a": 0.5, "finish_min": 60, "stop_s": 60,
+  "stop_note": "design: a machine counts as finished after stop_s below run_a (a washer pauses between steps)",
+  "dry": {"rh_on": 50.0, "rh_off": 45.0, "run_on_min": 30, "max_h": 4, "heater_kw": 2.0, "fan_kw": 0.15}
+ }
+}

@@ -1,0 +1,40 @@
+T13  sauna interlocks: over-temperature trip latched, sensor fault, door open at start
+OVERALL: PASS   (6 of 6 checks passed)
+run: 2026-12-12 03:27:47 .. 03:32:48, /Yard, by test.sh t13
+asks: (13) Interlocks: model forces 105 degC -> off within 5 s, latched; door open at start -> no start
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T13.csv, 42 reads
+
+stage
+  - base: already at base
+  - Tue 17:30, slot 18:00 booked, room held at 60 degC: heater on (heat-up)
+  - Tue 17:00, door open, TF 10 until 17:20
+
+checks
+ 1. [PASS] over-temperature -> heater off within 5 s
+      stimulus : SaunaSim/Force_T 105 (the sensor reads 105 degC)
+      pass if  : SaunaSim/Trip_Off_S (latched by the model: sensor above 100 -> contactor read off, model s at TF 1) <= 5; Trip true, heater off
+      seen     : Trip_Off_S 1.10 s, Trip true, heater false
+ 2. [PASS] latched
+      stimulus : Force_T back to -99 (the room reads 60 degC again)
+      pass if  : Trip true and heater off in every read for 30 s while Room_T reads below 70
+      seen     : 8 reads; last: Trip true Heater false Room_T 60.00
+ 3. [PASS] operator reset
+      stimulus : Sauna/Reset true -> false
+      pass if  : Trip false and the heater back on
+      seen     : Trip false Heater true
+ 4. [PASS] sensor fault -> off, latched trip, alarm
+      stimulus : SaunaSim/Sensor_Fault true (the reading with status fault)
+      pass if  : heater off, Trip and Sensor_Fault true
+      seen     : Room_T 0.00 Heater false Trip true Sensor_Fault true
+ 5. [PASS] door open at start -> no start, note
+      stimulus : SaunaSim/Door_Open true through 17:10 (the timed start)
+      pass if  : Sauna/On_At_H still -1 at 17:20 (latched: no heater-on edge since the window opened at 17:10), Window true, No_Start true
+      seen     : On_At_H -1.00, Window true, No_Start true, state "no start: door open"
+ 6. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8369.00 (base -1.0); SaunaSim/Hold_T = 60.00 (base 20.0); SaunaSim/Door_Open = true (base false); Book/Sauna_Book = "tue18=B1" (base "mon18=A3 mon19=A3 tue18=B1 wed20=C5 fri17=B4 sat19=A1") | all read back equal
+
+OVERALL: PASS

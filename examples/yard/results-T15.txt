@@ -1,0 +1,40 @@
+T15  site budget: shed ladder in order, melting >= 50 %, restore in reverse, 30 min limit
+OVERALL: PASS   (6 of 6 checks passed)
+run: 2026-12-12 03:46:54 .. 03:56:14, /Yard, by test.sh t15
+asks: (15) Budget: P_max lowered while all demand -> shed EV, drying, sauna, outlets in that order, melting kept >= 50 %, restore in reverse
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T15.csv, 57 reads
+
+stage
+  - base: already at base
+  - Tue 18:05, TF 5: main 109.45 kW of P_max 120.00; holders EV 44.2, Dry_Heat 2.0, Sauna 9.0, Outlets 6.6, Snow_Ramp 18.0, Snow_Entr 6.0; stand-ins none; every holder drawing: True
+  - P_max to 38.7 kW = the site without its flexible loads (23.7) + half the melting (12.0) + 3 kW: every step is needed, the last one brings it under
+
+checks
+ 1. [PASS] shed in order
+      stimulus : Site/P_Max_kW 120 -> 38.7 with every load on
+      pass if  : Site/Log (stamped in the station): ['EV6', 'EVP', 'DRY', 'SAUNA', 'OUT', 'SNOW'] shed in that order, 9..12 model s apart (Shed_S 10 s, one step per Shed_S, whole model seconds)
+      seen     : sheds [('EV6', 24), ('EVP', 35), ('DRY', 45), ('SAUNA', 55), ('OUT', 65), ('SNOW', 75)], gaps [11, 10, 10, 10, 10], log "EV6+@170900 EVP+@170911 DRY+@170921 SAUNA+@170931 OUT+@170941 SNOW+@170951"
+ 2. [PASS] melting kept >= 50 %
+      stimulus : as above
+      pass if  : Site/Snow_Cap_Pct >= 50 in every read; melting still drawing
+      seen     : lowest 50 %; snow holders 9.00 + 3.00 kW
+ 3. [PASS] the shed loads are off
+      stimulus : as above
+      pass if  : every EV at 0 A, sauna and drying heater off, outlet cap below their draw before, under P_max, no budget alarm
+      seen     : EV ['0.00', '0.00', '0.00', '0.00'] A, sauna false, drying false, outlet cap 0.00 kW (drew 6.6), main 35.69 kW, Alm_Budget false
+ 4. [PASS] restore in reverse
+      stimulus : Site/P_Max_kW back to 120
+      pass if  : restores ['SNOW', 'OUT', 'SAUNA', 'DRY', 'EVP', 'EV6'] in that order, >= 29 s apart (Restore_S 30), each off >= 299 s (Min_Off_S 300); all back (N_Shed 0, EV 16 A, sauna session on)
+      seen     : restores ['SNOW', 'OUT', 'SAUNA', 'DRY', 'EVP', 'EV6'], gaps [30, 30, 30, 30, 31] s, off times [301, 341, 381, 421, 461, 503] s; EV1 16.00 A, sauna session true
+ 5. [PASS] melting at 50 % for at most 30 min
+      stimulus : P_max 38.7 again, held
+      pass if  : Site/Log: SNOW back 1800 s after its shed (+- 2 Program steps at TF 60 = 24 s), Snow_Cap_Pct 100, then the budget alarm (nothing left to shed)
+      seen     : held 1803 s, Snow_Cap_Pct 100.00, Alm_Budget true
+ 6. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8370.08 (base -1.0); OutletSim/Plug_P01 = true (base false); Outlets/P01/One_Off = 19.00 (base -1.0); OutletSim/Plug_P02 = true (base false); Outlets/P02/One_Off = 19.00 (base -1.0); OutletSim/Plug_P03 = true (base false); Outlets/P03/One_Off = 19.00 (base -1.0); OutletSim/Plug_P04 = true (base false); Outlets/P04/One_Off = 19.00 (base -1.0); OutletSim/Plug_P05 = true (base false); Outlets/P05/One_Off = 19.00 (base -1.0); OutletSim/Plug_P06 = true (base false); Outlets/P06/One_Off = 19.00 (base -1.0); OutletSim/Plug_P07 = true (base false); Outlets/P07/One_Off = 19.00 (base -1.0); OutletSim/Plug_P08 = true (base false); Outlets/P08/One_Off = 19.00 (base -1.0); OutletSim/Plug_P09 = true (base false); Outlets/P09/One_Off = 19.00 (base -1.0); OutletSim/Plug_P10 = true (base false); Outlets/P10/One_Off = 19.00 (base -1.0); OutletSim/Plug_P11 = true (base false); Outlets/P11/One_Off = 19.00 (base -1.0); OutletSim/Plug_P12 = true (base false); Outlets/P12/One_Off = 19.00 (base -1.0); SaunaSim/Hold_T = 60.00 (base 20.0); LaundrySim/Hang_Kg = 5.00 (base 0.0); SiteSim/EV1_Plug = true (base false); SiteSim/EV2_Plug = true (base false); SiteSim/EV3_Plug = true (base false); SiteSim/EV4_Plug = true (base false); Book/Sauna_Book = "tue18=B1" (base "mon18=A3 mon19=A3 tue18=B1 wed20=C5 fri17=B4 sat19=A1"); Book/Laundry_Book = "tue16=C3" (base "mon10=B2 tue16=C3 thu7=A6 sat13=B5") | all read back equal
+
+OVERALL: PASS

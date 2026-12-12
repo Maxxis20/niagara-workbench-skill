@@ -1,0 +1,30 @@
+T3  OUTLET P01: maximum on-time
+OVERALL: FAIL   (2 of 4 checks passed)
+run: 2026-12-12 01:37:04 .. 01:41:31, /Yard, by test.sh t3
+asks: forced on -> off after 3 h +-1 min
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T3.csv, 53 reads
+
+stage
+  - base: already at base
+
+checks
+ 1. [FAIL] forced on
+      stimulus : Manual_On true at Mon 09:00
+      pass if  : Heat_Out true and its edge latched within 10 s
+      seen     : true, state HEATING, On_Edge --:--
+ 2. [FAIL] off after 3 h
+      stimulus : run to 12:18 at TF 60
+      pass if  : Off_Edge - On_Edge = 3 h +-1 min
+      seen     : on --:--, off 12:01: 780.6 min
+ 3. [PASS] note
+      stimulus : same
+      pass if  : Max_Note true and the note names the max on-time
+      seen     : true / max on-time 3.0 h reached at 12:00
+ 4. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8505.00 (base -1.0); Wx/Tout_Set = -7.00 (base -5.0); Outlets/P01/Manual_On = true (base false) | all read back equal
+
+OVERALL: FAIL

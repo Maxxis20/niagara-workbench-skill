@@ -1,0 +1,39 @@
+time,Clock/Model_S,Clock/Text,Outlets/P01/Heat_Out,Outlets/P01/I_A,Outlets/P01/Kw_Plan,Outlets/P01/NoLoad_Note,Outlets/P01/Ovl_Alm,OutletSim/Trip_S_P01,Outlets/P01/State_Text
+02:42:25,84028.00,Mon 21.12. 07:04:55,true,0.00,0.00,true,false,-1.00,NO LOAD
+02:42:36,84039.00,Mon 21.12. 07:05:05,true,0.00,0.00,true,false,-1.00,NO LOAD
+02:42:48,84051.00,Mon 21.12. 09:00:01,false,0.00,0.60,false,false,-1.00,WAITING on 06:00
+02:42:56,84059.00,Mon 21.12. 09:00:09,true,2.39,0.00,false,false,-1.00,HEATING
+02:42:59,84062.00,Mon 21.12. 09:00:12,true,2.39,0.55,false,false,-1.00,HEATING
+02:43:07,84070.00,Mon 21.12. 09:00:20,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:11,84074.00,Mon 21.12. 09:00:24,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:15,84078.00,Mon 21.12. 09:00:28,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:19,84082.00,Mon 21.12. 09:00:32,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:24,84087.00,Mon 21.12. 09:00:37,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:28,84091.00,Mon 21.12. 09:00:41,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:32,84095.00,Mon 21.12. 09:00:45,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:36,84099.00,Mon 21.12. 09:00:49,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:40,84103.00,Mon 21.12. 09:00:53,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:44,84107.00,Mon 21.12. 09:00:57,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:48,84111.00,Mon 21.12. 09:01:01,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:52,84115.00,Mon 21.12. 09:01:05,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:56,84119.00,Mon 21.12. 09:01:09,true,0.00,0.00,false,false,-1.00,HEATING
+02:43:59,84123.00,Mon 21.12. 09:01:13,true,0.00,0.00,false,false,-1.00,HEATING
+02:44:03,84126.00,Mon 21.12. 09:01:17,true,0.00,0.00,false,false,-1.00,HEATING
+02:44:07,84130.00,Mon 21.12. 09:01:20,true,0.00,0.00,true,false,-1.00,NO LOAD
+02:44:14,84137.00,Mon 21.12. 09:01:27,true,2.39,0.55,false,false,-1.00,HEATING
+02:44:16,84139.00,Mon 21.12. 09:01:29,true,2.39,0.55,false,false,-1.00,HEATING
+02:44:22,84145.00,Mon 21.12. 09:01:36,true,13.00,2.99,false,false,-1.00,HEATING
+02:44:25,84148.00,Mon 21.12. 09:01:38,true,13.00,2.99,false,false,-1.00,HEATING
+02:44:29,84151.00,Mon 21.12. 09:01:41,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:44:32,84155.00,Mon 21.12. 09:01:45,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:44:39,84162.00,Mon 21.12. 09:01:52,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:44:43,84166.00,Mon 21.12. 09:01:56,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:44:47,84170.00,Mon 21.12. 09:02:00,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:44:51,84174.00,Mon 21.12. 09:02:04,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:44:55,84178.00,Mon 21.12. 09:02:08,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:44:59,84182.00,Mon 21.12. 09:02:12,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:45:04,84187.00,Mon 21.12. 09:02:17,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:45:08,84191.00,Mon 21.12. 09:02:21,false,0.00,0.60,false,true,5.70,OVERLOAD
+02:45:17,84200.00,Mon 21.12. 09:02:30,true,2.39,0.55,false,false,5.70,HEATING
+02:45:36,84219.00,Mon 21.12. 09:02:49,false,0.00,0.60,false,false,5.70,WAITING on 06:00
+02:45:43,84226.00,Mon 21.12. 09:02:56,false,0.00,0.60,false,false,5.70,WAITING on 06:00

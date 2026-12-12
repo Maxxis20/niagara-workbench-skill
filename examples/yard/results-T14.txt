@@ -1,0 +1,52 @@
+T14  laundry: tag reader, finishing past the end, drying room by RH, energy per booking
+OVERALL: PASS   (9 of 9 checks passed)
+run: 2026-12-12 03:32:48 .. 03:46:54, /Yard, by test.sh t14
+asks: (14) Laundry: wrong tag -> no enable; right tag -> enable; running washer finishes past the end, off by +60 min; drying run-on and humidity stop; energy per booking within 2 %
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T14.csv, 127 reads
+
+stage
+  - base: already at base
+  - Tue 10:05, laundry slot 10-13 booked for B2 only, no tag
+  - W1 started 12:31:12 (60 min program), W2 started 12:48:36 with a 90 min program
+
+checks
+ 1. [PASS] wrong tag -> no enable
+      stimulus : LaundrySim/Tag "A1" in B2's slot
+      pass if  : no machine enabled in any read for 20 s; Wrong_Tag note
+      seen     : 5 reads, Wrong_Tag true, Auth false
+ 2. [PASS] right tag -> enable
+      stimulus : LaundrySim/Tag "B2"
+      pass if  : all 4 machines enabled
+      seen     : W1 true, W2 true, D1 true, C1 true
+ 3. [PASS] drying: fan and heater by RH
+      stimulus : LaundrySim/Hang_Kg 5 at 10:05 (wet laundry, RH rises, then dries)
+      pass if  : both seen on, then both off; latched Laundry/RH_At_On in 50..51.5 %RH (switched above 50), RH_At_Off in 43.5..45 %RH (switched below 45)
+      seen     : on seen True, off seen True at Tue 15.12. 10:47:50; RH_At_On 50.2, RH_At_Off 44.9
+ 4. [PASS] after the end: running machines stay, idle ones off
+      stimulus : slot end 13:00, W1 and W2 running
+      pass if  : at 13:05: W1 and W2 enabled; D1_Off_H and C1_Off_H (latched) 13:00 +- 0.5 min; fan on (run-on)
+      seen     : W1 true W2 true D1_Off_H 13.00 C1_Off_H 13.00 fan true
+ 5. [PASS] a running washer finishes past the end
+      stimulus : W1 started before 13:00 with a 60 min program
+      pass if  : latched: W1_Done_H - W1_Start_H 60 min (+-0.5), W1_Off_H after 13:00 and 0.9..2.5 min after W1_Done_H (Stop_S 60 s below 0.5 A)
+      seen     : start 12:31:12, done 13:31:12, disabled 13:32:24
+ 6. [PASS] drying run-on 30 min after the slot
+      stimulus : slot end 13:00, RH below 45
+      pass if  : Laundry/Fan_Off_H (latched: the last fan off edge) 13:30 +- 0.5 min
+      seen     : Fan_Off_H 13.50 (13:30:00)
+ 7. [PASS] off by end + 60 min
+      stimulus : W2 still running at 14:00 (90 min program from before 13:00)
+      pass if  : Laundry/W2_Off_H (latched) 14:00 +- 0.5 min, W2_Done_H -1 (the program was cut)
+      seen     : W2_Off_H 14.00 (14:00:00), W2_Done_H -1.00
+ 8. [PASS] energy per booking within 2 %
+      stimulus : the booking closed (every machine disabled after the end)
+      pass if  : Laundry/Last_Apt B2, Last_kWh within 2 % of the model's own integral over the same span
+      seen     : booked B2 1.910 kWh, model 1.910 kWh; log "B2:1.907@170176"
+ 9. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8362.08 (base -1.0); LaundrySim/Hang_Kg = 5.00 (base 0.0); LaundrySim/W1_Start = true (base false); LaundrySim/W2_Start = true (base false); LaundrySim/W2_Prog_Min = 90.00 (base 0.0); Book/Laundry_Book = "tue10=B2" (base "mon10=B2 tue16=C3 thu7=A6 sat13=B5") | all read back equal
+
+OVERALL: PASS

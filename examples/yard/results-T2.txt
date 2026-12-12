@@ -1,0 +1,35 @@
+T2  OUTLET P01: one-off departure
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-12 02:23:34 .. 02:30:02, /Yard, by test.sh t2
+asks: one-off 05:40 -> on at the right lead, weekday time ignored once
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T2.csv, 81 reads
+
+stage
+  - base: already at base
+  - Tout -7 degC (lead 1.0 h), Mon 03:00, One_Off 05:40 written; pending true, state WAITING on 04:40
+
+checks
+ 1. [PASS] on at 04:40
+      stimulus : one-off 05:40 at -7 degC, run to 07:30 at TF 60
+      pass if  : On_Edge within 1 min of 04:40
+      seen     : On_Edge 04:40
+ 2. [PASS] weekday 07:00 ignored once
+      stimulus : same run
+      pass if  : Off_Edge 05:55 +-1 min and no later start (On_Edge stays 04:40, the 07:00 departure would start at 06:00)
+      seen     : Off_Edge 05:55, On_Edge 04:40
+ 3. [PASS] one-off cleared
+      stimulus : after its departure
+      pass if  : One_Off_Pending false
+      seen     : false
+ 4. [PASS] next day: weekday time again
+      stimulus : jump to Tue 05:30, run to 06:12
+      pass if  : On_Edge 06:00 +-1 min
+      seen     : On_Edge 06:00
+ 5. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8525.50 (base -1.0); Wx/Tout_Set = -7.00 (base -5.0); Outlets/P01/One_Off = 5.67 (base -1.0) | all read back equal
+
+OVERALL: PASS

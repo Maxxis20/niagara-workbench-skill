@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<CanvasPane viewSize="560.0,780.0" scale="fitRatio" background="#f3f4f6">
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,544.0,50.0"/>
+  <BoundLabel layout="20.0,12.0,310.0,16.0" font="bold 11.0pt SansSerif" foreground="#6b7178" halign="left">
+    <BoundLabelBinding ord="slot:Name" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="20.0,30.0,310.0,22.0" font="bold 14.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:State_Text" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Ellipse fill="#b8bcbf" stroke="#2b2f33" pen="1.2" geom="340.0,25.0,16.0,16.0">
+    <ValueBinding ord="slot:Heat_Out/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#ff9d2e"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="360.0,26.0,60.0,16.0" text="heating" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#2b2f33" pen="1.2" geom="432.0,25.0,16.0,16.0">
+    <ValueBinding ord="slot:Cabin_Out/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#ff9d2e"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="452.0,26.0,60.0,16.0" text="cabin" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,66.0,544.0,236.0"/>
+  <Label layout="24.0,76.0,512.0,27.0" text="Departure per weekday" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Label layout="240.0,83.0,300.0,16.0" text="hour of the day: 7.50 = 07:30; none = no departure" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Label layout="20.0,115.0,40.0,18.0" text="Mon" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="64.0,115.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Dep_Mon" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Mon/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="64.0,115.0,80.0,18.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Mon/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="150.0,112.0,44.0,22.0" text="-1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Mon" widgetEvent="actionPerformed" increment="-1.0"/>
+  </ImageButton>
+  <ImageButton layout="198.0,112.0,44.0,22.0" text="-15">
+    <IncrementSetPointBinding ord="slot:Dep_Mon" widgetEvent="actionPerformed" increment="-0.25"/>
+  </ImageButton>
+  <ImageButton layout="246.0,112.0,44.0,22.0" text="+15">
+    <IncrementSetPointBinding ord="slot:Dep_Mon" widgetEvent="actionPerformed" increment="0.25"/>
+  </ImageButton>
+  <ImageButton layout="294.0,112.0,44.0,22.0" text="+1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Mon" widgetEvent="actionPerformed" increment="1.0"/>
+  </ImageButton>
+  <ImageButton layout="346.0,112.0,56.0,22.0" text="07:00">
+    <ActionBinding ord="slot:Dep_Mon/set" widgetEvent="actionPerformed" actionArg="7"/>
+  </ImageButton>
+  <ImageButton layout="406.0,112.0,56.0,22.0" text="none">
+    <ActionBinding ord="slot:Dep_Mon/set" widgetEvent="actionPerformed" actionArg="-1"/>
+  </ImageButton>
+  <Label layout="20.0,141.0,40.0,18.0" text="Tue" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="64.0,141.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Dep_Tue" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Tue/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="64.0,141.0,80.0,18.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Tue/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="150.0,138.0,44.0,22.0" text="-1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Tue" widgetEvent="actionPerformed" increment="-1.0"/>
+  </ImageButton>
+  <ImageButton layout="198.0,138.0,44.0,22.0" text="-15">
+    <IncrementSetPointBinding ord="slot:Dep_Tue" widgetEvent="actionPerformed" increment="-0.25"/>
+  </ImageButton>
+  <ImageButton layout="246.0,138.0,44.0,22.0" text="+15">
+    <IncrementSetPointBinding ord="slot:Dep_Tue" widgetEvent="actionPerformed" increment="0.25"/>
+  </ImageButton>
+  <ImageButton layout="294.0,138.0,44.0,22.0" text="+1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Tue" widgetEvent="actionPerformed" increment="1.0"/>
+  </ImageButton>
+  <ImageButton layout="346.0,138.0,56.0,22.0" text="07:00">
+    <ActionBinding ord="slot:Dep_Tue/set" widgetEvent="actionPerformed" actionArg="7"/>
+  </ImageButton>
+  <ImageButton layout="406.0,138.0,56.0,22.0" text="none">
+    <ActionBinding ord="slot:Dep_Tue/set" widgetEvent="actionPerformed" actionArg="-1"/>
+  </ImageButton>
+  <Label layout="20.0,167.0,40.0,18.0" text="Wed" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="64.0,167.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Dep_Wed" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Wed/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="64.0,167.0,80.0,18.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Wed/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="150.0,164.0,44.0,22.0" text="-1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Wed" widgetEvent="actionPerformed" increment="-1.0"/>
+  </ImageButton>
+  <ImageButton layout="198.0,164.0,44.0,22.0" text="-15">
+    <IncrementSetPointBinding ord="slot:Dep_Wed" widgetEvent="actionPerformed" increment="-0.25"/>
+  </ImageButton>
+  <ImageButton layout="246.0,164.0,44.0,22.0" text="+15">
+    <IncrementSetPointBinding ord="slot:Dep_Wed" widgetEvent="actionPerformed" increment="0.25"/>
+  </ImageButton>
+  <ImageButton layout="294.0,164.0,44.0,22.0" text="+1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Wed" widgetEvent="actionPerformed" increment="1.0"/>
+  </ImageButton>
+  <ImageButton layout="346.0,164.0,56.0,22.0" text="07:00">
+    <ActionBinding ord="slot:Dep_Wed/set" widgetEvent="actionPerformed" actionArg="7"/>
+  </ImageButton>
+  <ImageButton layout="406.0,164.0,56.0,22.0" text="none">
+    <ActionBinding ord="slot:Dep_Wed/set" widgetEvent="actionPerformed" actionArg="-1"/>
+  </ImageButton>
+  <Label layout="20.0,193.0,40.0,18.0" text="Thu" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="64.0,193.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Dep_Thu" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Thu/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="64.0,193.0,80.0,18.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Thu/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="150.0,190.0,44.0,22.0" text="-1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Thu" widgetEvent="actionPerformed" increment="-1.0"/>
+  </ImageButton>
+  <ImageButton layout="198.0,190.0,44.0,22.0" text="-15">
+    <IncrementSetPointBinding ord="slot:Dep_Thu" widgetEvent="actionPerformed" increment="-0.25"/>
+  </ImageButton>
+  <ImageButton layout="246.0,190.0,44.0,22.0" text="+15">
+    <IncrementSetPointBinding ord="slot:Dep_Thu" widgetEvent="actionPerformed" increment="0.25"/>
+  </ImageButton>
+  <ImageButton layout="294.0,190.0,44.0,22.0" text="+1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Thu" widgetEvent="actionPerformed" increment="1.0"/>
+  </ImageButton>
+  <ImageButton layout="346.0,190.0,56.0,22.0" text="07:00">
+    <ActionBinding ord="slot:Dep_Thu/set" widgetEvent="actionPerformed" actionArg="7"/>
+  </ImageButton>
+  <ImageButton layout="406.0,190.0,56.0,22.0" text="none">
+    <ActionBinding ord="slot:Dep_Thu/set" widgetEvent="actionPerformed" actionArg="-1"/>
+  </ImageButton>
+  <Label layout="20.0,219.0,40.0,18.0" text="Fri" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="64.0,219.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Dep_Fri" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Fri/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="64.0,219.0,80.0,18.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Fri/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="150.0,216.0,44.0,22.0" text="-1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Fri" widgetEvent="actionPerformed" increment="-1.0"/>
+  </ImageButton>
+  <ImageButton layout="198.0,216.0,44.0,22.0" text="-15">
+    <IncrementSetPointBinding ord="slot:Dep_Fri" widgetEvent="actionPerformed" increment="-0.25"/>
+  </ImageButton>
+  <ImageButton layout="246.0,216.0,44.0,22.0" text="+15">
+    <IncrementSetPointBinding ord="slot:Dep_Fri" widgetEvent="actionPerformed" increment="0.25"/>
+  </ImageButton>
+  <ImageButton layout="294.0,216.0,44.0,22.0" text="+1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Fri" widgetEvent="actionPerformed" increment="1.0"/>
+  </ImageButton>
+  <ImageButton layout="346.0,216.0,56.0,22.0" text="07:00">
+    <ActionBinding ord="slot:Dep_Fri/set" widgetEvent="actionPerformed" actionArg="7"/>
+  </ImageButton>
+  <ImageButton layout="406.0,216.0,56.0,22.0" text="none">
+    <ActionBinding ord="slot:Dep_Fri/set" widgetEvent="actionPerformed" actionArg="-1"/>
+  </ImageButton>
+  <Label layout="20.0,245.0,40.0,18.0" text="Sat" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="64.0,245.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Dep_Sat" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Sat/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="64.0,245.0,80.0,18.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Sat/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="150.0,242.0,44.0,22.0" text="-1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Sat" widgetEvent="actionPerformed" increment="-1.0"/>
+  </ImageButton>
+  <ImageButton layout="198.0,242.0,44.0,22.0" text="-15">
+    <IncrementSetPointBinding ord="slot:Dep_Sat" widgetEvent="actionPerformed" increment="-0.25"/>
+  </ImageButton>
+  <ImageButton layout="246.0,242.0,44.0,22.0" text="+15">
+    <IncrementSetPointBinding ord="slot:Dep_Sat" widgetEvent="actionPerformed" increment="0.25"/>
+  </ImageButton>
+  <ImageButton layout="294.0,242.0,44.0,22.0" text="+1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Sat" widgetEvent="actionPerformed" increment="1.0"/>
+  </ImageButton>
+  <ImageButton layout="346.0,242.0,56.0,22.0" text="07:00">
+    <ActionBinding ord="slot:Dep_Sat/set" widgetEvent="actionPerformed" actionArg="7"/>
+  </ImageButton>
+  <ImageButton layout="406.0,242.0,56.0,22.0" text="none">
+    <ActionBinding ord="slot:Dep_Sat/set" widgetEvent="actionPerformed" actionArg="-1"/>
+  </ImageButton>
+  <Label layout="20.0,271.0,40.0,18.0" text="Sun" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="64.0,271.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Dep_Sun" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Sun/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="64.0,271.0,80.0,18.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Sun/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="150.0,268.0,44.0,22.0" text="-1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Sun" widgetEvent="actionPerformed" increment="-1.0"/>
+  </ImageButton>
+  <ImageButton layout="198.0,268.0,44.0,22.0" text="-15">
+    <IncrementSetPointBinding ord="slot:Dep_Sun" widgetEvent="actionPerformed" increment="-0.25"/>
+  </ImageButton>
+  <ImageButton layout="246.0,268.0,44.0,22.0" text="+15">
+    <IncrementSetPointBinding ord="slot:Dep_Sun" widgetEvent="actionPerformed" increment="0.25"/>
+  </ImageButton>
+  <ImageButton layout="294.0,268.0,44.0,22.0" text="+1 h">
+    <IncrementSetPointBinding ord="slot:Dep_Sun" widgetEvent="actionPerformed" increment="1.0"/>
+  </ImageButton>
+  <ImageButton layout="346.0,268.0,56.0,22.0" text="07:00">
+    <ActionBinding ord="slot:Dep_Sun/set" widgetEvent="actionPerformed" actionArg="7"/>
+  </ImageButton>
+  <ImageButton layout="406.0,268.0,56.0,22.0" text="none">
+    <ActionBinding ord="slot:Dep_Sun/set" widgetEvent="actionPerformed" actionArg="-1"/>
+  </ImageButton>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,310.0,268.0,170.0"/>
+  <Label layout="24.0,320.0,236.0,27.0" text="One-off departure" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="20.0,348.0,90.0,20.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:One_Off" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_One_Off/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="20.0,348.0,90.0,20.0" font="bold 12.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_One_Off/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="116.0,350.0,148.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:One_Off_Pending/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="pending"/>
+        <String name="falseValue" value="none set"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="20.0,376.0,56.0,24.0" text="06:00">
+    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed" actionArg="6"/>
+  </ImageButton>
+  <ImageButton layout="80.0,376.0,56.0,24.0" text="07:00">
+    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed" actionArg="7"/>
+  </ImageButton>
+  <ImageButton layout="140.0,376.0,56.0,24.0" text="08:00">
+    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed" actionArg="8"/>
+  </ImageButton>
+  <ImageButton layout="200.0,376.0,64.0,24.0" text="Cancel">
+    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed" actionArg="-1"/>
+  </ImageButton>
+  <ImageButton layout="20.0,406.0,44.0,24.0" text="-1 h">
+    <IncrementSetPointBinding ord="slot:One_Off" widgetEvent="actionPerformed" increment="-1.0"/>
+  </ImageButton>
+  <ImageButton layout="68.0,406.0,44.0,24.0" text="-15">
+    <IncrementSetPointBinding ord="slot:One_Off" widgetEvent="actionPerformed" increment="-0.25"/>
+  </ImageButton>
+  <ImageButton layout="116.0,406.0,44.0,24.0" text="+15">
+    <IncrementSetPointBinding ord="slot:One_Off" widgetEvent="actionPerformed" increment="0.25"/>
+  </ImageButton>
+  <ImageButton layout="164.0,406.0,44.0,24.0" text="+1 h">
+    <IncrementSetPointBinding ord="slot:One_Off" widgetEvent="actionPerformed" increment="1.0"/>
+  </ImageButton>
+  <Label layout="20.0,439.0,30.0,16.0" text="at" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="50.0,438.0,90.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:One_Off_At" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_One_Off_At/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="50.0,438.0,90.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_One_Off_At/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="20.0,459.0,244.0,16.0" text="replaces the weekday time once" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="284.0,310.0,268.0,170.0"/>
+  <Label layout="300.0,320.0,236.0,27.0" text="Cabin, manual, enable" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="296.0,353.0,120.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Cabin_En/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="cabin allowed"/>
+        <String name="falseValue" value="cabin blocked"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="420.0,350.0,62.0,24.0" text="Allow">
+    <ActionBinding ord="slot:Cabin_En/set" widgetEvent="actionPerformed" actionArg="true"/>
+  </ImageButton>
+  <ImageButton layout="486.0,350.0,62.0,24.0" text="Block">
+    <ActionBinding ord="slot:Cabin_En/set" widgetEvent="actionPerformed" actionArg="false"/>
+  </ImageButton>
+  <BoundLabel layout="296.0,383.0,120.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Manual_On/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="manual ON"/>
+        <String name="falseValue" value="manual off"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#c0602a"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="420.0,380.0,62.0,24.0" text="Start">
+    <ActionBinding ord="slot:Manual_On/set" widgetEvent="actionPerformed" actionArg="true"/>
+  </ImageButton>
+  <ImageButton layout="486.0,380.0,62.0,24.0" text="Stop">
+    <ActionBinding ord="slot:Manual_On/set" widgetEvent="actionPerformed" actionArg="false"/>
+  </ImageButton>
+  <BoundLabel layout="296.0,413.0,120.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Enabled/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="enabled"/>
+        <String name="falseValue" value="DISABLED"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#c0602a"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="420.0,410.0,62.0,24.0" text="Enable">
+    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed" actionArg="true"/>
+  </ImageButton>
+  <ImageButton layout="486.0,410.0,62.0,24.0" text="Disable">
+    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed" actionArg="false"/>
+  </ImageButton>
+  <Label layout="296.0,449.0,244.0,16.0" text="cabin: last 30 min before departure" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,488.0,268.0,196.0"/>
+  <Label layout="24.0,498.0,236.0,27.0" text="Now" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Label layout="20.0,525.0,110.0,18.0" text="departs in" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="132.0,524.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:TTD_Min" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Dep/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="132.0,524.0,100.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Dep/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="no departure"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="20.0,545.0,110.0,18.0" text="lead time" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="132.0,544.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Lead_H" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="20.0,565.0,110.0,18.0" text="heating from" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="132.0,564.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:On_At" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Dep/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="132.0,564.0,100.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Dep/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="20.0,585.0,110.0,18.0" text="departure at" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="132.0,584.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Dep_At" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+    <ValueBinding ord="slot:Has_Dep/out">
+      <IBooleanToSimple name="visible">
+        <Boolean name="trueValue" value="true"/>
+        <Boolean name="falseValue" value="false"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </BoundLabel>
+  <BoundLabel layout="132.0,584.0,100.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Has_Dep/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value=""/>
+        <String name="falseValue" value="none"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1f5fd0"/>
+        <Brush name="falseValue" value="#1f5fd0"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="20.0,605.0,110.0,18.0" text="planned" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="132.0,604.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Kw_Plan" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="20.0,625.0,110.0,18.0" text="on this session" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="132.0,624.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Sess_On_S" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="20.0,645.0,110.0,18.0" text="heated" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="132.0,644.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Heated_S" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="20.0,664.0,240.0,16.0" font="bold 10.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Grant/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="feeder: granted"/>
+        <String name="falseValue" value="feeder: not granted"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#1e8e3e"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="284.0,488.0,268.0,196.0"/>
+  <Label layout="300.0,498.0,236.0,27.0" text="Energy" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Label layout="296.0,525.0,100.0,18.0" text="this month" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="398.0,524.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:E_Month" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="296.0,545.0,100.0,18.0" text="last month" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="398.0,544.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:E_Last" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="296.0,565.0,100.0,18.0" text="total" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="398.0,564.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:E_Total" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="296.0,586.0,240.0,16.0" font="bold 10.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Estimated/out" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="estimated: on-time x 0.6 kW"/>
+        <String name="falseValue" value="metered"/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#c0602a"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="296.0,611.0,80.0,16.0" text="per month" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="296.0,628.0,244.0,16.0" font="9.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Months" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="296.0,653.0,100.0,18.0" text="current" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="398.0,652.0,70.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <BoundLabelBinding ord="slot:Current_A" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="470.0,654.0,78.0,16.0" text="-1 = no meter" font="8.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,692.0,544.0,80.0"/>
+  <Label layout="24.0,702.0,512.0,25.0" text="Notes and alarms" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <BoundLabel layout="20.0,728.0,520.0,16.0" font="10.0pt SansSerif" foreground="#2b2f33" halign="left">
+    <BoundLabelBinding ord="slot:Note" statusEffect="none">
+      <ObjectToString name="text" format="%out.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="20.0,753.0,12.0,12.0">
+    <ValueBinding ord="slot:Ovl_Alm/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="38.0,750.0,92.0,18.0" text="overload" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="130.0,753.0,12.0,12.0">
+    <ValueBinding ord="slot:NoLoad_Note/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="148.0,750.0,92.0,18.0" text="no load" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="240.0,753.0,12.0,12.0">
+    <ValueBinding ord="slot:Max_Note/out">
+      <IBooleanToSimple name="fill">
+        <Brush name="trueValue" value="#d93a32"/>
+        <Brush name="falseValue" value="#b8bcbf"/>
+      </IBooleanToSimple>
+    </ValueBinding>
+  </Ellipse>
+  <Label layout="258.0,750.0,102.0,18.0" text="max on-time" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+  <ImageButton layout="390.0,746.0,70.0,24.0" text="Reset">
+    <ActionBinding ord="slot:Reset/set" widgetEvent="actionPerformed" actionArg="true"/>
+  </ImageButton>
+  <ImageButton layout="466.0,746.0,74.0,24.0" text="Release">
+    <ActionBinding ord="slot:Reset/set" widgetEvent="actionPerformed" actionArg="false"/>
+  </ImageButton>
+</CanvasPane>
+</content>
+</px>

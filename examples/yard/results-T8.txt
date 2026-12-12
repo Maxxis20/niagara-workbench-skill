@@ -1,0 +1,42 @@
+T8  snow: sensor fault -> fallback and alarm
+OVERALL: PASS   (7 of 7 checks passed)
+run: 2026-12-12 02:55:28 .. 03:00:22, /Yard, by test.sh t8
+asks: the full prompt, TESTS (8): ground sensor fault -> fallback (on below +2 C while snowing) and alarm
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T8.csv, 55 reads
+
+stage
+  - base: already at base
+
+checks
+ 1. [PASS] alarm on a ground sensor fault
+      stimulus : Ramp slab temperature status fault, -5 C, dry
+      pass if  : fault within 2 ticks of the model fault (Fault_Edge_S - SnowSim Fault_S), Alm_Sensor, State 5 (FALLBACK), Out 0 (not snowing), Entr no alarm
+      seen     : 1.0 s; FALLBACK (ground sensor): OFF; Slab_T 0.00
+ 2. [PASS] fallback: on while snowing below +2
+      stimulus : snow 1 mm/h at -5 C
+      pass if  : heating on within 2 ticks of the fallback condition (snowing and below +2, Fb_Edge_S)
+      seen     : 0.0 s: FALLBACK (ground sensor): MELT
+ 3. [PASS] fallback: off at +3 while snowing
+      stimulus : +3 C, snowing
+      pass if  : heating off within 2 ticks of the condition ending, no after-run above +2
+      seen     : 0.0 s: FALLBACK (ground sensor): OFF
+ 4. [PASS] fallback after-run 60 min
+      stimulus : snow stops at -5 C (TF 60)
+      pass if  : after-run from the end of the snowfall, Aft_Last_Min 60 (+- 2 ticks), then off
+      seen     : after-run 60.08 min
+ 5. [PASS] fault cleared: alarm normal, normal logic
+      stimulus : slab status ok
+      pass if  : fault gone within 2 ticks, Alm_Sensor false, State not 5
+      seen     : 1.0 s: IDLE (wet, ground warm)
+ 6. [PASS] moisture sensor fault: alarm, fallback
+      stimulus : Entr moisture sensor fault contact
+      pass if  : fault within 2 ticks, Alm_Sensor, State 5
+      seen     : 1.0 s: FALLBACK (moisture sensor): AFTER-RUN
+ 7. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : nothing differed | all read back equal
+
+OVERALL: PASS

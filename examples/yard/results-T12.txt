@@ -1,0 +1,35 @@
+T12  sauna slot: start at slot - heat-up, 75 degC at slot start, off at the end
+OVERALL: PASS   (5 of 5 checks passed)
+run: 2026-12-12 03:13:09 .. 03:27:47, /Yard, by test.sh t12
+asks: (12) Sauna slot 18:00 -> on 17:10, >= 75 degC at 18:00, off 19:00 (+-1 min)
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T12.csv, 124 reads
+
+stage
+  - base: already at base
+  - Tue 15.12. 16:50 (Tue 15.12. 16:50:07), booking "tue18=B1" only, room 20.00 degC (model free from 20), door closed, TF 10
+
+checks
+ 1. [PASS] booking text: malformed entries not booked, a note, never an exception
+      stimulus : Book/Sauna_Book = "tue18=B1 xx18=A1 mon25=A1 tue18=C2 sun18=A1 wed19="
+      pass if  : Sauna_Bad 5 (bad day, bad hour, slot twice, no sauna on Sunday, no apartment), Sauna_Book_Bad true, Book/Sauna/Tue_18 = B1 (the good entry stands)
+      seen     : Sauna_Bad 5.00, note "1 booked, 5 not understood: xx18=A1 mon25=A1 tue18=C2 sun18=A1 wed19=", Sauna_Book_Bad true, Tue_18 "B1"
+ 2. [PASS] heater on at slot start - heat-up time
+      stimulus : slot 18:00, Heat_Up_Min 50
+      pass if  : Sauna/On_At_H (latched: the first heater-on edge of the window, the contactor read back) 17:10 +- 1 min
+      seen     : On_At_H 17.17 (17:10:12)
+ 3. [PASS] >= 75 degC at 18:00
+      stimulus : as above
+      pass if  : Sauna/T_At_Start (latched when the slot went live) >= 75 degC
+      seen     : T_At_Start 79.10 degC; Live true
+ 4. [PASS] off at the slot end
+      stimulus : as above
+      pass if  : Sauna/Off_At_H (latched: the window closed and the heater read off) 19:00 +- 1 min; the heater off now
+      seen     : Off_At_H 19.00 (19:00:00), heater false; heat-up from below 30 to 75 degC took 39.50 min
+ 5. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8368.83 (base -1.0); SaunaSim/Hold_T = -99.00 (base 20.0); Book/Sauna_Book = "tue18=B1" (base "mon18=A3 mon19=A3 tue18=B1 wed20=C5 fri17=B4 sat19=A1") | all read back equal
+
+OVERALL: PASS

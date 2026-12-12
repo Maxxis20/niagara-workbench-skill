@@ -46,6 +46,13 @@ examples/*/keep*.txt
 !examples/energyev/pictures/charger-CH08.png
 !examples/energyev/pictures/peak.png
 !examples/energyev/pictures/prices.png
+!examples/yard/pictures/site.png
+!examples/yard/pictures/site-v2.png
+!examples/yard/pictures/site-v3.png
+!examples/yard/pictures/site-versions.png
+!examples/yard/pictures/booking.png
+!examples/yard/pictures/outlet-P01.png
+!examples/yard/pictures/outlet-P14.png
 # and the station files the generators wrote, as published
 !examples/chillerplant/station/AlarmClasses.bog
 !examples/chillerplant/station/ChillerPlant.bog
@@ -107,3 +114,11 @@ examples/*/keep*.txt
 !examples/energyev/station/px/energyev/PeakPage.px
 !examples/energyev/station/px/energyev/Prices.px
 !examples/energyev/station/px/energyev/Site.px
+!examples/yard/station/AlarmClasses.bog
+!examples/yard/station/Yard.bog
+!examples/yard/station/px/yard/Booking.px
+!examples/yard/station/px/yard/Outlet.px
+!examples/yard/station/px/yard/Site.px
+!examples/yard/station/px/yard/Site_v1.px
+!examples/yard/station/px/yard/Site_v2.px
+!examples/yard/station/px/yard/Site_v3.px

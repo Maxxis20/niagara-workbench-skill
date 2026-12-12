@@ -1,0 +1,20 @@
+{
+ "note": "Snow melting zones and garage ventilation zones of the yard (the full prompt, SNOWZONE and GARAGE, PLANT MODEL). Numbers from the full prompt; values marked rule of thumb are for the builder to confirm. output: steps (contactor steps, 'steps' of them), thyristor (0..100 %) or valve (hydronic valve 0..100 %, heat taken as proportional to the opening).",
+ "snow": [
+  {"id": "Ramp", "name": "Garage ramp", "area_m2": 60, "kw": 18.0, "output": "steps", "steps": 4, "power": "Snow_Ramp"},
+  {"id": "Entr", "name": "Main entrance", "area_m2": 20, "kw": 6.0, "output": "thyristor", "power": "Snow_Entr"}
+ ],
+ "snow_set": {"melt_on_c": 3.0, "melt_off_c": 4.0, "after_run_min": 60, "cut_lo_c": -15.0, "cut_hi_c": -14.0,
+              "hold_c": -2.0, "hold_max_c": 3.0, "fallback_c": 2.0},
+ "slab_model": {"u_w_m2k": 15.0, "c_j_m2k": 81000.0, "latent_j_kg": 334000.0, "dry_mm_h": 0.2, "dry_above_c": 2.0,
+                "film_max_mm": 0.2},
+ "garage": [
+  {"id": "Z1", "name": "Garage zone 1", "area_m2": 2500, "height_m": 2.5, "fan_kw": 4.0},
+  {"id": "Z2", "name": "Garage zone 2", "area_m2": 2500, "height_m": 2.5, "fan_kw": 4.0}
+ ],
+ "garage_set": {"co1_ppm": 30, "co2_ppm": 50, "coa_ppm": 75, "no2_1_ppm": 0.5, "no2_2_ppm": 1.0, "no2a_ppm": 2.0,
+                "down_ratio": 0.8, "min_stage_min": 10, "alarm_s": 60, "spd1_pct": 50, "spd2_pct": 100,
+                "air_from_h": 6, "air_to_h": 22, "air_min": 20},
+ "garage_model": {"q100_m3s": 4.0, "leak_ach": 0.2, "co_g_move": 5.0, "no2_g_move": 0.2, "co_mg_ppm": 1.15,
+                  "no2_mg_ppm": 1.88, "co_out_ppm": 0.2, "no2_out_ppm": 0.02}
+}

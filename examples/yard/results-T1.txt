@@ -1,0 +1,50 @@
+T1  OUTLET P01: lead time from the outdoor temperature
+OVERALL: PASS   (8 of 8 checks passed)
+run: 2026-12-12 02:09:14 .. 02:23:34, /Yard, by test.sh t1
+asks: departure 07:00 at +2, -7, -25 degC -> on at 06:30, 06:00, 05:00 (+-1 min), off 07:15; +6 degC: no heating
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T1.csv, 174 reads
+
+stage
+  - base: already at base
+  - Tout +2 degC, clock Mon 21.12. 04:30:04, P01 Dep_Mon 7.00, Heat_Out false, lead 0.50 h
+  - Tout -7 degC, clock Mon 21.12. 04:30:05, P01 Dep_Mon 7.00, Heat_Out false, lead 1.00 h
+  - Tout -25 degC, clock Mon 21.12. 04:30:04, P01 Dep_Mon 7.00, Heat_Out false, lead 2.00 h
+  - Tout +6 degC, clock Mon 21.12. 04:30:06, P01 Dep_Mon 7.00, Heat_Out false, lead 0.00 h
+
+checks
+ 1. [PASS] T +2: on at 06:30
+      stimulus : jump to Mon 04:30, run to 07:25 at TF 60
+      pass if  : On_Edge within 1 min of 06:30
+      seen     : On_Edge 06:30 (6.500 h)
+ 2. [PASS] T +2: off at 07:15
+      stimulus : same run
+      pass if  : Off_Edge within 1 min of 07:15
+      seen     : Off_Edge 07:15 (7.250 h)
+ 3. [PASS] T -7: on at 06:00
+      stimulus : jump to Mon 04:30, run to 07:25 at TF 60
+      pass if  : On_Edge within 1 min of 06:00
+      seen     : On_Edge 06:00 (6.000 h)
+ 4. [PASS] T -7: off at 07:15
+      stimulus : same run
+      pass if  : Off_Edge within 1 min of 07:15
+      seen     : Off_Edge 07:15 (7.250 h)
+ 5. [PASS] T -25: on at 05:00
+      stimulus : jump to Mon 04:30, run to 07:25 at TF 60
+      pass if  : On_Edge within 1 min of 05:00
+      seen     : On_Edge 05:00 (5.000 h)
+ 6. [PASS] T -25: off at 07:15
+      stimulus : same run
+      pass if  : Off_Edge within 1 min of 07:15
+      seen     : Off_Edge 07:15 (7.250 h)
+ 7. [PASS] T +6: no heating
+      stimulus : jump to Mon 04:30, run to 07:25 at TF 60
+      pass if  : no contactor edge (On_Edge -1) and state WARM
+      seen     : On_Edge --:--, state WARM
+ 8. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8500.50 (base -1.0); Wx/Tout_Set = 6.00 (base -5.0) | all read back equal
+
+OVERALL: PASS

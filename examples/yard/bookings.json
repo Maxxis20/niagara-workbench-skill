@@ -1,0 +1,21 @@
+{
+ "note": "Weekly booking table: sauna 1 h slots Mon-Sat 17-22, laundry 3 h slots 07/10/13/16/19 every day; value = apartment or null. Generated into the station's string points Book/Sauna_Book and Book/Laundry_Book (editable at runtime).",
+ "sauna": {
+  "mon": {"17": null, "18": "A3", "19": "A3", "20": null, "21": null},
+  "tue": {"17": null, "18": "B1", "19": null, "20": null, "21": null},
+  "wed": {"17": null, "18": null, "19": null, "20": "C5", "21": null},
+  "thu": {"17": null, "18": null, "19": null, "20": null, "21": null},
+  "fri": {"17": "B4", "18": null, "19": null, "20": null, "21": null},
+  "sat": {"17": null, "18": null, "19": "A1", "20": null, "21": null},
+  "sun": {}
+ },
+ "laundry": {
+  "mon": {"7": null, "10": "B2", "13": null, "16": null, "19": null},
+  "tue": {"7": null, "10": null, "13": null, "16": "C3", "19": null},
+  "wed": {"7": null, "10": null, "13": null, "16": null, "19": null},
+  "thu": {"7": "A6", "10": null, "13": null, "16": null, "19": null},
+  "fri": {"7": null, "10": null, "13": null, "16": null, "19": null},
+  "sat": {"7": null, "10": null, "13": "B5", "16": null, "19": null},
+  "sun": {"7": null, "10": null, "13": null, "16": null, "19": null}
+ }
+}

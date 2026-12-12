@@ -1,0 +1,64 @@
+T7  snow melting truth table per zone
+OVERALL: PASS   (12 of 12 checks passed)
+run: 2026-12-12 02:45:43 .. 02:55:28, /Yard, by test.sh t7
+asks: the full prompt, TESTS (7): cold+dry off; cold+wet (-5, 2 mm/h for 1 h) on, clear within 2 h of the snow stopping, after-run 60 min, off; warm+wet (+5, rain) off; very cold (-18, snow) off; each held 30 min
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T7.csv, 121 reads
+
+stage
+  - base: already at base
+  - TF 60; hold option off in both zones (base); both zones IDLE; slab model reset per case
+  - snow stopped after 3928 model s of snow
+
+checks
+ 1. [PASS] A cold+dry: off
+      stimulus : -5 C, no precipitation, 30 model min
+      pass if  : every read: Out_Pct 0, Power_kW 0, State 0 (IDLE) in both zones
+      seen     : 9 reads; last {'Ramp': 'IDLE', 'Entr': 'IDLE'}
+ 2. [PASS] B Ramp cold+wet: on
+      stimulus : -5 C, snow 2 mm/h
+      pass if  : heating on (latched On_Edge_S) within 5 model min of the surface going wet (Wet_Edge_S)
+      seen     : on 0 model s after wet; MELT
+ 3. [PASS] B Entr cold+wet: on
+      stimulus : -5 C, snow 2 mm/h
+      pass if  : heating on (latched On_Edge_S) within 5 model min of the surface going wet (Wet_Edge_S)
+      seen     : on 0 model s after wet; MELT
+ 4. [PASS] B Ramp surface clear
+      stimulus : snow stopped (SnowSim Stop_S)
+      pass if  : the model surface dry (Clear_S: no snow, no water film) within 2 h of the snow stopping
+      seen     : clear 85.5 model min after the stop
+ 5. [PASS] B Ramp after-run 60 min, off
+      stimulus : the moisture sensor went dry
+      pass if  : after-run starts at the dry edge (Aft_Start_S - Clear_S <= 2 ticks), lasts 60 min (Aft_Last_Min 60 +- 2 ticks), then IDLE, Out 0
+      seen     : after-run 60.10 min, started 7 s after dry
+ 6. [PASS] B Entr surface clear
+      stimulus : snow stopped (SnowSim Stop_S)
+      pass if  : the model surface dry (Clear_S: no snow, no water film) within 2 h of the snow stopping
+      seen     : clear 85.4 model min after the stop
+ 7. [PASS] B Entr after-run 60 min, off
+      stimulus : the moisture sensor went dry
+      pass if  : after-run starts at the dry edge (Aft_Start_S - Clear_S <= 2 ticks), lasts 60 min (Aft_Last_Min 60 +- 2 ticks), then IDLE, Out 0
+      seen     : after-run 60.08 min, started 8 s after dry
+ 8. [PASS] C warm+wet: off
+      stimulus : +5 C, rain 1 mm/h, 30 model min
+      pass if  : every read Out 0 in both zones, the moisture sensor wet
+      seen     : 11 reads; {'Ramp': ('IDLE (wet, ground warm)', 'true'), 'Entr': ('IDLE (wet, ground warm)', 'true')}
+ 9. [PASS] D very cold: off
+      stimulus : -18 C, snow 2 mm/h, 30 model min
+      pass if  : every read Out 0, State 4 (BLOCKED) and Blocked true in both zones
+      seen     : 8 reads; {'Ramp': 'BLOCKED (cold cut-out)', 'Entr': 'BLOCKED (cold cut-out)'}
+10. [PASS] D cut-out hysteresis: still off at -14.5
+      stimulus : -14.5 C, snowing
+      pass if  : Out 0 for 10 model min
+      seen     : 4 reads
+11. [PASS] D back above -14: melting
+      stimulus : -13.5 C, snowing
+      pass if  : both zones heating (On_Edge_S after the write)
+      seen     : {'Ramp': 'MELT', 'Entr': 'MELT'}
+12. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : nothing differed | all read back equal
+
+OVERALL: PASS

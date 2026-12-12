@@ -1,0 +1,44 @@
+T16  price: expensive -> EV 6 A and drying delayed, cheap -> 16 A, stale 2 h -> normal
+OVERALL: PASS   (7 of 7 checks passed)
+run: 2026-12-12 04:06:18 .. 04:16:41, /Yard, by test.sh t16
+asks: (16) Price: expensive blocks idle hold, EV 6 A, outlets unchanged; stale -> normal
+delays in model s: lo..hi = from the read after the write to the read before the event .. from
+        the read before the write to the read that saw it; an upper limit on hi, a lower on lo
+csv: results-T16.csv, 68 reads
+
+stage
+  - base: already at base
+  - Tue 18:05, TF 5: main 109.45 kW of P_max 120.00; holders EV 44.2, Dry_Heat 2.0, Sauna 9.0, Outlets 6.6, Snow_Ramp 18.0, Snow_Entr 6.0; stand-ins none; every holder drawing: True
+  - normal price written: NORMAL, EV1 16.00 A, drying heater true, outlets 6.6 kW (cap 999.00)
+
+checks
+ 1. [PASS] expensive -> EV 6 A
+      stimulus : Site/Price_In 2, Price_Beat + 1
+      pass if  : Site/Price 2, Price_Text EXPENSIVE, every plugged EV at 6 A
+      seen     : Price 2.00 (EXPENSIVE), EV ['6.00', '6.00', '6.00', '6.00'] A
+ 2. [PASS] expensive delays the drying heater
+      stimulus : as above (RH above 50, slot live)
+      pass if  : Price_Hold true, heater off, fan on
+      seen     : Price_Hold true heater false fan true
+ 3. [PASS] outlets, sauna, melting ignore the price
+      stimulus : as above
+      pass if  : Outlet_kW_Max unchanged and the outlets still drawing (within 1.5 kW of before: cabin sockets may switch), sauna session on, Snow_Cap_Pct 100
+      seen     : cap 999.00 (was 999.0), outlets 6.60 kW (was 6.6), sauna session true, snow cap 100.00
+ 4. [PASS] cheap -> EV 16 A, drying heater on
+      stimulus : Site/Price_In 0
+      pass if  : every EV 16 A and the drying heater on, Price_Text CHEAP
+      seen     : EV ['16.00', '16.00', '16.00', '16.00'] A, heater true, CHEAP
+ 5. [PASS] not stale before 2 h
+      stimulus : Site/Price_In 2 written once, then nothing
+      pass if  : at >= 5400 model s after the write (read 5621 s) still Price 2, Price_Stale false
+      seen     : 5621 s: Price 2.00 Stale false age 93.70 min
+ 6. [PASS] stale after 2 h -> normal
+      stimulus : as above
+      pass if  : Price_Stale true, Price 1, Price_Text STALE, every EV 16 A, seen no earlier than 7190 model s after the write
+      seen     : stale seen 7203 model s after the write; Price 1.00 (STALE), EV ['16.00', '16.00', '16.00', '16.00'] A
+ 7. [PASS] restore read back
+      stimulus : base: 511 writables to their base values (TF 1, no test input active, set values as generated), overrides released
+      pass if  : every fallback and every out reads its base value, no point forced, every part settled
+      seen     : restored: Clock/Jump_To = 8370.08 (base -1.0); OutletSim/Plug_P01 = true (base false); Outlets/P01/One_Off = 19.00 (base -1.0); OutletSim/Plug_P02 = true (base false); Outlets/P02/One_Off = 19.00 (base -1.0); OutletSim/Plug_P03 = true (base false); Outlets/P03/One_Off = 19.00 (base -1.0); OutletSim/Plug_P04 = true (base false); Outlets/P04/One_Off = 19.00 (base -1.0); OutletSim/Plug_P05 = true (base false); Outlets/P05/One_Off = 19.00 (base -1.0); OutletSim/Plug_P06 = true (base false); Outlets/P06/One_Off = 19.00 (base -1.0); OutletSim/Plug_P07 = true (base false); Outlets/P07/One_Off = 19.00 (base -1.0); OutletSim/Plug_P08 = true (base false); Outlets/P08/One_Off = 19.00 (base -1.0); OutletSim/Plug_P09 = true (base false); Outlets/P09/One_Off = 19.00 (base -1.0); OutletSim/Plug_P10 = true (base false); Outlets/P10/One_Off = 19.00 (base -1.0); OutletSim/Plug_P11 = true (base false); Outlets/P11/One_Off = 19.00 (base -1.0); OutletSim/Plug_P12 = true (base false); Outlets/P12/One_Off = 19.00 (base -1.0); SaunaSim/Hold_T = 60.00 (base 20.0); LaundrySim/Hang_Kg = 5.00 (base 0.0); SiteSim/EV1_Plug = true (base false); SiteSim/EV2_Plug = true (base false); SiteSim/EV3_Plug = true (base false); SiteSim/EV4_Plug = true (base false); Book/Sauna_Book = "tue18=B1" (base "mon18=A3 mon19=A3 tue18=B1 wed20=C5 fri17=B4 sat19=A1"); Book/Laundry_Book = "tue16=C3" (base "mon10=B2 tue16=C3 thu7=A6 sat13=B5") | all read back equal
+
+OVERALL: PASS

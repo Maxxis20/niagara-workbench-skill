@@ -1,0 +1,978 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<ScrollPane>
+  <CanvasPane name="content" viewSize="1000.0,820.0" background="#f3f4f6">
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,984.0,50.0"/>
+    <Label layout="20.0,16.0,260.0,30.0" text="Sauna and laundry" font="bold 16.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="290.0,23.0,220.0,20.0" font="11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Clock/Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="760.0,20.0,108.0,26.0" text="Site plan">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/Yard|view:SitePlan"/>
+    </ImageButton>
+    <ImageButton layout="876.0,20.0,108.0,26.0" text="Booking">
+      <ValueBinding ord="slot:" hyperlink="station:|slot:/Yard|view:Booking"/>
+    </ImageButton>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,64.0,488.0,262.0"/>
+    <Label layout="24.0,74.0,456.0,27.0" text="Sauna, 1 h slots" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="76.0,104.0,64.0,16.0" text="Mon" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="144.0,104.0,64.0,16.0" text="Tue" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="212.0,104.0,64.0,16.0" text="Wed" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="280.0,104.0,64.0,16.0" text="Thu" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="348.0,104.0,64.0,16.0" text="Fri" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="416.0,104.0,64.0,16.0" text="Sat" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="20.0,130.0,46.0,16.0" text="17:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="76.0,124.0,64.0,26.0"/>
+    <BoundLabel layout="78.0,128.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Mon_17" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="144.0,124.0,64.0,26.0"/>
+    <BoundLabel layout="146.0,128.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Tue_17" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="212.0,124.0,64.0,26.0"/>
+    <BoundLabel layout="214.0,128.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Wed_17" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="280.0,124.0,64.0,26.0"/>
+    <BoundLabel layout="282.0,128.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Thu_17" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="348.0,124.0,64.0,26.0"/>
+    <BoundLabel layout="350.0,128.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Fri_17" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="416.0,124.0,64.0,26.0"/>
+    <BoundLabel layout="418.0,128.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Sat_17" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,160.0,46.0,16.0" text="18:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="76.0,154.0,64.0,26.0"/>
+    <BoundLabel layout="78.0,158.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Mon_18" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="144.0,154.0,64.0,26.0"/>
+    <BoundLabel layout="146.0,158.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Tue_18" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="212.0,154.0,64.0,26.0"/>
+    <BoundLabel layout="214.0,158.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Wed_18" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="280.0,154.0,64.0,26.0"/>
+    <BoundLabel layout="282.0,158.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Thu_18" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="348.0,154.0,64.0,26.0"/>
+    <BoundLabel layout="350.0,158.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Fri_18" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="416.0,154.0,64.0,26.0"/>
+    <BoundLabel layout="418.0,158.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Sat_18" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,190.0,46.0,16.0" text="19:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="76.0,184.0,64.0,26.0"/>
+    <BoundLabel layout="78.0,188.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Mon_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="144.0,184.0,64.0,26.0"/>
+    <BoundLabel layout="146.0,188.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Tue_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="212.0,184.0,64.0,26.0"/>
+    <BoundLabel layout="214.0,188.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Wed_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="280.0,184.0,64.0,26.0"/>
+    <BoundLabel layout="282.0,188.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Thu_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="348.0,184.0,64.0,26.0"/>
+    <BoundLabel layout="350.0,188.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Fri_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="416.0,184.0,64.0,26.0"/>
+    <BoundLabel layout="418.0,188.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Sat_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,220.0,46.0,16.0" text="20:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="76.0,214.0,64.0,26.0"/>
+    <BoundLabel layout="78.0,218.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Mon_20" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="144.0,214.0,64.0,26.0"/>
+    <BoundLabel layout="146.0,218.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Tue_20" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="212.0,214.0,64.0,26.0"/>
+    <BoundLabel layout="214.0,218.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Wed_20" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="280.0,214.0,64.0,26.0"/>
+    <BoundLabel layout="282.0,218.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Thu_20" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="348.0,214.0,64.0,26.0"/>
+    <BoundLabel layout="350.0,218.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Fri_20" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="416.0,214.0,64.0,26.0"/>
+    <BoundLabel layout="418.0,218.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Sat_20" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,250.0,46.0,16.0" text="21:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="76.0,244.0,64.0,26.0"/>
+    <BoundLabel layout="78.0,248.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Mon_21" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="144.0,244.0,64.0,26.0"/>
+    <BoundLabel layout="146.0,248.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Tue_21" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="212.0,244.0,64.0,26.0"/>
+    <BoundLabel layout="214.0,248.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Wed_21" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="280.0,244.0,64.0,26.0"/>
+    <BoundLabel layout="282.0,248.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Thu_21" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="348.0,244.0,64.0,26.0"/>
+    <BoundLabel layout="350.0,248.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Fri_21" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="416.0,244.0,64.0,26.0"/>
+    <BoundLabel layout="418.0,248.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Sauna/Sat_21" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#fff3c4" stroke="#e0b84a" pen="1.0" geom="16.0,274.0,472.0,22.0"/>
+    <Label layout="22.0,277.0,58.0,16.0" text="live slot" font="bold 9.0pt SansSerif" foreground="#6b4a00" halign="left"/>
+    <BoundLabel layout="82.0,277.0,70.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Book/Live_Sauna_Slot" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="156.0,277.0,60.0,16.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="left">
+      <BoundLabelBinding ord="slot:Book/Live_Sauna_Apt" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="220.0,277.0,100.0,16.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Live/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="booked now"/>
+          <String name="falseValue" value="not booked"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,301.0,40.0,16.0" text="next" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="60.0,300.0,60.0,16.0" font="bold 10.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Next_Apt" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="124.0,301.0,20.0,16.0" text="in" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="144.0,300.0,70.0,16.0" font="bold 10.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Min_To_Next" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="308.0,300.0,176.0,16.0" font="bold 9.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Book/Sauna_Book_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="BOOKING TABLE ERROR"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="504.0,64.0,488.0,262.0"/>
+    <Label layout="520.0,74.0,456.0,27.0" text="Laundry, 3 h slots" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="562.0,104.0,56.0,16.0" text="Mon" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="622.0,104.0,56.0,16.0" text="Tue" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="682.0,104.0,56.0,16.0" text="Wed" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="742.0,104.0,56.0,16.0" text="Thu" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="802.0,104.0,56.0,16.0" text="Fri" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="862.0,104.0,56.0,16.0" text="Sat" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="922.0,104.0,56.0,16.0" text="Sun" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="center"/>
+    <Label layout="516.0,130.0,46.0,16.0" text="07:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="562.0,124.0,56.0,26.0"/>
+    <BoundLabel layout="564.0,128.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Mon_07" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="622.0,124.0,56.0,26.0"/>
+    <BoundLabel layout="624.0,128.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Tue_07" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="682.0,124.0,56.0,26.0"/>
+    <BoundLabel layout="684.0,128.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Wed_07" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="742.0,124.0,56.0,26.0"/>
+    <BoundLabel layout="744.0,128.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Thu_07" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="802.0,124.0,56.0,26.0"/>
+    <BoundLabel layout="804.0,128.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Fri_07" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="862.0,124.0,56.0,26.0"/>
+    <BoundLabel layout="864.0,128.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sat_07" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="922.0,124.0,56.0,26.0"/>
+    <BoundLabel layout="924.0,128.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sun_07" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,160.0,46.0,16.0" text="10:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="562.0,154.0,56.0,26.0"/>
+    <BoundLabel layout="564.0,158.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Mon_10" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="622.0,154.0,56.0,26.0"/>
+    <BoundLabel layout="624.0,158.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Tue_10" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="682.0,154.0,56.0,26.0"/>
+    <BoundLabel layout="684.0,158.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Wed_10" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="742.0,154.0,56.0,26.0"/>
+    <BoundLabel layout="744.0,158.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Thu_10" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="802.0,154.0,56.0,26.0"/>
+    <BoundLabel layout="804.0,158.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Fri_10" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="862.0,154.0,56.0,26.0"/>
+    <BoundLabel layout="864.0,158.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sat_10" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="922.0,154.0,56.0,26.0"/>
+    <BoundLabel layout="924.0,158.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sun_10" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,190.0,46.0,16.0" text="13:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="562.0,184.0,56.0,26.0"/>
+    <BoundLabel layout="564.0,188.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Mon_13" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="622.0,184.0,56.0,26.0"/>
+    <BoundLabel layout="624.0,188.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Tue_13" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="682.0,184.0,56.0,26.0"/>
+    <BoundLabel layout="684.0,188.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Wed_13" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="742.0,184.0,56.0,26.0"/>
+    <BoundLabel layout="744.0,188.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Thu_13" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="802.0,184.0,56.0,26.0"/>
+    <BoundLabel layout="804.0,188.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Fri_13" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="862.0,184.0,56.0,26.0"/>
+    <BoundLabel layout="864.0,188.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sat_13" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="922.0,184.0,56.0,26.0"/>
+    <BoundLabel layout="924.0,188.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sun_13" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,220.0,46.0,16.0" text="16:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="562.0,214.0,56.0,26.0"/>
+    <BoundLabel layout="564.0,218.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Mon_16" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="622.0,214.0,56.0,26.0"/>
+    <BoundLabel layout="624.0,218.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Tue_16" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="682.0,214.0,56.0,26.0"/>
+    <BoundLabel layout="684.0,218.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Wed_16" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="742.0,214.0,56.0,26.0"/>
+    <BoundLabel layout="744.0,218.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Thu_16" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="802.0,214.0,56.0,26.0"/>
+    <BoundLabel layout="804.0,218.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Fri_16" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="862.0,214.0,56.0,26.0"/>
+    <BoundLabel layout="864.0,218.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sat_16" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="922.0,214.0,56.0,26.0"/>
+    <BoundLabel layout="924.0,218.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sun_16" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,250.0,46.0,16.0" text="19:00" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="562.0,244.0,56.0,26.0"/>
+    <BoundLabel layout="564.0,248.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Mon_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="622.0,244.0,56.0,26.0"/>
+    <BoundLabel layout="624.0,248.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Tue_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="682.0,244.0,56.0,26.0"/>
+    <BoundLabel layout="684.0,248.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Wed_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="742.0,244.0,56.0,26.0"/>
+    <BoundLabel layout="744.0,248.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Thu_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="802.0,244.0,56.0,26.0"/>
+    <BoundLabel layout="804.0,248.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Fri_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="862.0,244.0,56.0,26.0"/>
+    <BoundLabel layout="864.0,248.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sat_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#c9ced4" pen="1.0" geom="922.0,244.0,56.0,26.0"/>
+    <BoundLabel layout="924.0,248.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="center">
+      <BoundLabelBinding ord="slot:Book/Laundry/Sun_19" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="#fff3c4" stroke="#e0b84a" pen="1.0" geom="512.0,274.0,472.0,22.0"/>
+    <Label layout="518.0,277.0,58.0,16.0" text="live slot" font="bold 9.0pt SansSerif" foreground="#6b4a00" halign="left"/>
+    <BoundLabel layout="578.0,277.0,70.0,16.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Book/Live_Laundry_Slot" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="652.0,277.0,60.0,16.0" font="bold 11.0pt SansSerif" foreground="#1a4fae" halign="left">
+      <BoundLabelBinding ord="slot:Book/Live_Laundry_Apt" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="716.0,277.0,100.0,16.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Live/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="booked now"/>
+          <String name="falseValue" value="not booked"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="804.0,300.0,176.0,16.0" font="bold 9.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Book/Laundry_Book_Bad/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="BOOKING TABLE ERROR"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,334.0,488.0,478.0"/>
+    <Label layout="24.0,344.0,456.0,27.0" text="Sauna" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="20.0,372.0,140.0,34.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Room_T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="166.0,375.0,40.0,16.0" text="room" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="166.0,393.0,30.0,16.0" text="set" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="196.0,392.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#d93a32" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Set_T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="290.0,388.0,44.0,24.0" text="-5">
+      <IncrementSetPointBinding ord="slot:Sauna/Set_T" widgetEvent="actionPerformed" increment="-5.0"/>
+    </ImageButton>
+    <ImageButton layout="338.0,388.0,44.0,24.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Sauna/Set_T" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="386.0,388.0,44.0,24.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Sauna/Set_T" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <ImageButton layout="434.0,388.0,44.0,24.0" text="+5">
+      <IncrementSetPointBinding ord="slot:Sauna/Set_T" widgetEvent="actionPerformed" increment="5.0"/>
+    </ImageButton>
+    <BoundLabel layout="20.0,416.0,456.0,22.0" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/State_Text" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <WebWidget layout="20.0,444.0,456.0,170.0" js="view:webChart:ChartWidget">
+      <Boolean name="enabled" f="3" value="true"/>
+      <WbViewBinding ord="slot:Sauna/Room_T"/>
+      <DisplayVisibility name="titleVisibility" f="3" value="show"/>
+      <DisplayVisibility name="legendVisibility" f="3" value="responsive"/>
+      <String name="title" f="3" value="Room temperature"/>
+    </WebWidget>
+    <BoundLabel layout="20.0,622.0,200.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Door_Open/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="DOOR OPEN"/>
+          <String name="falseValue" value="door closed"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="20.0,642.0,200.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Heater/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="heater ON"/>
+          <String name="falseValue" value="heater off"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#ff9d2e"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="20.0,662.0,200.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Budget_Ok/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="budget ok"/>
+          <String name="falseValue" value="SHED by budget"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="20.0,682.0,200.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Live/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="booked now"/>
+          <String name="falseValue" value="not booked"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="240.0,623.0,100.0,18.0" text="apartment" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="342.0,622.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Apt" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="240.0,643.0,100.0,18.0" text="next" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="342.0,642.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Next_Apt" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="240.0,663.0,100.0,18.0" text="next in" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="342.0,662.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Min_To_Next" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="240.0,683.0,100.0,18.0" text="last heat-up" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="342.0,682.0,120.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Last_Heat_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="20.0,709.0,12.0,12.0">
+      <ValueBinding ord="slot:Sauna/Trip/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="38.0,706.0,202.0,18.0" text="over-temperature trip" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="260.0,709.0,12.0,12.0">
+      <ValueBinding ord="slot:Sauna/Sensor_Fault/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="278.0,706.0,202.0,18.0" text="sensor fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="20.0,729.0,12.0,12.0">
+      <ValueBinding ord="slot:Sauna/No_Start/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="38.0,726.0,202.0,18.0" text="no start" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="260.0,729.0,12.0,12.0">
+      <ValueBinding ord="slot:Sauna/Max_On/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="278.0,726.0,202.0,18.0" text="max on-time" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <ImageButton layout="20.0,750.0,90.0,24.0" text="Reset">
+      <ActionBinding ord="slot:Sauna/Reset/set" widgetEvent="actionPerformed" actionArg="true"/>
+    </ImageButton>
+    <ImageButton layout="116.0,750.0,90.0,24.0" text="Release">
+      <ActionBinding ord="slot:Sauna/Reset/set" widgetEvent="actionPerformed" actionArg="false"/>
+    </ImageButton>
+    <Label layout="220.0,755.0,36.0,16.0" text="note" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="258.0,754.0,218.0,16.0" font="10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Book/Sauna_Note" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="20.0,785.0,60.0,18.0" text="trip at" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="82.0,784.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Trip_T" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="240.0,785.0,60.0,18.0" text="max on" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="302.0,784.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sauna/Max_On_H" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="504.0,334.0,488.0,478.0"/>
+    <Label layout="520.0,344.0,456.0,27.0" text="Laundry and drying room" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="516.0,372.0,130.0,18.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Live/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="booked now"/>
+          <String name="falseValue" value="not booked"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="654.0,373.0,70.0,16.0" text="apartment" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="724.0,372.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Apt" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="794.0,373.0,50.0,16.0" text="ends in" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="844.0,372.0,80.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Min_To_End" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="516.0,394.0,130.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Auth/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="tag accepted"/>
+          <String name="falseValue" value="no tag"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="654.0,395.0,70.0,16.0" text="tag" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="724.0,394.0,100.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Tag" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="794.0,394.0,180.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Book_Open/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="machines open"/>
+          <String name="falseValue" value="machines locked"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#6b7178"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,427.0,64.0,16.0" text="machine" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="644.0,427.0,64.0,16.0" text="enabled" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="708.0,427.0,64.0,16.0" text="running" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="772.0,427.0,64.0,16.0" text="finishing" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="844.0,427.0,64.0,16.0" text="current" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="914.0,427.0,64.0,16.0" text="energy" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="516.0,447.0,120.0,18.0" text="Washer 1" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="658.0,450.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/W1_Enable/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="722.0,450.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/W1_Run/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1f5fd0"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="786.0,450.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/W1_Finishing/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="844.0,446.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/W1_I" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="914.0,446.0,70.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/W1_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,471.0,120.0,18.0" text="Washer 2" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="658.0,474.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/W2_Enable/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="722.0,474.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/W2_Run/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1f5fd0"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="786.0,474.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/W2_Finishing/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="844.0,470.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/W2_I" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="914.0,470.0,70.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/W2_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,495.0,120.0,18.0" text="Tumble dryer" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="658.0,498.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/D1_Enable/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="722.0,498.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/D1_Run/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1f5fd0"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="786.0,498.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/D1_Finishing/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="844.0,494.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/D1_I" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="914.0,494.0,70.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/D1_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,519.0,120.0,18.0" text="Drying cabinet" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="658.0,522.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/C1_Enable/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="722.0,522.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/C1_Run/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#1f5fd0"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="786.0,522.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/C1_Finishing/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#c0602a"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <BoundLabel layout="844.0,518.0,66.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/C1_I" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="914.0,518.0,70.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/C1_kWh" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,547.0,464.0,16.0" text="enabled: booked and tag accepted; finishing: the booking ended, the program runs to its end" font="8.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="516.0,572.0,200.0,20.0" text="Drying room" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="516.0,598.0,120.0,34.0" font="bold 24.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Dry_RH" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="640.0,611.0,40.0,16.0" text="%RH" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="694.0,601.0,110.0,16.0" text="heater on above" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="804.0,600.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/RH_On" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="866.0,601.0,36.0,16.0" text="%RH" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="694.0,621.0,110.0,16.0" text="off below" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="804.0,620.0,60.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/RH_Off" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="866.0,621.0,36.0,16.0" text="%RH" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="516.0,649.0,12.0,12.0">
+      <ValueBinding ord="slot:Laundry/Dry_Heater_Cmd/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#ff9d2e"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="534.0,647.0,100.0,16.0" text="drying heater" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="654.0,646.0,180.0,18.0" font="bold 10.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Dry_Ok/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="budget ok"/>
+          <String name="falseValue" value="SHED by budget"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#1e8e3e"/>
+          <Brush name="falseValue" value="#d93a32"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,677.0,104.0,18.0" text="run-on" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="622.0,676.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Run_On_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="752.0,677.0,104.0,18.0" text="max drying" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="858.0,676.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Dry_Max_H" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,699.0,104.0,18.0" text="price" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="622.0,698.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Price" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="752.0,699.0,104.0,18.0" text="expensive hold" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="858.0,698.0,110.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Laundry/Price_Max_Min" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="516.0,727.0,100.0,16.0" text="booking note" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="516.0,744.0,464.0,16.0" font="10.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Book/Laundry_Note" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+  </CanvasPane>
+</ScrollPane>
+</content>
+</px>
