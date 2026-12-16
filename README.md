@@ -1,7 +1,7 @@
 # niagara-workbench: a Claude skill for Tridium Niagara
 
 Lets an AI coding agent (Claude Code) build, change and check a Tridium Niagara 4 station without hand clicking.
-Logic (kitControl blocks and links), operator pages (Px), trends and driver networks are written as text by small
+Logic (kitControl blocks and links, or Java Program objects), operator pages (Px), trends and driver networks are written as text by small
 Python generators, loaded into the running station, and tested by setting values and reading them back over the
 station's own web interface. Niagara Workbench stays on the screen to show what happens; it is clicked only for the
 few things without another way in (making the first station, accepting a certificate).
@@ -19,7 +19,11 @@ Proven on Niagara 4.15 (Windows, a station under the platform daemon of the Work
 - Operator pages (Px) from text: cards, pipes with crossings cut, pumps and valves that follow their points,
   alarm lamps, buttons that set and step points, trend charts of recorded histories, pop-up windows, an overlap
   check. Shown in Workbench and clicked from the agent.
-- Driver networks: Modbus TCP, BACnet/IP and MQTT clients.
+- Program objects (Java inside the station): compiled outside it by `scripts/nprog.py`, carried in the generated
+  BOG and applied live, many instances from one class, ticking on their own with a model time factor and a model
+  clock with a date.
+- Weekly and calendar schedules with special events, alarm classes with routing, generated and applied live.
+- Driver networks: Modbus TCP, BACnet/IP and MQTT clients (subscribe and publish).
 
 Benchmark: a fresh agent given only this skill and a task (a district heating substation with two control loops,
 pump faults, a plant model, an operator page with trends, four response tests) delivered it complete in 45 to 72
@@ -29,9 +33,11 @@ minutes on a real station.
 
 - `SKILL.md`: what the agent reads first: setup, the loop, the rules.
 - `reference/findings.md`: every fact, marked proven, seen or untested, per Niagara version.
-- `reference/blocks.md`, `reference/px.md`, `reference/drivers.md`: blocks and recipes, operator pages, drivers.
-- `scripts/nbog.py` (BOG generator), `scripts/npx.py` (Px generator), `scripts/nweb.py` (the running station over
-  https), `scripts/station.sh` (platform), `scripts/nia.sh` (verbs), `scripts/vm.sh` + `scripts/win/` (the Windows
+- `reference/blocks.md`, `reference/px.md`, `reference/drivers.md`, `reference/schedules.md`,
+  `reference/alarms.md`, `reference/security.md`: blocks, Program objects and recipes, operator pages, drivers,
+  schedules, alarms, security.
+- `scripts/nbog.py` (BOG generator), `scripts/nprog.py` (Program objects), `scripts/nsched.py` (schedules),
+  `scripts/npx.py` (Px generator), `scripts/nweb.py` (the running station over https), `scripts/station.sh` (platform), `scripts/nia.sh` (verbs), `scripts/vm.sh` + `scripts/win/` (the Windows
   machine: PowerShell, files, screenshots, mouse and keys; locally, over ssh, or through a Proxmox guest agent).
 
 Sister skills: [Siemens TIA Portal](https://github.com/Maxxis20/tia-portal-skill),
@@ -68,7 +74,9 @@ git clone https://github.com/Maxxis20/niagara-workbench-skill ~/.claude/skills/n
 ## Limits, plainly
 
 - Proven on one soft station on a Windows machine. A JACE, a Supervisor with many stations, Niagara 5, the browser
-  side of the pages, Program objects, driver servers and serial drivers are not.
+  side of the pages, driver servers and serial drivers are not.
+- Program objects are proven as described above. Not yet: a station restart with a generated Program, signed
+  Programs, inner classes, Program actions, Robots, and text (a JSON message) into a Program through a string input.
 - A bench station is not a controller on site. Check what the agent built before it goes anywhere near a live
   building; the skill tells the agent never to write to a live station unless the user named it and asked for it.
 
