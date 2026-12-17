@@ -33,6 +33,7 @@ examples/*/keep*.txt
 !examples/confroom/page-popup-CR104.png
 !examples/confroom/page-popup-CR106.png
 !examples/confroom/page-popup-CR107.png
+!examples/confroom/commission-CR103.png
 !examples/chillerplant/pictures/page-mechanical.png
 !examples/chillerplant/pictures/page-partial.png
 !examples/chillerplant/pictures/page-full-free.png

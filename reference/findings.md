@@ -205,7 +205,7 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   `out`; a `BooleanDelay` running keeps its old delay; history names collide across copies.
 - **proven** (4.15) `nweb.py invoke <writable> override value=X`: the station sends only slots that differ from
   the default, so the override argument came back without its `value` slot; `patch()` adds it.
-- **proven** (4.15) Safety-logic measurements (null inputs, in1 against emergencyOverride, facets not clamping, a
+- **proven** (4.15) Safety-logic measurements (null inputs, in1 against emergencyOverride, facets checking operator writes but not links, a
   LoopPoint as integrator, sample and hold with a start value): blocks.md "Measured block behaviour".
 - **proven** (4.15) A hold switched by a flag from the same value captures the bad value (link events have no
   order across paths); a rate limiter that feeds itself while bad holds. `NumericDelay` measured as a rate
@@ -376,6 +376,38 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   with `apply` and is inherited by children; a role without `1=r` logs in to nothing (landing page 404).
 - **proven** (4.15) Passwords: a generated user has none and cannot log in; set over BOX once a day at most.
 - **proven** (4.15) Direct tags as dynamic `ns:name` slots; NEQL over `/ord?...|neql:...|view:file:ITableToCsv`.
+
+## Changes and commissioning (details: `reference/changes.md`)
+
+- **proven** (4.15) Which slot a write on a `control:NumericWritable` uses: action `set` -> `fallback` (level def,
+  the lowest), `override` -> `in8`, `auto` -> `in8` null, `emergencyOverride` -> `in1`, `emergencyAuto` -> `in1` null
+  (in8 still held then). `BooleanWritable` has `active` / `inactive` / `auto` and `emergencyActive` /
+  `emergencyInactive` / `emergencyAuto`; `active` was measured to land in `in8`.
+- **proven** (4.15) `active` / `inactive` over BOX without their `BooleanOverride` argument: refused with no
+  message. With the default argument (`getActionParameterDefault`, permanent) they work.
+- **proven** (4.15) `nweb.py change`: propose (flags: range, unit, implausible, large step, a higher level holding
+  the point, level 1-7), apply with digest, station and drift checks, read-back and change log, undo of a run and
+  of an entry, double undo refused; on set values, a boolean override and an emergency override of the conference
+  room station; a bulk change of eight set values from one BQL query.
+- **proven** (4.15) BQL `where name = 'C_Occ'` selects components by slot name; a BQL with the point itself as base
+  returns no row (query its parent).
+- **proven** (4.15) One BOX `loadSlots` of a folder with depth 3 to 8 returns the whole tree with every link in
+  (Link slots) and out (`nk`): a room of 340 points and 727 links in 0.24 s.
+- **proven** (4.15) Removing a component removes the links into other components with it; a link whose source ord
+  names a missing slot path (`station:|slot:/Nowhere/X`) can be added and stays: that is how a dead link shows.
+- **proven** (4.15) The station drops a BOX session that makes no call for some minutes (a 300 s wait: "Could not
+  find Server Session"). A long-running script calls the session at least every 20 s, or logs in again (whether
+  the web login itself had expired too: not measured).
+- **proven** (Windows 11) Edge in headless mode prints a page to PDF in the logged-on user's session with its own
+  `--user-data-dir`; started as SYSTEM through the guest agent it wrote nothing.
+- **proven** (4.15) A property write of `fallback` or of an input `inN` is range checked like the `set` action
+  (whole slot: refused without a message; its `value`: "The value is too high"). A batch with the value and the
+  status of a status value: the value refused, the status set to ok anyway (in16 became `0.0 {ok}` and won over
+  the fallback). `nweb.py set` sends the two apart now, the status only after the value was taken.
+- **proven** (4.15) An undo to an old value outside facets narrowed since is refused by the station; `change undo`
+  names it in its list first.
+- **untested** The release retry on a new session after a failed release and the RELEASE FAILED list; the commissioning marks for fault, down
+  and stale (read from the status words, seen only for null and overridden); enum and string points; a JACE.
 
 ## Workbench
 

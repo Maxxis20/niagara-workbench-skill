@@ -7,6 +7,7 @@
 | `px.md` | operator pages: layout that reads well, pipes and crossings, drawn symbols and the symbol libraries with their connection points |
 | `schedules.md` | weekly schedules, special events, holiday calendars (`scripts/nsched.py`) |
 | `alarms.md` | alarm classes, recipients and routing, extensions and algorithms, reading and acknowledging alarms |
+| `changes.md` | changes on a running station: propose, apply after a yes, change log, undo, the priority level each write uses; bulk change demo; commissioning report |
 | `security.md` | users, roles, categories (rights), tags and NEQL |
 | `blocks.md` | points and kitControl blocks, the PID block as measured, recipes for what has no block, how to test |
 

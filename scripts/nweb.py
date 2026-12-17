@@ -48,6 +48,12 @@ Write (the station changes at once, no restart; `save` writes config.bog, a stop
   nweb.py [options] save                       save the station (config.bog)
   nweb.py [options] box CHANNEL KEY 'JSON'     one raw BOX message, the answer as JSON (to explore)
 
+Changes to a station that runs a building, and checks (own options after the verb; --help there):
+  nweb.py [options] change propose|apply|undo|log ...   a list of changes with old values and flags first, writes
+                                               only after a yes, read-back, change log, undo (nchange.py)
+  nweb.py [options] commission FOLDER [--steps F] [--out DIR] [--pdf auto|local|workbench]   report of an equipment
+                                               folder: points, links, alarms, schedules, test steps (ncommission.py)
+
 Options:  --host H (or NIA_STATION_HOST)   --port P (NIA_WEB_PORT, 443)   --user U (NIA_STATION_USER, admin)
           --password-env NAME   name of an environment variable that holds the password (default: read one
                                 line from stdin). The password is never taken from the command line and never
@@ -108,7 +114,13 @@ class Station:
             return e.code, e.geturl(), e.read()
 
     # ---- login: the station's own page does exactly this (login/core/auth.min.js, ScramShaClient) ----
+    def relogin(self):
+        """Log in again with the credentials of the last login (a long test outlives the station's session)."""
+        self.jar.clear()
+        return self.login(*self._cred)
+
     def login(self, user, password):
+        self._cred = (user, password)              # kept in memory for relogin only, never written or printed
         user_n = unicodedata.normalize('NFKC', user)
         pw = unicodedata.normalize('NFKC', password).encode('utf-8')
         self.request('/prelogin')
@@ -314,9 +326,12 @@ class Box:
                 self.sync({'nm': 's', 'h': h, 'n': '/'.join(names + ['status']), 'b': {'nm': 'p', 't': 'baja:Status', 'v': '40'}})
                 return t + ' status null (released)'
             if t in STATUS_VALUE:                              # a status value: the number/boolean inside it,
-                self.sync({'nm': 's', 'h': h, 'n': '/'.join(names + ['value']),          # and no longer null
-                           'b': {'nm': 'p', 't': STATUS_VALUE[t], 'v': simple(STATUS_VALUE[t], value)}},
-                          {'nm': 's', 'h': h, 'n': '/'.join(names + ['status']), 'b': {'nm': 'p', 't': 'baja:Status', 'v': '0'}})
+                # value and status as two calls, the status only after the value was taken: in one batch the station
+                # refused a value outside the facets but still set the status to ok (seen: in16 of a set value
+                # became 0.0 {ok} and won over the fallback)
+                self.sync({'nm': 's', 'h': h, 'n': '/'.join(names + ['value']),
+                           'b': {'nm': 'p', 't': STATUS_VALUE[t], 'v': simple(STATUS_VALUE[t], value)}})
+                self.sync({'nm': 's', 'h': h, 'n': '/'.join(names + ['status']), 'b': {'nm': 'p', 't': 'baja:Status', 'v': '0'}})
                 return t + ' value, status ok'
             typ = t
         if typ is None:
@@ -700,9 +715,32 @@ def main():
     ap.add_argument('--show', action='store_true')
     ap.add_argument('--zoom', type=int, default=2)
     ap.add_argument('cmd', choices=['login', 'get', 'ord', 'bql', 'points', 'watch', 'wait', 'audit', 'tree', 'read', 'type', 'invoke', 'set',
-                                    'add', 'link', 'unlink', 'remove', 'rename', 'apply', 'pxview', 'save', 'box', 'alarms', 'program'])
+                                    'add', 'link', 'unlink', 'remove', 'rename', 'apply', 'pxview', 'save', 'box', 'alarms', 'program',
+                                    'change', 'commission'])
     ap.add_argument('args', nargs='*')
-    a = ap.parse_args()
+    # change / commission take their own options (nchange.py, ncommission.py): everything after the verb is theirs
+    argv, rest, i = sys.argv[1:], None, 0
+    with_value = {'--host', '--port', '--user', '--password-env', '--depth', '--seconds', '--every', '--hold',
+                  '--timeout', '--type', '--class', '--source', '--since', '--pace', '--zoom'}
+    while i < len(argv):
+        if argv[i] in with_value:
+            i += 2
+            continue
+        if not argv[i].startswith('-'):
+            if argv[i] in ('change', 'commission'):
+                argv, rest = argv[:i + 1], argv[i + 1:]
+            break
+        i += 1
+    a = ap.parse_args(argv)
+    sub = None
+    if a.cmd == 'change':
+        import nchange
+        online, sub = nchange.needs_station(rest)
+        if not online:
+            return nchange.main(None, None, None, sub)
+    elif a.cmd == 'commission':
+        import ncommission
+        sub = ncommission.parser().parse_args(rest)
     need = {'get': 1, 'ord': 1, 'bql': 2, 'watch': 2, 'wait': 3, 'read': 1, 'type': 1, 'invoke': 2, 'set': 2, 'add': 3, 'link': 2,
             'unlink': 1, 'remove': 1, 'rename': 2, 'apply': 2, 'pxview': 3, 'box': 2, 'alarms': 1, 'program': 2}.get(a.cmd, 0)
     if len(a.args) < need:
@@ -717,6 +755,10 @@ def main():
         pw = sys.stdin.readline().rstrip('\r\n')
     s = Station(a.host, a.port, a.verify)
     st, url, body = s.login(a.user, pw)
+    if a.cmd == 'change':
+        return nchange.main(s, a.host, a.user, sub)
+    if a.cmd == 'commission':
+        return ncommission.main(s, a.host, a.user, sub)
     if a.cmd == 'login':
         print('logged in as %s; landing page %s (HTTP %s, %d bytes)' % (a.user, url, st, len(body)))
     elif a.cmd == 'get':

@@ -1,6 +1,6 @@
 ---
 name: niagara-workbench
-description: Drive Tridium Niagara 4 (4.15) and later Niagara 5 without hand clicking - build, change and check a Niagara station (Supervisor, soft station or JACE) - components, wiresheet logic and links, kitControl blocks (PID, logic, math), histories, alarms, schedules, Px graphics, drivers (MQTT, Modbus TCP, BACnet) - from generated BOG and Px files, and read live values back through oBIX, Fox or the station's web interface; Niagara Workbench on a Windows machine, the station in Tridium's container on a Linux host or as a soft station. Use when the task is to build, inspect or test a Niagara station or Workbench project, or when the user mentions Tridium, Niagara 4, Niagara 5, N4, Niagara Workbench, a station, Supervisor, JACE, niagarad, platform daemon, BOG or .bog files, Px or .px files, the wiresheet, kitControl, ORD, oBIX, BajaScript or Fox. Early: station start/stop, loading generated components and reading points are proven on 4.15; the rest untested.
+description: Drive Tridium Niagara 4 (4.15) and later Niagara 5 without hand clicking - build, change and check a Niagara station (Supervisor, soft station or JACE) - components, wiresheet logic and links, kitControl blocks (PID, logic, math), histories, alarms, schedules, Px graphics, drivers (MQTT, Modbus TCP, BACnet) - from generated BOG and Px files, and read live values back through oBIX, Fox or the station's web interface; changes to a running building as a proposal (old / new / why, range flags) applied only after a yes, with read-back, change log and undo; commissioning reports (points, links, alarms, schedules, functional tests); Niagara Workbench on a Windows machine, the station in Tridium's container on a Linux host or as a soft station. Use when the task is to build, inspect or test a Niagara station or Workbench project, or when the user mentions Tridium, Niagara 4, Niagara 5, N4, Niagara Workbench, a station, Supervisor, JACE, niagarad, platform daemon, BOG or .bog files, Px or .px files, the wiresheet, kitControl, ORD, oBIX, BajaScript or Fox. Early: station start/stop, loading generated components and reading points are proven on 4.15; the rest untested.
 ---
 
 # Niagara Workbench, scripted
@@ -8,7 +8,7 @@ description: Drive Tridium Niagara 4 (4.15) and later Niagara 5 without hand cli
 **State: early.** Proven on Niagara 4.15 (Windows, station on the Workbench machine): start and stop a station from
 the command line, put generated components and links into it (with a restart, or live), read every point back and
 change a running station over https: set, invoke, add, link, remove; operator pages (Px) generated from text and
-shown in Workbench. Drivers: Modbus TCP, BACnet/IP and MQTT clients (MQTT subscribe and publish). Schedules and calendars. Alarms (classes, routing, ack). Users, roles, tags. Java Program objects and expression blocks without Workbench. Not yet: the browser side, a JACE, the container,
+shown in Workbench. Drivers: Modbus TCP, BACnet/IP and MQTT clients (MQTT subscribe and publish). Schedules and calendars. Alarms (classes, routing, ack). Users, roles, tags. Changes as a proposal, applied after a yes, logged and undone; commissioning reports of an equipment folder. Java Program objects and expression blocks without Workbench. Not yet: the browser side, a JACE, the container,
 Niagara 5. Every step marked *untested* is
 a plan, not a recipe: prove it before relying on it and record what you find in `reference/findings.md`.
 
@@ -117,6 +117,19 @@ scripts/nia.sh web wait /Logic/Temp 57.5 58.5 --hold 10 --timeout 300       # un
 scripts/nia.sh web audit 20                                                 # who changed or invoked what, when
 ```
 
+A station that runs a real building is changed through a list first (`reference/changes.md`):
+
+```
+scripts/nia.sh web change propose invoke /Floor1/CR101/Set/C_Occ set 23.5 --why "..." --asked-by "<name>"
+scripts/nia.sh web change propose --bql /Floor1 "select slotPath from control:NumericWritable where name = 'C_Occ'" invoke {} set 23.5 --why "..."
+scripts/nia.sh web change apply <proposal.json> --approved-by "<name>"   # only after their yes; read-back, change log
+scripts/nia.sh web change undo <run id> --approved-by "<name>"           # the old values back
+scripts/nia.sh web commission /Floor1/CR103 --steps steps.txt --pdf auto   # commissioning report: CSV + printable page
+```
+
+The action `set` on a writable point writes `fallback`, the LOWEST level (def): a link or an override wins over it.
+`override` writes in8, `emergencyOverride` in1 (measured; table in `reference/changes.md`).
+
 The other way in, through the file (a restart of about half a minute; for a station that is not running, or when
 the web server is not reachable): `scripts/station.sh load gen.bog /Logic` stops the station, splices under /Logic
 (same names replaced), keeps a backup, starts; `station.sh watch <name> 15` shows the console while it starts,
@@ -166,6 +179,15 @@ Access Bridge. Measure before building on it.
   in the report and list what was not tested.
 - Never accept a licence agreement, buy, request or install a licence on the user's behalf.
 - Never connect to or write to a live site's station or controller unless the user named it and asked for it.
+- On a station that runs a real building, every write goes through `change propose`: show the user the list (old
+  value, new value, level, flags, why), wait for their yes, then `change apply --approved-by <their name>`; no
+  direct `set` / `invoke` / `add` / `remove` there. Priority levels 1-7 (emergency, BACnet 1-7) only when the user
+  asked for that level and the proposal says why. A functional test there runs only through `commission --steps`
+  and only when the user asked for that test on that folder: it overrides points without `--approved-by` and
+  without a change-log entry (its report is the record). Its overrides are put back on success, a failed check, an
+  error, Ctrl-C and SIGTERM; NOT on `kill -9`, a crash or a lost network. On RELEASE FAILED the overrides are
+  still in the station: tell the user at once and put back each listed point (`reference/changes.md`). On a bench
+  station direct writes stay allowed.
 - Passwords on stdin or in an environment variable named to the script, never on a command line, in a file of the
   skill or in the output.
 - A load stops and starts the station: say so before doing it to a station somebody else uses.
@@ -179,7 +201,9 @@ Access Bridge. Measure before building on it.
 | `scripts/nsched.py` | weekly schedules, special events, calendars on top of nbog (`reference/schedules.md`) |
 | `scripts/nprog.py` | Program objects: compile Java for a `program:Program` without Workbench (`reference/blocks.md`) |
 | `scripts/npx.py` | write Px graphics (operator pages): the `Page` builder, `example`, `--selftest` |
-| `scripts/nweb.py` | the running station over https. Read: `login`, `get`, `ord`, `bql`, `points`, `tree`, `read`, `type`. Write: `invoke`, `set`, `add`, `link`, `unlink`, `remove`, `rename`, `apply`, `pxview`, `save`, `box`, `alarms`, `program` |
+| `scripts/nweb.py` | the running station over https. Read: `login`, `get`, `ord`, `bql`, `points`, `tree`, `read`, `type`. Write: `invoke`, `set`, `add`, `link`, `unlink`, `remove`, `rename`, `apply`, `pxview`, `save`, `box`, `alarms`, `program`. Checked writes: `change`; reports: `commission` |
+| `scripts/nchange.py` | `nweb.py change`: `propose` (current values, flags, nothing written), `apply` (after a yes; read-back, change log), `undo`, `log` |
+| `scripts/ncommission.py` | `nweb.py commission`: commissioning report of a folder (points, links, alarms, schedules, test steps whose overrides are put back on success, failure, error, SIGINT and SIGTERM, not on kill -9); CSV, HTML that prints, PDF through a headless browser |
 | `scripts/vm.sh` | the Workbench machine: `ps`, `ui`, `pipe`, `secret`, `put`, `get`, `shot`, `gui`, `key`; every remote answer checked against a per-call marker |
 | `scripts/station.sh` | the station: `list`, `start`, `stop`, `load`, `restore`, `put`, `watch`, `console`, `config-get`, `plat`; container host (untested): `sh`, `docker`, `exec`, `state`, `logs` |
 | `scripts/config.sh` | settings, transports |
@@ -190,5 +214,6 @@ Access Bridge. Measure before building on it.
 | `reference/schedules.md` | weekly schedules, special events, holiday calendars (`scripts/nsched.py`) |
 | `reference/alarms.md` | alarm classes, recipients, extensions, reading and acknowledging alarms (`nweb.py alarms`) |
 | `reference/security.md` | users, roles, categories, tags and NEQL queries |
+| `reference/changes.md` | changes on a running station (propose, apply, undo, the levels a write really uses, a bulk change with real output) and the commissioning report |
 | `reference/blocks.md` | points, kitControl blocks, the PID block measured, recipes (lag, latch, curve, plant model), measured behaviour for safety logic (inputs without fallback, status words, safe positions), a test set for a generated plant |
 | `reference/README.md` | index of the reference pages |

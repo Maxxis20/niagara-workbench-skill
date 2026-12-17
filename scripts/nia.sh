@@ -7,6 +7,8 @@
 #   nia.sh shot [png]   screenshot of the Workbench machine's screen; prints the path, Read it
 #   nia.sh web ...      the running station over https (nweb.py: login | get | ord | bql | points); the station
 #                       admin password on stdin, or --password-env NAME
+#   nia.sh web change propose|apply|undo|log ...   changes to a running station as a list first (nchange.py)
+#   nia.sh web commission FOLDER [--steps F] [--pdf auto]   commissioning report (ncommission.py)
 #   nia.sh points [base]   name, value, status of every control point under base (/)
 #   nia.sh show <slot path> [view]   put a component on the screen in Workbench: its wire sheet (default), or a view
 #                       by name: a Px view slot (e.g. Overview), 'property' for the property sheet. Workbench must
@@ -72,5 +74,5 @@ case "${1:-}" in
          args=("front $wb"); for _ in $(seq 1 "$n"); do args+=("wclick $wb $x 79" 'sleep 250'); done
          "$S/vm.sh" gui "${args[@]}" ;;        # the wire sheet's toolbar buttons, counted from the window's left edge
   load)  shift; exec "$S/station.sh" load "$@" ;;
-  *) sed -n 2,21p "$0"; exit 2 ;;
+  *) sed -n 2,23p "$0"; exit 2 ;;
 esac

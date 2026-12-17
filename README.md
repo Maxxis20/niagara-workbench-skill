@@ -24,20 +24,33 @@ Proven on Niagara 4.15 (Windows, a station under the platform daemon of the Work
   clock with a date.
 - Weekly and calendar schedules with special events, alarm classes with routing, generated and applied live.
 - Driver networks: Modbus TCP, BACnet/IP and MQTT clients (subscribe and publish).
+- Changes to a running station as a list first (`nweb.py change`): `propose` reads every current value and prints
+  path, priority level written, old, new and why, with flags (outside the point's min / max, a unit that does not
+  match, an implausible number, a higher level holding the point, an emergency level 1-7); `apply` writes only
+  that list after a named yes, reads every value back and keeps a change log; `undo` puts the old values back. A
+  bulk change ("all rooms: occupied cooling setpoint 23.5") goes from one BQL query to eight proposed writes.
+- Commissioning report of an equipment folder (`nweb.py commission`): every point with its status, every link in
+  and out (dead, bad source, alive), the alarm set-up, the schedules that drive it with their next change, and an
+  optional functional test whose overrides are put back to what they were on success, a failed check, an error,
+  Ctrl-C and SIGTERM (not on kill -9, a crash or a lost network: then the report names what to put back by hand);
+  CSV plus a report page that prints, and a PDF through a headless browser.
 
 Benchmark: a fresh agent given only this skill and a task (a district heating substation with two control loops,
-pump faults, a plant model, an operator page with trends, four response tests) delivered it complete in 45 to 72
-minutes on a real station.
+pump faults, a plant model, an operator page with trends, four response tests) delivered it complete in 44 to 72
+minutes on a real station. The latest run (model Opus 5.5) took 43 min 47 s and 102 tool calls: the controller
+built in one load, block by block on the open wire sheet (101 components, 117 links), the operator page with two
+trend pop-ups, and the room temperature read over Modbus TCP, BACnet/IP and MQTT.
 
 ## What is in it
 
 - `SKILL.md`: what the agent reads first: setup, the loop, the rules.
 - `reference/findings.md`: every fact, marked proven, seen or untested, per Niagara version.
 - `reference/blocks.md`, `reference/px.md`, `reference/drivers.md`, `reference/schedules.md`,
-  `reference/alarms.md`, `reference/security.md`: blocks, Program objects and recipes, operator pages, drivers,
-  schedules, alarms, security.
+  `reference/alarms.md`, `reference/security.md`, `reference/changes.md`: blocks, Program objects and recipes,
+  operator pages, drivers, schedules, alarms, security, changes on a running station and commissioning reports.
 - `scripts/nbog.py` (BOG generator), `scripts/nprog.py` (Program objects), `scripts/nsched.py` (schedules),
-  `scripts/npx.py` (Px generator), `scripts/nweb.py` (the running station over https), `scripts/station.sh` (platform), `scripts/nia.sh` (verbs), `scripts/vm.sh` + `scripts/win/` (the Windows
+  `scripts/npx.py` (Px generator), `scripts/nweb.py` (the running station over https), `scripts/nchange.py`
+  (propose, apply, undo), `scripts/ncommission.py` (commissioning report), `scripts/station.sh` (platform), `scripts/nia.sh` (verbs), `scripts/vm.sh` + `scripts/win/` (the Windows
   machine: PowerShell, files, screenshots, mouse and keys; locally, over ssh, or through a Proxmox guest agent).
 
 Sister skills: [Siemens TIA Portal](https://github.com/Maxxis20/tia-portal-skill),
@@ -78,7 +91,11 @@ git clone https://github.com/Maxxis20/niagara-workbench-skill ~/.claude/skills/n
 - Program objects are proven as described above. Not yet: a station restart with a generated Program, signed
   Programs, inner classes, Program actions, Robots, and text (a JSON message) into a Program through a string input.
 - A bench station is not a controller on site. Check what the agent built before it goes anywhere near a live
-  building; the skill tells the agent never to write to a live station unless the user named it and asked for it.
+  building; the skill tells the agent never to write to a live station unless the user named it and asked for it,
+  and on a station that runs a real building always to propose first and wait for a yes.
+- The change tools and the commissioning report are proven on numeric and boolean writable points of that one
+  station. Enum and string points, a status of fault, down or stale from a real driver, and points on a JACE or a
+  Supervisor are not.
 
 ## Not affiliated
 

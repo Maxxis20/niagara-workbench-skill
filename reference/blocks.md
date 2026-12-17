@@ -217,10 +217,13 @@ of valve against the smallest load.
   `emergencyOverride` action wins over that link. An interlock, a safe position or a limit that must hold against
   every operator action goes into a kitControl block after the writable (a `NumericSwitch` / `Minimum`): a block
   has no override. `StatusDemux.overridden` is true for an override and for a link at in1.
-- **Facets do not clamp a property write**: a writable with max 3 takes 7 written to its `fallback` property (or
-  arriving over a link). Its `set` ACTION refuses the value ("The value is too high: 5.0 K > 3.0 K", nothing
-  written, `nweb.py invoke` exits 1). So: check the range of an enumerated set value in logic (invalid -> the
-  default); a test of that logic writes the property, a test of the operator's path expects the refusal.
+- **Facets check operator writes, not links**: a writable's `set` ACTION refuses a value outside its facets ("The
+  value is too high: 5.0 K > 3.0 K", nothing written, `nweb.py invoke` exits 1), and so does a property write of
+  its `fallback` or of an input `inN` over BOX (measured again on 4.15; an earlier version of this line said the
+  property write was taken). A value arriving over a link into an input is not checked (seen earlier, not
+  repeated). So: check the range of an enumerated set value in logic (invalid -> the default); a test of that
+  logic feeds the bad value over a link (or widens the facets for the test), a test of the operator's path expects
+  the refusal.
 - **A pure integrator** (a slow reset with a rate limit): `LoopPoint` with `proportionalConstant` 0.001,
   `integralConstant` 500, `reverse`, `controlledVariable` 0, `setpoint` = the rate: d out / dt = Kp x Ki / 60 x
   setpoint (+4 -> 4 per 120 s), clamped at its output limits, frozen by `disableAction` hold.
