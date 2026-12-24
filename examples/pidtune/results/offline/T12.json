@@ -1,0 +1,512 @@
+{
+ "test": "T12",
+ "what": "Out0 95 %: d cut to 5 %, test runs; Out0 99 %: start refused with the reason; the opposite direction passes T1, Abort during its hand-back; an edit button writes only its value; Undo after Apply restores; Apply only in Result; a < 2 h is no result; a lost binding aborts; result and proposal survive a reload",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "95: loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "95: Out0, %",
+   "value": 95.0,
+   "limit": "94.5..95.5",
+   "pass": true
+  },
+  {
+   "check": "95: d cut to fit: d = 100 - Out0 (about 5 %), difference",
+   "value": 0.0,
+   "limit": "-0.01..0.01",
+   "pass": true
+  },
+  {
+   "check": "95: d about 5 %",
+   "value": 5.0,
+   "limit": "4.5..5.5",
+   "pass": true
+  },
+  {
+   "check": "95: the test ran to Result",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "99: loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "99: start refused (step back at 0)",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "99: reason 14 output near its limit",
+   "value": 14.0,
+   "limit": "= 14.0",
+   "pass": true
+  },
+  {
+   "check": "99: the reason in words",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "99: the tuner never drove",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "opposite direction (R: direct-acting LoopPoint, plant gain -1): loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "opposite direction: steps 1 -> 2 -> 3 -> 4 in order",
+   "value": 1234.0,
+   "limit": "= 1234.0",
+   "pass": true
+  },
+  {
+   "check": "opposite direction: Ku",
+   "value": 6.527,
+   "limit": "5.5..11.0",
+   "pass": true
+  },
+  {
+   "check": "opposite direction: Tu, s",
+   "value": 49.0,
+   "limit": "36.0..56.0",
+   "pass": true
+  },
+  {
+   "check": "opposite direction: PV inside Sp +- 5 % of span: highest, %",
+   "value": 52.014,
+   "limit": "..55.0",
+   "pass": true
+  },
+  {
+   "check": "opposite direction: PV inside Sp +- 5 % of span: lowest, %",
+   "value": 47.985,
+   "limit": "45.0..",
+   "pass": true
+  },
+  {
+   "check": "opposite direction: finished within 10 min (Start to Result), s",
+   "value": 264.0,
+   "limit": "..600.0",
+   "pass": true
+  },
+  {
+   "check": "hand-back seen at the Result (polled fast)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "while it drives: TUNE marker on, mode text, group lock held",
+   "value": [
+    true,
+    "Auto, tuner hands back",
+    true
+   ],
+   "limit": "= (True, 'Auto, tuner hands back', True)",
+   "pass": true
+  },
+  {
+   "check": "Abort / close during the hand-back: it ends, nothing driven, lock and marker released",
+   "value": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "limit": "= (False, False, False, False)",
+   "pass": true
+  },
+  {
+   "check": "... at Out0 in the hand-back tick, |actuator - Out0| %",
+   "value": 0.0,
+   "limit": "..0.05",
+   "pass": true
+  },
+  {
+   "check": "undo: loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "edit on a P-only loop: Kp +0.1 written, integral stays off (Ti 0)",
+   "value": [
+    2.1,
+    0.0
+   ],
+   "limit": "= (2.1, 0.0)",
+   "pass": true
+  },
+  {
+   "check": "undo: loop settled again after the P-only check",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "undo: Result",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "undo: Apply wrote the proposal",
+   "value": 0.0,
+   "limit": "-0.0015..0.0015",
+   "pass": true
+  },
+  {
+   "check": "undo: Kp back to the old value",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "undo: Ti back (s)",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "undo: one level only (no second undo)",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "second Apply (Idle, result still valid): refused, Kp and Undo unchanged",
+   "value": [
+    0.0,
+    true,
+    2.0,
+    false
+   ],
+   "limit": "= (0.0, True, 2.0, False)",
+   "pass": true
+  },
+  {
+   "check": "Apply after an operator abort: refused, Kp and Undo unchanged",
+   "value": [
+    9.0,
+    1.0,
+    2.0,
+    false
+   ],
+   "limit": "= (9.0, 1.0, 2.0, False)",
+   "pass": true
+  },
+  {
+   "check": "d 3 %: loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "d 3 %: Aborted with reason 10 (swing under twice the hysteresis), no proposal",
+   "value": [
+    9.0,
+    10.0
+   ],
+   "limit": "= (9.0, 10.0)",
+   "pass": true
+  },
+  {
+   "check": "d 3 %: the last result stays as it was (Ku)",
+   "value": 6.527,
+   "limit": "= 6.527",
+   "pass": true
+  },
+  {
+   "check": "binding lost: loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "binding lost in Relay: Aborted 13, not running, nothing driven, lock released",
+   "value": [
+    9.0,
+    13.0,
+    false,
+    false,
+    false
+   ],
+   "limit": "= (9.0, 13.0, False, False, False)",
+   "pass": true
+  },
+  {
+   "check": "reload: the tuner was in Aborted before, Idle after (init ran)",
+   "value": [
+    9.0,
+    0.0
+   ],
+   "limit": "= (9.0, 0.0)",
+   "pass": true
+  },
+  {
+   "check": "restart: valid kept",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "restart: ku kept",
+   "value": 6.527,
+   "limit": "= 6.527",
+   "pass": true
+  },
+  {
+   "check": "restart: tu kept",
+   "value": 49.0,
+   "limit": "= 49.0",
+   "pass": true
+  },
+  {
+   "check": "restart: pKp kept",
+   "value": 2.04,
+   "limit": "= 2.04",
+   "pass": true
+  },
+  {
+   "check": "restart: pTi kept",
+   "value": 107.8,
+   "limit": "= 107.8",
+   "pass": true
+  },
+  {
+   "check": "restart: hasOld kept",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "restart: oldKp kept",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "restart: tLast kept",
+   "value": "t+6401s",
+   "limit": "= 't+6401s'",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "restart = the tuner Program reloaded (offline: a new object on the same slots); a whole-station restart is not tested. A result kept over a reload is shown but cannot be applied (Apply only in Result)"
+ ],
+ "data": {
+  "95": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 5.806,
+   "tu": 59.0,
+   "amp": 1.205,
+   "hz": 0.5,
+   "dz": 5.0,
+   "noise": 0.0,
+   "halfMin": 29.5,
+   "out0": 95.0,
+   "runT": 312.0,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 1.814,
+   "pTi": 129.8,
+   "pTd": 0.0,
+   "pKpN": 1.814,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+5706s A95 result: Ku 5.806, Tu 59.0 s, a 1.205 %, h 0.5 %, d 5.0 %; proposal Kp 1.814, Ti 129.8 s",
+   "reasonText": "",
+   "drvOk": false,
+   "act": 94.49903333333333,
+   "handBack": false,
+   "rec.pvMax": 51.205,
+   "rec.pvMin": 48.793,
+   "rec.j0": 5.0,
+   "rec.jb": -0.173,
+   "rec.eb": 0.086,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 1.207,
+   "rec.sp0": 50.0,
+   "rec.t": 338.0
+  },
+  "99": {
+   "step": 0.0,
+   "refused": 14.0,
+   "reasonText": "start refused: output too near its limit (d < 2 %)",
+   "log": "t+5764s A99 refused 14: start refused: output too near its limit (d < 2 %)",
+   "drvOk": false
+  },
+  "handback_abort": {
+   "before": {
+    "step": 4.0,
+    "handBack": true,
+    "marker": true,
+    "mode": "Auto, tuner hands back",
+    "lock": true,
+    "drvOk": true,
+    "out0": 50.0,
+    "act": 60.0
+   },
+   "after": {
+    "handBack": false,
+    "marker": false,
+    "lock": false,
+    "drvOk": false,
+    "mode": "Auto",
+    "log": "t+6063s R12 hand-back stopped by the operator: Out0"
+   }
+  },
+  "opposite direction: result": {
+   "step": 0.0,
+   "seq": 1234.0,
+   "ku": 6.527,
+   "tu": 49.0,
+   "amp": 2.014,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 24.5,
+   "out0": 50.0,
+   "runT": 264.0,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 2.04,
+   "pTi": 107.8,
+   "pTd": 0.0,
+   "pKpN": 2.04,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+6063s R12 hand-back stopped by the operator: Out0",
+   "reasonText": "",
+   "drvOk": false,
+   "act": 52.397349999999996,
+   "handBack": false,
+   "rec.pvMax": 52.014,
+   "rec.pvMin": 47.985,
+   "rec.j0": 10.0,
+   "rec.jb": 1.603,
+   "rec.eb": 0.798,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 2.015,
+   "rec.sp0": 50.0,
+   "rec.t": 268.0
+  },
+  "edit_p_only": {
+   "kp": 2.1,
+   "ti": 0.0,
+   "log": "t+6100s A12 edit: Kp 2.0 -> 2.1"
+  },
+  "undo": {
+   "kp": 2.0,
+   "ti": 120.0,
+   "hasOld": false,
+   "log": "t+6429s A12 undo: Kp 2.04 -> 2.0, Ti 107.8 -> 120.0 s"
+  },
+  "a_under_2h": {
+   "step": 9.0,
+   "seq": 1239.0,
+   "ku": 6.527,
+   "tu": 49.0,
+   "amp": 2.014,
+   "hz": 0.5,
+   "dz": 3.0,
+   "noise": 0.009,
+   "halfMin": 34.5,
+   "out0": 49.784,
+   "runT": 387.5,
+   "reason": 10.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 2.04,
+   "pTi": 107.8,
+   "pTd": 0.0,
+   "pKpN": 2.04,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+6874s A12 abort 10: swing no wider than the hysteresis: no dead time to measure",
+   "reasonText": "swing no wider than the hysteresis: no dead time to measure",
+   "drvOk": false,
+   "act": 50.718496095331176,
+   "handBack": false,
+   "rec.pvMax": 50.867,
+   "rec.pvMin": 49.08,
+   "rec.j0": 2.935,
+   "rec.jb": 0.691,
+   "rec.eb": -0.547,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 387.5,
+   "rec.eAbsDrv": 0.92,
+   "rec.sp0": 50.0,
+   "rec.t": 391.0
+  },
+  "unbind": {
+   "step": 9.0,
+   "reason": 13.0,
+   "lock": false,
+   "drvOk": false,
+   "running": false,
+   "log": "t+6976s A12 abort 13: binding lost: a component of the loop not found (pidOrd not found: (test))"
+  },
+  "restart": {
+   "before": {
+    "valid": true,
+    "ku": 6.527,
+    "tu": 49.0,
+    "pKp": 2.04,
+    "pTi": 107.8,
+    "hasOld": false,
+    "oldKp": 2.0,
+    "tLast": "t+6401s",
+    "step": 9.0
+   },
+   "after": {
+    "valid": true,
+    "ku": 6.527,
+    "tu": 49.0,
+    "pKp": 2.04,
+    "pTi": 107.8,
+    "hasOld": false,
+    "oldKp": 2.0,
+    "tLast": "t+6401s",
+    "step": 0.0
+   }
+  }
+ },
+ "verdict": "PASS"
+}

@@ -1,0 +1,17 @@
+{
+  "comment": "The district heating copy: one tuner per control loop of the district heating example (examples/dh-ex2), bound to its LoopPoints by slot path. Both loops share the district heating plant: one group, never tuned at the same time. delay_s: the sensor and transport delay put into the copy's PV wiring for T13 b (0 = the example as it is, T13 a). PV span 0..100 degC (as in the PLCnext example).",
+  "folder": "DHT",
+  "group": "DH",
+  "tune_defaults": {"d": 10.0, "h": 0.5, "tSet": 30.0, "band": 2.0, "tMax": 1800.0, "guard": 10.0, "rule": 1,
+                    "kpMin": 0.1, "kpMax": 20.0, "tiMin": 5.0, "tiMax": 3600.0, "tdUnitS": 60.0},
+  "loops": [
+    {"tag": "T1", "text": "TC1 domestic hot water, TE1 by TV1", "delay_s": 3.0,
+     "bind": {"pid": "TC1", "act": "TV1_OUT", "en": "TC1_EN", "pv_bad": "TE1_FAULT", "pv_in": "TE1_IN",
+              "plant_pv": "TE1", "sp": "DHW_SP", "pvLo": 0.0, "pvHi": 100.0},
+     "test": {"step_k": 5.0, "step": ["Set/DHW_SP"]}},
+    {"tag": "T2", "text": "TC2 heating supply, TE2A by TV2", "delay_s": 10.0,
+     "bind": {"pid": "TC2", "act": "TV2_OUT", "en": "TC2_EN", "pv_bad": "TE2A_FAULT", "pv_in": "TE2A_IN",
+              "plant_pv": "TE2A", "sp": "HEAT_SP", "pvLo": 0.0, "pvHi": 100.0},
+     "test": {"step_k": 5.0, "step": ["Set/CRV_N20", "Set/CRV_0"]}}
+  ]
+}

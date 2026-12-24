@@ -1,0 +1,104 @@
+{
+ "test": "T10",
+ "what": "PV bad in mid-test -> Aborted, the PID's own bad-value action rules",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Aborted",
+   "value": 9.0,
+   "limit": "= 9.0",
+   "pass": true
+  },
+  {
+   "check": "reason 2 PV bad",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "the tuner no longer drives (in9 null)",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "Kp untouched (LoopPoint gain, read by the tuner)",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "Ti untouched (s)",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "Td untouched (s)",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "the bench's LoopPoint stand-in with a PV of status fault for 20 s: output 100.00 -> 100.00 % (the stand-in takes a bad PV as 0, as the station's LoopPoint did)"
+ ],
+ "data": {
+  "result": {
+   "step": 9.0,
+   "seq": 1239.0,
+   "ku": 0.0,
+   "tu": 0.0,
+   "amp": 0.0,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 0.0,
+   "out0": 50.0,
+   "runT": 50.5,
+   "reason": 2.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 0.0,
+   "pTi": 0.0,
+   "pTd": 0.0,
+   "pKpN": 0.0,
+   "valid": false,
+   "mode": "Auto",
+   "log": "t+5010s A10 abort 2: PV bad: the loop's own bad-value action rules",
+   "reasonText": "PV bad: the loop's own bad-value action rules",
+   "drvOk": false,
+   "act": 100.0,
+   "handBack": false,
+   "rec.pvMax": 52.015,
+   "rec.pvMin": 50.0,
+   "rec.j0": 10.0,
+   "rec.jb": 50.0,
+   "rec.eb": 1.675,
+   "rec.jh": -10.0,
+   "rec.tx": 0.0,
+   "rec.ta": 50.5,
+   "rec.eAbsDrv": 1.535,
+   "rec.sp0": 50.0,
+   "rec.t": 54.0
+  },
+  "act_after_abort": [
+   100.0,
+   100.0
+  ]
+ },
+ "verdict": "PASS"
+}

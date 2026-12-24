@@ -1,0 +1,98 @@
+{
+ "test": "T1",
+ "what": "model A: Start -> Result; Ku 5.5..11, Tu 36..56 s; PV inside Sp +- 5 %; within 10 min",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "steps 1 -> 2 -> 3 -> 4 in order",
+   "value": 1234.0,
+   "limit": "= 1234.0",
+   "pass": true
+  },
+  {
+   "check": "Ku",
+   "value": 6.527,
+   "limit": "5.5..11.0",
+   "pass": true
+  },
+  {
+   "check": "Tu, s",
+   "value": 49.0,
+   "limit": "36.0..56.0",
+   "pass": true
+  },
+  {
+   "check": "PV inside Sp +- 5 % of span: highest, %",
+   "value": 52.015,
+   "limit": "..55.0",
+   "pass": true
+  },
+  {
+   "check": "PV inside Sp +- 5 % of span: lowest, %",
+   "value": 47.986,
+   "limit": "45.0..",
+   "pass": true
+  },
+  {
+   "check": "finished within 10 min (Start to Result), s",
+   "value": 264.0,
+   "limit": "..600.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 6.527,
+   "tu": 49.0,
+   "amp": 2.014,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 24.5,
+   "out0": 50.0,
+   "runT": 264.0,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 2.04,
+   "pTi": 107.8,
+   "pTd": 0.0,
+   "pKpN": 2.04,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+296s A1 result: Ku 6.527, Tu 49.0 s, a 2.014 %, h 0.5 %, d 10.0 %; proposal Kp 2.04, Ti 107.8 s",
+   "reasonText": "",
+   "drvOk": false,
+   "act": 48.68970833333334,
+   "handBack": false,
+   "rec.pvMax": 52.015,
+   "rec.pvMin": 47.986,
+   "rec.j0": 10.0,
+   "rec.jb": -0.494,
+   "rec.eb": 0.246,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 2.015,
+   "rec.sp0": 50.0,
+   "rec.t": 289.0
+  }
+ },
+ "verdict": "PASS"
+}

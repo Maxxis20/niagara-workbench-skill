@@ -1,0 +1,75 @@
+{
+ "test": "T14",
+ "what": "independence: T1 in Relay does not move loop T2; a second start on T1 is refused; T2 (same plant group) refuses to start while T1 runs",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "1956972",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 04:00",
+ "checks": [
+  {
+   "check": "T2 settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "T1 settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "T1 in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "second start on T1 while it runs: refused 17, T1 still in Relay",
+   "value": [
+    17.0,
+    3.0
+   ],
+   "limit": "= (17.0, 3.0)",
+   "pass": true
+  },
+  {
+   "check": "start on T2 while T1 (same plant group) runs: refused 16, T2 idle, not driving",
+   "value": [
+    16.0,
+    0.0,
+    false
+   ],
+   "limit": "= (16.0, 0.0, False)",
+   "pass": true
+  },
+  {
+   "check": "T2's actuator while T1 drives its own: spread, %",
+   "value": 0.03,
+   "limit": "0.0..0.5",
+   "pass": true
+  },
+  {
+   "check": "T2's PV meanwhile: spread, K",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "T2's tuning untouched",
+   "value": [
+    2.5,
+    60.0
+   ],
+   "limit": "= (2.5, 60.0)",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "delays on (3 s / 10 s), both loops on the example's own tuning: T1 swings by the relay while T2 is watched"
+ ],
+ "data": {},
+ "verdict": "PASS"
+}

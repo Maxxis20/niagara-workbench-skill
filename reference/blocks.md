@@ -62,6 +62,12 @@ limits of a `Limiter` are plain numbers on the block: set them, they cannot be l
   `maxValue` load the integral with that limit; `zero` starts from 0. A stage of a sequence: `hold` (it leaves at
   0 or 100 % and takes over from there). A fan pressure controller: `minValue` with `minimumOutput` = the minimum
   speed. A LoopPoint cannot be preloaded with another value: hold the output with a `NumericSwitch` behind it.
+- **A LoopPoint does not hold on a bad `controlledVariable`** (measured 4.15, `examples/pidtune` T10): a heating loop
+  at set value 50 % with gain 2 went to its output limit (100 %) when its PV went bad, consistent with the PV taken
+  as 0. Put the PV's status into `loopEnable`: the sensor's fault flag inverted, AND-ed with the loop's other enable
+  conditions, with `disableAction hold`.
+- No tracking input: a LoopPoint cannot follow an output someone else drove. For a hand-back without a bump, hold it
+  (`disableAction hold`) while the other source drives, or hand back where the error is near 0.
 - `bias`, `rampTime`: plain numbers, not tried.
 
 ## Recipes (`scripts/nbog.py`, each adds its blocks to a folder and returns the result block)
@@ -456,6 +462,14 @@ scripts/nia.sh web program show /Logic/Calc              # its slots and code
   editor, click into the text, F9 (Save & Compile; F4 hides the console it opens). Ctrl+A there is "Add Slot".
 - Two Programs with the same compiled class run independently (a class loader each): copy them as BOG text.
 - Use a Program for state machines, string work, lookups; keep plain control logic in kitControl blocks.
+- **Read a StatusString slot through its status value**: `((BStatusString) get("x")).getValue()`. `getString("x")`
+  is for a plain `baja:String` property; on a StatusString slot it throws (seen 4.15, `examples/pidtune`). The
+  exception ends that execute silently: outputs written later in the same execute keep their last values with
+  status ok, so the only sign is values that stop moving. Write outputs that tests read early, or read them back.
+- **A Program bound to another component by its slot path** (**proven** 4.15): `BOrd.make(ordString).get(getComponent())`
+  gives the component (import `javax.baja.naming`); read and write its properties and invoke its actions from the
+  Program. A unit you copy beside any loop and bind with a few ord strings, without a link into the loop: the PID
+  auto-tuner (`examples/pidtune`, LoopPoint units, hand-back without tracking, the shared pop-up).
 
 ### Expression block: `kitControl:BqlExprComponent` (**proven** 4.15)
 

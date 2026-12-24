@@ -54,6 +54,14 @@ examples/*/keep*.txt
 !examples/yard/pictures/booking.png
 !examples/yard/pictures/outlet-P01.png
 !examples/yard/pictures/outlet-P14.png
+!examples/pidtune/img/T13-dh-T1.png
+!examples/pidtune/img/T13-dh-T2.png
+!examples/pidtune/img/T6-before-after.png
+!examples/pidtune/img/plant-marker.png
+!examples/pidtune/img/popup-abort.png
+!examples/pidtune/img/popup-idle.png
+!examples/pidtune/img/popup-relay.png
+!examples/pidtune/img/popup-result.png
 # and the station files the generators wrote, as published
 !examples/chillerplant/station/AlarmClasses.bog
 !examples/chillerplant/station/ChillerPlant.bog
@@ -115,6 +123,14 @@ examples/*/keep*.txt
 !examples/energyev/station/px/energyev/PeakPage.px
 !examples/energyev/station/px/energyev/Prices.px
 !examples/energyev/station/px/energyev/Site.px
+!examples/pidtune/station/DHT.bog
+!examples/pidtune/station/PidTune.bog
+!examples/pidtune/station/charts/pidtune/DHT-dhw.chart
+!examples/pidtune/station/charts/pidtune/DHT-heat.chart
+!examples/pidtune/station/px/pidtune/DH-ex2-tune.px
+!examples/pidtune/station/px/pidtune/DHT-trend-dhw.px
+!examples/pidtune/station/px/pidtune/DHT-trend-heat.px
+!examples/pidtune/station/px/pidtune/PidTune.px
 !examples/yard/station/AlarmClasses.bog
 !examples/yard/station/Yard.bog
 !examples/yard/station/px/yard/Booking.px

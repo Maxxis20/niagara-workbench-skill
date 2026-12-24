@@ -1,0 +1,88 @@
+{
+ "test": "T2",
+ "what": "model B: Ku 1.9..3.8, Tu 17..27 s (program cycle 0.5 s)",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "steps 1 -> 2 -> 3 -> 4 in order",
+   "value": 1234.0,
+   "limit": "= 1234.0",
+   "pass": true
+  },
+  {
+   "check": "Ku",
+   "value": 2.493,
+   "limit": "1.9..3.8",
+   "pass": true
+  },
+  {
+   "check": "Tu, s",
+   "value": 21.0,
+   "limit": "17.0..27.0",
+   "pass": true
+  },
+  {
+   "check": "finished within 10 min (Start to Result), s",
+   "value": 130.5,
+   "limit": "..600.0",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "PV range during the test 44.87 .. 55.18 % (set value 50; B swings about 4.9 %: the +- 5 % band is a T1 condition in the requirements, recorded here, not judged)"
+ ],
+ "data": {
+  "result": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 2.493,
+   "tu": 21.0,
+   "amp": 5.132,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 10.5,
+   "out0": 25.0,
+   "runT": 130.5,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 0.779,
+   "pTi": 46.2,
+   "pTd": 0.0,
+   "pKpN": 0.779,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+484s B2 result: Ku 2.493, Tu 21.0 s, a 5.132 %, h 0.5 %, d 10.0 %; proposal Kp 0.779, Ti 46.2 s",
+   "reasonText": "",
+   "drvOk": false,
+   "act": 17.73731666666666,
+   "handBack": false,
+   "rec.pvMax": 55.184,
+   "rec.pvMin": 44.868,
+   "rec.j0": 10.0,
+   "rec.jb": -2.776,
+   "rec.eb": 1.382,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 5.184,
+   "rec.sp0": 50.0,
+   "rec.t": 144.0
+  }
+ },
+ "verdict": "PASS"
+}

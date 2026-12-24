@@ -1,0 +1,99 @@
+{
+ "test": "T11",
+ "what": "noise +- 0.3 % of span: h = 3 x noise, no half cycle shorter than L, result in the T1 limits widened by a quarter",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "1956972",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:14",
+ "checks": [
+  {
+   "check": "loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "noise measured, % of span (0.3 injected)",
+   "value": 0.32,
+   "limit": "0.2..0.35",
+   "pass": true
+  },
+  {
+   "check": "h = 3 x the measured noise, %",
+   "value": 0.97,
+   "limit": "0.6..1.05",
+   "pass": true
+  },
+  {
+   "check": "no half cycle shorter than L = 10 s, shortest",
+   "value": 28.7,
+   "limit": "10.0..",
+   "pass": true
+  },
+  {
+   "check": "Ku",
+   "value": 5.45,
+   "limit": "4.4..13.75",
+   "pass": true
+  },
+  {
+   "check": "Tu, s",
+   "value": 60.67,
+   "limit": "28.8..70.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 5.45,
+   "tu": 60.67,
+   "amp": 2.53,
+   "hz": 0.97,
+   "dz": 10.0,
+   "noise": 0.32,
+   "halfMin": 28.7,
+   "out0": 50.32,
+   "runT": 293.4,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 1.7,
+   "pTi": 133.5,
+   "pTd": 0.0,
+   "pKpN": 1.7,
+   "valid": true,
+   "mode": "Auto",
+   "log": "24-Dec-26 3:14 AM EET A11 result: Ku 5.449, Tu 60.7 s, a 2.529, h 0.968, d 10.0; proposal Kp 1.703, Ti 133.5 s",
+   "reasonText": "",
+   "handBack": false,
+   "drv": null,
+   "drvOk": false,
+   "rec.pvMax": 52.84,
+   "rec.pvMin": 47.15,
+   "rec.j0": -9.94,
+   "rec.jb": -0.37,
+   "rec.eb": 0.52,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 2.85,
+   "rec.sp0": 50.0,
+   "rec.t": 322.0,
+   "act": 49.8
+  }
+ },
+ "verdict": "PASS"
+}

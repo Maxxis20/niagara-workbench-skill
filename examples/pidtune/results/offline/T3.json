@@ -1,0 +1,116 @@
+{
+ "test": "T3",
+ "what": "no jump: output moves by d at the start, back to Out0 at the end, the PID in Auto takes over within 1 % of it; Kp, Ti, Td still the old values",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "output change at the relay start = d: | |j0| - d |, %",
+   "value": 0.0,
+   "limit": "..0.1",
+   "pass": true
+  },
+  {
+   "check": "output at Out0 in the hand-back tick, |actuator - Out0| %",
+   "value": 0.0,
+   "limit": "..0.01",
+   "pass": true
+  },
+  {
+   "check": "first PID output after the hand-back - Out0 (handed back at the set value crossing), %",
+   "value": 0.494,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "Kp untouched (LoopPoint gain, read by the tuner)",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "Ti untouched (s)",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "Td untouched (s)",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "PID in Auto again",
+   "value": "Auto",
+   "limit": "= 'Auto'",
+   "pass": true
+  },
+  {
+   "check": "the tuner no longer drives (in9 null)",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 6.527,
+   "tu": 49.0,
+   "amp": 2.014,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 24.5,
+   "out0": 50.0,
+   "runT": 264.0,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 2.04,
+   "pTi": 107.8,
+   "pTd": 0.0,
+   "pKpN": 2.04,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+793s A3 result: Ku 6.527, Tu 49.0 s, a 2.014 %, h 0.5 %, d 10.0 %; proposal Kp 2.04, Ti 107.8 s",
+   "reasonText": "",
+   "drvOk": false,
+   "act": 48.68970833333334,
+   "handBack": false,
+   "rec.pvMax": 52.015,
+   "rec.pvMin": 47.986,
+   "rec.j0": 10.0,
+   "rec.jb": -0.494,
+   "rec.eb": 0.246,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 2.015,
+   "rec.sp0": 50.0,
+   "rec.t": 289.0
+  }
+ },
+ "verdict": "PASS"
+}

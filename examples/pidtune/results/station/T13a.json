@@ -1,0 +1,523 @@
+{
+ "test": "T13a",
+ "what": "dh-ex2 as it is (pure lags, Delay L = 0): each loop tuned; the honest record",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "1956972",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:08",
+ "checks": [
+  {
+   "check": "T1: settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "T1: Aborted with reason 10 (swing no wider than the hysteresis), no proposal",
+   "value": [
+    9.0,
+    10.0
+   ],
+   "limit": "= (9.0, 10.0)",
+   "pass": true
+  },
+  {
+   "check": "T1: tuning untouched (as the station shows it, 2 decimals)",
+   "value": [
+    1.67,
+    15.0
+   ],
+   "limit": "= (1.67, 15.0)",
+   "pass": true
+  },
+  {
+   "check": "T2: settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "T2: Aborted with reason 10 (swing no wider than the hysteresis), no proposal",
+   "value": [
+    9.0,
+    10.0
+   ],
+   "limit": "= (9.0, 10.0)",
+   "pass": true
+  },
+  {
+   "check": "T2: tuning untouched (as the station shows it, 2 decimals)",
+   "value": [
+    2.5,
+    60.0
+   ],
+   "limit": "= (2.5, 60.0)",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "test conditions of the copy: outdoor -5 degC, tapping 6 l/min, outdoor filter 20 s (900 s in the example)",
+  "T1: step 9.0, reason 10.0 (swing no wider than the hysteresis: no dead time to measure), log: 24-Dec-26 3:05 AM EET T1 abort 10: swing no wider than the hysteresis: no dead time to measure",
+  "T2: step 9.0, reason 10.0 (swing no wider than the hysteresis: no dead time to measure), log: 24-Dec-26 3:08 AM EET T2 abort 10: swing no wider than the hysteresis: no dead time to measure"
+ ],
+ "data": {
+  "T1": {
+   "step": 9.0,
+   "seq": 1239.0,
+   "ku": 0.0,
+   "tu": 0.0,
+   "amp": 0.0,
+   "hz": 0.5,
+   "dz": 10.0,
+   "out0": 40.12,
+   "runT": 51.7,
+   "reason": 10.0,
+   "reasonText": "swing no wider than the hysteresis: no dead time to measure",
+   "kp": 1.67,
+   "ti": 15.0,
+   "pKp": 0.0,
+   "pTi": 0.0,
+   "pKi": 0.0,
+   "pKpN": 0.0,
+   "kpN": 1.67,
+   "log": "24-Dec-26 3:05 AM EET T1 abort 10: swing no wider than the hysteresis: no dead time to measure",
+   "rec.pvMax": 58.96,
+   "rec.pvMin": 56.87,
+   "rec.jb": 2.04,
+   "rec.eb": -0.73,
+   "rec.jh": 0.0
+  },
+  "T1_trace": [
+   [
+    2.1,
+    58.1,
+    58.0,
+    40.16,
+    2.0
+   ],
+   [
+    4.1,
+    58.1,
+    58.0,
+    40.16,
+    2.0
+   ],
+   [
+    6.2,
+    58.1,
+    58.0,
+    40.15,
+    2.0
+   ],
+   [
+    8.2,
+    58.1,
+    58.0,
+    40.14,
+    2.0
+   ],
+   [
+    10.3,
+    58.1,
+    58.0,
+    40.14,
+    2.0
+   ],
+   [
+    12.3,
+    58.1,
+    58.0,
+    40.13,
+    2.0
+   ],
+   [
+    14.4,
+    58.1,
+    58.0,
+    40.12,
+    2.0
+   ],
+   [
+    16.4,
+    58.1,
+    58.0,
+    40.11,
+    2.0
+   ],
+   [
+    18.5,
+    58.1,
+    58.0,
+    40.11,
+    2.0
+   ],
+   [
+    20.5,
+    58.0,
+    58.0,
+    40.1,
+    2.0
+   ],
+   [
+    22.6,
+    58.0,
+    58.0,
+    40.1,
+    2.0
+   ],
+   [
+    24.6,
+    58.0,
+    58.0,
+    40.09,
+    2.0
+   ],
+   [
+    26.7,
+    58.0,
+    58.0,
+    40.09,
+    2.0
+   ],
+   [
+    28.7,
+    58.0,
+    58.0,
+    40.09,
+    2.0
+   ],
+   [
+    30.8,
+    57.4,
+    58.0,
+    30.12,
+    3.0
+   ],
+   [
+    32.8,
+    58.4,
+    58.0,
+    50.12,
+    3.0
+   ],
+   [
+    34.9,
+    57.6,
+    58.0,
+    30.12,
+    3.0
+   ],
+   [
+    37.0,
+    57.8,
+    58.0,
+    50.12,
+    3.0
+   ],
+   [
+    39.0,
+    58.9,
+    58.0,
+    50.12,
+    3.0
+   ],
+   [
+    41.1,
+    57.3,
+    58.0,
+    30.12,
+    3.0
+   ],
+   [
+    43.1,
+    58.4,
+    58.0,
+    50.12,
+    3.0
+   ],
+   [
+    45.2,
+    57.6,
+    58.0,
+    30.12,
+    3.0
+   ],
+   [
+    47.2,
+    57.8,
+    58.0,
+    50.12,
+    3.0
+   ],
+   [
+    49.3,
+    58.9,
+    58.0,
+    50.12,
+    3.0
+   ],
+   [
+    51.3,
+    57.2,
+    58.0,
+    30.12,
+    3.0
+   ],
+   [
+    53.4,
+    57.5,
+    58.0,
+    41.31,
+    9.0
+   ]
+  ],
+  "T2": {
+   "step": 9.0,
+   "seq": 1239.0,
+   "ku": 0.0,
+   "tu": 0.0,
+   "amp": 0.0,
+   "hz": 0.5,
+   "dz": 10.0,
+   "out0": 24.62,
+   "runT": 63.4,
+   "reason": 10.0,
+   "reasonText": "swing no wider than the hysteresis: no dead time to measure",
+   "kp": 2.5,
+   "ti": 60.0,
+   "pKp": 0.0,
+   "pTi": 0.0,
+   "pKi": 0.0,
+   "pKpN": 0.0,
+   "kpN": 2.5,
+   "log": "24-Dec-26 3:08 AM EET T2 abort 10: swing no wider than the hysteresis: no dead time to measure",
+   "rec.pvMax": 45.9,
+   "rec.pvMin": 44.57,
+   "rec.jb": 1.02,
+   "rec.eb": -0.32,
+   "rec.jh": 0.0
+  },
+  "T2_trace": [
+   [
+    2.1,
+    45.5,
+    45.25,
+    24.66,
+    2.0
+   ],
+   [
+    4.1,
+    45.5,
+    45.25,
+    24.65,
+    2.0
+   ],
+   [
+    6.2,
+    45.5,
+    45.25,
+    24.65,
+    2.0
+   ],
+   [
+    8.2,
+    45.4,
+    45.25,
+    24.64,
+    2.0
+   ],
+   [
+    10.3,
+    45.4,
+    45.25,
+    24.63,
+    2.0
+   ],
+   [
+    12.3,
+    45.4,
+    45.25,
+    24.63,
+    2.0
+   ],
+   [
+    14.4,
+    45.4,
+    45.25,
+    24.63,
+    2.0
+   ],
+   [
+    16.4,
+    45.4,
+    45.25,
+    24.62,
+    2.0
+   ],
+   [
+    18.5,
+    45.4,
+    45.25,
+    24.62,
+    2.0
+   ],
+   [
+    20.5,
+    45.4,
+    45.25,
+    24.61,
+    2.0
+   ],
+   [
+    22.6,
+    45.4,
+    45.25,
+    24.61,
+    2.0
+   ],
+   [
+    24.6,
+    45.4,
+    45.25,
+    24.61,
+    2.0
+   ],
+   [
+    26.7,
+    45.4,
+    45.25,
+    24.6,
+    2.0
+   ],
+   [
+    28.7,
+    45.4,
+    45.25,
+    24.6,
+    2.0
+   ],
+   [
+    30.8,
+    45.0,
+    45.25,
+    14.62,
+    3.0
+   ],
+   [
+    32.8,
+    44.7,
+    45.25,
+    14.62,
+    3.0
+   ],
+   [
+    34.9,
+    45.4,
+    45.25,
+    34.62,
+    3.0
+   ],
+   [
+    37.0,
+    45.8,
+    45.25,
+    34.62,
+    3.0
+   ],
+   [
+    39.0,
+    45.0,
+    45.25,
+    14.62,
+    3.0
+   ],
+   [
+    41.1,
+    44.6,
+    45.25,
+    14.62,
+    3.0
+   ],
+   [
+    43.1,
+    45.6,
+    45.25,
+    34.62,
+    3.0
+   ],
+   [
+    45.2,
+    45.9,
+    45.25,
+    34.62,
+    3.0
+   ],
+   [
+    47.2,
+    44.9,
+    45.25,
+    14.62,
+    3.0
+   ],
+   [
+    49.3,
+    45.3,
+    45.25,
+    34.62,
+    3.0
+   ],
+   [
+    51.3,
+    45.7,
+    45.25,
+    34.62,
+    3.0
+   ],
+   [
+    53.4,
+    45.1,
+    45.25,
+    14.62,
+    3.0
+   ],
+   [
+    55.4,
+    44.7,
+    45.25,
+    14.62,
+    3.0
+   ],
+   [
+    57.5,
+    45.5,
+    45.25,
+    34.62,
+    3.0
+   ],
+   [
+    59.5,
+    45.8,
+    45.25,
+    34.62,
+    3.0
+   ],
+   [
+    61.6,
+    44.9,
+    45.25,
+    14.62,
+    3.0
+   ],
+   [
+    63.6,
+    44.6,
+    45.25,
+    14.62,
+    9.0
+   ]
+  ]
+ },
+ "verdict": "PASS"
+}

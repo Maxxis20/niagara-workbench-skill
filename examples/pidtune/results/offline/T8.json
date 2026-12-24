@@ -1,0 +1,110 @@
+{
+ "test": "T8",
+ "what": "time-out: plant gain 0 (stuck valve) -> Aborted \"no oscillation\" at TMax (240 s for the test)",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Aborted",
+   "value": 9.0,
+   "limit": "= 9.0",
+   "pass": true
+  },
+  {
+   "check": "reason 4 no oscillation (time-out)",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "at TMax 240 s (+- 1 tick), RunT",
+   "value": 240.0,
+   "limit": "239.4..240.6",
+   "pass": true
+  },
+  {
+   "check": "output at Out0 in the hand-back tick, |actuator - Out0| %",
+   "value": 0.0,
+   "limit": "..0.05",
+   "pass": true
+  },
+  {
+   "check": "first PID output - (Out0 + P term Kp x e = -0.00), %",
+   "value": 0.0,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "Kp untouched (LoopPoint gain, read by the tuner)",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "Ti untouched (s)",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "Td untouched (s)",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "step": 9.0,
+   "seq": 1239.0,
+   "ku": 0.0,
+   "tu": 0.0,
+   "amp": 0.0,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 0.0,
+   "out0": 50.0,
+   "runT": 240.0,
+   "reason": 4.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 0.0,
+   "pTi": 0.0,
+   "pTd": 0.0,
+   "pKpN": 0.0,
+   "valid": false,
+   "mode": "Auto",
+   "log": "t+4722s A8 abort 4: time-out: no oscillation within TMax",
+   "reasonText": "time-out: no oscillation within TMax",
+   "drvOk": false,
+   "act": 50.0,
+   "handBack": false,
+   "rec.pvMax": 50.0,
+   "rec.pvMin": 50.0,
+   "rec.j0": 10.0,
+   "rec.jb": 0.0,
+   "rec.eb": 0.0,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 240.0,
+   "rec.eAbsDrv": 0.0,
+   "rec.sp0": 50.0,
+   "rec.t": 243.0
+  }
+ },
+ "verdict": "PASS"
+}

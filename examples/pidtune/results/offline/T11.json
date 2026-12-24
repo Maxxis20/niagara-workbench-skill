@@ -1,0 +1,98 @@
+{
+ "test": "T11",
+ "what": "noise +- 0.3 % of span: h = 3 x noise, no half cycle shorter than L, result in the T1 limits widened by a quarter",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "noise measured, % of span (0.3 injected)",
+   "value": 0.292,
+   "limit": "0.2..0.35",
+   "pass": true
+  },
+  {
+   "check": "h = 3 x the measured noise, %",
+   "value": 0.875,
+   "limit": "0.6..1.05",
+   "pass": true
+  },
+  {
+   "check": "no half cycle shorter than L = 10 s, shortest",
+   "value": 26.5,
+   "limit": "10.0..",
+   "pass": true
+  },
+  {
+   "check": "Ku",
+   "value": 5.942,
+   "limit": "4.4..13.75",
+   "pass": true
+  },
+  {
+   "check": "Tu, s",
+   "value": 54.167,
+   "limit": "28.8..70.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 5.942,
+   "tu": 54.167,
+   "amp": 2.314,
+   "hz": 0.875,
+   "dz": 10.0,
+   "noise": 0.292,
+   "halfMin": 26.5,
+   "out0": 49.993,
+   "runT": 263.0,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 1.857,
+   "pTi": 119.2,
+   "pTd": 0.0,
+   "pKpN": 1.857,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+5338s A11 result: Ku 5.942, Tu 54.2 s, a 2.314 %, h 0.875 %, d 10.0 %; proposal Kp 1.857, Ti 119.2 s",
+   "reasonText": "",
+   "drvOk": false,
+   "act": 49.09031666666667,
+   "handBack": false,
+   "rec.pvMax": 52.388,
+   "rec.pvMin": 47.619,
+   "rec.j0": -10.366,
+   "rec.jb": -0.105,
+   "rec.eb": 0.056,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 2.388,
+   "rec.sp0": 50.0,
+   "rec.t": 287.0
+  }
+ },
+ "verdict": "PASS"
+}

@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<CanvasPane viewSize="1240.0,740.0" scale="fitRatio" background="#eef0f2">
+  <Rect fill="#253341" stroke="#253341" pen="1.5" geom="0.0,0.0,1240.0,54.0"/>
+  <BoundLabel layout="20.0,10.0,150.0,34.0" font="bold 20.0pt SansSerif" foreground="white" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="TIC %tag%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="180.0,15.0,520.0,26.0" font="13.0pt SansSerif" foreground="white" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%ltext%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="900.0,13.0,300.0,28.0" font="bold 13.0pt SansSerif" foreground="white" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%mode.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="720.0,13.0,160.0,28.0" font="bold 13.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Tuner/marker" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="TUNE running"/>
+        <String name="falseValue" value=""/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#ffcf4a"/>
+        <Brush name="falseValue" value="#ffffff"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="20.0,66.0,186.0,76.0"/>
+  <Label layout="30.0,70.0,120.0,18.0" text="PV" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="30.0,92.0,120.0,40.0" font="bold 24.0pt SansSerif" foreground="#2b63d9" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%pv.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="150.0,104.0,56.0,22.0" font="12.0pt SansSerif" foreground="#6b7178" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%unit%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="216.0,66.0,186.0,76.0"/>
+  <Label layout="226.0,70.0,120.0,18.0" text="Set value" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="226.0,92.0,120.0,40.0" font="bold 24.0pt SansSerif" foreground="#2e9a4e" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sp.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="346.0,104.0,56.0,22.0" font="12.0pt SansSerif" foreground="#6b7178" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%unit%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="412.0,66.0,186.0,76.0"/>
+  <Label layout="422.0,70.0,120.0,18.0" text="Output" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="422.0,92.0,120.0,40.0" font="bold 24.0pt SansSerif" foreground="#d9921f" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%u.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="542.0,104.0,50.0,22.0" text="%" font="12.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Label layout="20.0,150.0,60.0,22.0" text="Mode" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="80.0,150.0,170.0,22.0" font="bold 12.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%mode.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="280.0,150.0,80.0,22.0" text="Direction" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="360.0,150.0,230.0,22.0" font="11.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%dirText.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="#f6f7f8" stroke="#f6f7f8" pen="1.5" geom="20.0,180.0,566.0,32.0"/>
+  <Label layout="30.0,185.0,190.0,22.0" text="Gain Kp  (% per unit)" font="11.0pt SansSerif" foreground="#203040" halign="left"/>
+  <ImageButton layout="320.0,182.0,56.0,28.0" text="-0.1">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="21"/>
+  </ImageButton>
+  <BoundLabel layout="382.0,184.0,96.0,24.0" font="bold 15.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%kp.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="486.0,182.0,56.0,28.0" text="+0.1">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="22"/>
+  </ImageButton>
+  <Rect fill="#f6f7f8" stroke="#f6f7f8" pen="1.5" geom="20.0,216.0,566.0,32.0"/>
+  <Label layout="30.0,221.0,190.0,22.0" text="Integral Ti  s" font="11.0pt SansSerif" foreground="#203040" halign="left"/>
+  <ImageButton layout="320.0,218.0,56.0,28.0" text="-10">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="23"/>
+  </ImageButton>
+  <BoundLabel layout="382.0,220.0,96.0,24.0" font="bold 15.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%ti.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="486.0,218.0,56.0,28.0" text="+10">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="24"/>
+  </ImageButton>
+  <Rect fill="#f6f7f8" stroke="#f6f7f8" pen="1.5" geom="20.0,252.0,566.0,32.0"/>
+  <Label layout="30.0,257.0,190.0,22.0" text="Derivative Td  s" font="11.0pt SansSerif" foreground="#203040" halign="left"/>
+  <ImageButton layout="320.0,254.0,56.0,28.0" text="-10">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="25"/>
+  </ImageButton>
+  <BoundLabel layout="382.0,256.0,96.0,24.0" font="bold 15.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%td.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="486.0,254.0,56.0,28.0" text="+10">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="26"/>
+  </ImageButton>
+  <Label layout="20.0,290.0,100.0,20.0" text="Output limits" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="120.0,290.0,130.0,20.0" font="10.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%limText.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="280.0,290.0,90.0,20.0" text="Last tuning" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="370.0,290.0,216.0,20.0" font="10.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%tLast.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Line stroke="#c9cdd1" pen="1.0" geom="20.0,316.0 586.0,316.0"/>
+  <ImageButton layout="20.0,326.0,130.0,34.0" text="Start test">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="1"/>
+  </ImageButton>
+  <ImageButton layout="158.0,326.0,150.0,34.0" text="Abort / close">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="2"/>
+  </ImageButton>
+  <BoundLabel layout="320.0,326.0,266.0,34.0" font="9.0pt SansSerif" foreground="#6b7178" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%ask.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="20.0,368.0,566.0,62.0"/>
+  <BoundLabel layout="30.0,372.0,200.0,24.0" font="bold 14.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%stepLine.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="240.0,372.0,200.0,24.0" font="12.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%cycleText.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="450.0,372.0,126.0,24.0" font="bold 14.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%stepTime.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="30.0,400.0,546.0,22.0" font="10.0pt SansSerif" foreground="#6b7178" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="next: %condText.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Bargraph layout="20.0,436.0,566.0,10.0" min="0.0" max="100.0" fill="#0f7f86" background="white" orientation="horizontal" valueVisible="false" scaleVisible="false">
+    <ValueBinding ord="slot:Tuner/progress">
+      <INumericToNumber name="value"/>
+    </ValueBinding>
+  </Bargraph>
+  <BoundLabel layout="20.0,452.0,566.0,22.0" font="bold 11.0pt SansSerif" foreground="#c8352b" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%reasonText.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="20.0,478.0,80.0,18.0" text="Ku" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="20.0,496.0,96.0,26.0" font="bold 16.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sKu.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="162.0,478.0,80.0,18.0" text="Tu" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="162.0,496.0,96.0,26.0" font="bold 16.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sTu.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="262.0,500.0,30.0,20.0" text="s" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Label layout="304.0,478.0,80.0,18.0" text="a" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="304.0,496.0,96.0,26.0" font="bold 16.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sAmp.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="404.0,500.0,30.0,20.0" text="%" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Label layout="446.0,478.0,80.0,18.0" text="relay d" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <BoundLabel layout="446.0,496.0,96.0,26.0" font="bold 16.0pt SansSerif" foreground="#1f2328" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%dz.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="546.0,500.0,30.0,20.0" text="%" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Label layout="20.0,534.0,50.0,26.0" text="Rule" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <ImageButton layout="70.0,532.0,160.0,30.0" text="Calm PI">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="11"/>
+  </ImageButton>
+  <ImageButton layout="238.0,532.0,160.0,30.0" text="Fast PI">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="12"/>
+  </ImageButton>
+  <ImageButton layout="406.0,532.0,120.0,30.0" text="PID">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="13"/>
+  </ImageButton>
+  <BoundLabel layout="70.0,566.0,180.0,20.0" font="10.0pt SansSerif" foreground="#0f7f86" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%ruleText.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="256.0,566.0,330.0,20.0" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%resHead.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Label layout="170.0,590.0,80.0,18.0" text="present" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="right"/>
+  <Label layout="270.0,590.0,80.0,18.0" text="proposed" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="right"/>
+  <Label layout="360.0,590.0,70.0,18.0" text="change %" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="right"/>
+  <Rect fill="#f6f7f8" stroke="#f6f7f8" pen="1.5" geom="20.0,610.0,420.0,28.0"/>
+  <Label layout="30.0,614.0,80.0,20.0" text="Kp" font="11.0pt SansSerif" foreground="#203040" halign="left"/>
+  <BoundLabel layout="170.0,614.0,80.0,20.0" font="12.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%kp.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="270.0,614.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#0f7f86" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sPKp.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="360.0,614.0,70.0,20.0" font="12.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sChKp.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="#f6f7f8" stroke="#f6f7f8" pen="1.5" geom="20.0,640.0,420.0,28.0"/>
+  <Label layout="30.0,644.0,80.0,20.0" text="Ti  s" font="11.0pt SansSerif" foreground="#203040" halign="left"/>
+  <BoundLabel layout="170.0,644.0,80.0,20.0" font="12.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%ti.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="270.0,644.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#0f7f86" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sPTi.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="360.0,644.0,70.0,20.0" font="12.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sChTi.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="#f6f7f8" stroke="#f6f7f8" pen="1.5" geom="20.0,670.0,420.0,28.0"/>
+  <Label layout="30.0,674.0,80.0,20.0" text="Td  s" font="11.0pt SansSerif" foreground="#203040" halign="left"/>
+  <BoundLabel layout="170.0,674.0,80.0,20.0" font="12.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%td.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="270.0,674.0,80.0,20.0" font="bold 12.0pt SansSerif" foreground="#0f7f86" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sPTd.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <BoundLabel layout="360.0,674.0,70.0,20.0" font="12.0pt SansSerif" foreground="#1f2328" halign="right">
+    <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
+      <ObjectToString name="text" format="%sChTd.value%"/>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <ImageButton layout="456.0,610.0,130.0,40.0" text="Apply">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="3"/>
+  </ImageButton>
+  <ImageButton layout="456.0,658.0,130.0,30.0" text="Undo">
+    <ActionBinding ord="slot:Cmd/set" widgetEvent="actionPerformed" actionArg="4"/>
+  </ImageButton>
+  <BoundLabel layout="456.0,692.0,130.0,18.0" font="bold 9.0pt SansSerif" halign="left">
+    <BoundLabelBinding ord="slot:Tuner/clamp" statusEffect="none">
+      <IBooleanToSimple name="text">
+        <String name="trueValue" value="clamped to limits"/>
+        <String name="falseValue" value=""/>
+      </IBooleanToSimple>
+      <IBooleanToSimple name="foreground">
+        <Brush name="trueValue" value="#c8352b"/>
+        <Brush name="falseValue" value="#6b7178"/>
+      </IBooleanToSimple>
+    </BoundLabelBinding>
+  </BoundLabel>
+  <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="610.0,66.0,614.0,658.0"/>
+  <Label layout="622.0,72.0,300.0,20.0" text="TREND OF THE TEST" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+  <Label layout="622.0,94.0,560.0,18.0" text="PV minus set value (Err, % of span)" font="10.0pt SansSerif" foreground="#2b63d9" halign="left"/>
+  <WebWidget layout="622.0,114.0,590.0,290.0" js="view:webChart:ChartWidget">
+    <Boolean name="enabled" f="3" value="true"/>
+    <WbViewBinding ord="slot:Err"/>
+    <DisplayVisibility name="titleVisibility" f="3" value="hide"/>
+    <DisplayVisibility name="legendVisibility" f="3" value="responsive"/>
+  </WebWidget>
+  <Label layout="622.0,412.0,560.0,18.0" text="Output (U, %)" font="10.0pt SansSerif" foreground="#d9921f" halign="left"/>
+  <WebWidget layout="622.0,432.0,590.0,280.0" js="view:webChart:ChartWidget">
+    <Boolean name="enabled" f="3" value="true"/>
+    <WbViewBinding ord="slot:U"/>
+    <DisplayVisibility name="titleVisibility" f="3" value="hide"/>
+    <DisplayVisibility name="legendVisibility" f="3" value="responsive"/>
+  </WebWidget>
+</CanvasPane>
+</content>
+</px>

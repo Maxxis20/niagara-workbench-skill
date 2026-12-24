@@ -217,3 +217,4 @@ Access Bridge. Measure before building on it.
 | `reference/changes.md` | changes on a running station (propose, apply, undo, the levels a write really uses, a bulk change with real output) and the commissioning report |
 | `reference/blocks.md` | points, kitControl blocks, the PID block measured, recipes (lag, latch, curve, plant model), measured behaviour for safety logic (inputs without fallback, status words, safe positions), a test set for a generated plant |
 | `reference/README.md` | index of the reference pages |
+| `examples/pidtune` | a reusable Program unit bound to any LoopPoint by slot paths: a relay PID auto-tuner with a shared Px pop-up, offline and station tests |

@@ -1,0 +1,180 @@
+{
+ "test": "T9",
+ "what": "operator: Abort button; then the operator switches to Man (override) in mid-test -> Aborted, the manual output stands",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Abort button: Aborted",
+   "value": 9.0,
+   "limit": "= 9.0",
+   "pass": true
+  },
+  {
+   "check": "reason 1 operator",
+   "value": 1.0,
+   "limit": "= 1.0",
+   "pass": true
+  },
+  {
+   "check": "output at Out0 in the hand-back tick, |actuator - Out0| %",
+   "value": 0.0,
+   "limit": "..0.05",
+   "pass": true
+  },
+  {
+   "check": "first PID output - (Out0 + P term Kp x e = -3.49), %",
+   "value": 0.02,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "Kp untouched (LoopPoint gain, read by the tuner)",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "Ti untouched (s)",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "Td untouched (s)",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "Man: loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Man in mid-test: Aborted",
+   "value": 9.0,
+   "limit": "= 9.0",
+   "pass": true
+  },
+  {
+   "check": "reason 5 mode changed",
+   "value": 5.0,
+   "limit": "= 5.0",
+   "pass": true
+  },
+  {
+   "check": "the tuner no longer drives (in9 null)",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "the operator's manual output 40 % stands after 30 s",
+   "value": 40.0,
+   "limit": "39.99..40.01",
+   "pass": true
+  },
+  {
+   "check": "mode shown Manual",
+   "value": "Manual",
+   "limit": "= 'Manual'",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "abort": {
+   "step": 9.0,
+   "seq": 1239.0,
+   "ku": 0.0,
+   "tu": 0.0,
+   "amp": 0.0,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 0.0,
+   "out0": 50.0,
+   "runT": 50.5,
+   "reason": 1.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 0.0,
+   "pTi": 0.0,
+   "pTd": 0.0,
+   "pKpN": 0.0,
+   "valid": false,
+   "mode": "Auto",
+   "log": "t+4808s A9 abort 1: aborted by the operator",
+   "reasonText": "aborted by the operator",
+   "drvOk": false,
+   "act": 46.075700000000005,
+   "handBack": false,
+   "rec.pvMax": 52.015,
+   "rec.pvMin": 50.0,
+   "rec.j0": 10.0,
+   "rec.jb": -3.503,
+   "rec.eb": 1.744,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 50.5,
+   "rec.eAbsDrv": 1.605,
+   "rec.sp0": 50.0,
+   "rec.t": 54.0
+  },
+  "man": {
+   "step": 9.0,
+   "seq": 1239.0,
+   "ku": 0.0,
+   "tu": 0.0,
+   "amp": 0.0,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 0.0,
+   "out0": 50.0,
+   "runT": 50.5,
+   "reason": 5.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 0.0,
+   "pTi": 0.0,
+   "pTd": 0.0,
+   "pKpN": 0.0,
+   "valid": false,
+   "mode": "Manual",
+   "log": "t+4894s A9M abort 5: loop left Auto (operator or enable)",
+   "reasonText": "loop left Auto (operator or enable)",
+   "drvOk": false,
+   "act": 40.0,
+   "handBack": false,
+   "rec.pvMax": 52.015,
+   "rec.pvMin": 50.0,
+   "rec.j0": 10.0,
+   "rec.jb": -10.0,
+   "rec.eb": 1.675,
+   "rec.jh": -10.0,
+   "rec.tx": 0.0,
+   "rec.ta": 50.5,
+   "rec.eAbsDrv": 1.535,
+   "rec.sp0": 50.0,
+   "rec.t": 54.0
+  }
+ },
+ "verdict": "PASS"
+}

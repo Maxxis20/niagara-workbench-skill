@@ -236,10 +236,32 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
 - **proven** (4.15) Operator values written back after an apply: running energy totals count on between the write
   and the read back (no equality check on them); a write-back run later from an old file of saved values wrote stale values
   (classes, totals, a peak period's energy). blocks.md, "Operator values over an apply --replace".
+- **seen** (4.15, `examples/pidtune`) `getString("x")` on a Program's own StatusString output threw; the execute
+  ended there, and every output written after that line kept its last value with status ok (the tuner's PV and
+  mode stood still, a test recorder fed from them saw no set value step). Read a StatusString slot as
+  `((BStatusString) get("x")).getValue()`: blocks.md, "Program objects".
 - **untested** A Program taking text through a `baja:StatusString` input slot linked from a StringWritable (a JSON
   message from an MQTT string point), parsed by hand in the one class.
 - **untested** A station restart with a generated Program (config.bog holds it complete after a save), signed
   Programs, inner classes, ProgramAction slots, Robots.
+
+- **proven** (4.15, PID auto-tuner, `examples/pidtune`) A Program resolves an ord to ANOTHER component and reads and
+  writes it: `(BComponent) BOrd.make("station:|slot:/DHT/TC1_DHW/TC1").get(getComponent())` (import
+  `javax.baja.naming`), `c.get("proportionalConstant")` as `BDouble`, `c.set(name, BDouble.make(v))`, an enum's
+  `getTag()`, `c.invoke(c.getAction("set"), BDouble.make(0))` on a writable. 22 tuner Programs bound this way, no
+  link into the bound loop. Resolve again when `!c.isRunning()` (an apply replaced it) and when the ord string
+  changes: a component kept from before goes on being used after the ord is set elsewhere (seen in T12).
+- **proven** (4.15) Driving a loop's output from outside: a link into the actuator point's `in9` (the LoopPoint keeps
+  `in10`); a null `in9` hands back in the same tick; an override (`in8`) wins over it. A LoopPoint has no tracking:
+  released while the error is large its P term moves the output by Kp x e at once (`examples/pidtune`, hand-back).
+- **proven** (4.15) A LoopPoint does not hold on a null / faulted `controlledVariable`: its output went to its limit
+  (heating), consistent with the PV taken as 0 (`examples/pidtune` T10). Gate `loopEnable` with the PV's status
+  (`reference/blocks.md`).
+- **proven** (4.15) A writable fed by a link skips an input of status fault and falls to its fallback: a model or
+  sensor fault then reads as a healthy value unless the point has a null fallback (`nbog.null_fallback`); found
+  again in `examples/pidtune` (the PV-bad test saw no bad PV until the fallback was made null).
+- **seen** (4.15) A BOX session of `nweb.Box` expires when unused for some minutes ("Could not find Server
+  Session"): a long test logs in again and opens a new Box (`examples/pidtune/bench.py`).
 
 ## Graphics (Px)
 
@@ -316,6 +338,11 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   100 ms did. PIL merges identical frames.
 - **untested** Tabs and includes, the browser side (Hx / HTML5). A browser on the Workbench machine reached the
   station's login page but showed its content area blank.
+
+- **proven** (4.15 Px Viewer) Px bindings reach a Program's dynamic slots: a `BoundLabelBinding` on `slot:Tuner` with
+  format `%kp.value%` (or `%ltext%` for a plain String property); an `IBooleanToSimple` on a boolean slot
+  (`slot:Tuner/marker`); a `Bargraph` on `slot:Tuner/progress`. A faceplate needs no mirror points.
+  A literal `%` in such a format breaks it (the label shows `ERROR %...`): let the Program write the text.
 
 ## Drivers (details: `reference/drivers.md`)
 

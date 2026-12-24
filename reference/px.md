@@ -162,6 +162,13 @@ Not tried: a turn rate or rotation by a value (one GIF per speed band would do),
   at uneven intervals.
 - A page that replaces the current one: `link(x, y, w, 'Trends', 'station:|slot:/Plant|view:Trends')`.
 
+## A faceplate on a Program (**proven** 4.15)
+
+Bind straight to the Program's slots: `value(x, y, 'slot:Tuner', fmt='%kp.value%')`, `state(.., 'slot:Tuner/marker', ..)`,
+`bar(.., 'slot:Tuner/progress')`. No mirror points. A literal `%` inside the format breaks the label: let the Program
+write whole texts (`"0.0 .. 100.0 %"`). One shared pop-up with ords relative to the folder it is a view of; buttons
+set a command point the Program reads and sets back to 0 (`examples/pidtune/make_popup.py`).
+
 ## Not proven
 
 Tabs and includes, the page in a browser (Hx / HTML5 profile), an arrow

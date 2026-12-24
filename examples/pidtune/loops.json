@@ -1,0 +1,29 @@
+{
+  "comment": "One entry per loop: a model loop (kitControl:LoopPoint, actuator point, plant model Program) with its tuner copy (folder Tune_<tag>: the PidTune Program, its command point, log, trend points, pop-up view). Models A and B of the requirements, R = model A reverse acting (cooling: a direct-acting LoopPoint). 'bench' lists the test copies (tests run in parallel, one copy each); 'over' changes a copy's model or tuner numbers. Adding a loop = one entry plus python3 gen.py.",
+  "folder": "PidTune",
+  "tune_defaults": {"d": 10.0, "h": 0.5, "tSet": 30.0, "band": 2.0, "tMax": 1800.0, "guard": 10.0, "rule": 1,
+                    "kpMin": 0.1, "kpMax": 20.0, "tiMin": 5.0, "tiMax": 3600.0, "tdUnitS": 60.0},
+  "loops": [
+    {"tag": "A", "text": "Model A, heating circuit like",
+     "model": {"K": 1.0, "tau": 60.0, "L": 10.0, "uref": 50.0, "load": 0.0, "seed": 11},
+     "pid": {"reverse": true, "pvLo": 0.0, "pvHi": 100.0, "unit": "%", "sp": 50.0, "kp": 2.0, "ti": 120.0,
+             "outLo": 0.0, "outHi": 100.0, "hold": true}},
+    {"tag": "B", "text": "Model B, fast, high gain",
+     "model": {"K": 2.0, "tau": 20.0, "L": 5.0, "uref": 25.0, "load": 0.0, "seed": 23},
+     "pid": {"reverse": true, "pvLo": 0.0, "pvHi": 100.0, "unit": "%", "sp": 50.0, "kp": 2.0, "ti": 120.0,
+             "outLo": 0.0, "outHi": 100.0, "hold": true}},
+    {"tag": "R", "text": "Model A reverse acting (cooling)",
+     "model": {"K": -1.0, "tau": 60.0, "L": 10.0, "uref": 50.0, "load": 100.0, "seed": 37},
+     "pid": {"reverse": false, "pvLo": 0.0, "pvHi": 100.0, "unit": "%", "sp": 50.0, "kp": 2.0, "ti": 120.0,
+             "outLo": 0.0, "outHi": 100.0, "hold": true}}
+  ],
+  "bench": [
+    {"tag": "A1", "like": "A"}, {"tag": "B2", "like": "B"}, {"tag": "A3", "like": "A"}, {"tag": "A4", "like": "A"},
+    {"tag": "A5", "like": "A"}, {"tag": "B6", "like": "B"}, {"tag": "A7", "like": "A"}, {"tag": "A7X", "like": "A"},
+    {"tag": "A8", "like": "A", "over": {"tMax": 240.0}}, {"tag": "A9", "like": "A"}, {"tag": "A9M", "like": "A"},
+    {"tag": "A10", "like": "A"}, {"tag": "A11", "like": "A"},
+    {"tag": "A95", "like": "A", "over": {"uref": 95.0, "load": -45.0}},
+    {"tag": "A99", "like": "A", "over": {"uref": 99.0, "load": -49.0}},
+    {"tag": "R12", "like": "R"}, {"tag": "A12", "like": "A"}
+  ]
+}

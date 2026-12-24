@@ -1,0 +1,198 @@
+{
+ "test": "T7",
+ "what": "PV guard: plant gain x 8 in the relay -> Aborted PV guard within 1 s of the crossing, output back at Out0, values untouched; x 5 recorded too (inside the guard, valid Result with Ku a fifth)",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "1956972",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-24 03:03",
+ "checks": [
+  {
+   "check": "x 5: loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "x 5: no guard crossing while the tuner drove, largest error % (guard 10)",
+   "value": 8.375,
+   "limit": "..10.0",
+   "pass": true
+  },
+  {
+   "check": "x 5: Result (the tuner measured the changed plant)",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "x 5: Ku about Ku(A) / 5 = 1.34 (relay reads low on the safe side)",
+   "value": 1.546,
+   "limit": "1.0..1.8",
+   "pass": true
+  },
+  {
+   "check": "x 5: Kp untouched (LoopPoint gain, read by the tuner)",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "x 5: Ti untouched (s)",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "x 5: Td untouched (s)",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "x 8: loop settled before the test",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "x 8: Aborted",
+   "value": 9.0,
+   "limit": "= 9.0",
+   "pass": true
+  },
+  {
+   "check": "x 8: reason 3 PV guard",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "x 8: crossing seen, s since arm",
+   "value": 48.5,
+   "limit": "0.001..",
+   "pass": true
+  },
+  {
+   "check": "x 8: abort after the crossing, s",
+   "value": 0.0,
+   "limit": "0.0..1.0",
+   "pass": true
+  },
+  {
+   "check": "x 8: output at Out0 in the hand-back tick, |actuator - Out0| %",
+   "value": 0.0,
+   "limit": "..0.05",
+   "pass": true
+  },
+  {
+   "check": "x 8: first PID output - (Out0 + P term Kp x e = -23.43), %",
+   "value": 0.1,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "x 8: Kp untouched (LoopPoint gain, read by the tuner)",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "x 8: Ti untouched (s)",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "x 8: Td untouched (s)",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "x5": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 1.546,
+   "tu": 40.0,
+   "amp": 8.253,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 20.0,
+   "out0": 50.0,
+   "runT": 221.0,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 0.483,
+   "pTi": 88.0,
+   "pTd": 0.0,
+   "pKpN": 0.483,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+4343s A7 result: Ku 1.546, Tu 40.0 s, a 8.253 %, h 0.5 %, d 10.0 %; proposal Kp 0.483, Ti 88.0 s",
+   "reasonText": "",
+   "drvOk": false,
+   "act": 43.70280000000001,
+   "handBack": false,
+   "rec.pvMax": 58.375,
+   "rec.pvMin": 41.749,
+   "rec.j0": 10.0,
+   "rec.jb": -2.211,
+   "rec.eb": 1.101,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 8.375,
+   "rec.sp0": 50.0,
+   "rec.t": 244.0
+  },
+  "x8": {
+   "step": 9.0,
+   "seq": 1239.0,
+   "ku": 0.0,
+   "tu": 0.0,
+   "amp": 0.0,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.0,
+   "halfMin": 0.0,
+   "out0": 50.0,
+   "runT": 48.5,
+   "reason": 3.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 0.0,
+   "pTi": 0.0,
+   "pTd": 0.0,
+   "pKpN": 0.0,
+   "valid": false,
+   "mode": "Auto",
+   "log": "t+4447s A7X abort 3: PV guard: PV left set value +- guard",
+   "reasonText": "PV guard: PV left set value +- guard",
+   "drvOk": false,
+   "act": 28.308233333333327,
+   "handBack": false,
+   "rec.pvMax": 62.843,
+   "rec.pvMin": 50.0,
+   "rec.j0": 10.0,
+   "rec.jb": -23.528,
+   "rec.eb": 11.715,
+   "rec.jh": 0.0,
+   "rec.tx": 48.5,
+   "rec.ta": 48.5,
+   "rec.eAbsDrv": 10.567,
+   "rec.sp0": 50.0,
+   "rec.t": 52.0
+  }
+ },
+ "verdict": "PASS"
+}
