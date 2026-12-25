@@ -1,0 +1,66 @@
+{
+ "test": "G2",
+ "what": "PV bad during the relay, the loop's bad-PV action is hold (LoopPoint disabled by NOT bad, disableAction hold): wanted: the output held is the one from before the test, not the relay level",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "Aborted, reason 2",
+   "value": [
+    9.0,
+    2.0
+   ],
+   "limit": "= (9.0, 2.0)",
+   "pass": true
+  },
+  {
+   "check": "the tuner no longer drives",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "output 2 s after: |act - Out0| % (relay level is Out0 +- 10.0)",
+   "value": 0.0,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "output 22 s after: |act - Out0| %",
+   "value": 0.0,
+   "limit": "..1.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "after": {
+   "step": 9.0,
+   "reason": 2.0,
+   "act": 50.0,
+   "out0": 50.0,
+   "dz": 10.0,
+   "drvOk": false
+  },
+  "after20": {
+   "act": 50.0
+  }
+ },
+ "verdict": "PASS"
+}

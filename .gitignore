@@ -60,6 +60,7 @@ examples/*/keep*.txt
 !examples/pidtune/img/plant-marker.png
 !examples/pidtune/img/popup-abort.png
 !examples/pidtune/img/popup-idle.png
+!examples/pidtune/img/popup-refused-result.png
 !examples/pidtune/img/popup-relay.png
 !examples/pidtune/img/popup-result.png
 # and the station files the generators wrote, as published

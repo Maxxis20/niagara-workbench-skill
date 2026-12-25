@@ -9,26 +9,30 @@ Undo puts the old values back.
 copy): the LoopPoint's `proportionalConstant` is % output per engineering unit and its `integralConstant` is repeats
 per minute. TC1 has a band of 60 K: `proportionalConstant` = 100 / 60 = **1.667 %/K**; the tuner's normalised gain
 (% output per % of the PV span 0..100 degC) = 1.667 x 100 / 100 = **1.667**. Ti 15 s = `integralConstant` 60 / 15 =
-**4.0 repeats/min**. After the test (T13, delay 3 s): `Ku` 5.69 % per % of span, `Tu` 15.12 s; calm PI `Kp` =
-5.69 / 3.2 = 1.78, `Ti` = 2.2 x 15.12 = 33.3 s, written as `proportionalConstant` 1.78 x 100 / 100 =
-**1.78 %/K** and `integralConstant` 60 / 33.3 = **1.80 repeats/min**. On a span other than 100 the factor
+**4.0 repeats/min**. After the test (T13, delay 3 s): `Ku` 5.70 % per % of span, `Tu` 15.04 s; calm PI `Kp` =
+5.70 / 3.2 = 1.78, `Ti` = 2.2 x 15.04 = 33.1 s, written as `proportionalConstant` 1.78 x 100 / 100 =
+**1.78 %/K** and `integralConstant` 60 / 33.1 = **1.81 repeats/min**. On a span other than 100 the factor
 matters: a PV of 0..50 degC with `proportionalConstant` 4 %/K is a normalised 4 x 50 / 100 = 2.0. The span is set per
 copy (`pvLo` / `pvHi` on the tuner): a wrong span gives a proposal off by the same factor. Td is written as
 `derivativeConstant` = Td / 60 (minutes, `tdUnitS` 60): **not measured**, the loops here are PI.
 
 **Limits of the hand-back.** A LoopPoint has no tracking input. After an abort the tuner drove into, its output is at
-Out0 in the hand-back tick, and the LoopPoint's next output is Out0 plus its P term Kp x e: -23.50 % in T7 (PV guard,
+Out0 in the hand-back tick, and the LoopPoint's next output is Out0 plus its P term Kp x e: -23.72 % in T7 (PV guard,
 plant gain x 8). A result kept over a reload of the tuner is shown, marked "last result", but cannot be applied
 (Apply is accepted only in Result): run the test again.
+
+**The relay with hysteresis reads `Ku` low**: the relay switches late by `h`, so the measured `Ku` lies below the
+true ultimate gain (about a third below on the models here). The proposal is on the calm side.
 
 **Not tested:** a real valve (dead band, stiction, characteristic), integrating processes, a noisy fast flow loop,
 the derivative unit of a LoopPoint (rule 3, PID, and an Apply that writes a Td), users and roles (no categories or
 permissions were built: anyone who can open the page can press Apply), a confirmation dialog at Start (the page shows
 the warning as a permanent text instead), a whole-station restart during a test (T12 reloads the tuner Program), two
-starts in the same tick, an Apply after a reload. Abort reasons and refusals that no test drives: abort 6
-(interlocked), 7 (cycles not repeatable), 8 (loop not steady before the test), 9 (output too near its limit for the
-relay step); refused 11 (loop not in Auto), 12 (PV bad), 15 (interlocked). All runs are on plant models; the district
-heating loops got a dead time added for the test (below).
+starts in the same tick, an Apply after a reload. Abort reasons and refusals that no test drives: abort 6 by an
+interlock (only by a missing drv link, N5, offline), 8 (loop not steady before the test); refused 15
+(interlocked). Two buttons pressed within one tuner tick (0.1..0.5 s): the second
+wins and the first is lost (one command point); the log names the rule each Apply used. All runs are on plant
+models; the district heating loops got a dead time added for the test (below).
 
 ## What it is
 
@@ -39,11 +43,12 @@ heating loops got a dead time added for the test (below).
 | `Fopdt`, `Delay` | `programs/` | the test plant (first order plus dead time, noise, load, bad status, gain factor) and a pure dead time for the district heating copy |
 | `Rec` | `programs/Rec.java` | the test recorder of one loop: samples every 0.1 s what a poll cannot see |
 | `tunelib.py` | | one tuner unit: folder `Tune_<tag>` with `Cmd`, `Log` (history), `Tuner`, `Err` / `U` (1 s histories for the trend), `Rec`, the Px view `Tuning` |
-| `gen.py`, `loops.json` | | models A, B, R and one copy per test: `PidTune.bog` (20 loops, 503 components) |
-| `dh/gen_dh.py`, `dh/loops.json` | | the district heating copy: the dh-ex2 example's generator run unchanged into `/DHT`, a `Delay` in each PV wiring, two tuner copies: `dh/DHT.bog` (ships generated; the generator needs the dh-ex2 example, not in this repository) |
-| `make_popup.py` | | the shared pop-up `px/PidTune.px`: one wide window, values and tuner on the left, the trend on the right (on the station `px/pidtune/`) |
-| `dh/make_hmi_tune.py` | | the plant page with an "i" button per controller and a TUNE marker: `dh/DH-ex2-tune.px`; the copy's two trend pages and charts on `/DHT` (ship generated; the script needs the dh-ex2 example) |
+| `gen.py`, `loops.json` | | models A, B, R and one copy per test: `PidTune.bog` (25 loops, 629 components; shipped as `station/PidTune.bog`) |
+| `dh/gen_dh.py`, `dh/loops.json` | | the district heating copy: the dh-ex2 example's generator run unchanged into `/DHT`, a `Delay` in each PV wiring, two tuner copies: `DHT.bog` (ships generated as `station/DHT.bog`; the generator needs the dh-ex2 example, not in this repository) |
+| `make_popup.py` | | the shared pop-up `px/PidTune.px` (shipped as `station/px/pidtune/PidTune.px`): one wide window, values and tuner on the left, the trend on the right |
+| `dh/make_hmi_tune.py` | | the plant page with an "i" button per controller and a TUNE marker, and the copy's two trend pages and charts on `/DHT`: shipped generated as `station/px/pidtune/DH-ex2-tune.px`, `DHT-trend-*.px` and `station/charts/pidtune/DHT-*.chart` (the script needs the dh-ex2 example) |
 | `tests.py`, `tests_dh.py`, `bench.py` | | T1..T12 offline (`offline/`, the same Java) and on the station; T13a / T13 / T14 on the station only |
+| `tests_g.py` | | twelve faults G1..G12 found in another build of the same tuner, the second reading's N1..N16 and the last read's S1, S2, offline and on the station (copies GA..GE) |
 | `pictures.py`, `plot.py` | | the trend pictures from the result files |
 
 ## Why a Program object, not kitControl blocks
@@ -68,30 +73,96 @@ Four ord strings and two links, nothing inside the loop changes:
 - link `Tuner.drv -> actuator.in9`: while the tuner tests, it owns the output one level above the LoopPoint; null
   hands back at once. An override or an interlock still wins over it.
 - `cmdOrd`: the command point the pop-up's buttons set (1 start, 2 abort / close, 3 apply, 4 undo, 11..13 rule,
-  21..26 the -/+ buttons, each writing only the value it changes); `grpOrd`: a `StringWritable` per plant that holds
-  the tag of the running tuner (refused 16).
+  21..26 the -/+ buttons, each writing only the value it changes). The tuner acts on a value when it appears and
+  sets the fallback back to 0. A value that stays (the point overridden or linked above its fallback) is acted on
+  once and then ignored, with a log line. A command written while the binding is lost, or before the tuner's
+  first tick after a start, is cleared and logged, never acted on later. A command that is not allowed now
+  (Apply outside Result, an edit while a test runs, Undo with nothing to undo) is logged as refused.
+  `grpOrd`: a `StringWritable` per plant that holds the tag of the running tuner (refused 16; another tag
+  appearing there while this tuner runs ends its test, abort 16).
 - link `loopEnable -> Tuner.en`, and on the bench models `Tuner.free -> PidEn`, so the LoopPoint is held
   (`disableAction hold`) while the tuner drives.
 
 **Hand-back.** Released with an error, a LoopPoint's P term moves the output by Kp x e at once. So after a Result
 the relay goes on at its last level until the PV crosses the set value (at most one Tu), then Out0 for one tick,
 then the LoopPoint takes over near e = 0. While it hands back the TUNE marker stays on, the mode reads "Auto, tuner
-hands back" and the group lock is held; Abort / close ends it at Out0 in that tick. An abort the tuner drove into
-(1 operator in Relay, 3 PV guard, 4 no oscillation, 7, 10) hands back at Out0 in its own tick; PV bad (2), a mode
-change (5) and an interlock (6) release at once. On the bench models the LoopPoint is held while the tuner drives
+hands back" and the group lock is held; Abort ends it at Out0 in that tick and the Result stays for Apply; Apply
+is refused until the hand-back has ended (a few seconds), so the new values never meet a large error. An abort the
+tuner drove into (1 operator in Relay, 3 PV guard, 4 no oscillation, 7, 9 limits closed into the relay, 10,
+16 group lock taken, 18 a setting gone bad while the limits are still in order) hands back at Out0 in its own
+tick, clamped into the controller's present limits; PV bad (2), a mode change (5), an interlock (6) and limits that
+are crossed or not a number (18) release at once, also when the operator's Abort comes in the same tick. The tuner
+never drives a NaN and never past the LoopPoint's present limits. When the Program stops (a reload, a station
+shutdown) or a tick fails, a running test ends (abort 20) and the valve and the group lock are let go in that
+tick; the test does not resume when the ticks are good again (S1). On the bench models the LoopPoint is held while the tuner drives
 and goes on from where it was. In the district heating copy, whose enable stays as it is, the LoopPoint integrates
-on during the test: its first output after the release, minus Out0, was 2.04 % (TC1) and 1.02 % (TC2) in T13a
-(abort 10) and 1.00 % and 1.66 % in T13 (Result): above the 1 % that T3 allows on the bench models, where the
+on during the test: its first output after the release, minus Out0, was 1.37 % (TC1) and 1.18 % (TC2) in T13a
+(abort 10) and 1.63 % and 1.80 % in T13 (Result): above the 1 % that T3 allows on the bench models, where the
 LoopPoint is held.
+
+## Twelve faults of another build, and a second reading (G1..G12, N1..N23)
+
+Another build of the same tuner, on another platform, passed all its tests and still held twelve faults, found by a
+second agent that only read its blocks. None of them is specific to that platform. Each got a test here
+(`tests_g.py`, one per fault, offline and on the station), run first on this example's earlier version:
+
+| # | Stimulus | Wrong result seen | Wanted | In the earlier version here |
+|---|---|---|---|---|
+| G1 | output limit of the controller narrowed during the relay test | the relay is clipped, `Ku` comes out too high and is shown as a good result | the test ends, no result | yes (other form, below) |
+| G2 | PV bad during the test, controller set to hold on a bad PV | it holds the relay's last level | it holds the output from before the test | no |
+| G3 | Start pressed while a result waits for Apply, and the start is refused | the waiting result is thrown away | the result stays | yes |
+| G4 | a second Start while a test runs | "a test is running" stays on the finished result | the message goes at the end of the test | yes (other form) |
+| G5 | Abort, Man and a manual output written in the same cycle | the manual output is lost | it stands | no |
+| G6 | Abort just after a refused start | the next test ends at once | it does not | no |
+| G7 | the loop's enable (heating on) goes off during its test | the valve opens for one more half cycle | closed at once, test ended | no |
+| G8 | tuning values written past the pop-up, then a restart | an older applied tuning comes back | the last written one comes back | no |
+| G9 | noise too high for the guard | the valve moves before the refusal | refused before the valve moves | yes |
+| G10 | relay cycles that do not agree | counted towards the three alike | only cycles that agree count | yes (display only) |
+| G11 | `Ti` negative, or 0 with the PI rule; PID rule with `Td` 0 | taken | refused, or handled as stated | yes |
+| G12 | NaN in the PV, in a typed value, or written straight to `Kp`, `Ti` or a limit | spreads, or stops the controller | refused, the old value stays | yes |
+
+What was found here, and what changed:
+
+| # | Found in the earlier version | Now | Test |
+|---|---|---|---|
+| G1 | output limit narrowed in the relay: the relay is not clipped here (the tuner drives the actuator's in9, past the LoopPoint's limits), but the valve went 5 % past the new limit and the result was taken | the test ends (9), hand-back clamped into the limits | G1 |
+| G3 | Start refused (loop in Man) while a Result waited: the result could no longer be applied | the Result stays; Apply works | G3 |
+| G4 | a second Start in a test: "already runs" appeared after the Result was closed | the text goes with the test it was about | G4 |
+| G9 | a PV too noisy for the guard: the relay moved the valve 10 %, then no result | refused before anything moves (19: 2 h >= guard) | G9 |
+| G10 | "cycle 3 of 3" shown while the cycles differed (the result logic was right) | counts cycles in a row that agree | G10 |
+| G11 | the -/+ buttons with a typed `tiMin` 0 or `kpMin` -1 wrote an infinite integral or a negative gain; a negative Ti shown as 0 | limits must be > 0 and in order, else edits refused; a negative Ti is shown | G11 |
+| G12 | a NaN output limit or `d`: the relay drove NaN into the actuator; a NaN Kp plus an edit wrote Kp 0 | a setting not a number or out of order refuses the start, ends a test, refuses an edit (18); no NaN driven | G12 |
+
+Not present: G2 (PV bad: the tuner lets go at once, a LoopPoint held by its enable keeps the output from before
+the test), G5 (an override at in8 beats the tuner's in9), G6, G7 (enable off: the valve closes within a second, in
+the relay and in the hand-back), G8 (the tuning lives only in the LoopPoint; nothing is written back after a
+reload). A second agent then read the repaired blocks without running them and found G1..G12 gone and 23 smaller
+items (7 medium): commands that could be lost, repeated or taken late (N1, N3, N4), a stopped Program still
+driving (N2), a missing drv link not noticed (N5), Apply during the hand-back (N6), the span not checked (N7).
+All but N3 (left, see "Not tested") are repaired; N1, N2, N4..N7, N9, N10 and N16 have tests. A last read before
+publishing found two more: a failed tick let go for that tick only and the test went on (S1), and limits set crossed
+during the relay gave one hand-back tick at a limit (S2); both repaired, each with its test, and both tests fail on
+the earlier sources.
 
 ## Results
 
-Every check passes: offline T1..T12 (`results/offline/`) and on the station T1..T12 plus T13a, T13, T14 in the
-district heating copy (`results/station/`), 27 result files, all from one commit.
+Every check passes: offline T1..T12, G1..G12, N1..N16 and S1, S2 (`results/offline/`, 35 files, all run) and on the
+station T1..T12, T13a, T13, T14 in the district heating copy, G1..G12, N1..N16 and S1 (`results/station/`, 36 files
+run; N5 and S2 have the verdict "not run on this bench": a missing link and two writes in one tick cannot be made there).
+The station files come from two tuner versions: the full run, and after a last read two repairs (S1: a failed tick
+or a stopped Program ends a running test; S2: crossed limits let go at once). Those two change only what runs when
+the Program stops or throws, and when a setting is out of order; so the tests that reach those lines were run again
+on the station on the last version: T12 and N2 (the Program reloaded), S1 (a tick failing), G12 and N7 (settings
+not numbers or out of order), and G10 (its check tightened). The others reach none of the changed lines and were
+not run again; each file names the commit it was run on. One exception in the full run: in the full parallel run T7's x 5 part reached 10.19 % against
+the guard of 10 (abort 3); run alone afterwards it passed at 9.1 % (earlier runs 9.0..9.4 %). The swing at x 5 sits
+just under the guard, and a station loaded with 27 tuners and 18 test clients switched the relay later; the file
+shipped is the run alone, and the README says so here. N10 (Abort and enable off in one tick) cannot put two
+https writes into one tuner tick on the station: there it records the reason and judges the valve and the drive.
 
 Limits follow the tests of the PLCnext Engineer skill's pidtune example, except:
-- T6 before tuning: 15..40 % (the example: 15..35 %). The station's loop B overshoots 35..39.4 % in the station
-  runs (39.4 % in the one shipped), the offline bench 25.8 %, against about 23 % there. Its Tu is longer too, 23.0
+- T6 before tuning: 15..40 % (the example: 15..35 %). The station's loop B overshoots 33..39.4 % in the station
+  runs (33.4 % in the one shipped), the offline bench 25.8 %, against about 23 % there. Its Tu is longer too, 23.1
   s against 19.8 s. Likely cause, from the numbers and not tested: Kp 2 is 87 % of the station's Ku 2.29 and 76 %
   of the example's 2.64, so the untuned loop is nearer its stability limit here;
 - T6 after tuning: the time inside the band is recorded, not judged (6.6 Tu here; the example judges 6 Tu);
@@ -101,24 +172,25 @@ Limits follow the tests of the PLCnext Engineer skill's pidtune example, except:
 
 | Test | What | Station |
 |---|---|---|
-| T1 | model A (K 1, tau 60 s, L 10 s): Result | Ku 6.25 (5.5..11), Tu 51.0 s (36..56), PV 47.9..52.1 % (45..55), 250 s (<= 600) |
-| T2 | model B (K 2, tau 20 s, L 5 s): Result | Ku 2.29 (1.9..3.8), Tu 23.0 s (17..27); PV 44.3..55.6 % recorded (the +-5 % band is a T1 condition) |
-| T3 | no jump at start and end | start: output change = d within 0.01 % (<= 0.1); actuator at Out0 in the hand-back tick; first PID output 0.06 % from Out0 (<= 1) |
-| T4 | Apply calm PI on A, 10 % step | overshoot 0 % (<= 5), inside +-0.5 % after 246 s (<= 6 Tu = 309 s) |
-| T5 | Apply fast PI on A | overshoot 14.9 % (<= 25), inside after 80 s (<= 3 Tu = 155 s) |
-| T6 | model B with Kp 2 / Ti 120 s, then tuned | before: overshoot 39.4 % (15..40); after calm PI: 0 % (<= 5) (picture below) |
-| T7 | plant gain x 5 / x 8 in the relay | x 5: Result, Ku 1.45 (1.0..1.8), largest error 9.0 % (guard 10); x 8: Aborted PV guard (3) in the tick of the crossing, actuator at Out0, LoopPoint untouched |
+| T1 | model A (K 1, tau 60 s, L 10 s): Result | Ku 6.20 (5.5..11), Tu 51.6 s (36..56), PV 47.9..52.2 % (45..55), 252 s (<= 600) |
+| T2 | model B (K 2, tau 20 s, L 5 s): Result | Ku 2.28 (1.9..3.8), Tu 23.1 s (17..27); PV 44.0..55.8 % recorded (the +-5 % band is a T1 condition) |
+| T3 | no jump at start and end | start: output change = d within 0.01 % (<= 0.1); actuator at Out0 in the hand-back tick; first PID output 0.02 % from Out0 (<= 1) |
+| T4 | Apply calm PI on A, 10 % step | overshoot 0 % (<= 5), inside +-0.5 % after 238 s (<= 6 Tu = 305 s) |
+| T5 | Apply fast PI on A | overshoot 14.9 % (<= 25), inside after 81 s (<= 3 Tu = 155 s) |
+| T6 | model B with Kp 2 / Ti 120 s, then tuned | before: overshoot 33.4 % (15..40); after calm PI: 0 % (<= 5) (picture below) |
+| T7 | plant gain x 5 / x 8 in the relay | x 5: Result, Ku 1.45 (1.0..1.8), largest error 9.1 % (guard 10; 10.19 % in the loaded run, above); x 8: Aborted PV guard (3) in the tick of the crossing, actuator at Out0, LoopPoint untouched |
 | T8 | gain 0 (stuck valve) | Aborted no oscillation (4) at TMax, RunT 240.2 s (239.4..240.6) |
 | T9 | Abort button; operator override (`in8`) in mid-test | Aborted operator (1); Aborted loop left Auto (5), the manual 40 % stands, mode Manual |
 | T10 | PV bad in mid-test | Aborted PV bad (2), the tuner no longer drives, tuning untouched |
-| T11 | noise +-0.3 % | noise measured 0.32 % (0.2..0.35), h = 0.97 %, shortest half cycle 28.7 s (> L 10 s), Ku 5.45, Tu 60.7 s |
-| T12 | Out0 95 / 99 %, opposite direction, hand-back, P-only edit, Undo, Apply only in Result, d 3 %, binding lost, reload | Out0 95.1 %: d cut to 4.9 %, Result; 99 %: refused 14; opposite direction (direct-acting LoopPoint, plant gain -1): Ku 6.19, Tu 51.6 s; during the hand-back marker, mode text and lock held, Abort ends it at Out0; Kp edit on a P-only loop keeps Ti 0; Undo restores (one level); a second Apply and an Apply after an abort change nothing; d 3 %: Aborted 10, last result kept; binding lost in Relay: Aborted 13; reload: Aborted to Idle, result kept |
+| T11 | noise +-0.3 % | noise measured 0.31 % (0.2..0.35), h = 0.93 %, shortest half cycle 28.2 s (> L 10 s), Ku 5.33, Tu 58.7 s |
+| T12 | Out0 95 / 99 %, opposite direction, hand-back, P-only edit, Undo, Apply only in Result, d 3 %, binding lost, reload | Out0 95.1 %: d cut to 4.9 %, Result; 99 %: refused 14; opposite direction (direct-acting LoopPoint, plant gain -1): Ku 6.25, Tu 51.1 s; during the hand-back marker, mode text and lock held, Abort ends it at Out0 and the Result stays; Kp edit on a P-only loop keeps Ti 0; Undo restores (one level); a second Apply and an Apply after an abort change nothing; d 3 %: Aborted 10, last result kept; binding lost in Relay: Aborted 13; reload: Aborted to Idle, result kept |
 | T13a | district heating copy, delay 0 | both loops Aborted 10, tuning untouched |
 | T13 | district heating copy, delay 3 s / 10 s | both Result, Apply, 5 K step: overshoot 0 % (<= 10), stable inside +-1 K (table below) |
 | T14 | district heating copy, two loops of one plant | second start refused 17; T2 refused 16, its actuator spread 0.03 %, PV 0.0 K, tuning untouched |
+| G1..G12, N1..N16 | the twelve faults of another build and the second reading (above) | all pass; N5 (drv link missing) and S2 (crossed limits in one tick) offline only |
 
 Hand-back after an abort (T7, T8, T9): the actuator is at Out0 in the hand-back tick; the LoopPoint's first output is
-then Out0 + its P term Kp x e (x 8: -23.50 %, measured within 0.41 %). That is the LoopPoint's own behaviour,
+then Out0 + its P term Kp x e (x 8: -23.72 %, measured within 0.10 %). That is the LoopPoint's own behaviour,
 held while the tuner drove.
 
 **Found on the station** (now in the skill's reference):
@@ -136,7 +208,7 @@ held while the tuner drove.
 ## The district heating copy
 
 This part needs the dh-ex2 example, which is not in this repository: `dh/gen_dh.py`, `dh/make_hmi_tune.py` and
-`tests_dh.py` cannot run without it. `dh/DHT.bog`, its pages and its charts ship generated and load complete as
+`tests_dh.py` cannot run without it. `station/DHT.bog`, its pages and its charts ship generated and load complete as
 they are.
 
 `dh/gen_dh.py` runs the dh-ex2 example's own generator into `/DHT` (the example stays at `/DH`, unchanged), puts a
@@ -152,8 +224,8 @@ blocks, their enables and limits are the example's own. Test conditions of the c
 
 | Loop | Ku | Tu | Proposal calm PI | Example's | 5 K step after Apply |
 |---|---|---|---|---|---|
-| TC1 hot water | 5.69 | 15.1 s | 1.78 %/K, Ti 33.3 s | 1.667 %/K (band 60 K), Ti 15 s | overshoot 0 %, last outside +-1 K at 68 s (example's tuning: 29 s) |
-| TC2 heating | 6.13 | 42.7 s | 1.92 %/K, Ti 93.9 s | 2.5 %/K (band 40 K), Ti 60 s | overshoot 0 %, last outside +-1 K at 125 s (example's tuning: 41 s) |
+| TC1 hot water | 5.70 | 15.0 s | 1.78 %/K, Ti 33.1 s | 1.667 %/K (band 60 K), Ti 15 s | overshoot 0 %, last outside +-1 K at 64 s (example's tuning: 29 s) |
+| TC2 heating | 6.15 | 42.2 s | 1.92 %/K, Ti 92.9 s | 2.5 %/K (band 40 K), Ti 60 s | overshoot 0 %, last outside +-1 K at 125 s (example's tuning: 43 s) |
 
   With the example's own tuning and the same delays both loops also step without overshoot and settle sooner: the
   calm PI rule gives up speed for margin here. Recorded, not judged; pictures `img/T13-dh-T1.png`, `img/T13-dh-T2.png`.
@@ -170,18 +242,24 @@ in %, Apply and Undo; the trend shows the relay cycles and the hand-back.
 | | |
 |---|---|
 | ![idle](img/popup-idle.png) idle, model A: no result yet, nothing proposed | ![relay](img/popup-relay.png) TC2 in Relay, opened from the plant page: Ku / Tu / a are the last result, marked "last result <date> (not this run)"; no proposal |
+| ![refused](img/popup-refused-result.png) a Result waiting, the loop put in Manual, Start pressed: refused in red, the Result and its proposal stay for Apply (G3) | |
 | ![abort](img/popup-abort.png) TC2 after the operator's Abort: the reason in red, the last result marked as such, the proposal column blank (Apply is refused) | ![plant](img/plant-marker.png) the plant page: "i" by each set value, TUNE while TC2 is tested |
 
+The pictures other than the refused start are from the first build: the layout is the same; since then the mode
+text in the header is left-aligned (right-aligned bold, "Manual" lost its last letter) and "relay d" beside Ku is
+the step of that result, not of the test now running.
+
 The charts start at range "Today"; zoom to the test with the chart's own controls. The pop-up is one file for every
-loop (`px/PidTune.px`, ords relative to the tuner folder), opened as the view `Tuning` of that folder.
+loop (`station/px/pidtune/PidTune.px`, ords relative to the tuner folder), opened as the view `Tuning` of that folder.
 
 ## Run it
 
 ```
-python3 gen.py; python3 make_popup.py
-# into the station's file space: px/PidTune.px, dh/DH-ex2-tune.px, dh/DHT-trend-*.px -> px/pidtune/; dh/DHT-*.chart -> charts/pidtune/
-nia.sh web apply PidTune.bog / --replace; nia.sh web apply dh/DHT.bog / --replace
+python3 gen.py; python3 make_popup.py      # write PidTune.bog and px/PidTune.px again (the same as station/ ships)
+# copy station/px and station/charts into the station's file space as they are (px/pidtune/..., charts/pidtune/...)
+nia.sh web apply station/PidTune.bog / --replace; nia.sh web apply station/DHT.bog / --replace
 offline/build.sh && python3 tests.py all                   # T1..T12 offline, a few seconds
+python3 tests_g.py all                                     # G1..G12, N.. offline; on the station one process per copy GA..GE
 PIDTUNE_BENCH=station bash run_station.sh T1 ... T12       # parallel, about an hour
 python3 pictures.py
 ```

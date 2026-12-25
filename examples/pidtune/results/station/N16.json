@@ -1,0 +1,43 @@
+{
+ "test": "N16",
+ "what": "the group lock taken by another tag while this tuner runs: wanted: abort 16",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "4b93ad2",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 19:56",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "Aborted 16",
+   "value": [
+    9.0,
+    16.0,
+    false
+   ],
+   "limit": "= (9.0, 16.0, False)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "after": {
+   "step": 9.0,
+   "reason": 16.0,
+   "running": false
+  }
+ },
+ "verdict": "PASS"
+}

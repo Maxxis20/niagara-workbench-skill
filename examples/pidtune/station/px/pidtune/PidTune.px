@@ -23,7 +23,7 @@
       <ObjectToString name="text" format="%ltext%"/>
     </BoundLabelBinding>
   </BoundLabel>
-  <BoundLabel layout="900.0,13.0,300.0,28.0" font="bold 13.0pt SansSerif" foreground="white" halign="right">
+  <BoundLabel layout="960.0,13.0,264.0,28.0" font="bold 13.0pt SansSerif" foreground="white" halign="left">
     <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
       <ObjectToString name="text" format="%mode.value%"/>
     </BoundLabelBinding>
@@ -201,7 +201,7 @@
   <Label layout="446.0,478.0,80.0,18.0" text="relay d" font="bold 10.0pt SansSerif" foreground="#6b7178" halign="left"/>
   <BoundLabel layout="446.0,496.0,96.0,26.0" font="bold 16.0pt SansSerif" foreground="#1f2328" halign="left">
     <BoundLabelBinding ord="slot:Tuner" statusEffect="none">
-      <ObjectToString name="text" format="%dz.value%"/>
+      <ObjectToString name="text" format="%sDz.value%"/>
     </BoundLabelBinding>
   </BoundLabel>
   <Label layout="546.0,500.0,30.0,20.0" text="%" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>

@@ -1,0 +1,80 @@
+{
+ "test": "G9",
+ "what": "noise on the PV so that a swing of twice the hysteresis (h = 3 x noise) would pass the guard (noise 1.2 %, guard 6 %): wanted: refused before the valve moves",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "no result",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "the tuner never drove the valve (change at a relay start, %)",
+   "value": 0.0,
+   "limit": "..0.01",
+   "pass": true
+  },
+  {
+   "check": "largest |PV - SP| while driven, % (0 = never driven)",
+   "value": 0.0,
+   "limit": "..0.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "step": 9.0,
+   "seq": 129.0,
+   "ku": 0.0,
+   "tu": 0.0,
+   "amp": 0.0,
+   "hz": 3.5,
+   "dz": 10.0,
+   "noise": 1.167,
+   "halfMin": 0.0,
+   "out0": 49.971,
+   "runT": 30.0,
+   "reason": 19.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 0.0,
+   "pTi": 0.0,
+   "pTd": 0.0,
+   "pKpN": 0.0,
+   "valid": false,
+   "mode": "Auto",
+   "log": "t+3710s GD abort 19: PV too noisy for this guard (2 x hysteresis >= guard): nothing was moved",
+   "reasonText": "PV too noisy for this guard (2 x hysteresis >= guard): nothing was moved",
+   "drvOk": false,
+   "act": 48.86860833333331,
+   "handBack": false,
+   "rec.pvMax": 51.128,
+   "rec.pvMin": 48.805,
+   "rec.j0": 0.0,
+   "rec.jb": 0.0,
+   "rec.eb": 0.0,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 30.0,
+   "rec.eAbsDrv": 0.0,
+   "rec.sp0": 50.0,
+   "rec.t": 33.0
+  }
+ },
+ "verdict": "PASS"
+}

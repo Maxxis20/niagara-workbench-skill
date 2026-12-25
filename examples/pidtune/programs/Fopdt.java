@@ -6,6 +6,7 @@
   double[] bt_ = new double[4000]; double[] bu_ = new double[4000];
   int bw_ = 0, bn_ = 0; double t_ = 0, y_ = 0; long seed_ = 1; boolean ini_ = false;
   void init() { }
+  void halt() { }
   void step(double dt) {
     double K = p("K"), tau = Math.max(0.1, p("tau")), L = Math.max(0.0, p("L")), uref = p("uref"), load = p("load");
     double u = n("u");

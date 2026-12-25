@@ -6,10 +6,11 @@
   double lpN(String s) { return s.equals("controlledVariable") ? L.pv : s.equals("setpoint") ? L.sp : L.lpOut; }
   boolean lpOk(String s) { return s.equals("controlledVariable") ? L.pvOk : true; }
   boolean lpReverse() { return L.reverse; }
-  double actOut() { return L.act; }
+  double actOut() { if (L.fail) throw new ClassCastException("test: a failing tick"); return L.act; }
   boolean actLevel(int i) { return !Double.isNaN(L.lvl[i]); }
   double cmdGet() { return L.cmd; }
-  void cmdClear() { L.cmd = 0; }
+  void cmdClear() { if (!L.cmdHeld) L.cmd = 0; }           // cmdHeld: the point held at a higher level (test)
+  boolean cmdOk() { return true; }
   String grpGet() { return L.grp[0]; }
   void grpSet(String s) { L.grp[0] = s; }
   void grpRelease(String tag) { if (grpGet().equals(tag)) grpSet(""); }

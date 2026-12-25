@@ -1,0 +1,47 @@
+{
+ "test": "N2",
+ "what": "the tuner Program stops (reloaded) in the relay: wanted: it lets go of the valve and the group lock at once",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "after the reload: Idle, nothing driven, lock and marker off",
+   "value": [
+    0.0,
+    false,
+    false,
+    false,
+    false
+   ],
+   "limit": "= (0.0, False, False, False, False)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "after": {
+   "step": 0.0,
+   "drvOk": false,
+   "lock": false,
+   "marker": false,
+   "running": false
+  }
+ },
+ "verdict": "PASS"
+}

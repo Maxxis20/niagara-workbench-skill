@@ -1,0 +1,87 @@
+{
+ "test": "S1",
+ "what": "a tick of the tuner fails (an exception inside its execute) during the relay, every tick for a while: wanted: the test ends (abort 20), the valve and the group lock are let go and stay so",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "ebc3293",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:19",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "failing: Aborted 20, not running, nothing driven, lock and marker off",
+   "value": [
+    9.0,
+    20.0,
+    false,
+    false,
+    false,
+    false
+   ],
+   "limit": "= (9.0, 20.0, False, False, False, False)",
+   "pass": true
+  },
+  {
+   "check": "10 s later, still failing: still Aborted, nothing driven, no lock",
+   "value": [
+    9.0,
+    false,
+    false
+   ],
+   "limit": "= (9.0, False, False)",
+   "pass": true
+  },
+  {
+   "check": "good ticks again: the test does not resume (Aborted 20, not running, nothing driven)",
+   "value": [
+    9.0,
+    20.0,
+    false,
+    false,
+    false
+   ],
+   "limit": "= (9.0, 20.0, False, False, False)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "failing": {
+   "step": 9.0,
+   "reason": 20.0,
+   "running": false,
+   "lock": false,
+   "marker": false,
+   "drv": null,
+   "drvOk": false
+  },
+  "failing10": {
+   "step": 9.0,
+   "lock": false,
+   "drv": null,
+   "drvOk": false
+  },
+  "after": {
+   "step": 9.0,
+   "reason": 20.0,
+   "running": false,
+   "lock": false,
+   "bind": "ok",
+   "drv": null,
+   "drvOk": false
+  }
+ },
+ "verdict": "PASS"
+}

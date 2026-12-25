@@ -1,0 +1,45 @@
+{
+ "test": "N10",
+ "what": "Abort and enable off in the same tick during the relay (disableAction zero): wanted: reason 5, the valve closed at once, no Out0 tick",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "Aborted 5, nothing driven, valve closed 1 s after",
+   "value": [
+    9.0,
+    5.0,
+    false,
+    true
+   ],
+   "limit": "= (9.0, 5.0, False, True)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "after": {
+   "act": 0.0,
+   "step": 9.0,
+   "reason": 5.0,
+   "drvOk": false
+  }
+ },
+ "verdict": "PASS"
+}

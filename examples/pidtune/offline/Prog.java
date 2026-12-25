@@ -22,5 +22,6 @@ public class Prog {
   static boolean bad(double x) { return Double.isNaN(x) || Double.isInfinite(x); }
   static double r3(double x) { return Math.round(x * 1000) / 1000.0; }
   void init() { }
+  void halt() { }
   void step(double dt) { }
 }

@@ -1,0 +1,35 @@
+{
+ "test": "G8",
+ "what": "tuning written straight into the LoopPoint (past the pop-up) after an Apply, then the tuner reloaded: wanted: the last written value stays",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "Kp after the reload = the one written last",
+   "value": 3.33,
+   "limit": "= 3.33",
+   "pass": true
+  },
+  {
+   "check": "Ti after the reload = the one written last (60 / 0.75), s",
+   "value": 80.0,
+   "limit": "= 80.0",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "a reload of the tuner Program; a whole-station restart is not part of this test"
+ ],
+ "data": {
+  "after": {
+   "kp": 3.33,
+   "ti": 80.0,
+   "hasOld": true
+  }
+ },
+ "verdict": "PASS"
+}

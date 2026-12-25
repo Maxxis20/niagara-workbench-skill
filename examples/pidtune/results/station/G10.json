@@ -1,0 +1,59 @@
+{
+ "test": "G10",
+ "what": "relay cycles that do not agree (plant gain toggled 1 <-> 1.6 at every counted cycle): wanted: only cycles that agree count, in the result and in the \"cycle n of 3\" display",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "1e151ae",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:26",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "no result from cycles that differ",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "display: no two cycles in a row agree, so \"good\" stays at 1 (largest seen)",
+   "value": 1.0,
+   "limit": "..1.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "end": {
+   "step": 9.0,
+   "cycle": 10.0,
+   "good": 1.0,
+   "cycleText": "",
+   "reason": 7.0
+  },
+  "cycle_texts": [
+   "cycle 0 of 3 (1 counted)",
+   "cycle 1 of 3 (2 counted)",
+   "cycle 1 of 3 (3 counted)",
+   "cycle 1 of 3 (4 counted)",
+   "cycle 1 of 3 (5 counted)",
+   "cycle 1 of 3 (6 counted)",
+   "cycle 1 of 3 (7 counted)",
+   "cycle 1 of 3 (8 counted)",
+   "cycle 1 of 3 (9 counted)"
+  ],
+  "max_good": 1.0
+ },
+ "verdict": "PASS"
+}

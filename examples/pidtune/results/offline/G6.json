@@ -1,0 +1,94 @@
+{
+ "test": "G6",
+ "what": "Abort just after a refused start: wanted: the next test runs normally",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "start refused 11, then Abort: Idle",
+   "value": [
+    11.0,
+    0.0
+   ],
+   "limit": "= (11.0, 0.0)",
+   "pass": true
+  },
+  {
+   "check": "loop settled again",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "the next test reaches Result",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "steps 1 -> 2 -> 3 -> 4",
+   "value": 1234.0,
+   "limit": "= 1234.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "refused": {
+   "step": 0.0,
+   "refused": 0.0,
+   "refused_before_abort": 11.0
+  },
+  "next": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 6.599,
+   "tu": 48.5,
+   "amp": 1.993,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.001,
+   "halfMin": 24.0,
+   "out0": 49.896,
+   "runT": 262.5,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 2.062,
+   "pTi": 106.7,
+   "pTd": 0.0,
+   "pKpN": 2.062,
+   "valid": true,
+   "mode": "Auto",
+   "log": "t+1158s GA result: Ku 6.599, Tu 48.5 s, a 1.993 %, h 0.5 %, d 10.0 %; proposal Kp 2.062, Ti 106.7 s",
+   "reasonText": "",
+   "drvOk": false,
+   "act": 48.44676528041393,
+   "handBack": false,
+   "rec.pvMax": 52.003,
+   "rec.pvMin": 48.003,
+   "rec.j0": 9.99,
+   "rec.jb": -0.803,
+   "rec.eb": 0.24,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 2.003,
+   "rec.sp0": 50.0,
+   "rec.t": 287.0
+  }
+ },
+ "verdict": "PASS"
+}

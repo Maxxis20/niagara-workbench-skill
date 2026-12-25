@@ -1,0 +1,83 @@
+{
+ "test": "N6",
+ "what": "Apply, then Abort, while the hand-back drives after a Result: wanted: Apply refused (no bump), Abort ends the hand-back only, the result stays and Apply works after it",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "5eb270e",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 20:17",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "hand-back seen",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Apply during the hand-back: refused, Kp unchanged, hand-back goes on",
+   "value": [
+    2.0,
+    true,
+    true
+   ],
+   "limit": "= (2.0, True, True)",
+   "pass": true
+  },
+  {
+   "check": "Abort during the hand-back: it ends, nothing driven, lock and marker off, the Result stays",
+   "value": [
+    false,
+    false,
+    false,
+    false,
+    4.0
+   ],
+   "limit": "= (False, False, False, False, 4.0)",
+   "pass": true
+  },
+  {
+   "check": "Apply after it writes the proposal, difference",
+   "value": 0.0,
+   "limit": "-0.0015..0.0015",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "handback": {
+   "seen": {
+    "step": 4.0,
+    "handBack": true,
+    "marker": true,
+    "mode": "Auto, tuner hands back",
+    "lock": true,
+    "out0": 49.87,
+    "drv": 59.87,
+    "drvOk": true,
+    "act": 59.9
+   },
+   "apply": {
+    "kp": 2.0,
+    "handBack": true,
+    "step": 4.0,
+    "log": "25-Dec-26 8:17 PM EET GA apply refused: wait until the hand-back ends (a few s)"
+   },
+   "abort": {
+    "handBack": false,
+    "step": 4.0,
+    "lock": false,
+    "marker": false,
+    "drv": null,
+    "drvOk": false
+   }
+  }
+ },
+ "verdict": "PASS"
+}

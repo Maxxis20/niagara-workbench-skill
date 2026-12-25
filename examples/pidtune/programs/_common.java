@@ -5,7 +5,7 @@
   // model seconds. Inputs are read by slot name, outputs written only when they change.
   Clock.Ticket tk_; long last_, per_;
   public void onStart() throws Exception { last_ = Clock.ticks(); init(); sched_(500L); }
-  public void onStop() throws Exception { if (tk_ != null) tk_.cancel(); tk_ = null; }
+  public void onStop() throws Exception { if (tk_ != null) tk_.cancel(); tk_ = null; halt(); }
   void sched_(long ms) {
     if (tk_ != null) tk_.cancel();
     per_ = ms;
@@ -16,7 +16,7 @@
     if (dr <= 0) return;
     if (dr > 5) dr = 5;
     double tf = n("tf"); if (!(tf >= 0.1)) tf = 1; if (tf > 120) tf = 120;
-    step(dr * tf);
+    try { step(dr * tf); } catch (Exception ex) { halt(); throw ex; }   // a failed tick lets go (halt: the Program's own)
     long want = Math.max(100L, Math.min(500L, Math.round(500.0 / tf)));
     if (want != per_) sched_(want);
   }

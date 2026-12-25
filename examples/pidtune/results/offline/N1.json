@@ -1,0 +1,44 @@
+{
+ "test": "N1",
+ "what": "a Start written while the binding is lost: wanted: refused 13 and cleared, no test when the binding comes back",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "no test after the binding is back (Idle, not running, nothing driven)",
+   "value": [
+    0.0,
+    false,
+    false
+   ],
+   "limit": "= (0.0, False, False)",
+   "pass": true
+  },
+  {
+   "check": "the log names the refusal",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "after": {
+   "step": 0.0,
+   "running": false,
+   "log": "t+4480s GE refused 13: command 1 while the binding is lost",
+   "drvOk": false
+  }
+ },
+ "verdict": "PASS"
+}

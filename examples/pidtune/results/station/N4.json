@@ -1,0 +1,39 @@
+{
+ "test": "N4",
+ "what": "Cmd held at Kp +0.1 by a level above its fallback: wanted: acted on once, then ignored with a log line, not stepped every tick",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "c38cf77",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 19:42",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Kp changed by one step only",
+   "value": 0.1,
+   "limit": "= 0.1",
+   "pass": true
+  },
+  {
+   "check": "the log says Cmd is held",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "before": 2.0,
+  "held": {
+   "kp": 2.1,
+   "log": "25-Dec-26 7:42 PM EET GEmd held at 22 by a higher level than its fallback: commands ignored until released"
+  }
+ },
+ "verdict": "PASS"
+}

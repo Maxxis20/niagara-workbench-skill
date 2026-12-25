@@ -1,0 +1,39 @@
+{
+ "test": "N4",
+ "what": "Cmd held at Kp +0.1 by a level above its fallback: wanted: acted on once, then ignored with a log line, not stepped every tick",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Kp changed by one step only",
+   "value": 0.1,
+   "limit": "= 0.1",
+   "pass": true
+  },
+  {
+   "check": "the log says Cmd is held",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "before": 2.0,
+  "held": {
+   "kp": 2.1,
+   "log": "t+4518s GE Cmd held at 22 by a higher level than its fallback: commands ignored until released"
+  }
+ },
+ "verdict": "PASS"
+}

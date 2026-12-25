@@ -1,0 +1,16 @@
+{
+ "test": "N5",
+ "what": "the link drv -> actuator.in9 missing: wanted: the relay ends within a few ticks (abort 6), not at TMax",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "d1991a4",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 22:18",
+ "checks": [],
+ "notes": [
+  "offline only: cutting the link on the station is not scripted here"
+ ],
+ "data": {},
+ "verdict": "not run on this bench"
+}

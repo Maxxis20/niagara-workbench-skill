@@ -1,0 +1,56 @@
+{
+ "test": "G1",
+ "what": "output limit of the LoopPoint narrowed during the relay test (maximumOutput to Out0 + d/2): wanted: the test ends, no result, the actuator not above the new limit",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "c38cf77",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 19:42",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "test ended (step 9, not Result)",
+   "value": 9.0,
+   "limit": "= 9.0",
+   "pass": true
+  },
+  {
+   "check": "no new result (Ku unchanged)",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "actuator never above the new limit after it was set, %",
+   "value": 0.0,
+   "limit": "..0.05",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "limit": 55.13,
+  "end": {
+   "step": 9.0,
+   "reason": 9.0,
+   "ku": 0.0,
+   "valid": false,
+   "act": 50.1
+  },
+  "over": 0.0,
+  "ku_before": 0.0
+ },
+ "verdict": "PASS"
+}

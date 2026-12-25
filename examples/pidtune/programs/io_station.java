@@ -27,6 +27,7 @@
   boolean lpReverse() { return "reverse".equals(((BEnum) lp_.get("loopAction")).getTag()); }
   double actOut() { return ((BStatusNumeric) act_.get("out")).getValue(); }
   boolean actLevel(int i) { return !((BStatusNumeric) act_.get("in" + i)).getStatus().isNull(); }
+  boolean cmdOk() { return cmd_ != null && cmd_.isRunning(); }
   double cmdGet() { BStatusNumeric v = (BStatusNumeric) cmd_.get("out"); return v.getStatus().isValid() ? v.getValue() : 0.0; }
   void cmdClear() { cmd_.invoke(cmd_.getAction("set"), BDouble.make(0.0)); }
   String grpGet() { BStatusString v = (BStatusString) grp_.get("out"); return v.getValue() == null ? "" : v.getValue(); }

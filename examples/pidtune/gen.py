@@ -22,6 +22,7 @@ def all_loops(cfg=CFG):
         lp = json.loads(json.dumps(canon[b['like']]))
         lp['tag'] = b['tag']
         lp['text'] = canon[b['like']]['text'] + ' (test copy %s)' % b['tag']
+        lp['pid'].update(b.get('pid_over', {}))          # bench-only loop options (pvgate)
         for k, v in b.get('over', {}).items():
             for sec in ('model', 'pid'):
                 if k in lp[sec]:

@@ -1,0 +1,53 @@
+{
+ "test": "G11",
+ "what": "Ti negative or 0: integralConstant written negative into the LoopPoint; the edit buttons with the tuner limits kpMin / tiMin typed 0 or negative; the PID rule's Td. Wanted: nothing negative, zero or infinite written by the tuner, a negative value not shown as a valid one",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "a negative integralConstant is not shown as Ti 0 (P only)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "tiMin 0, Ti 10 s, Ti -10: integralConstant written stays finite and > 0",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "kpMin -1, Kp 0.05, Kp -0.1: Kp stays > 0",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "PID rule: Td = Tu / 6.3 > 0 always; a LoopPoint has a D part (derivativeConstant), so the rule is offered"
+ ],
+ "data": {
+  "neg_ki": {
+   "ti": -60.0,
+   "ki": -1.0
+  },
+  "tiMin0": {
+   "lp.integralConstant": 6.0,
+   "ti": 10.0
+  },
+  "kpMin_neg": {
+   "lp.proportionalConstant": 0.05
+  }
+ },
+ "verdict": "PASS"
+}

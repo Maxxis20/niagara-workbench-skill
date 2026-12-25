@@ -1,0 +1,47 @@
+{
+ "test": "N10",
+ "what": "Abort and enable off in the same tick during the relay (disableAction zero): wanted: reason 5, the valve closed at once, no Out0 tick",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "2d657cd",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 20:33",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "Aborted, nothing driven, valve closed 1 s after",
+   "value": [
+    9.0,
+    false,
+    true
+   ],
+   "limit": "= (9.0, False, True)",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "station: two https writes, the tuner ticks every 0.5 s; they may fall into two ticks (then reason 1 and one Out0 tick first). Reason 5 recorded, not judged"
+ ],
+ "data": {
+  "after": {
+   "step": 9.0,
+   "reason": 5.0,
+   "drv": null,
+   "drvOk": false,
+   "act": 0.0
+  }
+ },
+ "verdict": "PASS"
+}

@@ -1,0 +1,49 @@
+{
+ "test": "N9",
+ "what": "an abort, then close: wanted: no old abort text in Idle",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "aborted by the operator",
+   "value": [
+    9.0,
+    1.0
+   ],
+   "limit": "= (9.0, 1.0)",
+   "pass": true
+  },
+  {
+   "check": "closed: Idle, no reason text",
+   "value": [
+    0.0,
+    ""
+   ],
+   "limit": "= (0.0, '')",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "aborted": {
+   "step": 9.0,
+   "reason": 1.0,
+   "reasonText": "aborted by the operator"
+  },
+  "closed": {
+   "step": 0.0,
+   "reasonText": ""
+  }
+ },
+ "verdict": "PASS"
+}

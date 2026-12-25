@@ -10,6 +10,7 @@
   // On the station Rec samples every 0.1 s (input tf 5, property div 5: its own time stays in seconds), five times per
   // tuner tick: the tuner's one Out0 tick and the start are then seen whatever the phase of the two timers.
   void init() { }
+  void halt() { }
   void step(double dt) {
     if (p("div") > 0) dt = dt / p("div");
     double span = p("span") > 0 ? p("span") : 100.0;

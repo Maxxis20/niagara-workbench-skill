@@ -1,0 +1,79 @@
+{
+ "test": "G7",
+ "what": "the loop's enable (heating on) goes off during its test, the LoopPoint's disableAction zero: wanted: the valve closed at once (within one LoopPoint and one tuner tick), test ended; also during the hand-back",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "1f35ba3",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 20:03",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "relay: valve closed 1 s after enable off, %",
+   "value": 0.0,
+   "limit": "..0.01",
+   "pass": true
+  },
+  {
+   "check": "relay: Aborted 5, nothing driven",
+   "value": [
+    9.0,
+    5.0,
+    false
+   ],
+   "limit": "= (9.0, 5.0, False)",
+   "pass": true
+  },
+  {
+   "check": "loop settled again",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result reached",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "hand-back: valve closed 1 s after enable off, nothing driven",
+   "value": [
+    true,
+    false,
+    false
+   ],
+   "limit": "= (True, False, False)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "relay": {
+   "step": 9.0,
+   "reason": 5.0,
+   "drv": null,
+   "drvOk": false,
+   "act": 0.0
+  },
+  "handback": {
+   "handBack": false,
+   "drv": null,
+   "drvOk": false,
+   "act": 0.0
+  }
+ },
+ "verdict": "PASS"
+}

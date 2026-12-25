@@ -42,7 +42,8 @@ def btn(x, y, w, text, arg, h=30):
 p.rect(0, 0, W, 54, fill=HEAD, stroke=HEAD)
 p.value(20, 10, T, fmt='TIC %tag%', w=150, h=34, size=20, fg='white', bg=None, halign='left')
 p.value(180, 15, T, fmt='%ltext%', w=520, h=26, size=13, bold=False, fg='white', bg=None, halign='left')
-p.value(900, 13, T, fmt='%mode.value%', w=300, h=28, size=13, fg='white', bg=None, halign='right')
+p.value(960, 13, T, fmt='%mode.value%', w=264, h=28, size=13, fg='white', bg=None, halign='left')   # left: a right-aligned
+                                                                    # bold value lost its last letter ("Manua")
 p.state(720, 13, 160, 'slot:Tuner/marker', 'TUNE running', '', true_fg='#ffcf4a', false_fg='#ffffff', h=28, size=13)
 
 # ---- left: the loop's values
@@ -86,7 +87,7 @@ val(L + 430, 372, 126, 24, 'stepTime', size=14, halign='right')
 p.value(L + 10, 400, T, fmt='next: %condText.value%', w=546, h=22, size=10, bold=False, fg=GREY, bg=None, halign='left')
 p.bar(L, 436, 566, 10, 'slot:Tuner/progress', 0, 100, fill=TEAL)
 val(L, 452, 566, 22, 'reasonText', size=11, fg=RED)
-for i, (name, slot, unit) in enumerate((('Ku', 'sKu', ''), ('Tu', 'sTu', 's'), ('a', 'sAmp', '%'), ('relay d', 'dz', '%'))):
+for i, (name, slot, unit) in enumerate((('Ku', 'sKu', ''), ('Tu', 'sTu', 's'), ('a', 'sAmp', '%'), ('relay d', 'sDz', '%'))):
     x = L + 142 * i
     p.label(x, 478, 80, 18, name, size=10, bold=True, fg=GREY)
     val(x, 496, 96, 26, slot, size=16)
@@ -124,6 +125,7 @@ p.label(R + 12, 412, 560, 18, 'Output (U, %)', size=10, fg=OUTC)
 p.chart(R + 12, 432, W - R - 40, 280, 'slot:U')
 
 out = os.path.join(HERE, 'px', 'PidTune.px')
+os.makedirs(os.path.dirname(out), exist_ok=True)   # px/ is not shipped: the station copy is station/px/pidtune/
 p.write(out)
 print('wrote', out)
 print('\n'.join(p.positions()))

@@ -58,7 +58,8 @@ class Offline:
         lp = self.loops[tag]
         m, p = lp['model'], lp['pid']
         kv = dict(m, sp=p['sp'], kp=p['kp'], ti=p['ti'], outLo=p['outLo'], outHi=p['outHi'], span=p['pvHi'] - p['pvLo'],
-                  reverse=1 if p['reverse'] else 0, hold=1 if p.get('hold', True) else 0, group='G_' + tag)
+                  reverse=1 if p['reverse'] else 0, hold=1 if p.get('hold', True) else 0, group='G_' + tag,
+                  pvgate=1 if p.get('pvgate') else 0)
         kv.update(tune)
         self._cmd('loop %s %s' % (tag, ' '.join('%s=%s' % (k, v) for k, v in kv.items())))
         self.made.add(tag)
@@ -107,7 +108,7 @@ class Station:
         self.s = nweb.Station(host, port)
         self.s.login(os.environ.get('NIA_STATION_USER', 'admin'), pw)
         self.box = nweb.Box(self.s)
-        self.name = 'station (Niagara 4.15, %s, real time)' % ('Workbench machine soft station')
+        self.name = STATION_NAME
         self.t0 = time.time()
 
     def ensure(self, tag, tune):
@@ -141,7 +142,7 @@ class Station:
         tun = [n for n in names if '.' not in n and not n.startswith('lvl') and n not in ('act', 'pv', 'spv', 'drvOk')]
         rec = [n[4:] for n in names if n.startswith('rec.')]
         out = {}
-        for prog, slots, pre in (('Tuner', tun + (['drv'] if 'drvOk' in names else []), ''), ('Rec', rec, 'rec.')):
+        for prog, slots, pre in (('Tuner', tun + (['drv'] if 'drvOk' in names and 'drv' not in tun else []), ''), ('Rec', rec, 'rec.')):
             if not slots:
                 continue
             rows = self._bql(self.tune_path(tag), 'select name, %s from program:Program where name = \'%s\''
@@ -217,12 +218,23 @@ class Station:
             return b.invoke(act, 'auto') if value is None else b.invoke(act, 'override', 'value=%s' % value)
         if name.startswith('lvl'):
             return b.set('%s/%s/in%s' % (loop, m['act'], name[3:]), 'null' if value is None else value)
+        if name == 'cmdHeld':                      # the command point held at in8 (an override) with this value
+            return b.invoke(tune + '/Cmd', 'auto') if not value else b.invoke(tune + '/Cmd', 'override', 'value=%s' % value)
+        if name == 'fail':                         # a failing tick: actOrd to a BooleanWritable (a cast fails), and back
+            if value:
+                self._act = self._bql(tune, "select name, actOrd from program:Program where name = 'Tuner'")[1][1]
+                return b.set('%s/Tuner/actOrd' % tune, 'station:|slot:%s/%s' % (loop, m['en']))
+            return b.set('%s/Tuner/actOrd' % tune, self._act)
+        if name == 'pvnan':                        # the model's PV point overridden with NaN (status ok), and released
+            return b.set('%s/%s/in8' % (loop, m['pv']), 'nan' if value else 'null')
+        if name == 'grp':                          # the group lock taken by another tag, and back to free
+            return b.invoke('%s/Groups/G_%s' % (FOLDER, tag), 'set', 'OTHER' if value else '')
         if name == 'unbind':                       # the binding lost: pidOrd to a path that does not exist, and back
             if value:
                 self._ord = self._bql(tune, "select name, pidOrd from program:Program where name = 'Tuner'")[1][1]
                 return b.set('%s/Tuner/pidOrd' % tune, 'station:|slot:/PidTune/NoSuchLoop')
             return b.set('%s/Tuner/pidOrd' % tune, self._ord)
-        if name in ('proportionalConstant', 'integralConstant', 'derivativeConstant'):
+        if name in ('proportionalConstant', 'integralConstant', 'derivativeConstant', 'minimumOutput', 'maximumOutput'):
             return b.set('%s/%s/%s' % (loop, m['lp'], name), value)
         return b.set('%s/Tuner/%s' % (tune, name), value)
 
@@ -245,6 +257,10 @@ class Station:
                            capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError('program set: ' + r.stdout[-300:] + r.stderr[-300:])
+
+
+STATION_NAME = 'station (Niagara 4.15, Workbench machine soft station, real time)'
+STATION_WARP = Station.warp
 
 
 def bench(loops):

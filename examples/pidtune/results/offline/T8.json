@@ -2,11 +2,11 @@
  "test": "T8",
  "what": "time-out: plant gain 0 (stuck valve) -> Aborted \"no oscillation\" at TMax (240 s for the test)",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "1956972",
+ "commit": "e02afb9",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-24 03:03",
+ "date": "2026-12-25 21:06",
  "checks": [
   {
    "check": "loop settled before the test",

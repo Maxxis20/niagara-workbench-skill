@@ -1,0 +1,76 @@
+{
+ "test": "G4",
+ "what": "a second Start while a test runs: wanted: refused, and no \"already runs\" text left on the finished result nor after closing it",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "second start refused 17, test goes on",
+   "value": [
+    17.0,
+    3.0
+   ],
+   "limit": "= (17.0, 3.0)",
+   "pass": true
+  },
+  {
+   "check": "the test ended in Result",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "no message on the result",
+   "value": "",
+   "limit": "= ''",
+   "pass": true
+  },
+  {
+   "check": "closed: Idle",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "no message after closing",
+   "value": "",
+   "limit": "= ''",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "second": {
+   "step": 3.0,
+   "refused": 17.0,
+   "log": "t+469s GA refused 17: start refused: the tuner already runs",
+   "reasonText": "start refused: the tuner already runs"
+  },
+  "end": {
+   "step": 4.0,
+   "reasonText": "",
+   "handBack": false
+  },
+  "closed": {
+   "step": 0.0,
+   "reasonText": ""
+  }
+ },
+ "verdict": "PASS"
+}

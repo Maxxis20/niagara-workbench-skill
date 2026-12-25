@@ -1,0 +1,104 @@
+{
+ "test": "G3",
+ "what": "Start pressed while a result waits for Apply, the start refused (loop in Man): wanted: the result stays, Apply still possible",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "c38cf77",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 19:48",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "start refused 11 (not Auto)",
+   "value": 11.0,
+   "limit": "= 11.0",
+   "pass": true
+  },
+  {
+   "check": "the result still waits: step 4",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "the proposal still shown",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Apply after the refused start writes the proposal, difference",
+   "value": 0.0,
+   "limit": "-0.0015..0.0015",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "step": 4.0,
+   "seq": 1234.0,
+   "ku": 6.18,
+   "tu": 51.64,
+   "amp": 2.12,
+   "hz": 0.5,
+   "dz": 10.0,
+   "noise": 0.01,
+   "halfMin": 25.3,
+   "out0": 50.13,
+   "runT": 307.7,
+   "reason": 0.0,
+   "refused": 0.0,
+   "kp": 2.0,
+   "ti": 120.0,
+   "td": 0.0,
+   "pKp": 1.93,
+   "pTi": 113.6,
+   "pTd": 0.0,
+   "pKpN": 1.93,
+   "valid": true,
+   "mode": "Auto",
+   "log": "25-Dec-26 7:48 PM EET GA result: Ku 6.177, Tu 51.6 s, a 2.121, h 0.5, d 10.0; proposal Kp 1.93, Ti 113.6 s",
+   "reasonText": "",
+   "handBack": false,
+   "drv": null,
+   "drvOk": false,
+   "rec.pvMax": 52.16,
+   "rec.pvMin": 47.53,
+   "rec.j0": -9.96,
+   "rec.jb": -0.23,
+   "rec.eb": 0.26,
+   "rec.jh": 0.0,
+   "rec.tx": 0.0,
+   "rec.ta": 0.0,
+   "rec.eAbsDrv": 2.47,
+   "rec.sp0": 50.0,
+   "rec.t": 334.0,
+   "act": 49.2
+  },
+  "after_refused": {
+   "step": 4.0,
+   "refused": 11.0,
+   "valid": true,
+   "sPKp": 1.93,
+   "resHead": "result of this test"
+  },
+  "apply": {
+   "kp": 1.93,
+   "hasOld": true
+  }
+ },
+ "verdict": "PASS"
+}

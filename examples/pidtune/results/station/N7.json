@@ -1,0 +1,38 @@
+{
+ "test": "N7",
+ "what": "pvHi typed NaN (span unknown): wanted: start refused 18",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "ebc3293",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:17",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "refused 18, nothing driven",
+   "value": [
+    0.0,
+    18.0,
+    false
+   ],
+   "limit": "= (0.0, 18.0, False)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "after": {
+   "step": 0.0,
+   "refused": 18.0,
+   "drv": null,
+   "drvOk": false
+  }
+ },
+ "verdict": "PASS"
+}

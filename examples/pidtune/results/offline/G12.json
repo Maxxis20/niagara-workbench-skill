@@ -1,0 +1,102 @@
+{
+ "test": "G12",
+ "what": "NaN into the tuning chain: maximumOutput of the LoopPoint, the tuner's typed d, Kp of the LoopPoint (then an edit button), the guard, the PV, the command point: wanted: refused, nothing NaN driven or written by the tuner",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "maximumOutput NaN: start refused, nothing driven",
+   "value": [
+    0.0,
+    false
+   ],
+   "limit": "= (0.0, False)",
+   "pass": true
+  },
+  {
+   "check": "d NaN: start refused, nothing driven",
+   "value": [
+    0.0,
+    false
+   ],
+   "limit": "= (0.0, False)",
+   "pass": true
+  },
+  {
+   "check": "Kp NaN, Kp +0.1: the tuner writes nothing (the LoopPoint keeps the NaN written straight, not a number from the tuner)",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "the edit refused (log names it)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "guard NaN: start refused",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "PV NaN: start refused 12 (PV bad), nothing driven",
+   "value": [
+    0.0,
+    12.0,
+    false
+   ],
+   "limit": "= (0.0, 12.0, False)",
+   "pass": true
+  },
+  {
+   "check": "Cmd NaN: nothing happens",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "maxOut_nan": {
+   "step": 0.0,
+   "refused": 18.0,
+   "reason": 0.0,
+   "drv": 60.0,
+   "drvOk": false,
+   "act": 49.93756666666667
+  },
+  "d_nan": {
+   "step": 0.0,
+   "refused": 18.0,
+   "drv": 60.0,
+   "drvOk": false,
+   "dz": 10.0
+  },
+  "kp_nan": {
+   "lp.proportionalConstant": null,
+   "log": "t+4699s GE edit refused: the present value is not a number"
+  },
+  "guard_nan": {
+   "step": 0.0,
+   "refused": 18.0
+  },
+  "pv_nan": {
+   "step": 0.0,
+   "refused": 12.0,
+   "drvOk": false
+  }
+ },
+ "verdict": "PASS"
+}

@@ -1,0 +1,43 @@
+{
+ "test": "N5",
+ "what": "the link drv -> actuator.in9 missing: wanted: the relay ends within a few ticks (abort 6), not at TMax",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "Aborted 6 within 60 s of the relay start",
+   "value": [
+    9.0,
+    6.0
+   ],
+   "limit": "= (9.0, 6.0)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "end": {
+   "step": 9.0,
+   "reason": 6.0,
+   "stepT": 0.5,
+   "log": "t+4379s GD the actuator does not follow drv: is drv linked to Model_GD/Out in9? | abort 6: loop interlocked or driven by something else"
+  }
+ },
+ "verdict": "PASS"
+}

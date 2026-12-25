@@ -2,11 +2,11 @@
  "test": "T12",
  "what": "Out0 95 %: d cut to 5 %, test runs; Out0 99 %: start refused with the reason; the opposite direction passes T1, Abort during its hand-back; an edit button writes only its value; Undo after Apply restores; Apply only in Result; a < 2 h is no result; a lost binding aborts; result and proposal survive a reload",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "1956972",
+ "commit": "e02afb9",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-24 03:03",
+ "date": "2026-12-25 21:06",
  "checks": [
   {
    "check": "95: loop settled",
@@ -381,11 +381,11 @@
     "lock": false,
     "drvOk": false,
     "mode": "Auto",
-    "log": "t+6063s R12 hand-back stopped by the operator: Out0"
+    "log": "t+6063s R12 hand-back stopped by the operator: Out0; the result stays for Apply"
    }
   },
   "opposite direction: result": {
-   "step": 0.0,
+   "step": 4.0,
    "seq": 1234.0,
    "ku": 6.527,
    "tu": 49.0,
@@ -407,7 +407,7 @@
    "pKpN": 2.04,
    "valid": true,
    "mode": "Auto",
-   "log": "t+6063s R12 hand-back stopped by the operator: Out0",
+   "log": "t+6063s R12 hand-back stopped by the operator: Out0; the result stays for Apply",
    "reasonText": "",
    "drvOk": false,
    "act": 52.397349999999996,

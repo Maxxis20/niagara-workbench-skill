@@ -2,11 +2,11 @@
  "test": "T10",
  "what": "PV bad in mid-test -> Aborted, the PID's own bad-value action rules",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "1956972",
+ "commit": "e02afb9",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-24 03:03",
+ "date": "2026-12-25 21:06",
  "checks": [
   {
    "check": "loop settled before the test",

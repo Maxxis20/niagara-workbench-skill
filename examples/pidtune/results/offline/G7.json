@@ -1,0 +1,77 @@
+{
+ "test": "G7",
+ "what": "the loop's enable (heating on) goes off during its test, the LoopPoint's disableAction zero: wanted: the valve closed at once (within one LoopPoint and one tuner tick), test ended; also during the hand-back",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "relay: valve closed 1 s after enable off, %",
+   "value": 0.0,
+   "limit": "..0.01",
+   "pass": true
+  },
+  {
+   "check": "relay: Aborted 5, nothing driven",
+   "value": [
+    9.0,
+    5.0,
+    false
+   ],
+   "limit": "= (9.0, 5.0, False)",
+   "pass": true
+  },
+  {
+   "check": "loop settled again",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result reached",
+   "value": 4.0,
+   "limit": "= 4.0",
+   "pass": true
+  },
+  {
+   "check": "hand-back: valve closed 1 s after enable off, nothing driven",
+   "value": [
+    true,
+    false,
+    false
+   ],
+   "limit": "= (True, False, False)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "relay": {
+   "act": 0.0,
+   "step": 9.0,
+   "reason": 5.0,
+   "drvOk": false
+  },
+  "handback": {
+   "act": 0.0,
+   "handBack": false,
+   "drvOk": false
+  }
+ },
+ "verdict": "PASS"
+}

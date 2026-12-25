@@ -1,0 +1,45 @@
+{
+ "test": "N1",
+ "what": "a Start written while the binding is lost: wanted: refused 13 and cleared, no test when the binding comes back",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "c38cf77",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 19:41",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "no test after the binding is back (Idle, not running, nothing driven)",
+   "value": [
+    0.0,
+    false,
+    false
+   ],
+   "limit": "= (0.0, False, False)",
+   "pass": true
+  },
+  {
+   "check": "the log names the refusal",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "after": {
+   "step": 0.0,
+   "running": false,
+   "log": "25-Dec-26 7:41 PM EET GE refused 13: command 1 while the binding is lost",
+   "drv": null,
+   "drvOk": false
+  }
+ },
+ "verdict": "PASS"
+}

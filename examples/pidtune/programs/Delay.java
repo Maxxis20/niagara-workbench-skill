@@ -3,6 +3,7 @@
   double[] bt_ = new double[4000]; double[] bv_ = new double[4000]; boolean[] bo_ = new boolean[4000];
   int bw_ = 0, bn_ = 0; double t_ = 0;
   void init() { }
+  void halt() { }
   void step(double dt) {
     double v = n("in");
     boolean ok = valid("in");

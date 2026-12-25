@@ -1,0 +1,37 @@
+{
+ "test": "N7",
+ "what": "pvHi typed NaN (span unknown): wanted: start refused 18",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "e02afb9",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 21:06",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "refused 18, nothing driven",
+   "value": [
+    0.0,
+    18.0,
+    false
+   ],
+   "limit": "= (0.0, 18.0, False)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "after": {
+   "step": 0.0,
+   "refused": 18.0,
+   "drvOk": false
+  }
+ },
+ "verdict": "PASS"
+}

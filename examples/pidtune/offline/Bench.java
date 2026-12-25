@@ -22,7 +22,7 @@ public class Bench {
     Bench bench = Bench.this;
     String tag;
     double pv, sp, lpOut, act, cmd, I;
-    boolean pvOk = true, reverse = true, hold = true, en = true, unbound = false;
+    boolean pvOk = true, reverse = true, hold = true, en = true, unbound = false, pvgate = false, cmdHeld = false, nodrv = false, fail = false, pvnan = false;
     double[] lvl = new double[17];
     Map<String, Double> lp = new HashMap<String, Double>();
     String[] grp;
@@ -44,6 +44,7 @@ public class Bench {
     l.plant.s.put("bad", false);
     l.reverse = !"0".equals(a.get("reverse")) && !"false".equals(a.get("reverse"));
     l.hold = !"0".equals(a.get("hold"));
+    l.pvgate = "1".equals(a.get("pvgate"));
     l.sp = d(a, "sp", 50);
     double kpN = d(a, "kp", 2), ti = d(a, "ti", 120);
     l.lp.put("proportionalConstant", kpN * 100 / span); l.lp.put("integralConstant", ti > 0 ? 60 / ti : 0);
@@ -57,8 +58,8 @@ public class Bench {
         {"kpMin", "0.1"}, {"kpMax", "20"}, {"tiMin", "5"}, {"tiMax", "3600"}, {"pvLo", "0"}, {"pvHi", "" + span},
         {"tdUnitS", "60"}, {"rule", "1"}};
     for (String[] pr : props) tn.s.put(pr[0], a.containsKey(pr[0]) ? Double.parseDouble(a.get(pr[0])) : Double.parseDouble(pr[1]));
-    tn.s.put("tag", tag); tn.s.put("en", true); tn.s.put("pvBad", false);
-    for (String k : new String[] {"ku", "tu", "amp", "hz", "dz", "out0", "oldKp", "oldTi", "oldTd"}) tn.s.put(k, 0.0);
+    tn.s.put("tag", tag); tn.s.put("en", true); tn.s.put("pvBad", false); tn.s.put("actOrd", "Model_" + tag + "/Out");
+    for (String k : new String[] {"ku", "tu", "amp", "hz", "dz", "rDz", "out0", "oldKp", "oldTi", "oldTd"}) tn.s.put(k, 0.0);
     tn.s.put("valid", false); tn.s.put("hasOld", false);
     l.tun.L = l;
     l.rec.s.put("span", span); l.rec.s.put("guard", tn.s.get("guard")); l.rec.s.put("band", 0.5); l.rec.s.put("arm", false); l.rec.s.put("div", 1.0); l.rec.s.put("jbAfter", 0.45);
@@ -73,11 +74,12 @@ public class Bench {
     for (Loop l : loops.values()) {
       l.plant.s.put("u", l.act);
       l.plant.step(dt);
-      l.pv = (Double) l.plant.s.get("y");
+      l.pv = l.pvnan ? Double.NaN : (Double) l.plant.s.get("y");   // pvnan: a NaN with status ok (test)
       l.pvOk = !"fault".equals(l.plant.st.get("y"));
-      // LoopPoint: enabled = en AND (hold ? tuner.free : true); disableAction hold (hold) or zero
+      // LoopPoint: enabled = en AND tuner.free (AND NOT bad, pvgate: the loop's bad-PV action through its
+      // enable); disableAction hold (hold) or zero. As gen.py / tunelib.model_loop on the station.
       boolean free = !l.tun.s.containsKey("free") || (Boolean) l.tun.s.get("free");
-      boolean enabled = l.en && (!l.hold || free);
+      boolean enabled = l.en && free && (!l.pvgate || !(Boolean) l.plant.s.get("bad"));
       double kp = l.lp.get("proportionalConstant"), ki = l.lp.get("integralConstant");
       double lo = l.lp.get("minimumOutput"), hi = l.lp.get("maximumOutput");
       if (enabled) {
@@ -90,7 +92,7 @@ public class Bench {
       } else if (!l.hold) { l.I = 0; l.lpOut = 0; }
       act(l);
       l.tun.s.put("en", l.en);
-      l.tun.step(dt);
+      try { l.tun.step(dt); } catch (RuntimeException ex) { l.tun.halt(); }   // as _common.java's onExecute
       act(l);
       l.rec.s.put("pv", l.pv); l.rec.s.put("sp", l.sp); l.rec.s.put("act", l.act);
       l.rec.s.put("drv", l.tun.s.get("drv")); l.rec.st.put("drv", l.tun.st.get("drv"));
@@ -101,7 +103,7 @@ public class Bench {
 
   void act(Loop l) {
     double v = Double.NaN;
-    boolean drv = "ok".equals(l.tun.st.get("drv"));
+    boolean drv = "ok".equals(l.tun.st.get("drv")) && !l.nodrv;      // nodrv: the link drv -> in9 missing (test)
     for (int i = 1; i <= 16 && Double.isNaN(v); i++) {
       if (i == 9 && drv) v = (Double) l.tun.s.get("drv");
       else if (i == 10) v = l.lpOut;
@@ -123,6 +125,11 @@ public class Bench {
     else if (n.startsWith("lvl")) l.lvl[Integer.parseInt(n.substring(3))] = v;
     else if (n.equals("arm")) l.rec.s.put("arm", v != 0);
     else if (n.equals("unbind")) l.unbound = v != 0;
+    else if (n.equals("cmdHeld")) l.cmdHeld = v != 0;
+    else if (n.equals("nodrv")) l.nodrv = v != 0;
+    else if (n.equals("fail")) l.fail = v != 0;
+    else if (n.equals("pvnan")) l.pvnan = v != 0;
+    else if (n.equals("grp")) l.grp[0] = v == 0 ? "" : "OTHER";
     else if (n.equals("I")) l.I = v;
     else if (l.lp.containsKey(n)) l.lp.put(n, v);
     else if (l.tun.s.containsKey(n)) { l.tun.s.put(n, v); if (n.equals("guard")) l.rec.s.put("guard", v); }
@@ -172,6 +179,7 @@ public class Bench {
           System.out.println(sb);
         } else if (w[0].equals("restart")) {
           Loop l = b.loops.get(w[1]);
+          l.tun.halt();                                         // onStop of the old instance
           OffTuner nt = new OffTuner(); nt.s = l.tun.s; nt.st = l.tun.st; nt.L = l; nt.init(); l.tun = nt;
           System.out.println("ok");
         } else System.out.println("error unknown command");

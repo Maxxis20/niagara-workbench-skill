@@ -23,6 +23,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from bench import bench, MODE  # noqa: E402
+import bench as bench_mod  # noqa: E402
 import gen  # noqa: E402
 
 CFG = gen.CFG
@@ -30,6 +31,9 @@ LOOPS = {lp['tag']: lp for lp in gen.all_loops()}
 RES = os.path.join(HERE, 'results', MODE)
 B = None
 POLL = 1.0 if MODE == 'offline' else 2.0
+
+
+NOT_RUN = 'not run on this bench'                         # the verdict of a test that cannot be made on this bench
 
 
 def commit():
@@ -64,9 +68,11 @@ class Test:
         print('  note:', s, flush=True)
 
     def save(self):
-        verdict = 'PASS' if self.checks and all(c['pass'] for c in self.checks) else 'FAIL'
+        verdict = (NOT_RUN if getattr(self, 'notrun', False) else
+                   'PASS' if self.checks and all(c['pass'] for c in self.checks) else 'FAIL')
         os.makedirs(RES, exist_ok=True)
-        json.dump({'test': self.name, 'what': self.what, 'bench': B.name, 'commit': commit(), 'warp': B.warp,
+        json.dump({'test': self.name, 'what': self.what, 'bench': B.name if B else bench_mod.STATION_NAME, 'commit': commit(),
+                   'warp': B.warp if B else bench_mod.STATION_WARP,
                    'program_cycle_s': 0.5, 'loop_execute_s': 0.5, 'date': time.strftime('%Y-%m-%d %H:%M'),
                    'checks': self.checks, 'notes': self.notes, 'data': self.data, 'verdict': verdict},
                   open(os.path.join(RES, self.name + '.json'), 'w'), indent=1)
@@ -609,7 +615,7 @@ def main(argv):
         print('== %s' % n, flush=True)
         out[n] = TESTS[n]()
     print(' '.join('%s %s' % kv for kv in out.items()))
-    return 0 if all(v == 'PASS' for v in out.values()) else 1
+    return 0 if all(v in ('PASS', NOT_RUN) for v in out.values()) else 1
 
 
 if __name__ == '__main__':

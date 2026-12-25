@@ -30,10 +30,10 @@ N, B, S, D, T = 'baja:StatusNumeric', 'baja:StatusBoolean', 'baja:StatusString',
 TUNE_OUT_N = ['drv', 'seq', 'step', 'stepT', 'runT', 'cycle', 'good', 'progress', 'reason', 'refused', 'out0', 'dz', 'hz',
               'noise', 'halfMin', 'ku', 'tu', 'amp', 'rule', 'pKpN', 'kp', 'ti', 'td', 'kpN', 'ki', 'pKp', 'pTi', 'pTd',
               'pKi', 'chKp', 'chTi', 'chTd', 'pv', 'sp', 'u', 'err', 'errPct', 'outLo', 'outHi', 'oldKp', 'oldTi',
-              'oldTd']
+              'oldTd', 'rDz']
 TUNE_OUT_B = ['free', 'handBack', 'marker', 'running', 'valid', 'clamp', 'hasOld', 'lock']
 TUNE_OUT_S = ['bind', 'stepLine', 'cycleText', 'stepTime', 'limText', 'ask', 'log', 'stepText', 'condText', 'reasonText', 'ruleText', 'tLast', 'tApply', 'mode',
-              'dirText', 'resHead', 'sKu', 'sTu', 'sAmp', 'sPKp', 'sPTi', 'sPTd', 'sChKp', 'sChTi', 'sChTd']
+              'dirText', 'resHead', 'sDz', 'sKu', 'sTu', 'sAmp', 'sPKp', 'sPTi', 'sPTd', 'sChKp', 'sChTi', 'sChTd']
 TUNE_PROPS_D = ['d', 'h', 'tSet', 'band', 'tMax', 'guard', 'kpMin', 'kpMax', 'tiMin', 'tiMax', 'pvLo', 'pvHi', 'tdUnitS']
 TUNE_PROPS_T = ['tag', 'ltext', 'unit', 'pidOrd', 'actOrd', 'cmdOrd', 'grpOrd']
 REC_OUT = ['t', 'seq', 'pvMax', 'pvMin', 'eAbsDrv', 'j0', 'jb', 'eb', 'jh', 'tx', 'ta', 'over', 'tIn', 'rt', 'sp0']
@@ -184,6 +184,10 @@ def model_loop(parent, tag, text, model, pid, x=2, y=2):
         nb.link(tp[nm], 'out', pl, nm[0].lower() + nm[1:])
     tp['Bad'] = f.add(nb.BooleanWritable('Bad', False)).at(60, 26, 10)
     nb.link(tp['Bad'], 'out', pl, 'bad')
+    if pid.get('pvgate'):           # the loop's bad-PV action through its enable: PidEn.inC = NOT Bad (with hold: holds)
+        ok = f.add(nb.Block('Not', 'PvOk')).at(16, 12, 10)
+        nb.link(tp['Bad'], 'out', ok, 'in')
+        nb.link(ok, 'out', pid_en, 'inC')
     return f, lp, out, pid_en, en
 
 

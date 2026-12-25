@@ -1,0 +1,60 @@
+{
+ "test": "G5",
+ "what": "Abort, Man and a manual output (override 40 %) in the same tuner tick during the relay: wanted: the manual output stands",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "c38cf77",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-25 19:43",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "Aborted",
+   "value": 9.0,
+   "limit": "= 9.0",
+   "pass": true
+  },
+  {
+   "check": "manual 40 % at once",
+   "value": 40.0,
+   "limit": "39.99..40.01",
+   "pass": true
+  },
+  {
+   "check": "manual 40 % after 30 s, nothing driven",
+   "value": [
+    40.0,
+    false
+   ],
+   "limit": "= (40.0, False)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "at_once": {
+   "step": 9.0,
+   "reason": 5.0,
+   "act": 40.0
+  },
+  "after30": {
+   "mode": "Manual",
+   "drv": null,
+   "drvOk": false,
+   "act": 40.0
+  }
+ },
+ "verdict": "PASS"
+}
