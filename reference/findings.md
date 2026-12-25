@@ -474,15 +474,66 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
 - **proven** (4.15) The first platform connection from Workbench asks to accept the daemon's self-signed
   certificate (Identity Verification), then for the platform user and password.
 
-## Transport (carried over from the sister skills)
+## Transport (carried over from other skills built on this transport)
 
 - **proven** (Proxmox transport) `vm.sh: guest exec failed: ... qga command 'guest-exec-status' failed - got
   timeout` (exit 1) means the answer was lost, not that the command did not run: a `gui` call's clicks and keys
   had been sent. Take a screenshot before repeating a `gui` call; a `get` or a read can simply be repeated.
 
-- **proven** (in the sister skills, not yet on a Niagara machine) The guest agent of a Proxmox VM drops large
-  outputs: `vm.sh get` reads in 240 kB pieces, `put` writes in 700 kB pieces.
-- **seen** (in a sister skill) After a guest command ran out of time, a later call could receive that command's
-  late output. `vm.sh` therefore prints a marker of its own at the start of every remote call and drops any answer
-  without it (exit 3); timed-out guest pids are kept and their results collected and thrown away on the next call.
-  The marker check is tested against a simulated transport only.
+- **proven** (in other skills built on this transport, not yet on a Niagara machine) The guest agent of a Proxmox VM
+  drops large outputs: `vm.sh get` reads in 240 kB pieces, `put` writes in 700 kB pieces.
+- **seen** (in another skill built on this transport) After a guest command ran out of time, a later call could
+  receive that command's late output. `vm.sh` therefore prints a marker of its own at the start of every remote call
+  and drops any answer without it (exit 3); timed-out guest pids are kept and their results collected and thrown away
+  on the next call. The marker check is tested against a simulated transport only.
+- **seen** (in another skill built on this transport, under load) Two faults of the guest-agent transport, fixed in
+  `vm.sh`:
+  1. *A command ran more than once.* When the guest agent answers "not running", `vm.sh` waits and sends the request
+     again; normally the agent never got it. Under load it can also go quiet *after* it has started the command, and
+     then the repeat starts it a second time (one setup was started three times). An earlier guard here refused to
+     repeat only when the refusal came after more than 20 s, which misses a quick one. Now `ps`, `ui` and `pipe` carry
+     a start token of their own: the first request creates a file named after it on the Windows machine, a repeat of
+     the same request finds the file and stops with exit 126 ("ALREADY STARTED ... not run twice"). The command's
+     output is then lost: look at the machine before asking again. Reads and file pieces carry no token: repeating
+     them is harmless.
+     The same fault one level up: when the agent stays quiet through all six tries (a minute), the first request may
+     have started the command, or the VM is off, starting or hung; `vm.sh` cannot tell which. It ends with
+     `MAY HAVE STARTED`, exit 123: look at the machine before sending the command again, because a new call carries a
+     new start token and would run it a second time. (Before, this read "the machine does not answer", exit 1, which
+     sounded like "nothing ran".) Tested offline only.
+  2. *A call returned the output of an earlier one, with exit code 0.* Probable cause: a command that ran out of time
+     leaves its result in the guest agent, and the agent can hand it to a later request. The per-call marker above
+     already refused such answers; one form of the timed-out answer (`"exited": 0` with a pid) was not recognised as
+     a timeout and ended as a silent exit 1. It now counts as a timeout (exit 124, pid kept and drained).
+  Before the fix, a command that ran out of time in that form ended with exit code 1 and no output; exit code 0
+  came only with the stale answer of another command.
+  `put` wrote its pieces in append mode, so a piece sent twice was written twice. Each piece now goes to its own
+  offset in a file opened without truncating it (a late repeat of the first piece must not cut the file short), the
+  file is cut to the full size at the end. `put` stops at the first piece that fails and then compares a SHA-256 of
+  the whole file there with the local one (the size alone would hide a missing piece: zeros fill it); `get` compares
+  the size. Exit 1 on a mismatch.
+  A byte-order mark in front of the marker line is ignored, so it does not drop a good answer.
+- Exit codes of the transport: 3 (answer dropped), 123 (no answer for a minute: may have started, look first), 124
+  (out of time, still runs), 125 (start token could not be
+  written, or the script did not start, nothing ran; also `ui` BUSY: the previous desktop script still runs, nothing
+  was started; end a hung one with `vm.sh stopui`: it ends the PowerShell process that runs `run\ui.ps1`, and the task
+  then ends by itself. Stopping only the scheduled task is not enough: ui is free again, but the script goes on and
+  can still click. Programs the script started stay), 126 (repeat refused). A script of your own can exit with the
+  same numbers: go by the message, not the code alone. The transport's own messages start with `vm.sh:` on stderr;
+  `ALREADY STARTED` (126), `BUSY` and the token-write failure (125) come from the Windows side, on stdout.
+  Proxmox transport only: a `pipe` script that does not parse (or starts with `using` or
+  `#requires`) prints nothing, not even the marker: `NOT STARTED`, exit 125, with PowerShell's parse error; it never
+  ran (not when the guest agent reports the output as truncated: then it may have run). Before, this was a bare exit
+  1 without a word (seen on the VM). Over ssh such a script still ends with PowerShell's exit code. `ps` and `ui` run
+  the script from a file after the marker, so their parse errors come back as an ordinary answer. Errors PowerShell
+  writes as CLIXML now reach stderr as plain text; before, they were dropped.
+- **proven** (4.15 Workbench VM, Proxmox transport, 2026-12-25) The fixes above, live: a command whose first request
+  was started and then reported as "guest agent is not running" was refused on the repeat (126) and ran once (the
+  quiet agent was simulated by a wrapper around ssh that let the first request run to its end; a repeat while the
+  first is still starting is covered by the atomic file creation of the token, not tested live); after
+  a call that ran out of time (124), the next call got its own output, also with the timed-out pid forgotten so that
+  only the marker stood between; `put` and `get` of 1.5 MB (three pieces), a shorter file over it and an empty file
+  came back byte for byte; a hung `ui` script: BUSY for the elevated `ui`, `stopui` ended it, `ui` was free again.
+  Once the guest agent answered a 700 kB `put` piece with `guest-exec failed - got timeout`: `put` stopped with
+  "not complete" (exit 1), and the same `put` repeated went through. The offline tests (a stand-in for the Proxmox
+  host) fail 11 of 16 against the script before these fixes.

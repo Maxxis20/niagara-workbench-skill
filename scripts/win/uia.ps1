@@ -1,7 +1,7 @@
 # uia.ps1 - controls of one program's windows by UI Automation (no screen positions). Commands, one per argument.
 # The program: process name(s) in $env:NIA_UIA_PROCESS (comma separated), else the Workbench candidates below.
 # UNTESTED against Workbench: it is Java Swing, and Swing shows its controls to UI Automation only through the
-# Java Access Bridge (if at all). Ported unchanged from a sister skill where it is proven on a WPF program.
+# Java Access Bridge (if at all). Ported unchanged from another skill built on this transport, where it is proven on a WPF program.
 #   invoke <AutomationId>        press a button
 #   state <AutomationId>         enabled / toggle state
 #   find <regex>                 controls whose id, name or help text match: type, enabled, position, id, name

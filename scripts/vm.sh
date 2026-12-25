@@ -7,6 +7,7 @@
 #   vm.sh ps  '<powershell>' | - [s]  run PowerShell, no desktop needed (proxmox: as SYSTEM). '-' = script on stdin
 #   vm.sh ui  '<powershell>' | - [s]  run in the logged-on user's desktop session, wait up to s seconds (120)
 #   vm.sh pipe <s> '<powershell>'     run PowerShell with this command's stdin as its stdin (passwords travel this way)
+#   vm.sh stopui                      end a ui script that hangs (after BUSY), in the middle of its work
 #   vm.sh secret [n]                  type one line from stdin into the field that has the focus, n times with TAB
 #                                     between (password + confirm = 2); not with the local transport
 #   vm.sh put <local> <win path>      copy a file to the Workbench machine
@@ -18,6 +19,16 @@
 # 'ui' needs a user logged on at the screen. One ui command at a time.
 # Every remote call prints a marker of its own first and the answer is used only when it carries that marker: a late
 # answer of an earlier call that ran out of time is dropped (exit 3), never taken for this call's output.
+# ps, ui and pipe also carry a start token of their own: a request the guest agent repeats after it has started the
+# command is refused there (exit 126), so one call never runs its command twice. put compares a SHA-256 of the copy, get its size.
+# Exit codes of the transport: 3 answer dropped (not this call's), 123 no answer from the guest agent for a minute
+# (the command MAY HAVE STARTED: look before sending it again), 124 out of time (still runs there), 125 the start token
+# could not be written, BUSY, or the script did not start (nothing ran), 126 a repeat refused. A script of your own can
+# exit with the same numbers: go by the message, not by the code alone. The transport's own messages start with
+# 'vm.sh:' on stderr; ALREADY STARTED (126), BUSY and the token failure (125) come from the Windows side, on stdout.
+# Proxmox transport only: a 'pipe' script that does not parse (or starts with 'using' or '#requires') prints nothing,
+# not even the marker: NOT STARTED, exit 125 (it never ran); over ssh it ends with PowerShell's exit code and its
+# error text. 'ps' and 'ui' run the script from a file, so they are not affected.
 set -euo pipefail
 S=$(cd "$(dirname "$0")" && pwd); . "$S/config.sh"
 WORK=$NIA_WORK
@@ -38,8 +49,9 @@ if [ "$NIA_TRANSPORT" = local ]; then            # ---- on the Workbench machine
     gui)   shift; powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(w "$S/win/gui.ps1")" "$@" </dev/null | tr -d '\r'; sleep 1
            "$0" shot "${NIAVM_SHOT:-${TMPDIR:-/tmp}/nia-gui.png}" ;;
     key)   echo "vm.sh key: only with the proxmox transport" >&2; exit 2 ;;
+    stopui) echo "vm.sh stopui: not with the local transport (ui runs in this shell: interrupt it)" >&2; exit 2 ;;
     secret) echo "vm.sh secret: not with the local transport (type it yourself, or use the ssh / proxmox transport)" >&2; exit 2 ;;
-    *) sed -n 2,18p "$0"; exit 2 ;;
+    *) sed -n 2,19p "$0"; exit 2 ;;
   esac
   exit
 fi
@@ -82,36 +94,54 @@ else
   gxraw() { # gxraw <timeout> <command...>   (stdin is passed to the command)
     local t=$1 in out err try; shift; in=$(cat); err=$(mktemp)
     drain
-    local t0
-    for try in 1 2 3 4 5 6; do          # a guest agent that is not running was not given the command: asking again is safe,
-      t0=$(date +%s)                    # but only when the refusal came at once. The same message after a long wait
+    # "guest agent is not running" usually means the command was not given, but under load the agent can also go quiet
+    # after it has started it, at once or after a while. Asking again is safe only because of the start token (guard):
+    # a command with side effects that already started refuses the second request; a read or a put piece is repeatable.
+    for try in 1 2 3 4 5 6; do
       out=$(printf '%s' "$in" | "${SSH[@]}" "qm guest exec $VMID --pass-stdin 1 --timeout $t -- $*" 2>"$err") && break
       grep -q "guest agent is not running" "$err" || break
-      if [ $(( $(date +%s) - t0 )) -gt 20 ]; then   # means the command was given and its answer was lost: never send twice
-        echo "vm.sh: the guest agent stopped answering after the command was given: it may still run in the VM; look before asking again" >&2
-        rm -f "$err"; return 124
-      fi
       [ $try = 6 ] || sleep 10
     done
-    if [ -z "$out" ] && [ -s "$err" ] && ! grep -q "guest agent is not running" "$err"; then
-      echo "vm.sh: guest exec failed: $(head -1 "$err")" >&2; rm -f "$err"; return 1; fi
+    # quiet through every try: the first request may have started the command. Neither case can be told from here.
+    if [ -z "$out" ] && grep -q "guest agent is not running" "$err"; then
+      echo "vm.sh: MAY HAVE STARTED: the guest agent did not answer for a minute (the VM is off, starting or hung, or the agent went quiet after it started the command). Look at the machine before sending it again: a new call has a new start token and would run it a second time" >&2
+      rm -f "$err"; return 123; fi
+    if [ -z "$out" ] && [ -s "$err" ]; then
+      echo "vm.sh: guest exec failed: $(head -1 "$err")" >&2   # also a connection lost in the middle of the command
+      echo "vm.sh: the command may have run; look before sending it again" >&2; rm -f "$err"; return 1; fi
     grep -v -e "guest agent is not running" -e "timeout reached, returning pid" "$err" >&2 || true; rm -f "$err"
     printf '%s' "$out" | python3 -c '
 import sys, json
 try: d = json.load(sys.stdin)
-except ValueError: sys.exit("vm.sh: the Workbench machine does not answer (guest agent not running for a minute: the VM is off, starting or hung)")
-if "exited" not in d and "pid" in d:               # ran out of time: the command goes on in the guest
+except ValueError: sys.exit("vm.sh: the answer of the guest agent is not readable: the command may have run; look before sending it again")
+if not d.get("exited") and "exitcode" not in d and "pid" in d:   # ran out of time: it goes on in the guest
     with open(sys.argv[1], "a") as f: f.write("%d\n" % d["pid"])
     sys.stderr.write("vm.sh: no answer within %s s; it goes on in the VM as pid %d, its output will be dropped\n" % (sys.argv[2], d["pid"]))
     sys.exit(124)
+import re, html
+raw = d.get("err-data", "")
+e = "\n".join(l for l in raw.splitlines() if not l.startswith(("#< CLIXML", "<Objs")))
+# PowerShell writes its own errors (a parse error) as CLIXML: keep their text, readable
+e += "".join(html.unescape(x).replace("_x000D__x000A_", "\n") for x in re.findall(r"<S S=.Error.>(.*?)</S>", raw))
+# every call prints its marker first: no output at all means it never began; unless the agent dropped the output
+if not d.get("out-data") and d.get("exitcode") and not (d.get("out-truncated") or d.get("err-truncated")):
+    sys.stderr.write("vm.sh: NOT STARTED: no output at all, not even the marker: the script does not parse (or begins with "
+                     "using / #requires), or PowerShell did not start\n" + (e.strip() + "\n" if e.strip() else ""))
+    sys.exit(125)
 sys.stdout.write(d.get("out-data", "").replace("\r\n", "\n"))
-e = "\n".join(l for l in d.get("err-data", "").splitlines() if not l.startswith(("#< CLIXML", "<Objs")))
-if e.strip(): sys.stderr.write(e + "\n")
+if e.strip(): sys.stderr.write(e.rstrip() + "\n")
 if d.get("out-truncated") or d.get("err-truncated"): sys.stderr.write("vm.sh: OUTPUT TRUNCATED by the guest agent\n")
 sys.exit(d.get("exitcode", 1))' "$PENDING" "$t"
   }
 fi
 
+# The start token, one per call: the first request creates the file, a repeat of the same request finds it and stops.
+guard() { cat <<PS
+\$t='$WORK\\run\\tok-$(date +%s)-$$-$RANDOM$RANDOM'; New-Item -ItemType Directory -Force (Split-Path \$t) | Out-Null
+try { [IO.File]::Open(\$t,'CreateNew').Close() } catch { if(Test-Path \$t){ 'ALREADY STARTED: the guest agent lost contact after the start; this command was not run twice, its output is lost'; exit 126 }; 'the token file could not be written, nothing was run: ' + \$_.Exception.Message; exit 125 }
+Get-ChildItem (Split-Path \$t) -Filter 'tok-*' | ? { \$_.LastWriteTime -lt (Get-Date).AddDays(-1) } | Remove-Item -Force -ErrorAction SilentlyContinue
+PS
+}
 enc() { printf '%s' "$1" | iconv -f utf-8 -t utf-16le | base64 | tr -d '\n'; }
 pse() { echo "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $(enc "$1")"; }
 
@@ -122,30 +152,35 @@ call() {
   m="MARK-$(date +%s)-$$-$RANDOM$RANDOM"
   res=$(mktemp)
   gxraw "$t" "$(pse "[Console]::Out.WriteLine('$m'); $2")" > "$res" || rc=$?
-  first=$(head -n 1 "$res")
+  first=$(head -n 1 "$res"); first=${first#$'\xef\xbb\xbf'}   # a byte-order mark before the marker is not an answer of its own
   if [ "$first" = "$m" ]; then tail -n +2 "$res"; rm -f "$res"; return "$rc"; fi
   if grep -q '^MARK-' "$res"; then
     echo "vm.sh: the answer belongs to another call ($(grep -m1 '^MARK-' "$res"), this one is $m): dropped; look, then ask again" >&2
     rc=3
   elif [ -s "$res" ] || [ "$rc" = 0 ]; then
-    echo "vm.sh: the answer does not carry this call's marker: dropped" >&2; rc=3
+    echo "vm.sh: the answer does not carry this call's marker: dropped (an answer of another command)" >&2; rc=3
   fi
   rm -f "$res"; return "$rc"
 }
 
 put() { # put <local> <win path>: base64 over stdin in 700 kB pieces
-  local src=$1 dst=$2 first=1 part mode tmp
+  local src=$1 dst=$2 part tmp off=0 want have
   tmp=$(mktemp -d); split -b 700000 "$src" "$tmp/p."   # the guest agent takes 1 MiB of input per call: 700 kB is 933 kB as base64
-  for part in "$tmp"/p.*; do
-    [ -e "$part" ] || continue
-    if [ $first = 1 ]; then mode=Create; else mode=Append; fi; first=0
-    base64 < "$part" | tr -d '\n' | call 120 "\$d=[Convert]::FromBase64String([Console]::In.ReadToEnd()); New-Item -ItemType Directory -Force (Split-Path '$dst') | Out-Null; \$f=[IO.File]::Open('$dst','$mode'); \$f.Write(\$d,0,\$d.Length); \$f.Close()"
+  for part in "$tmp"/p.*; do   # each piece goes to its own offset and none cuts the file: a repeated or late piece does no harm
+    [ -e "$part" ] || continue                         # an empty file has no pieces
+    base64 < "$part" | tr -d '\n' | call 120 "\$d=[Convert]::FromBase64String([Console]::In.ReadToEnd()); New-Item -ItemType Directory -Force (Split-Path '$dst') | Out-Null; \$f=[IO.File]::Open('$dst','OpenOrCreate'); \$null=\$f.Seek($off,'Begin'); \$f.Write(\$d,0,\$d.Length); \$f.Close()" \
+      || { rm -rf "$tmp"; echo "vm.sh put: $dst is not complete (a piece failed)" >&2; return 1; }   # also where set -e is off
+    off=$((off + $(wc -c < "$part")))
   done
-  if [ $first = 1 ]; then : | call 60 "New-Item -ItemType Directory -Force (Split-Path '$dst') | Out-Null; New-Item -ItemType File -Force '$dst' | Out-Null"; fi
   rm -rf "$tmp"
+  # what an older, longer file left behind is cut off; then the content is compared: the size alone would hide a
+  # missing piece (zeros fill it)
+  want=$(shasum -a 256 "$src" | cut -c1-64)
+  have=$(: | call 120 "New-Item -ItemType Directory -Force (Split-Path '$dst') | Out-Null; \$f=[IO.File]::Open('$dst','OpenOrCreate'); \$f.SetLength($off); \$f.Close(); (Get-FileHash -LiteralPath '$dst' -Algorithm SHA256).Hash.ToLower()" | tr -d '\r\n ') || true
+  [ "$want" = "$have" ] || { echo "vm.sh put: $dst differs from $src after the copy" >&2; return 1; }
 }
 get() { # get <win path> <local>: base64 in 240 kB pieces
-  local src=$1 dst=$2 off=0 n=240000 len   # small pieces: the guest agent drops larger outputs
+  local src=$1 dst=$2 off=0 n=240000 len have   # small pieces: the guest agent drops larger outputs
   len=$(: | call 60 "(Get-Item -LiteralPath '$src').Length" | tr -d '\r\n ')
   case "$len" in ''|*[!0-9]*) echo "vm.sh get: no such file there: $src" >&2; return 1;; esac
   : > "$dst"
@@ -153,6 +188,8 @@ get() { # get <win path> <local>: base64 in 240 kB pieces
     : | call 120 "\$f=[IO.File]::OpenRead('$src'); \$null=\$f.Seek($off,'Begin'); \$b=New-Object byte[] $n; \$r=\$f.Read(\$b,0,$n); \$f.Close(); [Convert]::ToBase64String(\$b,0,\$r)" | base64 -d >> "$dst"
     off=$((off + n))
   done
+  have=$(wc -c < "$dst" | tr -d ' ')
+  [ "$have" = "$len" ] || { echo "vm.sh get: $dst has $have bytes, expected $len" >&2; return 1; }
 }
 once() { # once <local> <win path>: put, unless this exact file went up in the last hour
   local h m; h=$(shasum "$1" | cut -c1-16); m="/tmp/niavm-$VMID-$(basename "$1")-$h"
@@ -165,7 +202,7 @@ runw="\$w='$WORK\\run'; New-Item -ItemType Directory -Force \$w | Out-Null"   # 
 case "${1:-}" in
   ps)  s=$(script "${2:-}")
        # shellcheck disable=SC2016  # PowerShell text
-       printf '%s' "$s" | base64 | tr -d '\n' | call "${3:-120}" "$runw"'; [IO.File]::WriteAllText("$w\sys.ps1", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true)); & "$w\sys.ps1"; exit $LASTEXITCODE' ;;
+       printf '%s' "$s" | base64 | tr -d '\n' | call "${3:-120}" "$(guard)"$'\n'"$runw"'; [IO.File]::WriteAllText("$w\sys.ps1", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true)); & "$w\sys.ps1"; exit $LASTEXITCODE' ;;
   ui)  s=$(script "${2:-}")                        # the script travels on stdin of the same guest call that runs it
        # as the user without elevation (the user's mapped drives and stored share logins are there); NIA_UI_ELEVATED=1: elevated
        if [ "${NIA_UI_ELEVATED:-0}" = 1 ]; then lvl=Highest task=nia-agent-ui-high; else lvl=Limited task=nia-agent-ui; fi
@@ -183,7 +220,8 @@ if(-not (Get-ScheduledTask -TaskName '@TASK@' -ErrorAction SilentlyContinue)){
   $p = New-ScheduledTaskPrincipal -UserId '@USER@' -LogonType Interactive -RunLevel @LEVEL@
   Register-ScheduledTask -TaskName '@TASK@' -Action $a -Principal $p -Force | Out-Null
 }
-if((Get-ScheduledTask -TaskName '@TASK@').State -eq 'Running'){ 'BUSY: the previous ui command is still running in the desktop session'; exit 125 }
+# one ui script at a time, plain or elevated: both write the same run\ui.ps1
+if(Get-ScheduledTask -TaskName 'nia-agent-ui*' -ErrorAction SilentlyContinue | ? State -eq 'Running'){ 'BUSY: the previous ui command is still running in the desktop session; nothing was started. Look with: vm.sh shot. If the old one hangs, end it in the middle of its work with: vm.sh stopui'; exit 125 }
 Start-ScheduledTask -TaskName '@TASK@'
 $end=(Get-Date).AddSeconds(@SECS@)
 while(-not (Test-Path $done) -and (Get-Date) -lt $end){ Start-Sleep -Milliseconds 150 }
@@ -191,8 +229,8 @@ if(Test-Path $out){ Get-Content $out }
 if(-not (Test-Path $done)){ "TIMEOUT (still running in the desktop session; its output so far is above, the rest goes to $out)"; exit 124 }
 PS
 )
-       printf '%s' "$s" | base64 | tr -d '\n' | call $(( ${3:-120} + 30 )) "$runw"$'\n'"$wrap" ;;
-  pipe) call "$2" "$3" ;;                          # caller's stdin -> the PowerShell process
+       printf '%s' "$s" | base64 | tr -d '\n' | call $(( ${3:-120} + 30 )) "$(guard)"$'\n'"$runw"$'\n'"$wrap" ;;
+  pipe) call "$2" "$(guard)"$'\n'"$3" ;;                          # caller's stdin -> the PowerShell process
   secret) n=${2:-1}; case "$n" in *[!0-9]*|'') echo "vm.sh secret: a count" >&2; exit 2;; esac
        # the line goes on stdin into a file only SYSTEM and the desktop user can read; the desktop session types it
        # and deletes the file. Nothing of it is on a command line or in an output.
@@ -202,6 +240,9 @@ PS
        "$0" ui 'Add-Type -A System.Windows.Forms; $f="'"$WORK"'\run\k.tmp"; $s=([IO.File]::ReadAllText($f)).TrimEnd("`r","`n"); Remove-Item -LiteralPath $f -Force
 $e=$s -replace "([+^%~(){}\[\]])","{`$1}"; foreach($i in 1..'"$n"'){ if($i -gt 1){ [Windows.Forms.SendKeys]::SendWait("{TAB}"); Start-Sleep -Milliseconds 300; [Windows.Forms.SendKeys]::SendWait("^a"); Start-Sleep -Milliseconds 200 }; [Windows.Forms.SendKeys]::SendWait($e); Start-Sleep -Milliseconds 300 }
 "typed $($s.Length) characters, '"$n"' time(s)"' 60 ;;
+  stopui) # ends the script itself: stopping only the scheduled task frees ui but leaves the script's PowerShell running
+       # (it can still click). The task then ends by itself. Programs the script started stay.
+       : | call 40 "\$p = @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | ? { \$_.CommandLine -like '*$WORK\\run\\ui.ps1*' }); \$p | % { Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }; \"ended: \$(\$p.Count)\"" ;;
   put) put "$2" "$3" ;;
   get) get "$2" "$3" ;;
   shot) out=${2:-${TMPDIR:-/tmp}/vm$VMID-$(date +%H%M%S).png}
@@ -218,5 +259,5 @@ $e=$s -replace "([+^%~(){}\[\]])","{`$1}"; foreach($i in 1..'"$n"'){ if($i -gt 1
        "$0" shot "${NIAVM_SHOT:-${TMPDIR:-/tmp}/vm$VMID-gui.png}" ;;
   key) [ "$NIA_TRANSPORT" = proxmox ] || { echo "vm.sh key: only with the proxmox transport" >&2; exit 2; }
        shift; for k in "$@"; do "${SSH[@]}" "qm sendkey $VMID $k"; done ;;
-  *) sed -n 2,18p "$0"; exit 2 ;;
+  *) sed -n 2,19p "$0"; exit 2 ;;
 esac

@@ -204,7 +204,7 @@ Access Bridge. Measure before building on it.
 | `scripts/nweb.py` | the running station over https. Read: `login`, `get`, `ord`, `bql`, `points`, `tree`, `read`, `type`. Write: `invoke`, `set`, `add`, `link`, `unlink`, `remove`, `rename`, `apply`, `pxview`, `save`, `box`, `alarms`, `program`. Checked writes: `change`; reports: `commission` |
 | `scripts/nchange.py` | `nweb.py change`: `propose` (current values, flags, nothing written), `apply` (after a yes; read-back, change log), `undo`, `log` |
 | `scripts/ncommission.py` | `nweb.py commission`: commissioning report of a folder (points, links, alarms, schedules, test steps whose overrides are put back on success, failure, error, SIGINT and SIGTERM, not on kill -9); CSV, HTML that prints, PDF through a headless browser |
-| `scripts/vm.sh` | the Workbench machine: `ps`, `ui`, `pipe`, `secret`, `put`, `get`, `shot`, `gui`, `key`; every remote answer checked against a per-call marker |
+| `scripts/vm.sh` | the Workbench machine: `ps`, `ui`, `stopui`, `pipe`, `secret`, `put`, `get`, `shot`, `gui`, `key`; every remote answer checked against a per-call marker (exit 3), one call never starts its command twice (exit 126; exit 123 = it may have started, look before sending it again), `put` checked by SHA-256, `get` by size |
 | `scripts/station.sh` | the station: `list`, `start`, `stop`, `load`, `restore`, `put`, `watch`, `console`, `config-get`, `plat`; container host (untested): `sh`, `docker`, `exec`, `state`, `logs` |
 | `scripts/config.sh` | settings, transports |
 | `scripts/win/` | PowerShell on the Windows side: `gui.ps1` (mouse, keys), `shot.ps1`, `wins.ps1` (windows), `uia.ps1` (UI Automation), `maximize.ps1`, `timer.ps1` (on-screen stopwatch for videos) |
