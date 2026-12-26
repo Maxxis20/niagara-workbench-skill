@@ -514,9 +514,9 @@ Workbench) on Windows 11, station on the same machine under the platform daemon.
   the size. Exit 1 on a mismatch.
   A byte-order mark in front of the marker line is ignored, so it does not drop a good answer.
 - Exit codes of the transport: 3 (answer dropped), 123 (no answer for a minute: may have started, look first), 124
-  (out of time, still runs), 125 (start token could not be
+  (out of time, still runs), 125 (start token or script file could not be
   written, or the script did not start, nothing ran; also `ui` BUSY: the previous desktop script still runs, nothing
-  was started; end a hung one with `vm.sh stopui`: it ends the PowerShell process that runs `run\ui.ps1`, and the task
+  was started; end a hung one with `vm.sh stopui`: it ends the PowerShell process that runs `run\ui-<id>.ps1`, and the task
   then ends by itself. Stopping only the scheduled task is not enough: ui is free again, but the script goes on and
   can still click. Programs the script started stay), 126 (repeat refused). A script of your own can exit with the
   same numbers: go by the message, not the code alone. The transport's own messages start with `vm.sh:` on stderr;

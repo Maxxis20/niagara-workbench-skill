@@ -2,11 +2,11 @@
  "test": "S2",
  "what": "the controller's limits set crossed (minimumOutput 60 above maximumOutput 40) in one tick during the relay: wanted: abort 18 and let go at once, no hand-back tick at a limit",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "d1991a4",
+ "commit": "8df67c1a+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 22:18",
+ "date": "2026-12-26 10:41",
  "checks": [],
  "notes": [
   "offline only: two https writes cannot be put into one tuner tick"

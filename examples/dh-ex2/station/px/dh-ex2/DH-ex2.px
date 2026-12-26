@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<ScrollPane>
+  <CanvasPane name="content" viewSize="1000.0,800.0" background="#f3f4f6">
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,560.0,784.0"/>
+    <Label layout="24.0,16.0,520.0,34.0" text="DH-ex2  district heating substation" font="bold 18.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="16.0,100.0,100.0,18.0" text="district heating" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Path stroke="#d9534f" pen="8.0 capRound" geom="M42.0,126.0 L42.0,702.0"/>
+    <Path stroke="#3b7dd8" pen="8.0 capRound" geom="M70.0,126.0 L70.0,702.0"/>
+    <Label layout="12.0,710.0,48.0,18.0" text="supply" font="9.0pt SansSerif" foreground="#d9534f" halign="center"/>
+    <Label layout="60.0,710.0,48.0,18.0" text="return" font="9.0pt SansSerif" foreground="#3b7dd8" halign="center"/>
+    <Label layout="98.0,66.0,320.0,28.0" text="Domestic hot water TC1" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Path stroke="#3b7dd8" pen="8.0 capRound" geom="M70.0,316.0 L227.0,316.0"/>
+    <Line stroke="white" pen="16.0" geom="65.0,166.0 75.0,166.0"/>
+    <Path stroke="#d9534f" pen="8.0 capRound" geom="M42.0,166.0 L227.0,166.0"/>
+    <Polygon fill="#9fd8b0" stroke="#203040" pen="2.0" geom="136.0,153.4 136.0,178.6 154.0,166.0 "/>
+    <Polygon fill="#9fd8b0" stroke="#203040" pen="2.0" geom="172.0,153.4 172.0,178.6 154.0,166.0 "/>
+    <Line stroke="#203040" pen="2.0" geom="154.0,166.0 154.0,142.6"/>
+    <Rect fill="white" stroke="#203040" pen="2.0" geom="143.2,130.0,21.599999999999998,12.6"/>
+    <Label layout="108.0,186.0,40.0,24.0" text="TV1" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="150.0,186.0,70.0,24.0" font="bold 13.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:TC1_DHW/TV1_OUT" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Path stroke="#d9534f" pen="8.0 capRound" geom="M283.0,166.0 L548.0,166.0"/>
+    <Path stroke="#3b7dd8" pen="8.0 capRound" geom="M283.0,316.0 L548.0,316.0"/>
+    <Path stroke="#e8973a" pen="8.0 capRound" geom="M283.0,241.0 L548.0,241.0"/>
+    <Rect fill="#e9ecef" stroke="#2b2f33" pen="2.0" geom="223.0,136.0,60.0,210.0"/>
+    <Line stroke="#2b2f33" pen="2.0" geom="223.0,346.0 283.0,136.0"/>
+    <Label layout="299.0,114.0,56.0,30.0" text="TE1" font="bold 14.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="355.0,104.0,170.0,46.0" font="bold 26.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:TC1_DHW/TE1_IN" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="299.0,180.0,40.0,24.0" text="set" font="12.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="339.0,180.0,100.0,24.0" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:Set/DHW_SP" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="299.0,251.0,170.0,20.0" text="circulation return" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="299.0,326.0,170.0,20.0" text="cold water" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="478.0,136.0,70.0,20.0" text="hot water" font="10.0pt SansSerif" foreground="#6b7178" halign="right"/>
+    <Ellipse fill="#d03030" stroke="#203040" pen="2.0" geom="458.0,221.0,40.0,40.0">
+      <ValueBinding ord="slot:Plant/P1_ON/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#30b040"/>
+          <Brush name="falseValue" value="#d03030"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Polygon fill="white" stroke="#203040" pen="1.2" geom="465.6,241.0 485.44,228.6 485.44,253.4 "/>
+    <Label layout="506.0,251.0,40.0,24.0" text="P1" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="98.0,436.0,320.0,28.0" text="Heating TC2" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Path stroke="#3b7dd8" pen="8.0 capRound" geom="M70.0,646.0 L227.0,646.0"/>
+    <Line stroke="white" pen="16.0" geom="65.0,536.0 75.0,536.0"/>
+    <Path stroke="#d9534f" pen="8.0 capRound" geom="M42.0,536.0 L227.0,536.0"/>
+    <Polygon fill="#9fd8b0" stroke="#203040" pen="2.0" geom="136.0,523.4 136.0,548.6 154.0,536.0 "/>
+    <Polygon fill="#9fd8b0" stroke="#203040" pen="2.0" geom="172.0,523.4 172.0,548.6 154.0,536.0 "/>
+    <Line stroke="#203040" pen="2.0" geom="154.0,536.0 154.0,512.6"/>
+    <Rect fill="white" stroke="#203040" pen="2.0" geom="143.2,500.0,21.599999999999998,12.6"/>
+    <Label layout="108.0,556.0,40.0,24.0" text="TV2" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="150.0,556.0,70.0,24.0" font="bold 13.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:TC2_HEAT/TV2_OUT" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Path stroke="#d9534f" pen="8.0 capRound" geom="M283.0,536.0 L548.0,536.0"/>
+    <Path stroke="#3b7dd8" pen="8.0 capRound" geom="M283.0,646.0 L548.0,646.0"/>
+    <Rect fill="#e9ecef" stroke="#2b2f33" pen="2.0" geom="223.0,506.0,60.0,170.0"/>
+    <Line stroke="#2b2f33" pen="2.0" geom="223.0,676.0 283.0,506.0"/>
+    <Label layout="299.0,484.0,56.0,30.0" text="TE2A" font="bold 14.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="355.0,474.0,170.0,46.0" font="bold 26.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:TC2_HEAT/TE2A_IN" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="299.0,550.0,40.0,24.0" text="set" font="12.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="339.0,550.0,100.0,24.0" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left">
+      <BoundLabelBinding ord="slot:TC2_HEAT/HEAT_SP" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="299.0,612.0,130.0,20.0" text="heating return" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Ellipse fill="#d03030" stroke="#203040" pen="2.0" geom="396.0,624.0,44.0,44.0">
+      <ValueBinding ord="slot:Plant/P2_ON/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#30b040"/>
+          <Brush name="falseValue" value="#d03030"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Polygon fill="white" stroke="#203040" pen="1.2" geom="404.36,646.0 426.184,632.36 426.184,659.64 "/>
+    <Label layout="446.0,656.0,40.0,24.0" text="P2" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="308.0,440.0,100.0,24.0" text="outdoor TE2B" font="11.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="406.0,438.0,84.0,24.0" font="bold 13.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:OUTDOOR/TE2B_IN" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <BoundLabel layout="492.0,440.0,70.0,22.0" font="bold 11.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:TC2_HEAT/SUMMER/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="SUMMER"/>
+          <String name="falseValue" value=""/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#f29d0c"/>
+          <Brush name="falseValue" value="#ffffff"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="576.0,8.0,416.0,250.0"/>
+    <Label layout="592.0,18.0,384.0,27.0" text="Alarms" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="592.0,62.0,20.0,20.0">
+      <ValueBinding ord="slot:OUTDOOR/TE2B_FAULT/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="622.0,60.0,168.0,24.0" text="TE2B outdoor sensor" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="592.0,108.0,20.0,20.0">
+      <ValueBinding ord="slot:TC1_DHW/TE1_FAULT/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="622.0,106.0,168.0,24.0" text="TE1 hot water sensor" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="592.0,154.0,20.0,20.0">
+      <ValueBinding ord="slot:TC2_HEAT/TE2A_FAULT/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="622.0,152.0,168.0,24.0" text="TE2A heating sensor" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="592.0,200.0,20.0,20.0">
+      <ValueBinding ord="slot:ALARM/ALARM_SUM/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="622.0,198.0,168.0,24.0" text="COMMON ALARM" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="792.0,62.0,20.0,20.0">
+      <ValueBinding ord="slot:TC1_DHW/DHW_TEMP_ALM/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="822.0,60.0,168.0,24.0" text="Hot water temperature" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="792.0,108.0,20.0,20.0">
+      <ValueBinding ord="slot:TC2_HEAT/HEAT_TEMP_ALM/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="822.0,106.0,168.0,24.0" text="Heating temperature" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="792.0,154.0,20.0,20.0">
+      <ValueBinding ord="slot:Sim/P1_TRIP/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="822.0,152.0,168.0,24.0" text="Pump P1 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="792.0,200.0,20.0,20.0">
+      <ValueBinding ord="slot:Sim/P2_TRIP/out">
+        <IBooleanToSimple name="fill">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#b8bcbf"/>
+        </IBooleanToSimple>
+      </ValueBinding>
+    </Ellipse>
+    <Label layout="822.0,198.0,168.0,24.0" text="Pump P2 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="576.0,266.0,416.0,526.0"/>
+    <Label layout="592.0,276.0,384.0,27.0" text="Plant model (test)" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
+    <Label layout="592.0,338.0,140.0,24.0" text="Outdoor temperature" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="736.0,335.0,64.0,30.0" font="bold 13.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sim/SIM_TOUT" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="824.0,330.0,72.0,40.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Sim/SIM_TOUT" widgetEvent="actionPerformed" increment="-1.0"/>
+    </ImageButton>
+    <ImageButton layout="904.0,330.0,72.0,40.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Sim/SIM_TOUT" widgetEvent="actionPerformed" increment="1.0"/>
+    </ImageButton>
+    <Label layout="592.0,402.0,140.0,24.0" text="Hot water tapping" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="736.0,399.0,64.0,30.0" font="bold 13.0pt SansSerif" foreground="#1f5fd0" halign="left">
+      <BoundLabelBinding ord="slot:Sim/SIM_TAP" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="804.0,394.0,52.0,40.0" text="0">
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="0.0"/>
+    </ImageButton>
+    <ImageButton layout="864.0,394.0,52.0,40.0" text="6">
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="6.0"/>
+    </ImageButton>
+    <ImageButton layout="924.0,394.0,52.0,40.0" text="12">
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="12.0"/>
+    </ImageButton>
+    <Label layout="592.0,466.0,140.0,24.0" text="P1 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="740.0,466.0,76.0,22.0" font="bold 12.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Sim/P1_TRIP/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="TRIPPED"/>
+          <String name="falseValue" value="ok"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#1e8e3e"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="824.0,458.0,72.0,40.0" text="Trip">
+      <ActionBinding ord="slot:Sim/P1_TRIP/set" widgetEvent="actionPerformed" actionArg="true"/>
+    </ImageButton>
+    <ImageButton layout="904.0,458.0,72.0,40.0" text="Reset">
+      <ActionBinding ord="slot:Sim/P1_TRIP/set" widgetEvent="actionPerformed" actionArg="false"/>
+    </ImageButton>
+    <Label layout="592.0,530.0,140.0,24.0" text="P2 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="740.0,530.0,76.0,22.0" font="bold 12.0pt SansSerif" halign="left">
+      <BoundLabelBinding ord="slot:Sim/P2_TRIP/out" statusEffect="none">
+        <IBooleanToSimple name="text">
+          <String name="trueValue" value="TRIPPED"/>
+          <String name="falseValue" value="ok"/>
+        </IBooleanToSimple>
+        <IBooleanToSimple name="foreground">
+          <Brush name="trueValue" value="#d93a32"/>
+          <Brush name="falseValue" value="#1e8e3e"/>
+        </IBooleanToSimple>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <ImageButton layout="824.0,522.0,72.0,40.0" text="Trip">
+      <ActionBinding ord="slot:Sim/P2_TRIP/set" widgetEvent="actionPerformed" actionArg="true"/>
+    </ImageButton>
+    <ImageButton layout="904.0,522.0,72.0,40.0" text="Reset">
+      <ActionBinding ord="slot:Sim/P2_TRIP/set" widgetEvent="actionPerformed" actionArg="false"/>
+    </ImageButton>
+    <Label layout="592.0,754.0,110.0,20.0" text="Outdoor, filtered" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <BoundLabel layout="702.0,753.0,80.0,22.0" font="10.0pt SansSerif" foreground="#6b7178" halign="left">
+      <BoundLabelBinding ord="slot:OUTDOOR/TE2B_F" statusEffect="none">
+        <ObjectToString name="text" format="%out.value%"/>
+      </BoundLabelBinding>
+    </BoundLabel>
+    <Label layout="592.0,724.0,384.0,20.0" text="Pumps: green = running, red = stopped or tripped." font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <ImageButton layout="408.0,64.0,124.0,28.0" text="Trend">
+      <PopupBinding ord="station:|slot:/DH|view:TrendDHW" title="Trend: domestic hot water TC1" position="376.0,540.0" size="584.0,428.0"/>
+    </ImageButton>
+    <ImageButton layout="408.0,402.0,124.0,28.0" text="Trend">
+      <PopupBinding ord="station:|slot:/DH|view:TrendHeat" title="Trend: heating TC2" position="376.0,150.0" size="584.0,428.0"/>
+    </ImageButton>
+  </CanvasPane>
+</ScrollPane>
+</content>
+</px>

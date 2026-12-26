@@ -29,6 +29,7 @@ examples/*/offline/build/
 examples/*/keep*.txt
 # except the pictures that belong to the examples
 !examples/confroom/page-plan.png
+!examples/dh-ex2/pictures/page.png
 !examples/confroom/page-popup-CR103.png
 !examples/confroom/page-popup-CR104.png
 !examples/confroom/page-popup-CR106.png
@@ -116,6 +117,12 @@ examples/*/keep*.txt
 !examples/confroom/station/px/confroom/wave_cool_off.gif
 !examples/confroom/station/px/confroom/wave_heat.gif
 !examples/confroom/station/px/confroom/wave_heat_off.gif
+!examples/dh-ex2/station/DH-ex2.bog
+!examples/dh-ex2/station/charts/dh-ex2/DH-dhw.chart
+!examples/dh-ex2/station/charts/dh-ex2/DH-heat.chart
+!examples/dh-ex2/station/px/dh-ex2/DH-ex2-trend-dhw.px
+!examples/dh-ex2/station/px/dh-ex2/DH-ex2-trend-heat.px
+!examples/dh-ex2/station/px/dh-ex2/DH-ex2.px
 !examples/energyev/station/AlarmClasses.bog
 !examples/energyev/station/EnergyEV.bog
 !examples/energyev/station/Mqtt.bog

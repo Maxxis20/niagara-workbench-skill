@@ -24,11 +24,14 @@ plant gain x 8). A result kept over a reload of the tuner is shown, marked "last
 **The relay with hysteresis reads `Ku` low**: the relay switches late by `h`, so the measured `Ku` lies below the
 true ultimate gain (about a third below on the models here). The proposal is on the calm side.
 
-**Not tested:** a real valve (dead band, stiction, characteristic), integrating processes, a noisy fast flow loop,
+**Not tested:** the pop-up's buttons in a browser (a click did nothing there, in Workbench they work; not traced), a real valve (dead band, stiction, characteristic), integrating processes, a noisy fast flow loop,
 the derivative unit of a LoopPoint (rule 3, PID, and an Apply that writes a Td), users and roles (no categories or
 permissions were built: anyone who can open the page can press Apply), a confirmation dialog at Start (the page shows
 the warning as a permanent text instead), a whole-station restart during a test (T12 reloads the tuner Program), two
-starts in the same tick, an Apply after a reload. Abort reasons and refusals that no test drives: abort 6 by an
+starts in the same tick, an Apply after a reload, G13 (b) and G15 (b) on the station (the bench cannot write a loop's
+action or a lock with a time there), the Program slots of G17 on the station (offline only: raw slot writes; the
+blocks' outputs on the station are G17b) and for `Delay.java` (the district heating copy, no offline bench), a step of the station clock (the lock's time; a step of more than 10 s makes a running tuner's lock
+look stale to a start in its group). Abort reasons and refusals that no test drives: abort 6 by an
 interlock (only by a missing drv link, N5, offline), 8 (loop not steady before the test); refused 15
 (interlocked). Two buttons pressed within one tuner tick (0.1..0.5 s): the second
 wins and the first is lost (one command point); the log names the rule each Apply used. All runs are on plant
@@ -44,11 +47,11 @@ models; the district heating loops got a dead time added for the test (below).
 | `Rec` | `programs/Rec.java` | the test recorder of one loop: samples every 0.1 s what a poll cannot see |
 | `tunelib.py` | | one tuner unit: folder `Tune_<tag>` with `Cmd`, `Log` (history), `Tuner`, `Err` / `U` (1 s histories for the trend), `Rec`, the Px view `Tuning` |
 | `gen.py`, `loops.json` | | models A, B, R and one copy per test: `PidTune.bog` (25 loops, 629 components; shipped as `station/PidTune.bog`) |
-| `dh/gen_dh.py`, `dh/loops.json` | | the district heating copy: the dh-ex2 example's generator run unchanged into `/DHT`, a `Delay` in each PV wiring, two tuner copies: `DHT.bog` (ships generated as `station/DHT.bog`; the generator needs the dh-ex2 example, not in this repository) |
+| `dh/gen_dh.py`, `dh/loops.json` | | the district heating copy: the dh-ex2 example's generator run unchanged into `/DHT`, a `Delay` in each PV wiring, two tuner copies: `DHT.bog` (ships generated as `station/DHT.bog`; the generator runs `../dh-ex2/make_program.py`) |
 | `make_popup.py` | | the shared pop-up `px/PidTune.px` (shipped as `station/px/pidtune/PidTune.px`): one wide window, values and tuner on the left, the trend on the right |
-| `dh/make_hmi_tune.py` | | the plant page with an "i" button per controller and a TUNE marker, and the copy's two trend pages and charts on `/DHT`: shipped generated as `station/px/pidtune/DH-ex2-tune.px`, `DHT-trend-*.px` and `station/charts/pidtune/DHT-*.chart` (the script needs the dh-ex2 example) |
+| `dh/make_hmi_tune.py` | | the plant page with an "i" button per controller and a TUNE marker, and the copy's two trend pages and charts on `/DHT`: shipped generated as `station/px/pidtune/DH-ex2-tune.px`, `DHT-trend-*.px` and `station/charts/pidtune/DHT-*.chart` (the script runs `../dh-ex2/make_hmi.py` and reads its trend pages) |
 | `tests.py`, `tests_dh.py`, `bench.py` | | T1..T12 offline (`offline/`, the same Java) and on the station; T13a / T13 / T14 on the station only |
-| `tests_g.py` | | twelve faults G1..G12 found in another build of the same tuner, the second reading's N1..N16 and the last read's S1, S2, offline and on the station (copies GA..GE) |
+| `tests_g.py` | | seventeen faults G1..G17 found in other builds of the same tuner, the second reading's N1..N16 and the last read's S1, S2, offline and on the station (copies GA..GE, GF + GG in one group; GH for G17, offline only) |
 | `pictures.py`, `plot.py` | | the trend pictures from the result files |
 
 ## Why a Program object, not kitControl blocks
@@ -78,8 +81,10 @@ Four ord strings and two links, nothing inside the loop changes:
   once and then ignored, with a log line. A command written while the binding is lost, or before the tuner's
   first tick after a start, is cleared and logged, never acted on later. A command that is not allowed now
   (Apply outside Result, an edit while a test runs, Undo with nothing to undo) is logged as refused.
-  `grpOrd`: a `StringWritable` per plant that holds the tag of the running tuner (refused 16; another tag
-  appearing there while this tuner runs ends its test, abort 16).
+  `grpOrd`: a `StringWritable` per plant that holds `<tag>@<seconds>` of the running tuner, the time refreshed
+  every 2 s while it runs or hands back (refused 16, naming the holder; another tag appearing there while this tuner
+  runs ends its test, abort 16). A start that finds another tag not refreshed for 10 s, or with no time (written by a
+  client, left over), logs "group lock of <holder> released (stale)" and takes it.
 - link `loopEnable -> Tuner.en`, and on the bench models `Tuner.free -> PidEn`, so the LoopPoint is held
   (`disableAction hold`) while the tuner drives.
 
@@ -144,11 +149,26 @@ publishing found two more: a failed tick let go for that tick only and the test 
 during the relay gave one hand-back tick at a limit (S2); both repaired, each with its test, and both tests fail on
 the earlier sources.
 
+Four more faults of the other build, G13..G16, were tested as-is here, then three repaired; G17 (a fifth, found in another
+build of the same tuner) likewise (each test fails on the
+earlier sources, offline):
+
+| # | Stimulus | Found here | Now | Test |
+|---|---|---|---|---|
+| G13 | span (`pvLo`/`pvHi`) or direction (`loopAction`) changed while a result waits | Apply converted with the new span: half the span, twice the gain; the other direction applied without a word | the result keeps the span and direction it ran with (`rLo`, `rHi`, `rRev`); Apply refused 21 if either changed, no proposal shown | G13 |
+| G14 | NaN, or a value such as `Ti` 1e-310 or `Kp` 1e300, in the kept old tuning, then Undo | NaN refused; 1e-310 wrote an infinite integral | Apply checks what it will write (Kp > 0 up to `kpMax`, Ti 0 or >= 1 s, Td 0..`tiMax`; reached when the limits change while a result waits), else refused, controller unchanged. Undo puts back the earlier tuning, also outside today's limits (its log line says so), and refuses only what cannot be written (Kp not above 0, Ti negative or so small that 60 / Ti is infinite, Td negative) | G14 (a)..(e) |
+| G15 | group lock left with a tag while no test runs | every start of the group refused for ever, holder not named | a stale lock is released by the next start; a live one still refuses 16 and names its holder | G15 |
+| G16 | two browsers, two pop-ups | not seen: every pop-up ord is relative, the charts on the folder's own `Err`/`U`, histories per tag | (a reading of the files, not a two-browser run) | G16 |
+| G17 | a client writes NaN, +-inf, 1e300 or 3e38 into any slot of the tuner, recorder or plant Program (enumerated from `PidTune.bog`), in Idle, Relay, Result and before a reload | the tuner's step chain, timers and peaks are Java fields, not slots, so no test hung and the LoopPoint got no NaN; but the kept result (after a reload), the kept old tuning, `rDz`/`rLo`/`rHi` and `drv` (behind its null) kept the number; the plant model froze (state NaN: PV 0 for ever, or 1e300 driven); the recorder kept peaks | a kept number that is no number (NaN, infinite, beyond 1e9) is thrown away: result void, old tuning dropped (no Undo), slots written again from the fields every tick, `outNull` drops the value; the plant and recorder take no such input (last good property, input absent, state restarted from the inputs; `Delay` passes it on as a fault) | G17 (2032 writes) |
+| G17b | the same past the pins of the loop's blocks: NaN, +inf, 1e300 written into the `out` slot of each point and kitControl block of a loop copy and its tuner copy (readonly, but the station takes an admin's write) | a kitControl block computes only when an input changes: the number stays while the inputs hold still (seen in the district heating example: the heating set value NaN for good) | `nb.tick`: a Ramp moving every 5 s linked to the hidden `execute` action of every block but the LoopPoints; each computes again from its inputs | G17b (station) |
+| G17c | NaN, +inf, 1e300 written into the tuner's output `drv` while it drives nothing (status null) | the station's `outNull` kept the value behind the null status (shown on the station with the earlier `_common.java` loaded into one copy) | `outNull` puts 0 behind the null when the value is no number or beyond 1e9; a number is kept | G17c (station; offline: G17 checks the text of both copies) |
+
 ## Results
 
-Every check passes: offline T1..T12, G1..G12, N1..N16 and S1, S2 (`results/offline/`, 35 files, all run) and on the
-station T1..T12, T13a, T13, T14 in the district heating copy, G1..G12, N1..N16 and S1 (`results/station/`, 36 files
-run; N5 and S2 have the verdict "not run on this bench": a missing link and two writes in one tick cannot be made there).
+Every check passes: offline T1..T12, G1..G17, N1..N16 and S1, S2 (`results/offline/`, 42 files: 40 run; G17b and G17c "not
+run on this bench": they need kitControl blocks and the station's own `outNull`) and on the station T1..T12, T13a, T13, T14 in the district heating
+copy, G1..G16, G17b, G17c, N1..N16 and S1 (`results/station/`, 45 files: 42 run; N5, S2 and G17 have the verdict "not run
+on this bench": a missing link, two writes in one tick and raw slot writes cannot be made there).
 The station files come from two tuner versions: the full run, and after a last read two repairs (S1: a failed tick
 or a stopped Program ends a running test; S2: crossed limits let go at once). Those two change only what runs when
 the Program stops or throws, and when a setting is out of order; so the tests that reach those lines were run again
@@ -159,6 +179,22 @@ the guard of 10 (abort 3); run alone afterwards it passed at 9.1 % (earlier runs
 just under the guard, and a station loaded with 27 tuners and 18 test clients switched the relay later; the file
 shipped is the run alone, and the README says so here. N10 (Abort and enable off in one tick) cannot put two
 https writes into one tuner tick on the station: there it records the reason and judges the valve and the drive.
+
+After the G13..G17 repairs (the tuner Program changed) the station run was made again in full (2026-12-26):
+T1..T12, T13a, T13, T14, G1..G16 (G13 (a), G14, G15 (a) on the station), G17b, N1..N16, S1: all pass. Two notes:
+T6 was run twice; in the run beside eleven other tests its precondition (the overshoot of the detuned loop before
+tuning, which no tuner sets) read 40.8 % against 15..40 (earlier station runs 33.4, 39.4, 35.0); alone it read
+36.4 and T6 passed: the file is the second run. T13a failed once while T6 and G17b ran beside it (the hot water
+loop, which has no dead time, gave a relay result instead of abort 10: scheduling jitter of a busy station reads as
+dead time) and passed alone; the file is the run alone. G16 was also tried with two real browsers (Edge and Brave,
+two logins, GA and GD open at once, a test on GA only): GD's pop-up and charts stayed on GD (screenshots not shipped). In a
+browser the pop-up's buttons did nothing on a click (in Workbench they work): not traced, listed under "Not tested".
+
+After an independent read, three more changes: Undo puts back an earlier tuning outside today's limits (G14 (d)),
+Apply's own check got a case (G14 (e)), and the station's `outNull` got a test (G17c). G14 and G17c ran again on the
+station with that tuner (G17c also with the earlier `outNull`: fails). The district heating copy `station/DHT.bog`
+was then generated again from dh-ex2, whose on-delays are now read through an And (its B5); T13a, T13 and T14 were
+not run again on it: they tune the two loops, and no loop reads a delay.
 
 Limits follow the tests of the PLCnext Engineer skill's pidtune example, except:
 - T6 before tuning: 15..40 % (the example: 15..35 %). The station's loop B overshoots 33..39.4 % in the station
@@ -207,9 +243,9 @@ held while the tuner drove.
 
 ## The district heating copy
 
-This part needs the dh-ex2 example, which is not in this repository: `dh/gen_dh.py`, `dh/make_hmi_tune.py` and
-`tests_dh.py` cannot run without it. `station/DHT.bog`, its pages and its charts ship generated and load complete as
-they are.
+This part builds on the district heating example [`../dh-ex2`](../dh-ex2/README.md): `dh/gen_dh.py` and
+`dh/make_hmi_tune.py` run its generators, so run `python3 make_trends.py` in `../dh-ex2` first (the trend pages are
+read from there). `station/DHT.bog`, its pages and its charts ship generated and load complete as they are.
 
 `dh/gen_dh.py` runs the dh-ex2 example's own generator into `/DHT` (the example stays at `/DH`, unchanged), puts a
 `Delay` Program between each plant model output and the controller's input (`TE1_IN`, `TE2A_IN`), and adds the folder
@@ -259,10 +295,10 @@ python3 gen.py; python3 make_popup.py      # write PidTune.bog and px/PidTune.px
 # copy station/px and station/charts into the station's file space as they are (px/pidtune/..., charts/pidtune/...)
 nia.sh web apply station/PidTune.bog / --replace; nia.sh web apply station/DHT.bog / --replace
 offline/build.sh && python3 tests.py all                   # T1..T12 offline, a few seconds
-python3 tests_g.py all                                     # G1..G12, N.. offline; on the station one process per copy GA..GE
+python3 tests_g.py all                                     # G1..G17, N1..N16, S1, S2 offline; on the station one process per copy GA..GH
 PIDTUNE_BENCH=station bash run_station.sh T1 ... T12       # parallel, about an hour
 python3 pictures.py
 ```
 
-`dh/gen_dh.py`, `dh/make_hmi_tune.py` and `PIDTUNE_BENCH=station python3 tests_dh.py T13a T13 T14` need the dh-ex2
-example, which is not in this repository.
+`dh/gen_dh.py`, `dh/make_hmi_tune.py` (after `python3 make_trends.py` in `../dh-ex2`) and
+`PIDTUNE_BENCH=station python3 tests_dh.py T13a T13 T14` use the dh-ex2 example beside this one.

@@ -39,7 +39,7 @@ for y0, tag, name in ((Y1, 'T1', 'TC1'), (Y2, 'T2', 'TC2')):
 for a, b in (('DH-ex2-trend-dhw.px', 'DHT-trend-dhw.px'), ('DH-ex2-trend-heat.px', 'DHT-trend-heat.px'),
              ('DH-dhw.chart', 'DHT-dhw.chart'), ('DH-heat.chart', 'DHT-heat.chart')):
     s = open(os.path.join(EX, a), encoding='utf-8').read()
-    s = s.replace('slot:/DH/', 'slot:/DHT/').replace('file:^charts/DH-', 'file:^charts/pidtune/DHT-')
+    s = s.replace('slot:/DH/', 'slot:/DHT/').replace('file:^charts/dh-ex2/DH-', 'file:^charts/pidtune/DHT-')
     assert 'slot:/DH/' not in s and 'charts/DH-' not in s, a
     open(os.path.join(HERE, b), 'w', encoding='utf-8').write(s)
     print('wrote', os.path.join(HERE, b))

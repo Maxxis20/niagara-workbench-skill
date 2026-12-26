@@ -1,0 +1,26 @@
+DH-ex2 test T4, 2026-12-26 14:03, example at 7a7d3516+dirty
+== T4 tapping 0 -> 6
+14:04:15 TE1_IN = 58.00  in range 10 s
+ok: TE1 at 58
+14:04:22 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP about 45 (45.25)
+14:04:32 TE2A_IN = 45.00  in range 10 s
+ok: TE2A at its set value
+14:04:36 TV2_OUT = 24.16  in range 4 s
+ok: TV2 open
+14:04:39 ALARM_SUM = false  in range 2 s
+ok: no alarm
+14:04:43 TE1_IN = 50.11  in range 2 s
+ok: TE1 drops below 56
+14:04:58 TV1_OUT = 31.88  in range 4 s
+ok: TV1 opens past 30 %
+time           TE1_IN      TV1_OUT      HEAT_SP      TE2A_IN      TV2_OUT       TE2B_F    ALARM_SUM
+14:04:58        51.81        31.88        45.25        45.07        24.22        -5.00        false
+14:05:03        52.90        33.35        45.25        45.08        24.23        -5.00        false
+14:05:08        53.74        34.46        45.25        45.08        24.24        -5.00        false
+14:05:13        54.51        35.38        45.25        45.09        24.25        -5.00        false
+14:06:17 TE1_IN = 57.65  in range 10 s
+ok: TE1 back at 58 with tapping
+time           TE1_IN      TV1_OUT      HEAT_SP      TE2A_IN      TV2_OUT       TE2B_F    ALARM_SUM
+14:06:17        57.65        39.52        45.25        45.18        24.34        -5.00        false
+T4 PASSED

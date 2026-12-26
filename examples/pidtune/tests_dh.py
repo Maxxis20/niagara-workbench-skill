@@ -12,7 +12,7 @@ T14   independence (delays on): T1 in Relay does not move loop T2; a second star
 Test conditions of the copy (set by test_conditions(), said in each result): outdoor filter TE2B_F 20 s instead of 900 s
 (the heating set value follows the outdoor value within a minute instead of an hour after an apply), outdoor -5,
 tapping 6 l/min, pumps not tripped. Results: results/station/T13a.json, T13.json, T14.json.
-Needs the dh-ex2 example's generators (dh/gen_dh.py, dh/make_hmi_tune.py), which are not in this repository.
+The copy is made from the dh-ex2 example beside this one (dh/gen_dh.py, dh/make_hmi_tune.py run its generators).
 """
 import json
 import os

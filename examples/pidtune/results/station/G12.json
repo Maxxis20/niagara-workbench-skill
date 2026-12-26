@@ -2,11 +2,11 @@
  "test": "G12",
  "what": "NaN into the tuning chain: maximumOutput of the LoopPoint, the tuner's typed d, Kp of the LoopPoint (then an edit button), the guard, the PV, the command point: wanted: refused, nothing NaN driven or written by the tuner",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "ebc3293",
+ "commit": "0a9a91f5+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:18",
+ "date": "2026-12-26 11:28",
  "checks": [
   {
    "check": "loop settled",
@@ -75,17 +75,17 @@
    "reason": 0.0,
    "drv": null,
    "drvOk": false,
-   "act": 50.1
+   "act": 49.9
   },
   "d_nan": {
    "step": 0.0,
    "refused": 18.0,
    "drv": null,
    "drvOk": false,
-   "dz": 0.0
+   "dz": 10.0
   },
   "kp_nan": {
-   "log": "25-Dec-26 9:18 PM EET GE edit refused: the present value is not a number",
+   "log": "26-Dec-26 11:28 AM EET GE edit refused: the present value is not a number",
    "lp.proportionalConstant": NaN
   },
   "guard_nan": {

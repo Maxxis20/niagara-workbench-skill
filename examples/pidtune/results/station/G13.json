@@ -1,0 +1,77 @@
+{
+ "test": "G13",
+ "what": "span (pvHi 100 -> 50) or direction (loopAction reverse -> direct) of the controller changed while a result waits for Apply. Faulty build: Apply wrote a gain for the old span (twice the loop gain). Wanted: the result void: Apply refused (21), the LoopPoint unchanged, no proposal shown",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "10282232+uncommitted",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 10:47",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result, hand-back over",
+   "value": [
+    4.0,
+    false
+   ],
+   "limit": "= (4.0, False)",
+   "pass": true
+  },
+  {
+   "check": "span halved: the pop-up shows no proposal (sPKp)",
+   "value": "-",
+   "limit": "= '-'",
+   "pass": true
+  },
+  {
+   "check": "span halved: Apply refused 21, the LoopPoint's Kp unchanged, nothing kept for Undo",
+   "value": [
+    true,
+    true,
+    false
+   ],
+   "limit": "= (True, True, False)",
+   "pass": true
+  },
+  {
+   "check": "span set back: the result is offered again",
+   "value": [
+    true,
+    "result of this test"
+   ],
+   "limit": "= (True, 'result of this test')",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "(b) direction: offline only (loopAction is not written by bench.py on the station)"
+ ],
+ "data": {
+  "span halved": {
+   "before_apply": {
+    "step": 4.0,
+    "valid": true,
+    "resHead": "result void: span or direction changed since the test",
+    "sPKp": "-"
+   },
+   "apply": {
+    "step": 4.0,
+    "hasOld": false,
+    "log": "26-Dec-26 10:47 AM EET GE apply refused 21: span or direction changed since the test: run the test again (test: span 0.0..100.0, reverse; now 0.0..50.0, reverse)",
+    "lp.proportionalConstant": 2.0
+   },
+   "kp_before": 2.0
+  },
+  "span_back": {
+   "sPKp": 1.942,
+   "resHead": "result of this test"
+  }
+ },
+ "verdict": "PASS"
+}

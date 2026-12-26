@@ -2,11 +2,11 @@
  "test": "N1",
  "what": "a Start written while the binding is lost: wanted: refused 13 and cleared, no test when the binding comes back",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "c38cf77",
+ "commit": "8df67c1a+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 19:41",
+ "date": "2026-12-26 10:39",
  "checks": [
   {
    "check": "loop settled",
@@ -36,7 +36,7 @@
   "after": {
    "step": 0.0,
    "running": false,
-   "log": "25-Dec-26 7:41 PM EET GE refused 13: command 1 while the binding is lost",
+   "log": "26-Dec-26 10:39 AM EET GE refused 13: command 1 while the binding is lost",
    "drv": null,
    "drvOk": false
   }

@@ -1,0 +1,82 @@
+DH-ex2 test T6, 2026-12-26 14:12, example at 7a7d3516+dirty
+== T6 sensor faults
+14:12:51 TE1_IN = 58.00  in range 10 s
+ok: TE1 at 58
+14:12:58 HEAT_SP = 45.37  in range 6 s
+ok: HEAT_SP about 45 (45.25)
+14:13:57 TE2A_IN = 45.93  in range 10 s
+ok: TE2A at its set value
+14:14:01 TV2_OUT = 25.22  in range 4 s
+ok: TV2 open
+14:14:04 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TE1_IN: link cut (status null)
+14:14:06 TE1_FAULT = true  in range 2 s
+ok: TC1_DHW/TE1_FAULT on a dead link
+14:14:09 ALARM_SUM = true  in range 2 s
+ok: common alarm
+14:14:11 TC1_EN = false  in range 2 s
+ok: TC1 disabled
+14:14:15 TV1_OUT = 0.00  in range 4 s
+ok: TV1 to 0 %
+14:14:18 TE1_FAULT = false  in range 2 s
+ok: TC1_DHW/TE1_FAULT clears with the link back
+-- TC1_DHW/TE1_IN: not-a-number
+14:14:20 TE1_FAULT = true  in range 2 s
+ok: TC1_DHW/TE1_FAULT on NaN
+14:14:23 TC1_EN = false  in range 2 s
+ok: TC1 disabled
+14:14:27 TV1_OUT = 0.00  in range 4 s
+ok: TV1 to 0 %
+14:14:30 TE1_FAULT = false  in range 2 s
+ok: TC1_DHW/TE1_FAULT clears
+14:15:33 TE1_IN = 58.27  in range 10 s
+ok: TE1 back at 58
+-- TC2_HEAT/TE2A_IN: link cut (status null)
+14:15:36 TE2A_FAULT = true  in range 2 s
+ok: TC2_HEAT/TE2A_FAULT on a dead link
+14:15:38 ALARM_SUM = true  in range 2 s
+ok: common alarm
+14:15:40 TC2_EN = false  in range 2 s
+ok: TC2 disabled
+14:15:45 TV2_OUT = 0.00  in range 4 s
+ok: TV2 to 0 %
+14:15:47 TE2A_FAULT = false  in range 2 s
+ok: TC2_HEAT/TE2A_FAULT clears with the link back
+-- TC2_HEAT/TE2A_IN: not-a-number
+14:15:50 TE2A_FAULT = true  in range 2 s
+ok: TC2_HEAT/TE2A_FAULT on NaN
+14:15:53 TC2_EN = false  in range 2 s
+ok: TC2 disabled
+14:15:57 TV2_OUT = 0.00  in range 4 s
+ok: TV2 to 0 %
+14:16:00 TE2A_FAULT = false  in range 2 s
+ok: TC2_HEAT/TE2A_FAULT clears
+14:19:01 TE2A_IN = 44.60  in range 10 s
+ok: TE2A back at its set value
+-- OUTDOOR/TE2B_IN: link cut (status null)
+14:19:03 TE2B_FAULT = true  in range 2 s
+ok: OUTDOOR/TE2B_FAULT on a dead link
+14:19:06 ALARM_SUM = true  in range 2 s
+ok: common alarm
+14:19:10 TE2B = 0.00  in range 4 s
+ok: outdoor value = fallback 0 degC
+14:19:13 TE2B_FAULT = false  in range 2 s
+ok: OUTDOOR/TE2B_FAULT clears with the link back
+-- OUTDOOR/TE2B_IN: not-a-number
+14:19:15 TE2B_FAULT = true  in range 2 s
+ok: OUTDOOR/TE2B_FAULT on NaN
+14:19:20 TE2B = 0.00  in range 4 s
+ok: outdoor value = fallback 0 degC
+14:19:22 TE2B_FAULT = false  in range 2 s
+ok: OUTDOOR/TE2B_FAULT clears
+-- outdoor out of range (-50)
+14:19:25 TE2B_FAULT = true  in range 2 s
+ok: TE2B_FAULT below -45
+14:19:30 TE2B = 0.00  in range 4 s
+ok: outdoor value = fallback 0 degC
+14:19:32 TE2B_FAULT = false  in range 2 s
+ok: TE2B_FAULT clears
+14:19:35 ALARM_SUM = false  in range 2 s
+ok: no alarm at the end
+T6 PASSED

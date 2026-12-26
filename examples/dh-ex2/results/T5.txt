@@ -1,0 +1,24 @@
+DH-ex2 test T5, 2026-12-26 14:06, example at 7a7d3516+dirty
+== T5 outdoor -5 -> -15 (outdoor filter 20 s for the test)
+14:07:36 TE1_IN = 58.25  in range 10 s
+ok: TE1 at 58
+14:07:42 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP about 45 (45.25)
+14:07:52 TE2A_IN = 45.23  in range 10 s
+ok: TE2A at its set value
+14:07:57 TV2_OUT = 24.40  in range 4 s
+ok: TV2 open
+14:07:59 ALARM_SUM = false  in range 2 s
+ok: no alarm
+14:09:19 HEAT_SP = 53.57  in range 6 s
+ok: HEAT_SP 53.75 at -15
+14:11:03 TE2A_IN = 53.07  in range 10 s
+ok: TE2A at its set value
+time           TE1_IN      TV1_OUT      HEAT_SP      TE2A_IN      TV2_OUT       TE2B_F    ALARM_SUM
+14:11:04        58.00         5.72        53.75        53.07        40.68       -15.00        false
+14:12:23 HEAT_SP = 45.42  in range 6 s
+ok: HEAT_SP 45.25 at -5
+ok: /DH/OUTDOOR/TE2B_F back at 900 s
+ok: /DH/Plant/TE1 back at 8 s
+ok: /DH/Plant/TE2A back at 30 s
+T5 PASSED

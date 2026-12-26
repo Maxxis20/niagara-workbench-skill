@@ -249,6 +249,27 @@ of valve against the smallest load.
   limiter has caught up once (a latch set when |value - out| is below one step).
 - A not-a-number can be written for a test (`invoke <point> override value=NaN`, the point reads `nan`); a
   GreaterThanEqual / LessThanEqual pair on it is false, so "not in range" catches it.
+- **Bad numbers past the facets and into block memory** (measured 4.15, examples/dh-ex2 T8):
+  - The facets of a writable refuse +-inf and values out of min / max on its `set` action, but a not-a-number
+    passes them. Put each operator value through its own in-range test (GreaterThanEqual AND LessThanEqual) and a
+    NumericSwitch to its default, with a flag into the alarm.
+  - A LoopPoint property (`minimumOutput`, the constants) takes any number. `minimumOutput` 1e300 put 1e300 on
+    the output. +inf in a lag's `minimumOutput` stays in its integral after the property is put back: the output
+    reads +inf {fault} for good. A `loopEnable` false for one cycle clears it (the output reads 0 while disabled).
+    So: range-test each LoopPoint output before a valve, and let a lag's own range test drive its `loopEnable`.
+  - `out` of a control point is flagged readonly, yet the station took an admin's write over its web transport
+    (BOX), NaN included. A LoopPoint writes `out` again on its next step. Every other kitControl block computes
+    only when an input changes: NaN written into a NumericSwitch held the heating set value NaN for good while
+    the outdoor value stood still. Each control point has a hidden action `execute`: a link from a `Ramp` that
+    moves every few seconds to `execute` of every block (not the LoopPoints: one more PI step) brings each back
+    from its inputs within one tick.
+  - Not a `BooleanDelay` (measured 4.15, onDelay 20 s, a tick every 5 s): its `execute` neither restarts a running
+    delay (the output still came after 20-21 s) nor recomputes its `out`. A value written into its `out` stays until
+    its input changes, both ways: true written with the input false stayed over 6 min (a false alarm for good), false
+    written with the input held true stayed 40 s and more (the alarm held off). Guard: read the delay only through an
+    And with its own input (`nbog.delay_on_gated`): the written true is dropped within one tick, though the delay
+    still holds it, so the next time the input comes the output comes at once (2 s instead of 20 s, once); the
+    written false is not dropped. A latch built from And / Or / Not heals on the tick (its held reset wins at once).
 - `StatusNumericToStatusString` pads and truncates to `integerDigits` ("000017.7"; with 1: 422 -> "2"): not
   usable for a display text (seen). `StringConcat`, `StringSwitch` exist. `SineWave` (`amplitude`, `offset`,
   `period`) works as sensor noise in a model.
@@ -507,6 +528,13 @@ public void onExecute() throws Exception {
 - The ticket invokes the Program's own `execute`. Fields and helper methods are allowed in the source; defining an
   inner class is not (one class only). Cancel the ticket in `onStop`: every `apply --replace` and `program set`
   stops the old class and starts the new one.
+- **A Program that drives another component** (writes a priority level, holds a loop) must let go in `onStop` and
+  when `execute` throws: the ticket keeps running after an exception, so the next good tick would drive again
+  (**proven** 4.15, auto-tuner example: a `halt()` called from `onStop` and from a catch that rethrows, ending the
+  running sequence for good). Act on a command point on a change of its value, not while it stays: a point held
+  above the Program's own fallback (an override, a link) would otherwise repeat the command every tick.
+- **NaN passes every `<` check** in Program Java (`Math.min` with NaN is NaN, `Math.round(NaN)` is 0): check limits,
+  times and gains with `Double.isNaN` / order before they reach an output.
 - Where kitControl is weak (step sequences, staging, trim and respond, a PI with a tracking input, timers a test
   must speed up, a plant model with layers), use small single-purpose Programs with their inputs and outputs as
   slots linked on the sheet; PI loops, points and alarms that need none of that stay kitControl.

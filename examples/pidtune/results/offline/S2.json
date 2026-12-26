@@ -2,11 +2,11 @@
  "test": "S2",
  "what": "the controller's limits set crossed (minimumOutput 60 above maximumOutput 40) in one tick during the relay: wanted: abort 18 and let go at once, no hand-back tick at a limit",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "e02afb9",
+ "commit": "0b13bf4c+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:06",
+ "date": "2026-12-26 13:13",
  "checks": [
   {
    "check": "loop settled",

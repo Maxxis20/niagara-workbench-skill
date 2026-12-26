@@ -41,10 +41,10 @@ Tried with the Niagara skill as of 2026-12-23 (Niagara 4.15, station on the Work
 
 ## The district heating part
 
-The full prompt's district heating step was run on the builder's own dh-ex2 example, which is not in this
-repository. `dh/DHT.bog`, its pages and charts ship as generated; the generators (`dh/gen_dh.py`,
-`dh/make_hmi_tune.py`) and the tests T13a, T13 and T14 (`tests_dh.py`) need that example and cannot be rerun from
-here. With your own plant, the step reads: bind one copy to each loop of your plant.
+The full prompt's district heating step was run on the district heating example of this repository,
+[`examples/dh-ex2`](../dh-ex2/README.md). `station/DHT.bog`, its pages and charts ship as generated; the generators
+(`dh/gen_dh.py`, `dh/make_hmi_tune.py`) run that example's own generators, and the tests T13a, T13 and T14
+(`tests_dh.py`) run on the copy. With your own plant, the step reads: bind one copy to each loop of your plant.
 
 ## What the builder added by hand
 

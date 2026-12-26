@@ -1,0 +1,39 @@
+{
+ "test": "G17b",
+ "what": "a client writes NaN, +inf or 1e300 into the out slot of each control point of a loop copy and its tuner copy (the points and kitControl blocks, not the LoopPoint and the Programs): out is readonly, but the station takes an admin's write. A kitControl block computes only when an input changes, so the number would stay while its inputs hold still. Wanted: each back from its inputs within one TICK (5 s; nb.tick links a Ramp to every block's execute action), the loop at its set value",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "253130a5+uncommitted",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 11:55",
+ "checks": [
+  {
+   "check": "every out back from its inputs within 7 s (31 writes, 13 points): wrong",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "writes the station took (each one tested)",
+   "value": 31,
+   "limit": "1..",
+   "pass": true
+  },
+  {
+   "check": "writes lost to an expired session (not tested)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "loop still a number (pv, act)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {},
+ "verdict": "PASS"
+}

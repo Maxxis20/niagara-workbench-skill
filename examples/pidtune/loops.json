@@ -1,5 +1,5 @@
 {
-  "comment": "One entry per loop: a model loop (kitControl:LoopPoint, actuator point, plant model Program) with its tuner copy (folder Tune_<tag>: the PidTune Program, its command point, log, trend points, pop-up view). Models A and B of the requirements, R = model A reverse acting (cooling: a direct-acting LoopPoint). 'bench' lists the test copies (tests run in parallel, one copy each); 'over' changes a copy's model or tuner numbers, 'pid_over' bench-only loop options (pvgate: the LoopPoint's enable AND NOT Bad, the loop's bad-PV action; hold false: disableAction zero). GA..GE: the fault checks G1..G12. Adding a loop = one entry plus python3 gen.py.",
+  "comment": "One entry per loop: a model loop (kitControl:LoopPoint, actuator point, plant model Program) with its tuner copy (folder Tune_<tag>: the PidTune Program, its command point, log, trend points, pop-up view). Models A and B of the requirements, R = model A reverse acting (cooling: a direct-acting LoopPoint). 'bench' lists the test copies (tests run in parallel, one copy each); 'over' changes a copy's model or tuner numbers, 'pid_over' bench-only loop options (pvgate: the LoopPoint's enable AND NOT Bad, the loop's bad-PV action; hold false: disableAction zero). GA..GE: the fault checks G1..G14, G16; GF and GG (one group, G_GF): G15; GH: G17 (offline, built again before each case). 'group' puts a copy into another copy's group. Adding a loop = one entry plus python3 gen.py.",
   "folder": "PidTune",
   "tune_defaults": {"d": 10.0, "h": 0.5, "tSet": 30.0, "band": 2.0, "tMax": 1800.0, "guard": 10.0, "rule": 1,
                     "kpMin": 0.1, "kpMax": 20.0, "tiMin": 5.0, "tiMax": 3600.0, "tdUnitS": 60.0},
@@ -26,6 +26,8 @@
     {"tag": "A99", "like": "A", "over": {"uref": 99.0, "load": -49.0}},
     {"tag": "R12", "like": "R"}, {"tag": "A12", "like": "A"},
     {"tag": "GA", "like": "A"}, {"tag": "GB", "like": "A", "pid_over": {"pvgate": true}},
-    {"tag": "GC", "like": "A", "pid_over": {"hold": false}}, {"tag": "GD", "like": "A"}, {"tag": "GE", "like": "A"}
+    {"tag": "GC", "like": "A", "pid_over": {"hold": false}}, {"tag": "GD", "like": "A"}, {"tag": "GE", "like": "A"},
+    {"tag": "GF", "like": "A", "group": "GF"}, {"tag": "GG", "like": "A", "group": "GF"},
+    {"tag": "GH", "like": "A"}
   ]
 }

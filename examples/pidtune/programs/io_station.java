@@ -32,6 +32,7 @@
   void cmdClear() { cmd_.invoke(cmd_.getAction("set"), BDouble.make(0.0)); }
   String grpGet() { BStatusString v = (BStatusString) grp_.get("out"); return v.getValue() == null ? "" : v.getValue(); }
   void grpSet(String s) { grp_.invoke(grp_.getAction("set"), BString.make(s)); }
-  void grpRelease(String tag) { if (grp_ != null && grp_.isRunning() && grpGet().equals(tag)) grpSet(""); }
+  void grpRelease(String tag) { if (grp_ != null && grp_.isRunning() && lkHolder(grpGet()).equals(tag)) grpSet(""); }
   String nowText() { return BAbsTime.now().toString(); }
+  double nowS() { return BAbsTime.now().getMillis() / 1000.0; }   // the group lock's time: the station's clock, s
   // ---- end of io_station

@@ -15,7 +15,8 @@ public class Prog {
   public String str(String k) { Object v = s.get(k); if (v == null) throw new RuntimeException("no slot " + k); return (String) v; }
   public void out(String k, double v) { s.put(k, v); st.put(k, "ok"); }
   public void outFault(String k, double v) { s.put(k, v); st.put(k, "fault"); }
-  public void outNull(String k) { if (!s.containsKey(k)) s.put(k, 0.0); st.put(k, "null"); }
+  public void outNull(String k) { Object o = s.get(k); double v = o instanceof Double ? (Double) o : 0.0;
+    if (!s.containsKey(k) || bad(v) || Math.abs(v) > 1e9) s.put(k, 0.0); st.put(k, "null"); }   // as _common.java (G17)
   public void outB(String k, boolean v) { s.put(k, v); st.put(k, "ok"); }
   public void outS(String k, String v) { s.put(k, v); st.put(k, "ok"); sOut.add(k); }
   static double clamp(double x, double lo, double hi) { return x < lo ? lo : x > hi ? hi : x; }

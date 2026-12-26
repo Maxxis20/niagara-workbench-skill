@@ -1,0 +1,27 @@
+DH-ex2 test T2, 2026-12-26 13:58, example at abb62f57+dirty
+== T2 P2 trip
+13:59:16 TE1_IN = 58.00  in range 10 s
+ok: TE1 at 58
+13:59:22 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP about 45 (45.25)
+13:59:33 TE2A_IN = 45.25  in range 10 s
+ok: TE2A at its set value
+13:59:37 TV2_OUT = 24.42  in range 4 s
+ok: TV2 open
+13:59:40 ALARM_SUM = false  in range 2 s
+ok: no alarm
+13:59:42 ALARM_SUM = true  in range 2 s
+ok: common alarm on P2 trip
+13:59:45 TC2_EN = false  in range 2 s
+ok: TC2 disabled
+13:59:49 TV2_OUT = 0.00  in range 4 s
+ok: TV2 closed
+13:59:51 TE2A_IN = 36.49  in range 2 s
+ok: TE2A falls below 40
+time           TE1_IN      TV1_OUT      HEAT_SP      TE2A_IN      TV2_OUT       TE2B_F    ALARM_SUM
+13:59:52        58.00         5.72        45.25        36.18         0.00        -5.00         true
+13:59:55 ALARM_SUM = false  in range 2 s
+ok: alarm gone after reset
+13:59:59 TV2_OUT = 20.41  in range 4 s
+ok: TV2 opens again
+T2 PASSED

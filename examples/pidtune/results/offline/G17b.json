@@ -1,0 +1,16 @@
+{
+ "test": "G17b",
+ "what": "a client writes NaN, +inf or 1e300 into the out slot of each control point of a loop copy and its tuner copy (the points and kitControl blocks, not the LoopPoint and the Programs): out is readonly, but the station takes an admin's write. A kitControl block computes only when an input changes, so the number would stay while its inputs hold still. Wanted: each back from its inputs within one TICK (5 s; nb.tick links a Ramp to every block's execute action), the loop at its set value",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "0b13bf4c+uncommitted",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 13:14",
+ "checks": [],
+ "notes": [
+  "station only: the offline bench has no kitControl blocks"
+ ],
+ "data": {},
+ "verdict": "not run on this bench"
+}

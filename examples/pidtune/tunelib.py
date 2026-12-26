@@ -30,8 +30,8 @@ N, B, S, D, T = 'baja:StatusNumeric', 'baja:StatusBoolean', 'baja:StatusString',
 TUNE_OUT_N = ['drv', 'seq', 'step', 'stepT', 'runT', 'cycle', 'good', 'progress', 'reason', 'refused', 'out0', 'dz', 'hz',
               'noise', 'halfMin', 'ku', 'tu', 'amp', 'rule', 'pKpN', 'kp', 'ti', 'td', 'kpN', 'ki', 'pKp', 'pTi', 'pTd',
               'pKi', 'chKp', 'chTi', 'chTd', 'pv', 'sp', 'u', 'err', 'errPct', 'outLo', 'outHi', 'oldKp', 'oldTi',
-              'oldTd', 'rDz']
-TUNE_OUT_B = ['free', 'handBack', 'marker', 'running', 'valid', 'clamp', 'hasOld', 'lock']
+              'oldTd', 'rDz', 'rLo', 'rHi']
+TUNE_OUT_B = ['free', 'handBack', 'marker', 'running', 'valid', 'clamp', 'hasOld', 'lock', 'rRev']
 TUNE_OUT_S = ['bind', 'stepLine', 'cycleText', 'stepTime', 'limText', 'ask', 'log', 'stepText', 'condText', 'reasonText', 'ruleText', 'tLast', 'tApply', 'mode',
               'dirText', 'resHead', 'sDz', 'sKu', 'sTu', 'sAmp', 'sPKp', 'sPTi', 'sPTd', 'sChKp', 'sChTi', 'sChTd']
 TUNE_PROPS_D = ['d', 'h', 'tSet', 'band', 'tMax', 'guard', 'kpMin', 'kpMax', 'tiMin', 'tiMax', 'pvLo', 'pvHi', 'tdUnitS']

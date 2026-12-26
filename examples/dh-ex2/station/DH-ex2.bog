@@ -1,0 +1,4594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajaObjectGraph version="4.0" reversibleEncodingKeySource="none">
+<p h="1" m="b=baja" t="b:UnrestrictedFolder">
+ <!-- /DH -->
+ <p n="DH" h="2" t="b:Folder">
+  <!-- /DH/Set -->
+  <p n="Set" h="3" t="b:Folder">
+   <p n="wsAnnotation" t="b:WsAnnotation" v="2,2,10"/>
+   <!-- /DH/Set/TOUT_FALLBACK -->
+   <p n="TOUT_FALLBACK" h="4" m="c=control" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-30.0|max=d:20.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_SP -->
+   <p n="DHW_SP" h="5" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:50.0|max=d:65.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="58.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,2,10"/>
+    <!-- /DH/Set/DHW_SP/Trend -->
+    <p n="Trend" h="6" m="h=history" t="h:NumericIntervalHistoryExt">
+     <p n="enabled" v="true"/>
+     <p n="interval" v="5000"/>
+    </p>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_HI_LIM -->
+   <p n="DHW_HI_LIM" h="7" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:55.0|max=d:90.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="65.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_LO_LIM -->
+   <p n="DHW_LO_LIM" h="8" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:30.0|max=d:58.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="50.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_START -->
+   <p n="SUM_START" h="9" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:0.0|max=d:30.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="16.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,11,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_STOP -->
+   <p n="SUM_STOP" h="a" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:5.0|max=d:30.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="18.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,11,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_N20 -->
+   <p n="CRV_N20" h="b" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:10.0|max=d:95.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="58.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,11,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_0 -->
+   <p n="CRV_0" h="c" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:10.0|max=d:95.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="41.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,11,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_P20 -->
+   <p n="CRV_P20" h="d" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:10.0|max=d:95.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="20.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MIN -->
+   <p n="TS_MIN" h="e" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:10.0|max=d:50.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="18.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MAX -->
+   <p n="TS_MAX" h="f" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:20.0|max=d:90.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="70.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_HI_LIM -->
+   <p n="HEAT_HI_LIM" h="10" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:40.0|max=d:110.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="80.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_LO_LIM -->
+   <p n="HEAT_LO_LIM" h="11" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:2.0|max=d:30.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="8.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,29,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_ENABLE -->
+   <p n="DHW_ENABLE" h="12" t="c:BooleanWritable">
+    <p n="facets" t="b:Facets" v="trueText=s:in use|falseText=s:off"/>
+    <p n="fallback" t="b:StatusBoolean">
+     <p n="value" v="true"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,40,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_ENABLE -->
+   <p n="HEAT_ENABLE" h="13" t="c:BooleanWritable">
+    <p n="facets" t="b:Facets" v="trueText=s:in use|falseText=s:off"/>
+    <p n="fallback" t="b:StatusBoolean">
+     <p n="value" v="true"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,40,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TOUT_FALLBACK_GeMin -->
+   <p n="TOUT_FALLBACK_GeMin" h="14" m="kitControl=kitControl" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="-30.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:4"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TOUT_FALLBACK_LeMax -->
+   <p n="TOUT_FALLBACK_LeMax" h="15" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="20.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,8,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:4"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TOUT_FALLBACK_Ok -->
+   <p n="TOUT_FALLBACK_Ok" h="16" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,4,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:14"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:15"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TOUT_FALLBACK_V -->
+   <p n="TOUT_FALLBACK_V" h="17" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,4,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:16"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:4"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TOUT_FALLBACK_Bad -->
+   <p n="TOUT_FALLBACK_Bad" h="18" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,10,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:16"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_SP_GeMin -->
+   <p n="DHW_SP_GeMin" h="19" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="50.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,18,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:5"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_SP_LeMax -->
+   <p n="DHW_SP_LeMax" h="1a" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="65.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,24,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:5"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_SP_Ok -->
+   <p n="DHW_SP_Ok" h="1b" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:19"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:1a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_SP_V -->
+   <p n="DHW_SP_V" h="1c" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="58.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:1b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:5"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_SP_Bad -->
+   <p n="DHW_SP_Bad" h="1d" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,26,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:1b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_HI_LIM_GeMin -->
+   <p n="DHW_HI_LIM_GeMin" h="1e" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="55.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,34,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:7"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_HI_LIM_LeMax -->
+   <p n="DHW_HI_LIM_LeMax" h="1f" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="90.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,40,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:7"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_HI_LIM_Ok -->
+   <p n="DHW_HI_LIM_Ok" h="20" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,36,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:1e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:1f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_HI_LIM_V -->
+   <p n="DHW_HI_LIM_V" h="21" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="65.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,36,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:20"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:7"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_HI_LIM_Bad -->
+   <p n="DHW_HI_LIM_Bad" h="22" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,42,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:20"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_LO_LIM_GeMin -->
+   <p n="DHW_LO_LIM_GeMin" h="23" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="30.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,50,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_LO_LIM_LeMax -->
+   <p n="DHW_LO_LIM_LeMax" h="24" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="58.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,56,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_LO_LIM_Ok -->
+   <p n="DHW_LO_LIM_Ok" h="25" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,52,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:23"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:24"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_LO_LIM_V -->
+   <p n="DHW_LO_LIM_V" h="26" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="50.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,52,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:25"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/DHW_LO_LIM_Bad -->
+   <p n="DHW_LO_LIM_Bad" h="27" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,58,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:25"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_START_GeMin -->
+   <p n="SUM_START_GeMin" h="28" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,66,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_START_LeMax -->
+   <p n="SUM_START_LeMax" h="29" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="30.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,72,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_START_Ok -->
+   <p n="SUM_START_Ok" h="2a" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,68,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:28"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:29"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_START_V -->
+   <p n="SUM_START_V" h="2b" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="16.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,68,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:2a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_START_Bad -->
+   <p n="SUM_START_Bad" h="2c" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,74,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:2a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_STOP_GeMin -->
+   <p n="SUM_STOP_GeMin" h="2d" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="5.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,82,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_STOP_LeMax -->
+   <p n="SUM_STOP_LeMax" h="2e" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="30.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,88,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_STOP_Ok -->
+   <p n="SUM_STOP_Ok" h="2f" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,84,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:2d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:2e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_STOP_V -->
+   <p n="SUM_STOP_V" h="30" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="18.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,84,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:2f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SUM_STOP_Bad -->
+   <p n="SUM_STOP_Bad" h="31" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,90,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:2f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_N20_GeMin -->
+   <p n="CRV_N20_GeMin" h="32" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="10.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,98,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_N20_LeMax -->
+   <p n="CRV_N20_LeMax" h="33" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="95.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,104,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_N20_Ok -->
+   <p n="CRV_N20_Ok" h="34" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,100,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:32"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:33"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_N20_V -->
+   <p n="CRV_N20_V" h="35" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="58.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,100,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:34"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_N20_Bad -->
+   <p n="CRV_N20_Bad" h="36" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,106,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:34"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_0_GeMin -->
+   <p n="CRV_0_GeMin" h="37" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="10.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,114,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_0_LeMax -->
+   <p n="CRV_0_LeMax" h="38" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="95.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,120,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_0_Ok -->
+   <p n="CRV_0_Ok" h="39" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,116,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:37"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:38"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_0_V -->
+   <p n="CRV_0_V" h="3a" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="41.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,116,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:39"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_0_Bad -->
+   <p n="CRV_0_Bad" h="3b" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,122,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:39"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_P20_GeMin -->
+   <p n="CRV_P20_GeMin" h="3c" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="10.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,130,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_P20_LeMax -->
+   <p n="CRV_P20_LeMax" h="3d" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="95.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,136,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_P20_Ok -->
+   <p n="CRV_P20_Ok" h="3e" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,132,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:3c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:3d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_P20_V -->
+   <p n="CRV_P20_V" h="3f" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="20.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,132,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:3e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/CRV_P20_Bad -->
+   <p n="CRV_P20_Bad" h="40" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,138,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:3e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MIN_GeMin -->
+   <p n="TS_MIN_GeMin" h="41" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="10.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,146,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MIN_LeMax -->
+   <p n="TS_MIN_LeMax" h="42" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="50.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,152,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MIN_Ok -->
+   <p n="TS_MIN_Ok" h="43" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,148,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:41"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:42"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MIN_V -->
+   <p n="TS_MIN_V" h="44" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="18.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,148,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:43"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MIN_Bad -->
+   <p n="TS_MIN_Bad" h="45" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,154,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:43"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MAX_GeMin -->
+   <p n="TS_MAX_GeMin" h="46" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="20.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,162,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MAX_LeMax -->
+   <p n="TS_MAX_LeMax" h="47" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="90.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,168,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MAX_Ok -->
+   <p n="TS_MAX_Ok" h="48" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,164,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:46"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:47"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MAX_V -->
+   <p n="TS_MAX_V" h="49" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="70.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,164,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:48"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/TS_MAX_Bad -->
+   <p n="TS_MAX_Bad" h="4a" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,170,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:48"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_HI_LIM_GeMin -->
+   <p n="HEAT_HI_LIM_GeMin" h="4b" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="40.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,178,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:10"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_HI_LIM_LeMax -->
+   <p n="HEAT_HI_LIM_LeMax" h="4c" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="110.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,184,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:10"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_HI_LIM_Ok -->
+   <p n="HEAT_HI_LIM_Ok" h="4d" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,180,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:4b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:4c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_HI_LIM_V -->
+   <p n="HEAT_HI_LIM_V" h="4e" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="80.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,180,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:4d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:10"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_HI_LIM_Bad -->
+   <p n="HEAT_HI_LIM_Bad" h="4f" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,186,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:4d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_LO_LIM_GeMin -->
+   <p n="HEAT_LO_LIM_GeMin" h="50" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="2.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,194,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:11"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_LO_LIM_LeMax -->
+   <p n="HEAT_LO_LIM_LeMax" h="51" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="30.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="60,200,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:11"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_LO_LIM_Ok -->
+   <p n="HEAT_LO_LIM_Ok" h="52" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="74,196,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:50"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:51"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_LO_LIM_V -->
+   <p n="HEAT_LO_LIM_V" h="53" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="8.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,196,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:52"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:11"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/HEAT_LO_LIM_Bad -->
+   <p n="HEAT_LO_LIM_Bad" h="54" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,202,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:52"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SET_BAD_0 -->
+   <p n="SET_BAD_0" h="55" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="100,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:18"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:1d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:22"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:27"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SET_BAD_1 -->
+   <p n="SET_BAD_1" h="56" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="100,12,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:2c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:31"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:36"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:55"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SET_BAD_2 -->
+   <p n="SET_BAD_2" h="57" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="100,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:3b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:40"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:45"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:56"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SET_BAD_3 -->
+   <p n="SET_BAD_3" h="58" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="100,32,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:4a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:4f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:54"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:57"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Set/SET_BAD -->
+   <p n="SET_BAD" h="59" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="100,42,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:61"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:58"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+  </p>
+  <!-- /DH/Sim -->
+  <p n="Sim" h="5a" t="b:Folder">
+   <p n="wsAnnotation" t="b:WsAnnotation" v="2,10,10"/>
+   <!-- /DH/Sim/SIM_TOUT -->
+   <p n="SIM_TOUT" h="5b" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="-5.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Sim/SIM_TAP -->
+   <p n="SIM_TAP" h="5c" t="c:NumericWritable">
+    <p n="facets" t="b:Facets" v="units=u:null;;;;|precision=i:1|min=d:0.0|max=d:12.0"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,11,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Sim/SIM_TAP_GeMin -->
+   <p n="SIM_TAP_GeMin" h="5d" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:5c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Sim/SIM_TAP_LeMax -->
+   <p n="SIM_TAP_LeMax" h="5e" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="12.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,8,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:5c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Sim/SIM_TAP_Ok -->
+   <p n="SIM_TAP_Ok" h="5f" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,4,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:5d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:5e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Sim/SIM_TAP_V -->
+   <p n="SIM_TAP_V" h="60" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,4,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:5f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:5c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Sim/SIM_TAP_Bad -->
+   <p n="SIM_TAP_Bad" h="61" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,10,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:5f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Sim/P1_TRIP -->
+   <p n="P1_TRIP" h="62" t="c:BooleanWritable">
+    <p n="facets" t="b:Facets" v="trueText=s:tripped|falseText=s:ok"/>
+    <p n="fallback" t="b:StatusBoolean">
+     <p n="value" v="false"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Sim/P2_TRIP -->
+   <p n="P2_TRIP" h="63" t="c:BooleanWritable">
+    <p n="facets" t="b:Facets" v="trueText=s:tripped|falseText=s:ok"/>
+    <p n="fallback" t="b:StatusBoolean">
+     <p n="value" v="false"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,11,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+  </p>
+  <!-- /DH/Plant -->
+  <p n="Plant" h="64" t="b:Folder">
+   <p n="wsAnnotation" t="b:WsAnnotation" v="30,26,10"/>
+   <!-- /DH/Plant/TAP0 -->
+   <p n="TAP0" h="65" t="kitControl:Maximum">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,10,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:60"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/TAP1 -->
+   <p n="TAP1" h="66" t="kitControl:Add">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="1.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:65"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/K1 -->
+   <p n="K1" h="67" t="kitControl:Multiply">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="3.66"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:66"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/D1 -->
+   <p n="D1" h="68" t="kitControl:Add">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:98"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:67"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/Q1 -->
+   <p n="Q1" h="69" t="kitControl:Divide">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:98"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:68"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/G1 -->
+   <p n="G1" h="6a" t="kitControl:Multiply">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="82.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:69"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/TE1_S -->
+   <p n="TE1_S" h="6b" t="kitControl:Add">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="8.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,2,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:6a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/TE1 -->
+   <p n="TE1" h="6c" t="kitControl:LoopPoint">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="86,2,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="loopAction" v="reverse"/>
+    <p n="proportionalConstant" v="0.05"/>
+    <p n="integralConstant" v="150.0"/>
+    <p n="minimumOutput" v="-1000.0"/>
+    <p n="maximumOutput" v="1000.0"/>
+    <p n="executeTime" v="500"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:6b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="setpoint"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:6c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="controlledVariable"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/P2_FREE -->
+   <p n="P2_FREE" h="6d" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,30,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:63"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/P2_ON -->
+   <p n="P2_ON" h="6e" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,30,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:6d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/P1_FREE -->
+   <p n="P1_FREE" h="6f" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,40,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:62"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/P1_ON -->
+   <p n="P1_ON" h="70" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,40,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:94"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:6f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/D2 -->
+   <p n="D2" h="71" t="kitControl:Add">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="60.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,18,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c4"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/Q2 -->
+   <p n="Q2" h="72" t="kitControl:Divide">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,18,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c4"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:71"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/G2 -->
+   <p n="G2" h="73" t="kitControl:Multiply">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="70.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,18,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:72"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/H2 -->
+   <p n="H2" h="74" t="kitControl:Add">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="25.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,18,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:73"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/TE2A_S -->
+   <p n="TE2A_S" h="75" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="20.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,18,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:6e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:74"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/Plant/TE2A -->
+   <p n="TE2A" h="76" t="kitControl:LoopPoint">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,18,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="loopAction" v="reverse"/>
+    <p n="proportionalConstant" v="0.05"/>
+    <p n="integralConstant" v="40.0"/>
+    <p n="minimumOutput" v="-1000.0"/>
+    <p n="maximumOutput" v="1000.0"/>
+    <p n="executeTime" v="500"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:75"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="setpoint"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:76"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="controlledVariable"/>
+    </p>
+   </p>
+  </p>
+  <!-- /DH/OUTDOOR -->
+  <p n="OUTDOOR" h="77" t="b:Folder">
+   <p n="wsAnnotation" t="b:WsAnnotation" v="16,2,10"/>
+   <!-- /DH/OUTDOOR/TE2B_IN -->
+   <p n="TE2B_IN" h="78" t="c:NumericWritable">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,2,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+     <p n="status" v="40"/>
+    </p>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:5b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in10"/>
+    </p>
+    <!-- /DH/OUTDOOR/TE2B_IN/Trend -->
+    <p n="Trend" h="79" t="h:NumericIntervalHistoryExt">
+     <p n="enabled" v="true"/>
+     <p n="interval" v="5000"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_FAULT_St -->
+   <p n="TE2B_FAULT_St" h="7a" t="kitControl:StatusDemux">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,16,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:78"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inNumeric"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_FAULT_StBad -->
+   <p n="TE2B_FAULT_StBad" h="7b" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,16,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:7a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="fault"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:7a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="down"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:7a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="stale"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:7a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="nullStatus"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_FAULT_Lo -->
+   <p n="TE2B_FAULT_Lo" h="7c" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="-45.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,25,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:78"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_FAULT_Hi -->
+   <p n="TE2B_FAULT_Hi" h="7d" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="50.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,31,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:78"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_FAULT_InRng -->
+   <p n="TE2B_FAULT_InRng" h="7e" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,27,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:7c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:7d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_FAULT_OutRng -->
+   <p n="TE2B_FAULT_OutRng" h="7f" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,27,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:7e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_FAULT -->
+   <p n="TE2B_FAULT" h="80" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:7b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:7f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B -->
+   <p n="TE2B" h="81" t="kitControl:NumericSwitch">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,4,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:80"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:17"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:82"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inFalse"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_C -->
+   <p n="TE2B_C" h="82" t="kitControl:Minimum">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="50.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,8,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:83"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_CLo -->
+   <p n="TE2B_CLo" h="83" t="kitControl:Maximum">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="-45.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:78"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_F -->
+   <p n="TE2B_F" h="84" t="kitControl:LoopPoint">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,4,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="loopAction" v="reverse"/>
+    <p n="proportionalConstant" v="0.05"/>
+    <p n="integralConstant" v="1.3333333333333333"/>
+    <p n="minimumOutput" v="-1000.0"/>
+    <p n="maximumOutput" v="1000.0"/>
+    <p n="executeTime" v="500"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:81"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="setpoint"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:84"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="controlledVariable"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:89"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="loopEnable"/>
+    </p>
+    <!-- /DH/OUTDOOR/TE2B_F/Trend -->
+    <p n="Trend" h="85" t="h:NumericIntervalHistoryExt">
+     <p n="enabled" v="true"/>
+     <p n="interval" v="5000"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_FV -->
+   <p n="TE2B_FV" h="86" t="kitControl:NumericSwitch">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="86,4,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:89"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:84"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:81"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inFalse"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_F_Le -->
+   <p n="TE2B_F_Le" h="87" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="50.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,14,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:84"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_F_Ge -->
+   <p n="TE2B_F_Ge" h="88" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="-45.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,8,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:84"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/OUTDOOR/TE2B_F_Ok -->
+   <p n="TE2B_F_Ok" h="89" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="86,12,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:88"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:87"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+  </p>
+  <!-- /DH/TC1_DHW -->
+  <p n="TC1_DHW" h="8a" t="b:Folder">
+   <p n="wsAnnotation" t="b:WsAnnotation" v="30,2,10"/>
+   <!-- /DH/TC1_DHW/TE1_IN -->
+   <p n="TE1_IN" h="8b" t="c:NumericWritable">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,2,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+     <p n="status" v="40"/>
+    </p>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:6c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in10"/>
+    </p>
+    <!-- /DH/TC1_DHW/TE1_IN/Trend -->
+    <p n="Trend" h="8c" t="h:NumericIntervalHistoryExt">
+     <p n="enabled" v="true"/>
+     <p n="interval" v="5000"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TE1_FAULT_St -->
+   <p n="TE1_FAULT_St" h="8d" t="kitControl:StatusDemux">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,34,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inNumeric"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TE1_FAULT_StBad -->
+   <p n="TE1_FAULT_StBad" h="8e" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,34,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="fault"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:8d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="down"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:8d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="stale"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:8d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="nullStatus"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TE1_FAULT_Lo -->
+   <p n="TE1_FAULT_Lo" h="8f" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="-20.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,43,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TE1_FAULT_Hi -->
+   <p n="TE1_FAULT_Hi" h="90" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="120.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,49,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TE1_FAULT_InRng -->
+   <p n="TE1_FAULT_InRng" h="91" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,45,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:90"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TE1_FAULT_OutRng -->
+   <p n="TE1_FAULT_OutRng" h="92" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,45,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:91"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TE1_FAULT -->
+   <p n="TE1_FAULT" h="93" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,38,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:92"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/P1_OUT -->
+   <p n="P1_OUT" h="94" t="c:BooleanWritable">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:12"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in10"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TE1_OK -->
+   <p n="TE1_OK" h="95" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,5,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:93"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TC1_EN -->
+   <p n="TC1_EN" h="96" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,8,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:94"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:95"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TC1 -->
+   <p n="TC1" h="97" t="kitControl:LoopPoint">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,4,10"/>
+    <p n="facets" t="b:Facets" v="units=u:percent;%;;;|precision=i:1|min=d:0.0|max=d:100.0"/>
+    <p n="loopAction" v="reverse"/>
+    <p n="proportionalConstant" v="1.6666666666666667"/>
+    <p n="integralConstant" v="4.0"/>
+    <p n="minimumOutput" v="0.0"/>
+    <p n="maximumOutput" v="100.0"/>
+    <p n="executeTime" v="1000"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:1c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="setpoint"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:8b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="controlledVariable"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:96"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="loopEnable"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TV1_OUT -->
+   <p n="TV1_OUT" h="98" t="c:NumericWritable">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,4,10"/>
+    <p n="facets" t="b:Facets" v="units=u:percent;%;;;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:9d"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in10"/>
+    </p>
+    <!-- /DH/TC1_DHW/TV1_OUT/Trend -->
+    <p n="Trend" h="99" t="h:NumericIntervalHistoryExt">
+     <p n="enabled" v="true"/>
+     <p n="interval" v="5000"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TC1_GeMin -->
+   <p n="TC1_GeMin" h="9a" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,14,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:97"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TC1_LeMax -->
+   <p n="TC1_LeMax" h="9b" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="100.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:97"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TC1_Ok -->
+   <p n="TC1_Ok" h="9c" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="102,16,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:9a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:9b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TC1_V -->
+   <p n="TC1_V" h="9d" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="116,16,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:9c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:97"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/TC1_Bad -->
+   <p n="TC1_Bad" h="9e" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="116,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:9c"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/DHW_LIM_Lo -->
+   <p n="DHW_LIM_Lo" h="9f" t="kitControl:LessThan">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:26"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/DHW_LIM_Hi -->
+   <p n="DHW_LIM_Hi" h="a0" t="kitControl:GreaterThan">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,29,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:8b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:21"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/DHW_LIM -->
+   <p n="DHW_LIM" h="a1" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,25,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:9f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:a0"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/DHW_LIM_EN -->
+   <p n="DHW_LIM_EN" h="a2" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,25,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a1"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:96"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/DHW_TEMP_ALM_DLY -->
+   <p n="DHW_TEMP_ALM_DLY" h="a3" t="kitControl:BooleanDelay">
+    <p n="onDelay" v="300000"/>
+    <p n="offDelay" v="0"/>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,25,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a2"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC1_DHW/DHW_TEMP_ALM -->
+   <p n="DHW_TEMP_ALM" h="a4" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,25,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a3"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:a2"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+  </p>
+  <!-- /DH/TC2_HEAT -->
+  <p n="TC2_HEAT" h="a5" t="b:Folder">
+   <p n="wsAnnotation" t="b:WsAnnotation" v="30,10,10"/>
+   <!-- /DH/TC2_HEAT/TE2A_IN -->
+   <p n="TE2A_IN" h="a6" t="c:NumericWritable">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,2,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="fallback" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+     <p n="status" v="40"/>
+    </p>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:76"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in10"/>
+    </p>
+    <!-- /DH/TC2_HEAT/TE2A_IN/Trend -->
+    <p n="Trend" h="a7" t="h:NumericIntervalHistoryExt">
+     <p n="enabled" v="true"/>
+     <p n="interval" v="5000"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TE2A_FAULT_St -->
+   <p n="TE2A_FAULT_St" h="a8" t="kitControl:StatusDemux">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="100,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a6"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inNumeric"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TE2A_FAULT_StBad -->
+   <p n="TE2A_FAULT_StBad" h="a9" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="114,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="fault"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:a8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="down"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:a8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="stale"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:a8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="nullStatus"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TE2A_FAULT_Lo -->
+   <p n="TE2A_FAULT_Lo" h="aa" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="-20.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="100,31,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a6"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TE2A_FAULT_Hi -->
+   <p n="TE2A_FAULT_Hi" h="ab" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="120.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="100,37,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a6"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TE2A_FAULT_InRng -->
+   <p n="TE2A_FAULT_InRng" h="ac" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="114,33,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:aa"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:ab"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TE2A_FAULT_OutRng -->
+   <p n="TE2A_FAULT_OutRng" h="ad" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="128,33,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:ac"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TE2A_FAULT -->
+   <p n="TE2A_FAULT" h="ae" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="142,26,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:ad"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/SUM_ABOVE -->
+   <p n="SUM_ABOVE" h="af" t="kitControl:GreaterThan">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:86"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:30"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/SUM_SET_DLY -->
+   <p n="SUM_SET_DLY" h="b0" t="kitControl:BooleanDelay">
+    <p n="onDelay" v="3600000"/>
+    <p n="offDelay" v="0"/>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,12,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:af"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/SUM_SET -->
+   <p n="SUM_SET" h="b1" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,12,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b0"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:af"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/SUM_BELOW -->
+   <p n="SUM_BELOW" h="b2" t="kitControl:LessThan">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,31,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:86"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:2b"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/SUMMER_Hold -->
+   <p n="SUMMER_Hold" h="b3" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b1"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:b5"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/SUMMER_NoReset -->
+   <p n="SUMMER_NoReset" h="b4" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,31,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b2"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/SUMMER -->
+   <p n="SUMMER" h="b5" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,24,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b3"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:b4"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/WINTER -->
+   <p n="WINTER" h="b6" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,24,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b5"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/P2_CMD -->
+   <p n="P2_CMD" h="b7" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:13"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:b6"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/P2_OUT -->
+   <p n="P2_OUT" h="b8" t="c:BooleanWritable">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="86,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b7"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in10"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/CRV_COLD -->
+   <p n="CRV_COLD" h="b9" t="kitControl:Reset">
+    <p n="inputLowLimit" t="b:StatusNumeric">
+     <p n="value" v="-20.0"/>
+    </p>
+    <p n="inputHighLimit" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,42,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:86"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:35"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="outputLowLimit"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:3a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="outputHighLimit"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/CRV_WARM -->
+   <p n="CRV_WARM" h="ba" t="kitControl:Reset">
+    <p n="inputLowLimit" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="inputHighLimit" t="b:StatusNumeric">
+     <p n="value" v="20.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,54,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:86"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:3a"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="outputLowLimit"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:3f"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="outputHighLimit"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/CRV_SIDE -->
+   <p n="CRV_SIDE" h="bb" t="kitControl:GreaterThan">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,66,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:86"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/CRV -->
+   <p n="CRV" h="bc" t="kitControl:NumericSwitch">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,48,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:bb"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:ba"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:b9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inFalse"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/CRV_MIN -->
+   <p n="CRV_MIN" h="bd" t="kitControl:Maximum">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,48,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:bc"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:44"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/HEAT_SP -->
+   <p n="HEAT_SP" h="be" t="kitControl:Minimum">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,48,10"/>
+    <p n="facets" t="b:Facets" v="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:bd"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:49"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <!-- /DH/TC2_HEAT/HEAT_SP/Trend -->
+    <p n="Trend" h="bf" t="h:NumericIntervalHistoryExt">
+     <p n="enabled" v="true"/>
+     <p n="interval" v="5000"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TE2A_OK -->
+   <p n="TE2A_OK" h="c0" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,5,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:ae"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/P2_OK -->
+   <p n="P2_OK" h="c1" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="44,12,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:63"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TC2_EN -->
+   <p n="TC2_EN" h="c2" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,8,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:b8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:c0"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:c1"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TC2 -->
+   <p n="TC2" h="c3" t="kitControl:LoopPoint">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,4,10"/>
+    <p n="facets" t="b:Facets" v="units=u:percent;%;;;|precision=i:1|min=d:0.0|max=d:100.0"/>
+    <p n="loopAction" v="reverse"/>
+    <p n="proportionalConstant" v="2.5"/>
+    <p n="integralConstant" v="1.0"/>
+    <p n="minimumOutput" v="0.0"/>
+    <p n="maximumOutput" v="100.0"/>
+    <p n="executeTime" v="1000"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:be"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="setpoint"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:a6"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="controlledVariable"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:c2"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="loopEnable"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TV2_OUT -->
+   <p n="TV2_OUT" h="c4" t="c:NumericWritable">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,4,10"/>
+    <p n="facets" t="b:Facets" v="units=u:percent;%;;;|precision=i:1|min=d:-inf|max=d:+inf"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in10"/>
+    </p>
+    <!-- /DH/TC2_HEAT/TV2_OUT/Trend -->
+    <p n="Trend" h="c5" t="h:NumericIntervalHistoryExt">
+     <p n="enabled" v="true"/>
+     <p n="interval" v="5000"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TC2_GeMin -->
+   <p n="TC2_GeMin" h="c6" t="kitControl:GreaterThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,14,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c3"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TC2_LeMax -->
+   <p n="TC2_LeMax" h="c7" t="kitControl:LessThanEqual">
+    <p n="inB" t="b:StatusNumeric">
+     <p n="value" v="100.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="88,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c3"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TC2_Ok -->
+   <p n="TC2_Ok" h="c8" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="102,16,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c6"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:c7"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TC2_V -->
+   <p n="TC2_V" h="c9" t="kitControl:NumericSwitch">
+    <p n="inFalse" t="b:StatusNumeric">
+     <p n="value" v="0.0"/>
+    </p>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="116,16,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inSwitch"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:c3"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inTrue"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/TC2_Bad -->
+   <p n="TC2_Bad" h="ca" t="kitControl:Not">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="116,22,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:c8"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/HEAT_LIM_Lo -->
+   <p n="HEAT_LIM_Lo" h="cb" t="kitControl:LessThan">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,60,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a6"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:53"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/HEAT_LIM_Hi -->
+   <p n="HEAT_LIM_Hi" h="cc" t="kitControl:GreaterThan">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="58,67,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a6"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:4e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/HEAT_LIM -->
+   <p n="HEAT_LIM" h="cd" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,63,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:cb"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:cc"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/HEAT_TEMP_ALM_DLY -->
+   <p n="HEAT_TEMP_ALM_DLY" h="ce" t="kitControl:BooleanDelay">
+    <p n="onDelay" v="600000"/>
+    <p n="offDelay" v="0"/>
+    <p n="wsAnnotation" t="b:WsAnnotation" v="72,63,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:cd"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/TC2_HEAT/HEAT_TEMP_ALM -->
+   <p n="HEAT_TEMP_ALM" h="cf" t="kitControl:And">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="86,63,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:ce"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:cd"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+  </p>
+  <!-- /DH/ALARM -->
+  <p n="ALARM" h="d0" t="b:Folder">
+   <p n="wsAnnotation" t="b:WsAnnotation" v="44,6,10"/>
+   <!-- /DH/ALARM/ALM_SENSORS -->
+   <p n="ALM_SENSORS" h="d1" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,2,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:80"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:93"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:ae"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/ALARM/ALM_PROCESS -->
+   <p n="ALM_PROCESS" h="d2" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="2,14,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:a4"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:cf"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:62"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:63"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/ALARM/ALARM_SUM -->
+   <p n="ALARM_SUM" h="d3" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,8,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d1"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d2"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:59"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inC"/>
+    </p>
+    <p n="Link3" t="b:Link">
+     <p n="sourceOrd" v="h:d4"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inD"/>
+    </p>
+    <p n="Link4" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/ALARM/OUT_BAD -->
+   <p n="OUT_BAD" h="d4" t="kitControl:Or">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="16,20,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:9e"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inA"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:ca"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="inB"/>
+    </p>
+    <p n="Link2" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+   <!-- /DH/ALARM/ALARM_OUT -->
+   <p n="ALARM_OUT" h="d5" t="c:BooleanWritable">
+    <p n="wsAnnotation" t="b:WsAnnotation" v="30,8,10"/>
+    <p n="Link" t="b:Link">
+     <p n="sourceOrd" v="h:d3"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="in10"/>
+    </p>
+    <p n="Link1" t="b:Link">
+     <p n="sourceOrd" v="h:d9"/>
+     <p n="relationTags" v=""/>
+     <p n="relationId" v="n:dataLink"/>
+     <p n="sourceSlotName" v="out"/>
+     <p n="targetSlotName" v="execute"/>
+    </p>
+   </p>
+  </p>
+  <!-- /DH/Overview -->
+  <p n="Overview" f="o" h="d6" t="b:PxView">
+   <p n="pxFile" t="b:Ord" v="file:^px/dh-ex2/DH-ex2.px"/>
+  </p>
+  <!-- /DH/TrendDHW -->
+  <p n="TrendDHW" f="o" h="d7" t="b:PxView">
+   <p n="pxFile" t="b:Ord" v="file:^px/dh-ex2/DH-ex2-trend-dhw.px"/>
+  </p>
+  <!-- /DH/TrendHeat -->
+  <p n="TrendHeat" f="o" h="d8" t="b:PxView">
+   <p n="pxFile" t="b:Ord" v="file:^px/dh-ex2/DH-ex2-trend-heat.px"/>
+  </p>
+  <!-- /DH/TICK -->
+  <p n="TICK" h="d9" t="kitControl:Ramp">
+   <p n="period" v="60000"/>
+   <p n="updateInterval" v="5000"/>
+   <p n="amplitude" v="0.5"/>
+   <p n="offset" v="0.5"/>
+   <p n="wsAnnotation" t="b:WsAnnotation" v="2,60,10"/>
+  </p>
+ </p>
+</p>
+</bajaObjectGraph>

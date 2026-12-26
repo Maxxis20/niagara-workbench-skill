@@ -1,0 +1,71 @@
+{
+ "test": "G16",
+ "what": "two browsers open the pop-ups of two loops at the same time. Faulty build: the trend of one showed the other's curve. Wanted: each browser sees its own loop. OFFLINE READING of the files, not a two-browser run: every ord of the pop-up relative to the tuner folder, the trend charts on the folder's own Err / U, and their histories named per tuner, unique in the station files",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "0b13bf4c+uncommitted",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 13:13",
+ "checks": [
+  {
+   "check": "a pop-up file found",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "px/PidTune.px: ords that are not relative to the tuner folder (54 ords)",
+   "value": [],
+   "limit": "= []",
+   "pass": true
+  },
+  {
+   "check": "px/PidTune.px: the trend charts on the folder's own Err and U",
+   "value": [
+    "slot:Err",
+    "slot:U"
+   ],
+   "limit": "= ['slot:Err', 'slot:U']",
+   "pass": true
+  },
+  {
+   "check": "trend histories found in the station files (Err and U of every tuner)",
+   "value": 60,
+   "limit": "2..",
+   "pass": true
+  },
+  {
+   "check": "every trend history named after its own tuner (PidTune_<tag>_Err / _U)",
+   "value": [],
+   "limit": "= []",
+   "pass": true
+  },
+  {
+   "check": "no trend history shared by two tuners",
+   "value": {},
+   "limit": "= {}",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "a reading, not a two-browser run. The pop-up is one shared file (file:^px/pidtune/PidTune.px) whose ords resolve against the folder it is the view of. A station check would need: two logins in two browsers (or two web sessions), the Tuning views of two copies (e.g. Tune_GA and Tune_GD) open at once, a test running on one only, and per browser the chart's history ids (from the web chart's requests) and its last values compared with that copy's Err / U; also a tag used twice in one station (history names collide: nothing checks it)"
+ ],
+ "data": {
+  "px/PidTune.px": {
+   "ords": 54,
+   "absolute": [],
+   "charts": [
+    "slot:Err",
+    "slot:U"
+   ]
+  },
+  "histories": 60,
+  "wrong": [],
+  "duplicates": {},
+  "tuning_views": [
+   "file:^px/pidtune/PidTune.px"
+  ]
+ },
+ "verdict": "PASS"
+}

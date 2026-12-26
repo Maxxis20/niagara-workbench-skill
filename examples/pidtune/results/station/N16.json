@@ -2,11 +2,11 @@
  "test": "N16",
  "what": "the group lock taken by another tag while this tuner runs: wanted: abort 16",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "4b93ad2",
+ "commit": "6483f17b+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 19:56",
+ "date": "2026-12-26 10:54",
  "checks": [
   {
    "check": "loop settled",

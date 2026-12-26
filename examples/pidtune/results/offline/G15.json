@@ -1,0 +1,111 @@
+{
+ "test": "G15",
+ "what": "the group lock: (a) set to OTHER (no tuner of that name, no time) while no test of the group runs, then Start; (b) OTHER with the time of now (a live holder), then Start; (c) GF and GG in one group, GF runs, GG Start. Faulty build: every start refused for ever by a left-over lock. Wanted: a stale lock released with a log line and the start goes on; a live holder still refuses 16 and is named",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "0b13bf4c+uncommitted",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 13:13",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "stale lock OTHER: released (logged), the start goes on, the lock is GF's",
+   "value": [
+    true,
+    true,
+    true
+   ],
+   "limit": "= (True, True, True)",
+   "pass": true
+  },
+  {
+   "check": "loop settled (b)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "lock OTHER@now: refused 16, idle, the holder named",
+   "value": [
+    16.0,
+    0.0,
+    true
+   ],
+   "limit": "= (16.0, 0.0, True)",
+   "pass": true
+  },
+  {
+   "check": "GG settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "GF in Relay",
+   "value": 3.0,
+   "limit": "= 3.0",
+   "pass": true
+  },
+  {
+   "check": "GG start while GF runs: refused 16, idle, not driving, GF named",
+   "value": [
+    16.0,
+    0.0,
+    false,
+    true
+   ],
+   "limit": "= (16.0, 0.0, False, True)",
+   "pass": true
+  },
+  {
+   "check": "30 s later: still refused 16 (a live lock is not stale), GF still runs",
+   "value": [
+    16.0,
+    false,
+    true
+   ],
+   "limit": "= (16.0, False, True)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "stale": {
+   "step": 2.0,
+   "running": true,
+   "refused": 0.0,
+   "log": "t+9133s GF group lock of OTHER released (stale: no time, written by a client or left over) | start: d 10.0 %, h 0.5 %, rule calm PI (Tyreus-Luyben)",
+   "lock": true
+  },
+  "live": {
+   "step": 0.0,
+   "running": false,
+   "refused": 16.0,
+   "reasonText": "another loop of the group is being tuned (start refused, or the lock taken over): OTHER holds the group lock /PidTune/Groups/G_GF"
+  },
+  "gg": {
+   "step": 0.0,
+   "refused": 16.0,
+   "reasonText": "another loop of the group is being tuned (start refused, or the lock taken over): GF holds the group lock /PidTune/Groups/G_GF",
+   "drvOk": false
+  },
+  "gg30": {
+   "step": 0.0,
+   "refused": 16.0,
+   "reasonText": "another loop of the group is being tuned (start refused, or the lock taken over): GF holds the group lock /PidTune/Groups/G_GF",
+   "drvOk": false,
+   "log": "t+9266s GG refused 16: another loop of the group is being tuned (start refused, or the lock taken over): GF holds the group lock /PidTune/Groups/G_GF"
+  },
+  "gf": {
+   "step": 3.0,
+   "running": true
+  }
+ },
+ "verdict": "PASS"
+}

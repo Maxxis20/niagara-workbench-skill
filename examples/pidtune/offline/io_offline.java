@@ -13,6 +13,7 @@
   boolean cmdOk() { return true; }
   String grpGet() { return L.grp[0]; }
   void grpSet(String s) { L.grp[0] = s; }
-  void grpRelease(String tag) { if (grpGet().equals(tag)) grpSet(""); }
+  void grpRelease(String tag) { if (lkHolder(grpGet()).equals(tag)) grpSet(""); }
   String nowText() { return "t+" + Math.round(L.bench.t) + "s"; }
+  double nowS() { return L.bench.t; }
   // ---- end of io_offline

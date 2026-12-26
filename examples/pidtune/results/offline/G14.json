@@ -1,0 +1,254 @@
+{
+ "test": "G14",
+ "what": "the kept old tuning not fit to write: (a) Td NaN in the LoopPoint when Apply runs, (b) the kept oldKp / oldTi / oldTd written NaN past the pop-up after an Apply, (c) oldTi 1e-310 (60 / Ti = infinite) and oldKp 1e300, then Undo; (d) an earlier hand tuning outside today's limits, Apply, Undo; (e) limits changed while a result waits, Apply. Faulty build: Undo wrote the NaN (or an infinite integral) into the controller. Wanted: Undo refused, the controller keeps its values; (d) the earlier tuning back, its log line naming today's limits; (e) Apply refused",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "0b13bf4c+uncommitted",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 13:13",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result, hand-back over",
+   "value": [
+    4.0,
+    false
+   ],
+   "limit": "= (4.0, False)",
+   "pass": true
+  },
+  {
+   "check": "Td NaN at Apply: Apply refused, nothing kept for Undo (hasOld false, the result waits)",
+   "value": [
+    false,
+    true,
+    4.0
+   ],
+   "limit": "= (False, True, 4.0)",
+   "pass": true
+  },
+  {
+   "check": "Apply with good values: taken, old values kept as numbers",
+   "value": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "limit": "= (True, True, True, True)",
+   "pass": true
+  },
+  {
+   "check": "oldKp nan, Undo: refused, the controller keeps the applied values; the old tuning thrown away (no number)",
+   "value": [
+    true,
+    false,
+    true
+   ],
+   "limit": "= (True, False, True)",
+   "pass": true
+  },
+  {
+   "check": "loop settled (oldTi nan)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "oldTi nan, Undo: refused, the controller keeps the applied values; the old tuning thrown away (no number)",
+   "value": [
+    true,
+    false,
+    true
+   ],
+   "limit": "= (True, False, True)",
+   "pass": true
+  },
+  {
+   "check": "loop settled (oldTd nan)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "oldTd nan, Undo: refused, the controller keeps the applied values; the old tuning thrown away (no number)",
+   "value": [
+    true,
+    false,
+    true
+   ],
+   "limit": "= (True, False, True)",
+   "pass": true
+  },
+  {
+   "check": "loop settled (oldTi 1e-310)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "oldTi 1e-310, Undo: refused, the controller keeps the applied values; Undo still offered (a number)",
+   "value": [
+    true,
+    true,
+    true
+   ],
+   "limit": "= (True, True, True)",
+   "pass": true
+  },
+  {
+   "check": "oldKp 1e+300, Undo: refused, the controller keeps the applied values; the old tuning thrown away (no number)",
+   "value": [
+    true,
+    false,
+    true
+   ],
+   "limit": "= (True, False, True)",
+   "pass": true
+  },
+  {
+   "check": "loop settled (last)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "the kept values numbers: Undo puts the old Kp back, difference",
+   "value": 0.0,
+   "limit": "-0.0015..0.0015",
+   "pass": true
+  },
+  {
+   "check": "loop settled (d)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "hand Kp 2.0 / Ti 0.5 s, kpMax 1.5: Apply taken, Kp within kpMax, the hand values kept",
+   "value": [
+    true,
+    true,
+    2.0,
+    0.5
+   ],
+   "limit": "= (True, True, 2.0, 0.5)",
+   "pass": true
+  },
+  {
+   "check": "Undo puts the earlier tuning back (Kp 2.0, integral 120 = Ti 0.5 s) and names today's limits",
+   "value": [
+    false,
+    2.0,
+    120.0,
+    true
+   ],
+   "limit": "= (False, 2.0, 120.0, True)",
+   "pass": true
+  },
+  {
+   "check": "loop settled (e)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "tiMax 0.5 while the result waits: Apply refused (would write Ti 0.5 s), the controller unchanged",
+   "value": [
+    false,
+    true,
+    true
+   ],
+   "limit": "= (False, True, True)",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "apply_td_nan": {
+   "hasOld": false,
+   "oldTd": 0.0,
+   "step": 4.0,
+   "log": "t+5818s GE apply refused 18: a setting not a number or out of order (limits, d, h, guard, times, tuning)"
+  },
+  "apply": {
+   "hasOld": true,
+   "oldKp": 2.0,
+   "oldTi": 120.0,
+   "oldTd": 0.0,
+   "lp.proportionalConstant": 2.0620139027221653,
+   "lp.integralConstant": 0.5623242736644798,
+   "lp.derivativeConstant": 0.0
+  },
+  "oldKp_nan_undo": {
+   "hasOld": false,
+   "log": "t+5824s GE undo refused: nothing to undo",
+   "lp.proportionalConstant": 2.0620139027221653,
+   "lp.integralConstant": 0.5623242736644798,
+   "lp.derivativeConstant": 0.0
+  },
+  "oldTi_nan_undo": {
+   "hasOld": false,
+   "log": "t+6273s GE undo refused: nothing to undo",
+   "lp.proportionalConstant": 2.0618299343362185,
+   "lp.integralConstant": 0.5623242736644798,
+   "lp.derivativeConstant": 0.0
+  },
+  "oldTd_nan_undo": {
+   "hasOld": false,
+   "log": "t+6742s GE undo refused: nothing to undo",
+   "lp.proportionalConstant": 2.0618299343362185,
+   "lp.integralConstant": 0.5623242736644798,
+   "lp.derivativeConstant": 0.0
+  },
+  "oldTi_1e-310_undo": {
+   "hasOld": true,
+   "log": "t+7211s GE undo refused: the old values would write Ti 1.0E-310 s: negative, or too small to write (60 / Ti); the controller is unchanged",
+   "lp.proportionalConstant": 2.0618299343362185,
+   "lp.integralConstant": 0.5623242736644798,
+   "lp.derivativeConstant": 0.0
+  },
+  "oldKp_1e+300_undo": {
+   "hasOld": false,
+   "log": "t+7215s GE undo refused: nothing to undo",
+   "lp.proportionalConstant": 2.0618299343362185,
+   "lp.integralConstant": 0.5623242736644798,
+   "lp.derivativeConstant": 0.0
+  },
+  "undo_good": {
+   "hasOld": false,
+   "lp.proportionalConstant": 2.0,
+   "lp.integralConstant": 0.5,
+   "lp.derivativeConstant": 0.0
+  },
+  "hand_apply": {
+   "hasOld": true,
+   "oldKp": 2.0,
+   "oldTi": 0.5,
+   "lp.proportionalConstant": 1.5,
+   "lp.integralConstant": 0.5623242736644798,
+   "lp.derivativeConstant": 0.0
+  },
+  "hand_undo": {
+   "hasOld": false,
+   "log": "t+8133s GE undo: Kp 1.5 -> 2.0, Ti 106.7 -> 0.5 s (the earlier tuning, outside today's limits: Kp 2.0: not above 0, or above kpMax 1.5 (normalised))",
+   "lp.proportionalConstant": 2.0,
+   "lp.integralConstant": 120.0,
+   "lp.derivativeConstant": 0.0
+  },
+  "apply_ti_small": {
+   "hasOld": false,
+   "log": "t+8907s GE apply refused: the proposal would write Ti 0.5 s: neither 0 (no integral) nor at least 1 s; the controller is unchanged",
+   "lp.proportionalConstant": 2.0,
+   "lp.integralConstant": 0.5,
+   "lp.derivativeConstant": 0.0
+  }
+ },
+ "verdict": "PASS"
+}

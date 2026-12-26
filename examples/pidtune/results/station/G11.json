@@ -2,11 +2,11 @@
  "test": "G11",
  "what": "Ti negative or 0: integralConstant written negative into the LoopPoint; the edit buttons with the tuner limits kpMin / tiMin typed 0 or negative; the PID rule's Td. Wanted: nothing negative, zero or infinite written by the tuner, a negative value not shown as a valid one",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "9aaef77",
+ "commit": "6483f17b+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 20:05",
+ "date": "2026-12-26 11:04",
  "checks": [
   {
    "check": "loop settled",

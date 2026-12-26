@@ -2,11 +2,11 @@
  "test": "G2",
  "what": "PV bad during the relay, the loop's bad-PV action is hold (LoopPoint disabled by NOT bad, disableAction hold): wanted: the output held is the one from before the test, not the relay level",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "c38cf77",
+ "commit": "8df67c1a+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 19:43",
+ "date": "2026-12-26 10:40",
  "checks": [
   {
    "check": "loop settled",
@@ -37,13 +37,13 @@
   },
   {
    "check": "output 2 s after: |act - Out0| % (relay level is Out0 +- 10.0)",
-   "value": 0.03,
+   "value": 0.0,
    "limit": "..1.0",
    "pass": true
   },
   {
    "check": "output 22 s after: |act - Out0| %",
-   "value": 0.03,
+   "value": 0.0,
    "limit": "..1.0",
    "pass": true
   }
@@ -53,14 +53,14 @@
   "after": {
    "step": 9.0,
    "reason": 2.0,
-   "out0": 50.13,
+   "out0": 50.0,
    "dz": 10.0,
    "drv": null,
    "drvOk": false,
-   "act": 50.1
+   "act": 50.0
   },
   "after20": {
-   "act": 50.1
+   "act": 50.0
   }
  },
  "verdict": "PASS"

@@ -6,10 +6,11 @@
   void halt() { }
   void step(double dt) {
     double v = n("in");
-    boolean ok = valid("in");
+    boolean ok = valid("in") && !bad(v) && Math.abs(v) <= 1e9;   // a value that is no number travels as a fault (G17)
+    if (!ok && (bad(v) || Math.abs(v) > 1e9)) v = 0.0;
     t_ += dt;
     bt_[bw_] = t_; bv_[bw_] = v; bo_[bw_] = ok; bw_ = (bw_ + 1) % 4000; if (bn_ < 4000) bn_++;
-    double L = Math.max(0.0, p("L")), y = v; boolean yo = ok;
+    double L = Math.max(0.0, bad(p("L")) ? 0.0 : p("L")), y = v; boolean yo = ok;
     for (int k = 1; k <= bn_; k++) {
       int j = (bw_ - k + 8000) % 4000;
       if (bt_[j] <= t_ - L + 1e-9) { y = bv_[j]; yo = bo_[j]; break; }

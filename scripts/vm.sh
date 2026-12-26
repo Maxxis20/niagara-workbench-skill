@@ -14,7 +14,8 @@
 #   vm.sh get <win path> <local>      copy a file from it
 #   vm.sh shot [png]                  screenshot of the whole screen; prints the path, Read it
 #   vm.sh gui 'click x y' 'keys {F5}' ...   mouse/keyboard on the desktop (see win/gui.ps1), then a screenshot path
-#   vm.sh key <qemu key> ...          proxmox only: console keys, e.g. ret, esc, ctrl-alt-delete
+#   vm.sh key <qemu key> ...          proxmox only: console keys, e.g. ret, esc, ctrl-alt-delete (names only:
+#                                     a-z 0-9 _ -, first a-z 0-9; anything else refused, exit 2)
 #
 # 'ui' needs a user logged on at the screen. One ui command at a time.
 # Every remote call prints a marker of its own first and the answer is used only when it carries that marker: a late
@@ -23,9 +24,13 @@
 # command is refused there (exit 126), so one call never runs its command twice. put compares a SHA-256 of the copy, get its size.
 # Exit codes of the transport: 3 answer dropped (not this call's), 123 no answer from the guest agent for a minute
 # (the command MAY HAVE STARTED: look before sending it again), 124 out of time (still runs there), 125 the start token
-# could not be written, BUSY, or the script did not start (nothing ran), 126 a repeat refused. A script of your own can
-# exit with the same numbers: go by the message, not by the code alone. The transport's own messages start with
-# 'vm.sh:' on stderr; ALREADY STARTED (126), BUSY and the token failure (125) come from the Windows side, on stdout.
+# or the script file could not be written, BUSY, or the script did not start (nothing ran), 126 a repeat refused. A
+# script of your own can exit with the same numbers: go by the message, not by the code alone. The transport's own
+# messages start with 'vm.sh:' on stderr; ALREADY STARTED (126), BUSY and the token or file failure (125) come from the
+# Windows side, on stdout.
+# Over ssh (NIA_TRANSPORT=ssh), not as on Proxmox: an ssh failure (exit 255, e.g. no connection) comes back as 255 and
+# cannot be told apart from a command that may have run: look before sending it again. 'shot' is itself a ui call
+# there: while a ui script runs it refuses with BUSY (exit 125, the text on stderr), and it cannot show what hangs.
 # Proxmox transport only: a 'pipe' script that does not parse (or starts with 'using' or '#requires') prints nothing,
 # not even the marker: NOT STARTED, exit 125 (it never ran); over ssh it ends with PowerShell's exit code and its
 # error text. 'ps' and 'ui' run the script from a file, so they are not affected.
@@ -66,13 +71,23 @@ if [ "$NIA_TRANSPORT" = ssh ]; then
     local t=$1 err rc; shift; err=$(mktemp)
     # shellcheck disable=SC2086  # NIA_SSH is a command line: split on purpose
     perl -e 'alarm shift; exec @ARGV' $((t + 20)) $NIA_SSH "$*" 2>"$err" | tr -d '\r'; rc=${PIPESTATUS[0]}
-    grep -v -e '^#< CLIXML' -e '^<Objs' "$err" >&2 || true; rm -f "$err"
+    # PowerShell writes its own errors (a parse error) as CLIXML when nobody watches: keep their text, readable
+    python3 -c '
+import sys, re, html
+raw = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+e = "\n".join(l for l in raw.splitlines() if not l.startswith(("#< CLIXML", "<Objs")))
+e += "".join(html.unescape(x).replace("_x000D__x000A_", "\n") for x in re.findall(r"<S S=.Error.>(.*?)</S>", raw, re.S))
+if e.strip(): sys.stderr.write(e.rstrip() + "\n")' "$err" || true; rm -f "$err"
     [ "$rc" = 142 ] && { echo "vm.sh: no answer from the Workbench machine within $((t + 20)) s" >&2; return 124; }
     return "$rc"
   }
 else
   : "${NIAVM_NODE_IP:?set NIAVM_NODE_IP (and NIAVM_NODE, NIAVM_ID, NIAVM_USER) in $NIA_HOME/config, see scripts/config.sh}"
   NODE=${NIAVM_NODE:?NIAVM_NODE: name of the Proxmox node}; VMID=${NIAVM_ID:?NIAVM_ID: number of the VM}; IP=$NIAVM_NODE_IP
+  # these reach the Proxmox host: the id and node name inside its root shell, the address as ssh's argument
+  [[ $VMID =~ ^[0-9]+$ ]] || { echo "vm.sh: NIAVM_ID must be a number, not '$VMID'" >&2; exit 2; }
+  [[ $NODE =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || { echo "vm.sh: NIAVM_NODE must be a node name (A-Z a-z 0-9 . -), not '$NODE'" >&2; exit 2; }
+  [[ $IP =~ ^[A-Za-z0-9][A-Za-z0-9.:-]*$ ]] || { echo "vm.sh: NIAVM_NODE_IP must be an address or host name, not '$IP'" >&2; exit 2; }
   SSH=(ssh -o BatchMode=yes -o ControlMaster=auto -o "ControlPath=/tmp/niavm-%r@%h" -o ControlPersist=120 "root@$IP")   # one connection, reused
   PENDING=${TMPDIR:-/tmp}/niavm-$VMID.pending          # guest pids of calls that ran out of time, still running there
 
@@ -81,7 +96,8 @@ else
   drain() {
     [ -s "$PENDING" ] || return 0
     local pids keep="" line p
-    pids=$(tr '\n' ' ' < "$PENDING")
+    pids=$(grep -E '^[0-9]+$' "$PENDING" | tr '\n' ' ')   # numbers only: the list goes into the host's shell
+    [ -n "$pids" ] || { : > "$PENDING"; return 0; }
     while IFS= read -r line; do
       p=${line%% *}
       case "$line" in *'"exited" : 0'*|*'"exited":0'*) keep="$keep$p"$'\n'
@@ -92,7 +108,12 @@ else
 
   # guest exec with stdin, prints stdout, stderr to stderr, returns the guest exit code
   gxraw() { # gxraw <timeout> <command...>   (stdin is passed to the command)
-    local t=$1 in out err try; shift; in=$(cat); err=$(mktemp)
+    local t=$1 in out err try; shift
+    # the last line of defence before the host's root shell: a whole number, and the command an encoded PowerShell
+    [[ $t =~ ^[0-9]+$ ]] || { echo "vm.sh: a time in whole seconds, not '$t'" >&2; exit 2; }
+    [[ "$*" =~ ^powershell\ -NoProfile\ -NonInteractive\ -ExecutionPolicy\ Bypass\ -EncodedCommand\ [A-Za-z0-9+/=]+$ ]] \
+      || { echo "vm.sh: only an encoded PowerShell goes to the guest agent" >&2; exit 2; }
+    in=$(cat); err=$(mktemp)
     drain
     # "guest agent is not running" usually means the command was not given, but under load the agent can also go quiet
     # after it has started it, at once or after a while. Asking again is safe only because of the start token (guard):
@@ -149,6 +170,7 @@ pse() { echo "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Enc
 # answer that starts with this call's own marker line counts. Anything else is dropped with exit 3.
 call() {
   local t=$1 m res rc=0 first
+  case "$t" in *[!0-9]*|'') echo "vm.sh: a time in whole seconds, not '$t'" >&2; exit 2;; esac   # goes into the host's shell
   m="MARK-$(date +%s)-$$-$RANDOM$RANDOM"
   res=$(mktemp)
   gxraw "$t" "$(pse "[Console]::Out.WriteLine('$m'); $2")" > "$res" || rc=$?
@@ -180,9 +202,11 @@ put() { # put <local> <win path>: base64 over stdin in 700 kB pieces
   [ "$want" = "$have" ] || { echo "vm.sh put: $dst differs from $src after the copy" >&2; return 1; }
 }
 get() { # get <win path> <local>: base64 in 240 kB pieces
-  local src=$1 dst=$2 off=0 n=240000 len have   # small pieces: the guest agent drops larger outputs
-  len=$(: | call 60 "(Get-Item -LiteralPath '$src').Length" | tr -d '\r\n ')
-  case "$len" in ''|*[!0-9]*) echo "vm.sh get: no such file there: $src" >&2; return 1;; esac
+  local src=$1 dst=$2 off=0 n=240000 len have rc=0   # small pieces: the guest agent drops larger outputs
+  # -ErrorAction Stop: without it the length of a missing file is that of nothing, 0 (an empty copy, exit 0)
+  len=$(: | call 60 "(Get-Item -LiteralPath '$src' -ErrorAction Stop).Length" | tr -d '\r\n ') || rc=$?
+  case "$rc,$len" in 0,|0,*[!0-9]*) echo "vm.sh get: no such file there: $src" >&2; return 1;;
+                     [!0]*) echo "vm.sh get: cannot read $src there (no such file, or no answer: exit $rc)" >&2; return "$rc";; esac
   : > "$dst"
   while [ "$off" -lt "$len" ]; do
     : | call 120 "\$f=[IO.File]::OpenRead('$src'); \$null=\$f.Seek($off,'Begin'); \$b=New-Object byte[] $n; \$r=\$f.Read(\$b,0,$n); \$f.Close(); [Convert]::ToBase64String(\$b,0,\$r)" | base64 -d >> "$dst"
@@ -201,27 +225,40 @@ runw="\$w='$WORK\\run'; New-Item -ItemType Directory -Force \$w | Out-Null"   # 
 
 case "${1:-}" in
   ps)  s=$(script "${2:-}")
+       # a script file of its own per call, named after the start token: with one shared file two calls at a time could
+       # run one script twice and the other never. A file that cannot be written runs nothing (not the one before it).
        # shellcheck disable=SC2016  # PowerShell text
-       printf '%s' "$s" | base64 | tr -d '\n' | call "${3:-120}" "$(guard)"$'\n'"$runw"'; [IO.File]::WriteAllText("$w\sys.ps1", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true)); & "$w\sys.ps1"; exit $LASTEXITCODE' ;;
-  ui)  s=$(script "${2:-}")                        # the script travels on stdin of the same guest call that runs it
+       printf '%s' "$s" | base64 | tr -d '\n' | call "${3:-120}" "$(guard)"$'\n''$f="$t.ps1"; try { [IO.File]::WriteAllText($f, [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true)) } catch { "the script file could not be written, nothing was run: " + $_.Exception.Message; exit 125 }
+try { & $f; $rc=$LASTEXITCODE } finally { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue }; exit $rc' ;;
+  ui)  case "${3:-120}" in *[!0-9]*|'') echo "vm.sh: a time in whole seconds, not '$3'" >&2; exit 2;; esac   # arithmetic, PowerShell
+       s=$(script "${2:-}")                        # the script travels on stdin of the same guest call that runs it
        # as the user without elevation (the user's mapped drives and stored share logins are there); NIA_UI_ELEVATED=1: elevated
        if [ "${NIA_UI_ELEVATED:-0}" = 1 ]; then lvl=Highest task=nia-agent-ui-high; else lvl=Limited task=nia-agent-ui; fi
-       wrap=$(sed -e "s/@USER@/$WUSER/" -e "s/@SECS@/${3:-120}/" -e "s/@LEVEL@/$lvl/" -e "s/@TASK@/$task/g" <<'PS'
+       # the user name as sed replacement (\ / & kept: DOMAIN\user) and inside a PowerShell '...' string (' doubled)
+       q="'"; wu=$(printf '%s' "${WUSER//$q/$q$q}" | sed -e 's/[\/&]/\\&/g')
+       wrap=$(sed -e "s/@USER@/$wu/" -e "s/@SECS@/${3:-120}/" -e "s/@LEVEL@/$lvl/" -e "s/@TASK@/$task/g" <<'PS'
 # a fresh output file per call: a program started by the script inherits the handle of the output file and keeps it
 # open for as long as it runs, so a fixed name could not be replaced
-$id = [DateTime]::Now.ToString('HHmmssfff'); $out = "$w\ui-$id.out"; $done = "$w\ui-$id.done"
+# (the script too: ui-<id>.ps1, named after the start token)
+$id = (Split-Path $t -Leaf).Substring(4); $ps = "$w\ui-$id.ps1"; $out = "$w\ui-$id.out"; $done = "$w\ui-$id.done"
 Get-ChildItem $w -Filter 'ui-*' | ? { $_.LastWriteTime -lt (Get-Date).AddHours(-6) } | Remove-Item -Force -ErrorAction SilentlyContinue
-[IO.File]::WriteAllText("$w\ui.ps1", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true))
+# one ui script at a time, plain or elevated: both use the same run\ui.cmd, and none of its files is touched while one
+# runs. The lock file covers the time between this check and the start; Windows frees it when this process ends
+$lock = $null; try { $lock = [IO.File]::Open("$w\ui.lock",'OpenOrCreate','ReadWrite','None') } catch [IO.IOException] { } catch { 'the lock file could not be opened, nothing was run: ' + $_.Exception.Message; exit 125 }
+if(-not $lock -or (Get-ScheduledTask -TaskName 'nia-agent-ui*' -ErrorAction SilentlyContinue | ? State -eq 'Running')){ 'BUSY: the previous ui command is still running in the desktop session; nothing was started. Look with: vm.sh shot (over ssh shot is a ui call too and gets this answer). If the old one hangs, end it in the middle of its work with: vm.sh stopui'; exit 125 }
+try {
+[IO.File]::WriteAllText($ps, [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true))
 # hidden through wscript: a visible console would take the focus and sit on top of what the script clicks
-Set-Content "$w\ui.vbs" ('CreateObject("WScript.Shell").Run "cmd /c " & WScript.Arguments(0), 0, True') -Encoding ASCII
-Set-Content "$w\ui.cmd" ('powershell -NoProfile -ExecutionPolicy Bypass -File "' + $w + '\ui.ps1" > "' + $out + '" 2>&1 & echo done > "' + $done + '"') -Encoding ASCII
-if(-not (Get-ScheduledTask -TaskName '@TASK@' -ErrorAction SilentlyContinue)){
+Set-Content "$w\ui.vbs" ('CreateObject("WScript.Shell").Run "cmd /c " & WScript.Arguments(0), 0, True') -Encoding ASCII -ErrorAction Stop
+Set-Content "$w\ui.cmd" ('powershell -NoProfile -ExecutionPolicy Bypass -File "' + $ps + '" > "' + $out + '" 2>&1 & echo done > "' + $done + '"') -Encoding ASCII -ErrorAction Stop
+} catch { 'the script files could not be written, nothing was run: ' + $_.Exception.Message; exit 125 }
+# made again when missing or made for another work folder (NIA_WORK changed: the old task ran the old folder's ui.cmd)
+$old = Get-ScheduledTask -TaskName '@TASK@' -ErrorAction SilentlyContinue
+if(-not $old -or -not ($old.Actions[0].Arguments -like ('*"' + $w + '\ui.cmd"*'))){
   $a = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('//B //Nologo "' + $w + '\ui.vbs" "' + $w + '\ui.cmd"')
   $p = New-ScheduledTaskPrincipal -UserId '@USER@' -LogonType Interactive -RunLevel @LEVEL@
   Register-ScheduledTask -TaskName '@TASK@' -Action $a -Principal $p -Force | Out-Null
 }
-# one ui script at a time, plain or elevated: both write the same run\ui.ps1
-if(Get-ScheduledTask -TaskName 'nia-agent-ui*' -ErrorAction SilentlyContinue | ? State -eq 'Running'){ 'BUSY: the previous ui command is still running in the desktop session; nothing was started. Look with: vm.sh shot. If the old one hangs, end it in the middle of its work with: vm.sh stopui'; exit 125 }
 Start-ScheduledTask -TaskName '@TASK@'
 $end=(Get-Date).AddSeconds(@SECS@)
 while(-not (Test-Path $done) -and (Get-Date) -lt $end){ Start-Sleep -Milliseconds 150 }
@@ -242,13 +279,15 @@ $e=$s -replace "([+^%~(){}\[\]])","{`$1}"; foreach($i in 1..'"$n"'){ if($i -gt 1
 "typed $($s.Length) characters, '"$n"' time(s)"' 60 ;;
   stopui) # ends the script itself: stopping only the scheduled task frees ui but leaves the script's PowerShell running
        # (it can still click). The task then ends by itself. Programs the script started stay.
-       : | call 40 "\$p = @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | ? { \$_.CommandLine -like '*$WORK\\run\\ui.ps1*' }); \$p | % { Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }; \"ended: \$(\$p.Count)\"" ;;
+       : | call 40 "\$p = @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | ? { \$_.CommandLine -like '*$WORK\\run\\ui*.ps1*' }); \$p | % { Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }; \"ended: \$(\$p.Count)\"" ;;
   put) put "$2" "$3" ;;
   get) get "$2" "$3" ;;
   shot) out=${2:-${TMPDIR:-/tmp}/vm$VMID-$(date +%H%M%S).png}
        if [ "$NIA_TRANSPORT" = ssh ]; then        # taken inside the desktop session, then fetched
          once "$S/win/shot.ps1" "$WORK\\run\\shot.ps1"
-         "$0" ui "& '$WORK\\run\\shot.ps1' '$WORK\\run\\shot.png' | Out-Null" 40 >/dev/null; get "$WORK\\run\\shot.png" "$out"
+         o=$("$0" ui "& '$WORK\\run\\shot.ps1' '$WORK\\run\\shot.png' | Out-Null" 40) || { rc=$?
+           printf '%s\n' "$o" >&2; echo "vm.sh shot: no screenshot (over ssh shot is a ui call: exit $rc)" >&2; exit "$rc"; }
+         get "$WORK\\run\\shot.png" "$out"
        else
          "${SSH[@]}" "pvesh create /nodes/$NODE/qemu/$VMID/monitor --command 'screendump /tmp/vm$VMID.ppm' >/dev/null && cat /tmp/vm$VMID.ppm" \
            | python3 -c 'import sys,PIL.Image as I; I.open(sys.stdin.buffer).save(sys.argv[1])' "$out"
@@ -258,6 +297,9 @@ $e=$s -replace "([+^%~(){}\[\]])","{`$1}"; foreach($i in 1..'"$n"'){ if($i -gt 1
        "$0" ui "& '$WORK\\run\\gui.ps1' $args" 90; sleep 1
        "$0" shot "${NIAVM_SHOT:-${TMPDIR:-/tmp}/vm$VMID-gui.png}" ;;
   key) [ "$NIA_TRANSPORT" = proxmox ] || { echo "vm.sh key: only with the proxmox transport" >&2; exit 2; }
-       shift; for k in "$@"; do "${SSH[@]}" "qm sendkey $VMID $k"; done ;;
+       shift
+       # the key names go into the Proxmox host's root shell: only names (ret, esc, ctrl-alt-delete), nothing else
+       for k in "$@"; do [[ $k =~ ^[a-z0-9][a-z0-9_-]*$ ]] || { echo "vm.sh key: bad key name: '$k' (a-z 0-9 _ -, not first '-' or '_')" >&2; exit 2; }; done
+       for k in "$@"; do "${SSH[@]}" "qm sendkey $VMID $k"; done ;;
   *) sed -n 2,19p "$0"; exit 2 ;;
 esac

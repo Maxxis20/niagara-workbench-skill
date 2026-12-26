@@ -1,0 +1,11 @@
+ok   O1 
+ok   O2 TE1_IN fallback 'value=0.0 status=40', status [('TE1_FAULT_St', 'fault'), ('TE1_FAULT_St', 'nullStatus')], range ['kitControl:GreaterThanEqual', 'kitControl:LessThanEqual'], flag [('TE1_FAULT_StBad', 'out'), ('TE1_FAULT_OutRng', 'out')]
+ok   O2 TE2A_IN fallback 'value=0.0 status=40', status [('TE2A_FAULT_St', 'fault'), ('TE2A_FAULT_St', 'nullStatus')], range ['kitControl:GreaterThanEqual', 'kitControl:LessThanEqual'], flag [('TE2A_FAULT_StBad', 'out'), ('TE2A_FAULT_OutRng', 'out')]
+ok   O2 TE2B_IN fallback 'value=0.0 status=40', status [('TE2B_FAULT_St', 'fault'), ('TE2B_FAULT_St', 'nullStatus')], range ['kitControl:GreaterThanEqual', 'kitControl:LessThanEqual'], flag [('TE2B_FAULT_StBad', 'out'), ('TE2B_FAULT_OutRng', 'out')]
+ok   O3 set values without their limits: []; SIM_TAP (0.0, 12.0); model ([('TAP0', 'out')], [('SIM_TAP_V', 'out')], 'kitControl:Maximum')
+ok   O4 missing [], not asked for [], overlap check []
+ok   O5 without history: []
+ok   O8 unguarded or read raw: []; flags missing []; in the common alarm True
+ok   O6 names /DH or its files: []
+ok   O7 
+ALL OFFLINE CHECKS PASSED

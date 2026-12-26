@@ -2,11 +2,11 @@
  "test": "T14",
  "what": "independence: T1 in Relay does not move loop T2; a second start on T1 is refused; T2 (same plant group) refuses to start while T1 runs",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "2d657cd",
+ "commit": "74799800+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 20:31",
+ "date": "2026-12-26 12:25",
  "checks": [
   {
    "check": "T2 settled",

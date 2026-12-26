@@ -1,0 +1,99 @@
+{
+ "version": "1.0.0.0",
+ "type": "webChart",
+ "settings": {},
+ "model": {
+  "series": [
+   {
+    "ord": "station:|slot:/DH/TC2_HEAT/TE2A_IN",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#d9534f"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   },
+   {
+    "ord": "station:|slot:/DH/TC2_HEAT/HEAT_SP",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#2b2f33"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   },
+   {
+    "ord": "station:|slot:/DH/TC2_HEAT/TV2_OUT",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#3aa655"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   },
+   {
+    "ord": "station:|slot:/DH/OUTDOOR/TE2B_IN",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#9aa0a6"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   },
+   {
+    "ord": "station:|slot:/DH/OUTDOOR/TE2B_F",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#6b7178"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   }
+  ]
+ }
+}

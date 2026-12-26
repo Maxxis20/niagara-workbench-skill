@@ -2,11 +2,11 @@
  "test": "N10",
  "what": "Abort and enable off in the same tick during the relay (disableAction zero): wanted: reason 5, the valve closed at once, no Out0 tick",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "2d657cd",
+ "commit": "6483f17b+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 20:33",
+ "date": "2026-12-26 11:09",
  "checks": [
   {
    "check": "loop settled",

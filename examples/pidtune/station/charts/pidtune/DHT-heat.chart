@@ -59,6 +59,24 @@
     }
    },
    {
+    "ord": "station:|slot:/DHT/OUTDOOR/TE2B_IN",
+    "chartType": {
+     "nm": "p",
+     "t": "baja:String",
+     "v": "line"
+    },
+    "color": {
+     "nm": "p",
+     "t": "gx:Color",
+     "v": "#9aa0a6"
+    },
+    "enabled": {
+     "nm": "p",
+     "t": "baja:Boolean",
+     "v": "true"
+    }
+   },
+   {
     "ord": "station:|slot:/DHT/OUTDOOR/TE2B_F",
     "chartType": {
      "nm": "p",

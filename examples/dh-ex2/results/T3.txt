@@ -1,0 +1,23 @@
+DH-ex2 test T3, 2026-12-26 14:00, example at dec5c0cc+dirty
+== T3 P1 trip
+14:00:27 TE1_IN = 58.00  in range 10 s
+ok: TE1 at 58
+14:00:34 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP about 45 (45.25)
+14:03:08 TE2A_IN = 44.59  in range 10 s
+ok: TE2A at its set value
+14:03:13 TV2_OUT = 23.74  in range 4 s
+ok: TV2 open
+14:03:15 ALARM_SUM = false  in range 2 s
+ok: no alarm
+14:03:18 ALARM_SUM = true  in range 2 s
+ok: common alarm on P1 trip
+14:03:20 TC1_EN = true  in range 2 s
+ok: TC1 stays enabled
+14:03:25 TV1_OUT = 5.72  in range 4 s
+ok: TV1 keeps controlling
+14:03:45 TE1_IN = 58.00  in range 20 s
+ok: TE1 stays at 58 (the model's hot water does not depend on P1)
+14:03:48 ALARM_SUM = false  in range 2 s
+ok: alarm gone after reset
+T3 PASSED

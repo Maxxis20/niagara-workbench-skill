@@ -2,11 +2,11 @@
  "test": "S1",
  "what": "a tick of the tuner fails (an exception inside its execute) during the relay, every tick for a while: wanted: the test ends (abort 20), the valve and the group lock are let go and stay so",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "ebc3293",
+ "commit": "09f65224+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:19",
+ "date": "2026-12-26 11:19",
  "checks": [
   {
    "check": "loop settled",

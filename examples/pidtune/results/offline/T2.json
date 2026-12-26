@@ -2,11 +2,11 @@
  "test": "T2",
  "what": "model B: Ku 1.9..3.8, Tu 17..27 s (program cycle 0.5 s)",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "e02afb9",
+ "commit": "0b13bf4c+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:06",
+ "date": "2026-12-26 13:15",
  "checks": [
   {
    "check": "loop settled before the test",

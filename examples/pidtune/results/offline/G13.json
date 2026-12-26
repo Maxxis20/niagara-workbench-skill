@@ -1,0 +1,123 @@
+{
+ "test": "G13",
+ "what": "span (pvHi 100 -> 50) or direction (loopAction reverse -> direct) of the controller changed while a result waits for Apply. Faulty build: Apply wrote a gain for the old span (twice the loop gain). Wanted: the result void: Apply refused (21), the LoopPoint unchanged, no proposal shown",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "0b13bf4c+uncommitted",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 13:13",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result, hand-back over",
+   "value": [
+    4.0,
+    false
+   ],
+   "limit": "= (4.0, False)",
+   "pass": true
+  },
+  {
+   "check": "span halved: the pop-up shows no proposal (sPKp)",
+   "value": "-",
+   "limit": "= '-'",
+   "pass": true
+  },
+  {
+   "check": "span halved: Apply refused 21, the LoopPoint's Kp unchanged, nothing kept for Undo",
+   "value": [
+    true,
+    true,
+    false
+   ],
+   "limit": "= (True, True, False)",
+   "pass": true
+  },
+  {
+   "check": "span set back: the result is offered again",
+   "value": [
+    true,
+    "result of this test"
+   ],
+   "limit": "= (True, 'result of this test')",
+   "pass": true
+  },
+  {
+   "check": "loop settled again",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Result, hand-back over (b)",
+   "value": [
+    4.0,
+    false
+   ],
+   "limit": "= (4.0, False)",
+   "pass": true
+  },
+  {
+   "check": "direction changed: the pop-up shows no proposal (sPKp)",
+   "value": "-",
+   "limit": "= '-'",
+   "pass": true
+  },
+  {
+   "check": "direction changed: Apply refused 21, the LoopPoint's Kp unchanged, nothing kept for Undo",
+   "value": [
+    true,
+    true,
+    false
+   ],
+   "limit": "= (True, True, False)",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "the span is the tuner's own pvLo / pvHi (not the LoopPoint's facets), the direction the LoopPoint's loopAction; the result keeps both (slots rLo, rHi, rRev)"
+ ],
+ "data": {
+  "span halved": {
+   "before_apply": {
+    "step": 4.0,
+    "valid": true,
+    "resHead": "result void: span or direction changed since the test",
+    "sPKp": "-"
+   },
+   "apply": {
+    "lp.proportionalConstant": 2.0,
+    "step": 4.0,
+    "hasOld": false,
+    "log": "t+4980s GE apply refused 21: span or direction changed since the test: run the test again (test: span 0.0..100.0, reverse; now 0.0..50.0, reverse)"
+   },
+   "kp_before": 2.0
+  },
+  "span_back": {
+   "sPKp": "2.06",
+   "resHead": "result of this test"
+  },
+  "direction changed": {
+   "before_apply": {
+    "step": 4.0,
+    "valid": true,
+    "resHead": "result void: span or direction changed since the test",
+    "sPKp": "-"
+   },
+   "apply": {
+    "lp.proportionalConstant": 2.0,
+    "step": 4.0,
+    "hasOld": false,
+    "log": "t+5330s GE apply refused 21: span or direction changed since the test: run the test again (test: span 0.0..100.0, reverse; now 0.0..100.0, direct)"
+   },
+   "kp_before": 2.0
+  }
+ },
+ "verdict": "PASS"
+}

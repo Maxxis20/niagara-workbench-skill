@@ -1,0 +1,68 @@
+{
+ "test": "G17c",
+ "what": "a client writes NaN, +inf or 1e300 into the tuner Program's output drv while the tuner drives nothing (status null): the station's outNull (programs/_common.java). Faulty build: the value kept behind the null status (a reader of the value, not of the status, saw NaN). Wanted: 0 behind the null within one Program tick; a number within 1e9 is kept as it is",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "0659b2c8+uncommitted",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 14:45",
+ "checks": [
+  {
+   "check": "drv written nan: reads 0.00 behind the null",
+   "value": [
+    "0.00",
+    "{null}"
+   ],
+   "limit": "= ('0.00', '{null}')",
+   "pass": true
+  },
+  {
+   "check": "drv written +inf: reads 0.00 behind the null",
+   "value": [
+    "0.00",
+    "{null}"
+   ],
+   "limit": "= ('0.00', '{null}')",
+   "pass": true
+  },
+  {
+   "check": "drv written 1e300: reads 0.00 behind the null",
+   "value": [
+    "0.00",
+    "{null}"
+   ],
+   "limit": "= ('0.00', '{null}')",
+   "pass": true
+  },
+  {
+   "check": "drv written 33: reads 33.00 behind the null",
+   "value": [
+    "33.00",
+    "{null}"
+   ],
+   "limit": "= ('33.00', '{null}')",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "drv_nan": [
+   "0.00",
+   "{null}"
+  ],
+  "drv_+inf": [
+   "0.00",
+   "{null}"
+  ],
+  "drv_1e300": [
+   "0.00",
+   "{null}"
+  ],
+  "drv_33": [
+   "33.00",
+   "{null}"
+  ]
+ },
+ "verdict": "PASS"
+}

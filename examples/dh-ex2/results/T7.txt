@@ -1,0 +1,12 @@
+DH-ex2 test T7, 2026-12-26 14:19, example at 77fc2186+dirty
+== T7 operator limits
+ok: tapping -3 refused
+ok: tapping 13 refused
+14:19:54 SIM_TAP = 0.00  in range 2 s
+ok: tapping still 0
+ok: DHW_SP 95 refused
+14:19:57 DHW_SP = 60.00  in range 2 s
+ok: DHW_SP reads 60
+14:20:07 DHW_SP = 58.00  in range 2 s
+ok: DHW_SP back at 58
+T7 PASSED

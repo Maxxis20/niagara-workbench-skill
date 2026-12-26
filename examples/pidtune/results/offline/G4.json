@@ -2,11 +2,11 @@
  "test": "G4",
  "what": "a second Start while a test runs: wanted: refused, and no \"already runs\" text left on the finished result nor after closing it",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "e02afb9",
+ "commit": "0b13bf4c+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:06",
+ "date": "2026-12-26 13:13",
  "checks": [
   {
    "check": "loop settled",

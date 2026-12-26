@@ -2,11 +2,11 @@
  "test": "G12",
  "what": "NaN into the tuning chain: maximumOutput of the LoopPoint, the tuner's typed d, Kp of the LoopPoint (then an edit button), the guard, the PV, the command point: wanted: refused, nothing NaN driven or written by the tuner",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "e02afb9",
+ "commit": "0b13bf4c+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:06",
+ "date": "2026-12-26 13:13",
  "checks": [
   {
    "check": "loop settled",
@@ -73,20 +73,20 @@
    "step": 0.0,
    "refused": 18.0,
    "reason": 0.0,
-   "drv": 60.0,
+   "drv": 49.8685026660719,
    "drvOk": false,
-   "act": 49.93756666666667
+   "act": 49.85778363829413
   },
   "d_nan": {
    "step": 0.0,
    "refused": 18.0,
-   "drv": 60.0,
+   "drv": 49.8685026660719,
    "drvOk": false,
    "dz": 10.0
   },
   "kp_nan": {
    "lp.proportionalConstant": null,
-   "log": "t+4699s GE edit refused: the present value is not a number"
+   "log": "t+9084s GE edit refused: the present value is not a number"
   },
   "guard_nan": {
    "step": 0.0,

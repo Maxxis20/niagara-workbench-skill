@@ -58,7 +58,7 @@ class Offline:
         lp = self.loops[tag]
         m, p = lp['model'], lp['pid']
         kv = dict(m, sp=p['sp'], kp=p['kp'], ti=p['ti'], outLo=p['outLo'], outHi=p['outHi'], span=p['pvHi'] - p['pvLo'],
-                  reverse=1 if p['reverse'] else 0, hold=1 if p.get('hold', True) else 0, group='G_' + tag,
+                  reverse=1 if p['reverse'] else 0, hold=1 if p.get('hold', True) else 0, group='G_' + lp.get('group', tag),
                   pvgate=1 if p.get('pvgate') else 0)
         kv.update(tune)
         self._cmd('loop %s %s' % (tag, ' '.join('%s=%s' % (k, v) for k, v in kv.items())))
@@ -85,6 +85,18 @@ class Offline:
 
     def restart_tuner(self, tag):
         self._cmd('restart ' + tag)
+
+    def raw(self, tag, prog, slot, value):
+        """G17: a client's write into a Program slot past its pins (offline only)."""
+        v = (('true' if value else 'false') if isinstance(value, bool) else 'nan' if value != value else
+             'inf' if value == float('inf') else '-inf' if value == float('-inf') else repr(float(value)))
+        self._cmd('raw %s.%s.%s %s' % (tag, prog, slot, v))
+
+    def reset(self, tag):
+        self._cmd('reset ' + tag)
+
+    def restart_prog(self, tag, prog):
+        self._cmd('restartp %s %s' % (tag, prog))
 
 
 class Station:

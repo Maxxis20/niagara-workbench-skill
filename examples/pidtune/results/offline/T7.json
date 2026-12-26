@@ -2,11 +2,11 @@
  "test": "T7",
  "what": "PV guard: plant gain x 8 in the relay -> Aborted PV guard within 1 s of the crossing, output back at Out0, values untouched; x 5 recorded too (inside the guard, valid Result with Ku a fifth)",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "e02afb9",
+ "commit": "0b13bf4c+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:06",
+ "date": "2026-12-26 13:15",
  "checks": [
   {
    "check": "x 5: loop settled before the test",

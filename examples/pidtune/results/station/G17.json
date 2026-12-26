@@ -1,0 +1,29 @@
+{
+ "test": "G17",
+ "what": "a client writes NaN, +inf, -inf, 1e300 or 3e38 (a Boolean: the other value) into one slot of the tuner, the recorder or the plant model Program at a time, past its pins, in Idle, in Relay, while a Result waits, and before a reload of that Program (the value kept). Inputs and properties are written back by their source after one tick; outputs are left to the Program. Faulty build (another one): the number stays for ever, output NaN or frozen, a test that never ends. Wanted: memory that is no number thrown away, the block starts again from its inputs, a running test ends with its own abort code and gives the loop back, the LoopPoint never gets NaN, nothing stays frozen",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "cf91a7a8+uncommitted",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 14:55",
+ "checks": [
+  {
+   "check": "programs/_common.java: outNull drops a value that is no number (bad(v) || Math.abs(v) > 1e9 -> 0)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "offline/Prog.java: outNull drops a value that is no number (bad(v) || Math.abs(v) > 1e9 -> 0)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "offline only: raw writes past the pins and a fresh loop per case are bench functions"
+ ],
+ "data": {},
+ "verdict": "not run on this bench"
+}

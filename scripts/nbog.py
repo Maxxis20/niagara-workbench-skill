@@ -307,6 +307,31 @@ def BooleanWritable(name, fallback=False, trueText=None, falseText=None):
     return n
 
 
+def tick(folder, every_s=5.0, name='TICK', x=2, y=60):
+    """A Ramp that moves every `every_s` seconds, linked to the hidden action `execute` of every control point
+    under `folder` (not the LoopPoints: they run on their own timer, an execute is one more PI step). A kitControl
+    block computes only when an input changes: a number written into its out slot (readonly, but the station takes
+    an admin's write over BOX, NaN included; measured 4.15) stays there while its inputs hold still. With the tick
+    each block computes again from its inputs within `every_s`. Not a BooleanDelay (delay_on): it is linked too, but
+    its execute does not recompute a written out (nor restart a running delay); use delay_on_gated. Call it last,
+    after every block is added.
+    Returns (the Ramp, the number of links)."""
+    t = folder.add(Block('Ramp', name, period=reltime(60), updateInterval=reltime(every_s), amplitude=0.5,
+                         offset=0.5)).at(x, y, 10)
+    n = 0
+    for c in list(folder.walk()):
+        ty = c.type or ''
+        if c is t or not (ty.startswith('kitControl:') or ty.startswith('control:Numeric')
+                          or ty.startswith('control:Boolean') or ty.startswith('control:String')
+                          or ty.startswith('control:Enum')):
+            continue
+        if ty in ('kitControl:LoopPoint', 'kitControl:StatusDemux', 'kitControl:Ramp'):
+            continue
+        link(t, 'out', c, 'execute')
+        n += 1
+    return t, n
+
+
 def null_fallback(point):
     """Give a writable point a NULL fallback: with nothing good on its inputs it reads `- {null} @ def` instead of
     a healthy-looking fallback value. For every point that is fed by a link (a sensor, a driver point, a value
@@ -539,6 +564,20 @@ def delay_on(f, name, src, seconds, x=2, y=2):
     control point: it has `out` (and `outNot`) but no status flags of its own."""
     b = f.add(Block('BooleanDelay', name, onDelay=reltime(seconds), offDelay=reltime(0))).at(x, y, 10)
     return _in(b, 'in', src)
+
+
+def delay_on_gated(f, name, src, seconds, x=2, y=2, dx=14):
+    """delay_on with its memory guarded: the BooleanDelay `name_DLY` at (x, y) and the And `name` (the timer and its
+    own condition) one column to the right; read `name`. A BooleanDelay keeps a value a client writes into its out
+    (an administrator's write over BOX is taken) until its input changes, and its execute action (tick) does not
+    recompute it (measured 4.15): a true written while the condition is false would be a false alarm for good. The
+    And drops it within one tick (an And is recomputed by tick); the delay itself still holds it, so the next time the
+    condition comes `name` follows at once, without the delay (once). Not guarded: a false written while the
+    condition holds keeps `name` false until the condition changes."""
+    d = delay_on(f, name + '_DLY', src, seconds, x=x, y=y)
+    g = f.add(Block('And', name)).at(x + dx, y, 10)
+    _in(g, 'inA', d)
+    return _in(g, 'inB', src)
 
 
 # --------------------------------------------------------------------------------------------
@@ -1302,7 +1341,7 @@ def check(doc):
                     and ss.value not in SLOTS[src.type] and src.get(ss.value) is None:
                 probs.append('%s: source slot %r unknown on %s' % (n.path(), ss.value, src.type))
             if ts is not None and tgt.type in SLOTS and ts.value not in SLOTS[tgt.type] \
-                    and tgt.get(ts.value) is None:
+                    and tgt.get(ts.value) is None and not (ts.value == 'execute' and tgt.type.startswith(('control:', 'kitControl:'))):
                 probs.append('%s: target slot %r unknown on %s' % (n.path(), ts.value, tgt.type))
     return probs
 

@@ -42,7 +42,8 @@
   }
   void outNull(String s) {                       // "no value": status null
     BStatusNumeric o = (BStatusNumeric) get(s);
-    if (!o.getStatus().isNull()) set(s, new BStatusNumeric(o.getValue(), BStatus.nullStatus));
+    double v = o.getValue();                      // a value that is no number is not kept behind the null (G17)
+    if (!o.getStatus().isNull() || bad(v) || Math.abs(v) > 1e9) set(s, new BStatusNumeric(bad(v) || Math.abs(v) > 1e9 ? 0.0 : v, BStatus.nullStatus));
   }
   String str(String s) {                          // a StatusString input ("" when it has no valid value)
     BStatusString v = (BStatusString) get(s); return (v.getStatus().isValid() && v.getValue() != null) ? v.getValue() : "";

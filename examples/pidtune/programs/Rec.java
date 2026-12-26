@@ -15,6 +15,9 @@
     if (p("div") > 0) dt = dt / p("div");
     double span = p("span") > 0 ? p("span") : 100.0;
     double pv = n("pv"), sp = n("sp"), act = n("act");
+    // G17: a sample with an input that is no number (NaN, infinite, beyond +-1e9) is skipped, so no peak, time or
+    // sequence keeps it; the arming edge waits for a good sample
+    if (!(ok(pv) && ok(sp) && ok(act) && ok(n("tstep")) && ok(n("out0")))) return;
     int st = (int) Math.round(n("tstep"));
     boolean drv = valid("drv");
     boolean arm = b("arm");
@@ -49,4 +52,5 @@
     out("tIn", r1(tIn_)); out("rt", r1(chg_ ? t_ - tChg_ : 0)); out("sp0", r3(sp0_));
   }
   static double r1(double x) { return Math.round(x * 10) / 10.0; }
+  static boolean ok(double x) { return !bad(x) && Math.abs(x) <= 1e9; }
   // ---- end of Rec

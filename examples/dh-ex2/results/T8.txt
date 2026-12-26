@@ -1,0 +1,2198 @@
+DH-ex2 test T8, 2026-12-26 07:37, example at cbb55c1+dirty
+== T8 bad numbers into every numeric setting
+07:38:09 TE1_IN = 58.04  in range 10 s
+ok: TE1 at 58
+07:38:16 HEAT_SP = 45.23  in range 6 s
+ok: HEAT_SP about 45 (45.25)
+07:38:26 TE2A_IN = 45.01  in range 10 s
+ok: TE2A at its set value
+07:38:31 TV2_OUT = 24.16  in range 4 s
+ok: TV2 open
+07:38:33 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/TOUT_FALLBACK = nan
+note: Set/TOUT_FALLBACK took nan
+07:38:47 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:38:49 TV2_OUT = 24.23  in range 2 s
+ok: TV2 a number 0..100
+07:38:51 HEAT_SP = 45.24  in range 2 s
+ok: HEAT_SP a number 18..70
+07:38:54 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:38:57 TE2A_IN = 45.08  in range 2 s
+ok: TE2A a number
+07:38:59 TE2B_FV =  -4.99  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:39:12 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:39:19 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:39:29 TE2A_IN = 45.14  in range 10 s
+ok: TE2A back at its set value
+07:39:32 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:39:35 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/TOUT_FALLBACK = +inf
+ok: Set/TOUT_FALLBACK refused +inf (nothing written)
+-- Set/TOUT_FALLBACK = -inf
+ok: Set/TOUT_FALLBACK refused -inf (nothing written)
+-- Set/TOUT_FALLBACK = 1e300
+ok: Set/TOUT_FALLBACK refused 1e300 (nothing written)
+-- Set/DHW_SP = nan
+note: Set/DHW_SP took nan
+07:39:50 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:39:53 TV2_OUT = 24.33  in range 2 s
+ok: TV2 a number 0..100
+07:39:55 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:39:58 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:40:01 TE2A_IN = 45.17  in range 2 s
+ok: TE2A a number
+07:40:04 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:40:16 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:40:23 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:40:34 TE2A_IN = 45.20  in range 10 s
+ok: TE2A back at its set value
+07:40:36 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:40:39 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/DHW_SP = +inf
+ok: Set/DHW_SP refused +inf (nothing written)
+-- Set/DHW_SP = -inf
+ok: Set/DHW_SP refused -inf (nothing written)
+-- Set/DHW_SP = 1e300
+ok: Set/DHW_SP refused 1e300 (nothing written)
+-- Set/DHW_HI_LIM = nan
+note: Set/DHW_HI_LIM took nan
+07:40:55 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:40:58 TV2_OUT = 24.38  in range 2 s
+ok: TV2 a number 0..100
+07:41:01 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:41:03 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:41:06 TE2A_IN = 45.21  in range 2 s
+ok: TE2A a number
+07:41:08 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:41:21 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:41:28 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:41:39 TE2A_IN = 45.23  in range 10 s
+ok: TE2A back at its set value
+07:41:42 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:41:44 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/DHW_HI_LIM = +inf
+ok: Set/DHW_HI_LIM refused +inf (nothing written)
+-- Set/DHW_HI_LIM = -inf
+ok: Set/DHW_HI_LIM refused -inf (nothing written)
+-- Set/DHW_HI_LIM = 1e300
+ok: Set/DHW_HI_LIM refused 1e300 (nothing written)
+-- Set/DHW_LO_LIM = nan
+note: Set/DHW_LO_LIM took nan
+07:42:00 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:42:03 TV2_OUT = 24.40  in range 2 s
+ok: TV2 a number 0..100
+07:42:05 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:42:08 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:42:11 TE2A_IN = 45.23  in range 2 s
+ok: TE2A a number
+07:42:14 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:42:26 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:42:33 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:42:43 TE2A_IN = 45.24  in range 10 s
+ok: TE2A back at its set value
+07:42:46 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:42:49 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/DHW_LO_LIM = +inf
+ok: Set/DHW_LO_LIM refused +inf (nothing written)
+-- Set/DHW_LO_LIM = -inf
+ok: Set/DHW_LO_LIM refused -inf (nothing written)
+-- Set/DHW_LO_LIM = 1e300
+ok: Set/DHW_LO_LIM refused 1e300 (nothing written)
+-- Set/SUM_START = nan
+note: Set/SUM_START took nan
+07:43:05 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:43:08 TV2_OUT = 24.41  in range 2 s
+ok: TV2 a number 0..100
+07:43:10 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:43:13 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:43:16 TE2A_IN = 45.24  in range 2 s
+ok: TE2A a number
+07:43:19 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:43:31 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:43:38 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:43:48 TE2A_IN = 45.24  in range 10 s
+ok: TE2A back at its set value
+07:43:51 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:43:54 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/SUM_START = +inf
+ok: Set/SUM_START refused +inf (nothing written)
+-- Set/SUM_START = -inf
+ok: Set/SUM_START refused -inf (nothing written)
+-- Set/SUM_START = 1e300
+ok: Set/SUM_START refused 1e300 (nothing written)
+-- Set/SUM_STOP = nan
+note: Set/SUM_STOP took nan
+07:44:10 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:44:12 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+07:44:15 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:44:18 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:44:21 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+07:44:23 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:44:36 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:44:42 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:44:53 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+07:44:56 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:44:59 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/SUM_STOP = +inf
+ok: Set/SUM_STOP refused +inf (nothing written)
+-- Set/SUM_STOP = -inf
+ok: Set/SUM_STOP refused -inf (nothing written)
+-- Set/SUM_STOP = 1e300
+ok: Set/SUM_STOP refused 1e300 (nothing written)
+-- Set/CRV_N20 = nan
+note: Set/CRV_N20 took nan
+07:45:14 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:45:17 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+07:45:20 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:45:22 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:45:25 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+07:45:28 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:45:40 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:45:47 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:45:58 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+07:46:01 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:46:03 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/CRV_N20 = +inf
+ok: Set/CRV_N20 refused +inf (nothing written)
+-- Set/CRV_N20 = -inf
+ok: Set/CRV_N20 refused -inf (nothing written)
+-- Set/CRV_N20 = 1e300
+ok: Set/CRV_N20 refused 1e300 (nothing written)
+-- Set/CRV_0 = nan
+note: Set/CRV_0 took nan
+07:46:19 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:46:22 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+07:46:24 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:46:27 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:46:30 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+07:46:32 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:46:45 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:46:52 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:47:02 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+07:47:05 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:47:08 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/CRV_0 = +inf
+ok: Set/CRV_0 refused +inf (nothing written)
+-- Set/CRV_0 = -inf
+ok: Set/CRV_0 refused -inf (nothing written)
+-- Set/CRV_0 = 1e300
+ok: Set/CRV_0 refused 1e300 (nothing written)
+-- Set/CRV_P20 = nan
+note: Set/CRV_P20 took nan
+07:47:23 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:47:26 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+07:47:29 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:47:31 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:47:34 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+07:47:37 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:47:49 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:47:56 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:48:07 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+07:48:09 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:48:12 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/CRV_P20 = +inf
+ok: Set/CRV_P20 refused +inf (nothing written)
+-- Set/CRV_P20 = -inf
+ok: Set/CRV_P20 refused -inf (nothing written)
+-- Set/CRV_P20 = 1e300
+ok: Set/CRV_P20 refused 1e300 (nothing written)
+-- Set/TS_MIN = nan
+note: Set/TS_MIN took nan
+07:48:27 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:48:30 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+07:48:33 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:48:36 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:48:38 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+07:48:41 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:48:54 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:49:01 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:49:11 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+07:49:14 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:49:17 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/TS_MIN = +inf
+ok: Set/TS_MIN refused +inf (nothing written)
+-- Set/TS_MIN = -inf
+ok: Set/TS_MIN refused -inf (nothing written)
+-- Set/TS_MIN = 1e300
+ok: Set/TS_MIN refused 1e300 (nothing written)
+-- Set/TS_MAX = nan
+note: Set/TS_MAX took nan
+07:49:33 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:49:35 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+07:49:38 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:49:41 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:49:44 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+07:49:46 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:49:59 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:50:06 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:50:17 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+07:50:19 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:50:22 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/TS_MAX = +inf
+ok: Set/TS_MAX refused +inf (nothing written)
+-- Set/TS_MAX = -inf
+ok: Set/TS_MAX refused -inf (nothing written)
+-- Set/TS_MAX = 1e300
+ok: Set/TS_MAX refused 1e300 (nothing written)
+-- Set/HEAT_HI_LIM = nan
+note: Set/HEAT_HI_LIM took nan
+07:50:37 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:50:40 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+07:50:42 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:50:45 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:50:47 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+07:50:50 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:51:01 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:51:08 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:51:19 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+07:51:21 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:51:24 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/HEAT_HI_LIM = +inf
+ok: Set/HEAT_HI_LIM refused +inf (nothing written)
+-- Set/HEAT_HI_LIM = -inf
+ok: Set/HEAT_HI_LIM refused -inf (nothing written)
+-- Set/HEAT_HI_LIM = 1e300
+ok: Set/HEAT_HI_LIM refused 1e300 (nothing written)
+-- Set/HEAT_LO_LIM = nan
+note: Set/HEAT_LO_LIM took nan
+07:51:38 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:51:40 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+07:51:43 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+07:51:45 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:51:48 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+07:51:50 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:52:03 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:52:09 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+07:52:20 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+07:52:22 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+07:52:25 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/HEAT_LO_LIM = +inf
+ok: Set/HEAT_LO_LIM refused +inf (nothing written)
+-- Set/HEAT_LO_LIM = -inf
+ok: Set/HEAT_LO_LIM refused -inf (nothing written)
+-- Set/HEAT_LO_LIM = 1e300
+ok: Set/HEAT_LO_LIM refused 1e300 (nothing written)
+-- Sim/SIM_TOUT = nan
+note: Sim/SIM_TOUT took nan
+07:52:39 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:52:41 TV2_OUT = 20.00  in range 2 s
+ok: TV2 a number 0..100
+07:52:44 HEAT_SP = 42.76  in range 2 s
+ok: HEAT_SP a number 18..70
+07:52:46 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:52:49 TE2A_IN = 43.96  in range 2 s
+ok: TE2A a number
+07:52:51 TE2B_FV =  -1.40  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:53:03 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:53:38 HEAT_SP = 44.93  in range 6 s
+ok: HEAT_SP back at about 45
+07:53:49 TE2A_IN = 44.71  in range 10 s
+ok: TE2A back at its set value
+07:53:51 TE2B_F =  -4.80  in range 2 s
+ok: outdoor filter itself back in range
+07:53:53 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Sim/SIM_TOUT = +inf
+note: Sim/SIM_TOUT took +inf
+07:54:06 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:54:09 TV2_OUT = 19.85  in range 2 s
+ok: TV2 a number 0..100
+07:54:11 HEAT_SP = 42.70  in range 2 s
+ok: HEAT_SP a number 18..70
+07:54:14 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:54:16 TE2A_IN = 43.77  in range 2 s
+ok: TE2A a number
+07:54:19 TE2B_FV =  -1.36  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:54:30 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:55:05 HEAT_SP = 44.93  in range 6 s
+ok: HEAT_SP back at about 45
+07:55:20 TE2A_IN = 44.67  in range 10 s
+ok: TE2A back at its set value
+07:55:23 TE2B_F =  -4.84  in range 2 s
+ok: outdoor filter itself back in range
+07:55:25 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Sim/SIM_TOUT = -inf
+ok: Sim/SIM_TOUT refused -inf (nothing written)
+-- Sim/SIM_TOUT = 1e300
+note: Sim/SIM_TOUT took 1e300
+07:55:40 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:55:42 TV2_OUT = 19.02  in range 2 s
+ok: TV2 a number 0..100
+07:55:44 HEAT_SP = 42.17  in range 2 s
+ok: HEAT_SP a number 18..70
+07:55:47 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:55:49 TE2A_IN = 43.28  in range 2 s
+ok: TE2A a number
+07:55:52 TE2B_FV =  -0.97  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:56:03 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:56:40 HEAT_SP = 44.93  in range 6 s
+ok: HEAT_SP back at about 45
+07:56:59 TE2A_IN = 44.67  in range 10 s
+ok: TE2A back at its set value
+07:57:02 TE2B_F =  -4.86  in range 2 s
+ok: outdoor filter itself back in range
+07:57:04 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Sim/SIM_TAP = nan
+note: Sim/SIM_TAP took nan
+07:57:17 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:57:19 TV2_OUT = 24.16  in range 2 s
+ok: TV2 a number 0..100
+07:57:22 HEAT_SP = 45.21  in range 2 s
+ok: HEAT_SP a number 18..70
+07:57:24 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:57:27 TE2A_IN = 44.92  in range 2 s
+ok: TE2A a number
+07:57:29 TE2B_FV =  -4.96  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:57:41 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:57:47 HEAT_SP = 45.24  in range 6 s
+ok: HEAT_SP back at about 45
+07:57:58 TE2A_IN = 45.05  in range 10 s
+ok: TE2A back at its set value
+07:58:00 TE2B_F =  -4.99  in range 2 s
+ok: outdoor filter itself back in range
+07:58:03 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Sim/SIM_TAP = +inf
+ok: Sim/SIM_TAP refused +inf (nothing written)
+-- Sim/SIM_TAP = -inf
+ok: Sim/SIM_TAP refused -inf (nothing written)
+-- Sim/SIM_TAP = 1e300
+ok: Sim/SIM_TAP refused 1e300 (nothing written)
+-- OUTDOOR/TE2B_F/integralConstant = nan
+note: OUTDOOR/TE2B_F/integralConstant took nan
+07:58:17 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:58:19 TV2_OUT = 24.26  in range 2 s
+ok: TV2 a number 0..100
+07:58:22 HEAT_SP = 45.24  in range 2 s
+ok: HEAT_SP a number 18..70
+07:58:24 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+07:58:27 TE2A_IN = 45.11  in range 2 s
+ok: TE2A a number
+07:58:29 TE2B_FV =  -4.99  in range 2 s
+ok: outdoor value of the curve a number -45..50
+07:58:41 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+07:59:22 HEAT_SP = 44.92  in range 6 s
+ok: HEAT_SP back at about 45
+07:59:33 TE2A_IN = 44.69  in range 10 s
+ok: TE2A back at its set value
+07:59:35 TE2B_F =  -4.80  in range 2 s
+ok: outdoor filter itself back in range
+07:59:38 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/integralConstant = +inf
+note: OUTDOOR/TE2B_F/integralConstant took +inf
+07:59:51 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+07:59:53 TV2_OUT = 24.10  in range 2 s
+ok: TV2 a number 0..100
+07:59:56 HEAT_SP = 45.10  in range 2 s
+ok: HEAT_SP a number 18..70
+07:59:58 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:00:00 TE2A_IN = 44.92  in range 2 s
+ok: TE2A a number
+08:00:03 TE2B_FV =  -4.82  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:00:15 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:00:56 HEAT_SP = 44.91  in range 6 s
+ok: HEAT_SP back at about 45
+08:01:09 TE2A_IN = 44.68  in range 10 s
+ok: TE2A back at its set value
+08:01:11 TE2B_F =  -4.82  in range 2 s
+ok: outdoor filter itself back in range
+08:01:14 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/integralConstant = -inf
+ok: OUTDOOR/TE2B_F/integralConstant refused -inf (nothing written)
+-- OUTDOOR/TE2B_F/integralConstant = 1e300
+note: OUTDOOR/TE2B_F/integralConstant took 1e300
+08:01:27 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:01:29 TV2_OUT = 16.58  in range 2 s
+ok: TV2 a number 0..100
+08:01:32 HEAT_SP = 41.00  in range 2 s
+ok: HEAT_SP a number 18..70
+08:01:34 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:01:37 TE2A_IN = 43.23  in range 2 s
+ok: TE2A a number
+08:01:43 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:01:55 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:02:36 HEAT_SP = 44.92  in range 6 s
+ok: HEAT_SP back at about 45
+08:02:55 TE2A_IN = 44.66  in range 10 s
+ok: TE2A back at its set value
+08:02:57 TE2B_F =  -4.86  in range 2 s
+ok: outdoor filter itself back in range
+08:03:00 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/proportionalConstant = nan
+note: TC1_DHW/TC1/proportionalConstant took nan
+08:03:13 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:03:15 TV2_OUT = 24.17  in range 2 s
+ok: TV2 a number 0..100
+08:03:17 HEAT_SP = 45.21  in range 2 s
+ok: HEAT_SP a number 18..70
+08:03:20 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:03:22 TE2A_IN = 44.92  in range 2 s
+ok: TE2A a number
+08:03:25 TE2B_FV =  -4.96  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:04:05 TE1_IN = 57.75  in range 10 s
+ok: TE1 back at 58
+08:04:11 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:04:22 TE2A_IN = 45.11  in range 10 s
+ok: TE2A back at its set value
+08:04:25 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:04:27 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/proportionalConstant = +inf
+note: TC1_DHW/TC1/proportionalConstant took +inf
+08:04:40 TV1_OUT = 5.71  in range 2 s
+ok: TV1 a number 0..100
+08:04:43 TV2_OUT = 24.31  in range 2 s
+ok: TV2 a number 0..100
+08:04:45 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:04:48 TE1_IN = 57.96  in range 2 s
+ok: TE1 a number
+08:04:50 TE2A_IN = 45.15  in range 2 s
+ok: TE2A a number
+08:04:52 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:05:33 TE1_IN = 57.74  in range 10 s
+ok: TE1 back at 58
+08:05:39 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:05:50 TE2A_IN = 45.20  in range 10 s
+ok: TE2A back at its set value
+08:05:52 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:05:54 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/proportionalConstant = -inf
+ok: TC1_DHW/TC1/proportionalConstant refused -inf (nothing written)
+-- TC1_DHW/TC1/proportionalConstant = 1e300
+note: TC1_DHW/TC1/proportionalConstant took 1e300
+08:06:08 TV1_OUT = 0.00  in range 2 s
+ok: TV1 a number 0..100
+08:06:10 TV2_OUT = 24.38  in range 2 s
+ok: TV2 a number 0..100
+08:06:13 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:06:15 TE1_IN = 53.60  in range 2 s
+ok: TE1 a number
+08:06:18 TE2A_IN = 45.21  in range 2 s
+ok: TE2A a number
+08:06:20 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:08:03 TE1_IN = 58.26  in range 10 s
+ok: TE1 back at 58
+08:08:10 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:08:20 TE2A_IN = 45.24  in range 10 s
+ok: TE2A back at its set value
+08:08:23 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:08:25 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/integralConstant = nan
+note: TC1_DHW/TC1/integralConstant took nan
+08:08:38 TV1_OUT = 5.73  in range 2 s
+ok: TV1 a number 0..100
+08:08:41 TV2_OUT = 24.41  in range 2 s
+ok: TV2 a number 0..100
+08:08:43 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:08:46 TE1_IN = 58.04  in range 2 s
+ok: TE1 a number
+08:08:48 TE2A_IN = 45.24  in range 2 s
+ok: TE2A a number
+08:08:51 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:09:32 TE1_IN = 57.75  in range 10 s
+ok: TE1 back at 58
+08:09:38 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:09:49 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:09:51 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:09:54 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/integralConstant = +inf
+note: TC1_DHW/TC1/integralConstant took +inf
+08:10:07 TV1_OUT = 5.71  in range 2 s
+ok: TV1 a number 0..100
+08:10:09 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:10:12 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:10:15 TE1_IN = 57.96  in range 2 s
+ok: TE1 a number
+08:10:17 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+08:10:20 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:11:01 TE1_IN = 57.73  in range 10 s
+ok: TE1 back at 58
+08:11:07 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:11:18 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:11:20 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:11:23 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/integralConstant = -inf
+ok: TC1_DHW/TC1/integralConstant refused -inf (nothing written)
+-- TC1_DHW/TC1/integralConstant = 1e300
+note: TC1_DHW/TC1/integralConstant took 1e300
+08:11:36 TV1_OUT = 100.00  in range 2 s
+ok: TV1 a number 0..100
+08:11:38 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:11:41 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:11:43 TE1_IN = 60.61  in range 2 s
+ok: TE1 a number
+08:11:46 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+08:11:48 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:13:31 TE1_IN = 58.24  in range 10 s
+ok: TE1 back at 58
+08:13:38 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:13:48 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:13:51 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:13:53 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/proportionalConstant = nan
+note: TC2_HEAT/TC2/proportionalConstant took nan
+08:14:06 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:14:09 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:14:11 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:14:14 TE1_IN = 58.02  in range 2 s
+ok: TE1 a number
+08:14:16 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+08:14:19 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:14:30 TE1_IN = 58.01  in range 10 s
+ok: TE1 back at 58
+08:14:37 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:17:52 TE2A_IN = 44.60  in range 10 s
+ok: TE2A back at its set value
+08:17:55 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:17:57 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/proportionalConstant = +inf
+note: TC2_HEAT/TC2/proportionalConstant took +inf
+08:18:11 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:18:13 TV2_OUT = 23.75  in range 2 s
+ok: TV2 a number 0..100
+08:18:16 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:18:18 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:18:21 TE2A_IN = 44.75  in range 2 s
+ok: TE2A a number
+08:18:23 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:18:35 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:18:42 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:21:55 TE2A_IN = 44.58  in range 10 s
+ok: TE2A back at its set value
+08:21:57 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:22:00 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/proportionalConstant = -inf
+ok: TC2_HEAT/TC2/proportionalConstant refused -inf (nothing written)
+-- TC2_HEAT/TC2/proportionalConstant = 1e300
+note: TC2_HEAT/TC2/proportionalConstant took 1e300
+08:22:13 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:22:16 TV2_OUT = 0.00  in range 2 s
+ok: TV2 a number 0..100
+08:22:19 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:22:21 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:22:24 TE2A_IN = 47.25  in range 2 s
+ok: TE2A a number
+08:22:26 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:22:38 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:22:45 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:26:00 TE2A_IN = 44.60  in range 10 s
+ok: TE2A back at its set value
+08:26:02 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:26:05 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/integralConstant = nan
+note: TC2_HEAT/TC2/integralConstant took nan
+08:26:18 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:26:21 TV2_OUT = 23.75  in range 2 s
+ok: TV2 a number 0..100
+08:26:23 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:26:26 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:26:28 TE2A_IN = 44.75  in range 2 s
+ok: TE2A a number
+08:26:31 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:26:42 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:26:49 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:30:02 TE2A_IN = 44.58  in range 10 s
+ok: TE2A back at its set value
+08:30:04 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:30:07 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/integralConstant = +inf
+note: TC2_HEAT/TC2/integralConstant took +inf
+08:30:20 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:30:22 TV2_OUT = 23.74  in range 2 s
+ok: TV2 a number 0..100
+08:30:25 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:30:27 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:30:30 TE2A_IN = 44.74  in range 2 s
+ok: TE2A a number
+08:30:32 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:30:44 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:30:51 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:34:04 TE2A_IN = 44.59  in range 10 s
+ok: TE2A back at its set value
+08:34:06 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:34:09 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/integralConstant = -inf
+ok: TC2_HEAT/TC2/integralConstant refused -inf (nothing written)
+-- TC2_HEAT/TC2/integralConstant = 1e300
+note: TC2_HEAT/TC2/integralConstant took 1e300
+08:34:22 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:34:24 TV2_OUT = 0.00  in range 2 s
+ok: TV2 a number 0..100
+08:34:27 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:34:29 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:34:32 TE2A_IN = 44.49  in range 2 s
+ok: TE2A a number
+08:34:34 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:34:46 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:34:52 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:38:08 TE2A_IN = 44.59  in range 10 s
+ok: TE2A back at its set value
+08:38:10 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:38:13 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/minimumOutput = nan
+note: TC1_DHW/TC1/minimumOutput took nan
+08:38:26 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:38:29 TV2_OUT = 23.85  in range 2 s
+ok: TV2 a number 0..100
+08:38:31 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:38:34 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:38:36 TE2A_IN = 44.77  in range 2 s
+ok: TE2A a number
+08:38:38 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:38:50 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:38:57 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:39:08 TE2A_IN = 44.92  in range 10 s
+ok: TE2A back at its set value
+08:39:10 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:39:13 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/minimumOutput = +inf
+note: TC1_DHW/TC1/minimumOutput took +inf
+08:39:26 TV1_OUT = 0.00  in range 2 s
+ok: TV1 a number 0..100
+08:39:28 TV2_OUT = 24.14  in range 2 s
+ok: TV2 a number 0..100
+08:39:31 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:39:33 TE1_IN = 11.94  in range 2 s
+ok: TE1 a number
+08:39:36 TE2A_IN = 45.01  in range 2 s
+ok: TE2A a number
+08:39:38 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:40:47 TE1_IN = 58.27  in range 10 s
+ok: TE1 back at 58
+08:40:53 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:41:04 TE2A_IN = 45.16  in range 10 s
+ok: TE2A back at its set value
+08:41:06 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:41:09 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/minimumOutput = -inf
+ok: TC1_DHW/TC1/minimumOutput refused -inf (nothing written)
+-- TC1_DHW/TC1/minimumOutput = 1e300
+note: TC1_DHW/TC1/minimumOutput took 1e300
+08:41:22 TV1_OUT = 0.00  in range 2 s
+ok: TV1 a number 0..100
+08:41:25 TV2_OUT = 24.35  in range 2 s
+ok: TV2 a number 0..100
+08:41:27 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:41:30 TE1_IN = 62.17  in range 2 s
+ok: TE1 a number
+08:41:32 TE2A_IN = 45.19  in range 2 s
+ok: TE2A a number
+08:41:35 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:43:16 TE1_IN = 58.26  in range 10 s
+ok: TE1 back at 58
+08:43:22 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:43:33 TE2A_IN = 45.23  in range 10 s
+ok: TE2A back at its set value
+08:43:35 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:43:38 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/maximumOutput = nan
+note: TC1_DHW/TC1/maximumOutput took nan
+08:43:51 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:43:53 TV2_OUT = 24.41  in range 2 s
+ok: TV2 a number 0..100
+08:43:56 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:43:58 TE1_IN = 58.02  in range 2 s
+ok: TE1 a number
+08:44:01 TE2A_IN = 45.24  in range 2 s
+ok: TE2A a number
+08:44:03 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:44:15 TE1_IN = 58.01  in range 10 s
+ok: TE1 back at 58
+08:44:22 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:44:32 TE2A_IN = 45.24  in range 10 s
+ok: TE2A back at its set value
+08:44:35 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:44:37 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/maximumOutput = +inf
+note: TC1_DHW/TC1/maximumOutput took +inf
+08:44:50 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:44:53 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:44:55 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:44:58 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:45:00 TE2A_IN = 45.24  in range 2 s
+ok: TE2A a number
+08:45:02 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:45:14 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:45:21 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:45:31 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:45:34 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:45:36 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/maximumOutput = -inf
+ok: TC1_DHW/TC1/maximumOutput refused -inf (nothing written)
+-- TC1_DHW/TC1/maximumOutput = 1e300
+note: TC1_DHW/TC1/maximumOutput took 1e300
+08:45:50 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:45:52 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:45:55 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:45:57 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:46:00 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+08:46:02 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:46:14 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:46:20 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:46:31 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:46:33 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:46:36 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/bias = nan
+note: TC1_DHW/TC1/bias took nan
+08:46:49 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:46:51 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:46:54 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:46:56 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:46:59 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+08:47:01 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:47:13 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:47:19 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:47:30 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:47:32 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:47:35 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/bias = +inf
+note: TC1_DHW/TC1/bias took +inf
+08:47:48 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:47:50 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:47:53 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:47:55 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:47:58 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+08:48:00 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:48:12 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:48:19 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:48:30 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:48:32 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:48:35 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/bias = -inf
+ok: TC1_DHW/TC1/bias refused -inf (nothing written)
+-- TC1_DHW/TC1/bias = 1e300
+note: TC1_DHW/TC1/bias took 1e300
+08:48:48 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:48:50 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:48:53 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:48:55 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:48:58 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+08:49:00 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:49:12 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:49:19 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:49:29 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:49:32 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:49:34 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/minimumOutput = nan
+note: TC2_HEAT/TC2/minimumOutput took nan
+08:49:47 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:49:50 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+08:49:52 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:49:55 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:49:57 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+08:49:59 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:50:11 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:50:18 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:50:28 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+08:50:31 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:50:33 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/minimumOutput = +inf
+note: TC2_HEAT/TC2/minimumOutput took +inf
+08:50:46 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:50:49 TV2_OUT = 0.00  in range 2 s
+ok: TV2 a number 0..100
+08:50:51 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:50:54 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:50:56 TE2A_IN = 34.58  in range 2 s
+ok: TE2A a number
+08:50:59 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:51:10 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:51:17 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+08:54:07 TE2A_IN = 44.59  in range 10 s
+ok: TE2A back at its set value
+08:54:10 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+08:54:12 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/minimumOutput = -inf
+ok: TC2_HEAT/TC2/minimumOutput refused -inf (nothing written)
+-- TC2_HEAT/TC2/minimumOutput = 1e300
+note: TC2_HEAT/TC2/minimumOutput took 1e300
+08:54:26 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+08:54:28 TV2_OUT = 100.00  in range 2 s
+ok: TV2 a number 0..100
+08:54:31 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+08:54:33 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+08:54:36 TE2A_IN = 49.06  in range 2 s
+ok: TE2A a number
+08:54:38 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+08:54:50 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+08:54:57 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:00:10 TE2A_IN = 45.93  in range 10 s
+ok: TE2A back at its set value
+09:00:12 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:00:15 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/maximumOutput = nan
+note: TC2_HEAT/TC2/maximumOutput took nan
+09:00:28 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:00:30 TV2_OUT = 25.02  in range 2 s
+ok: TV2 a number 0..100
+09:00:33 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:00:35 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:00:38 TE2A_IN = 45.74  in range 2 s
+ok: TE2A a number
+09:00:40 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:00:52 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:00:58 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:01:09 TE2A_IN = 45.59  in range 10 s
+ok: TE2A back at its set value
+09:01:11 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:01:14 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/maximumOutput = +inf
+note: TC2_HEAT/TC2/maximumOutput took +inf
+09:01:27 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:01:29 TV2_OUT = 24.72  in range 2 s
+ok: TV2 a number 0..100
+09:01:32 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:01:34 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:01:37 TE2A_IN = 45.50  in range 2 s
+ok: TE2A a number
+09:01:39 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:01:51 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:01:57 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:02:08 TE2A_IN = 45.42  in range 10 s
+ok: TE2A back at its set value
+09:02:10 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:02:13 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/maximumOutput = -inf
+ok: TC2_HEAT/TC2/maximumOutput refused -inf (nothing written)
+-- TC2_HEAT/TC2/maximumOutput = 1e300
+note: TC2_HEAT/TC2/maximumOutput took 1e300
+09:02:31 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:02:33 TV2_OUT = 24.57  in range 2 s
+ok: TV2 a number 0..100
+09:02:36 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:02:38 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:02:41 TE2A_IN = 45.37  in range 2 s
+ok: TE2A a number
+09:02:43 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:02:56 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:03:02 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:03:13 TE2A_IN = 45.33  in range 10 s
+ok: TE2A back at its set value
+09:03:15 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:03:18 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/bias = nan
+note: TC2_HEAT/TC2/bias took nan
+09:03:31 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:03:33 TV2_OUT = 24.49  in range 2 s
+ok: TV2 a number 0..100
+09:03:36 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:03:38 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:03:41 TE2A_IN = 45.31  in range 2 s
+ok: TE2A a number
+09:03:43 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:03:55 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:04:01 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:04:12 TE2A_IN = 45.29  in range 10 s
+ok: TE2A back at its set value
+09:04:14 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:04:17 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/bias = +inf
+note: TC2_HEAT/TC2/bias took +inf
+09:04:30 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:04:32 TV2_OUT = 24.46  in range 2 s
+ok: TV2 a number 0..100
+09:04:34 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:04:37 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:04:39 TE2A_IN = 45.28  in range 2 s
+ok: TE2A a number
+09:04:42 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:04:54 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:05:00 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:05:11 TE2A_IN = 45.27  in range 10 s
+ok: TE2A back at its set value
+09:05:13 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:05:16 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/bias = -inf
+ok: TC2_HEAT/TC2/bias refused -inf (nothing written)
+-- TC2_HEAT/TC2/bias = 1e300
+note: TC2_HEAT/TC2/bias took 1e300
+09:05:29 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:05:32 TV2_OUT = 24.44  in range 2 s
+ok: TV2 a number 0..100
+09:05:34 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:05:37 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:05:39 TE2A_IN = 45.27  in range 2 s
+ok: TE2A a number
+09:05:42 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:05:53 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:06:00 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:06:10 TE2A_IN = 45.26  in range 10 s
+ok: TE2A back at its set value
+09:06:13 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:06:15 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/proportionalConstant = nan
+note: OUTDOOR/TE2B_F/proportionalConstant took nan
+09:06:28 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:06:31 TV2_OUT = 24.43  in range 2 s
+ok: TV2 a number 0..100
+09:06:33 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:06:36 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:06:38 TE2A_IN = 45.26  in range 2 s
+ok: TE2A a number
+09:06:41 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:06:52 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:07:33 HEAT_SP = 44.92  in range 6 s
+ok: HEAT_SP back at about 45
+09:07:44 TE2A_IN = 44.76  in range 10 s
+ok: TE2A back at its set value
+09:07:46 TE2B_F =  -4.79  in range 2 s
+ok: outdoor filter itself back in range
+09:07:49 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/proportionalConstant = +inf
+note: OUTDOOR/TE2B_F/proportionalConstant took +inf
+09:08:02 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:08:05 TV2_OUT = 24.16  in range 2 s
+ok: TV2 a number 0..100
+09:08:07 HEAT_SP = 45.10  in range 2 s
+ok: HEAT_SP a number 18..70
+09:08:10 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:08:12 TE2A_IN = 44.97  in range 2 s
+ok: TE2A a number
+09:08:15 TE2B_FV =  -4.82  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:08:26 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:09:07 HEAT_SP = 44.92  in range 6 s
+ok: HEAT_SP back at about 45
+09:09:18 TE2A_IN = 44.68  in range 10 s
+ok: TE2A back at its set value
+09:09:20 TE2B_F =  -4.79  in range 2 s
+ok: outdoor filter itself back in range
+09:09:23 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/proportionalConstant = -inf
+ok: OUTDOOR/TE2B_F/proportionalConstant refused -inf (nothing written)
+-- OUTDOOR/TE2B_F/proportionalConstant = 1e300
+note: OUTDOOR/TE2B_F/proportionalConstant took 1e300
+09:09:36 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:09:38 TV2_OUT = 15.71  in range 2 s
+ok: TV2 a number 0..100
+09:09:41 HEAT_SP = 41.00  in range 2 s
+ok: HEAT_SP a number 18..70
+09:09:43 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:09:46 TE2A_IN = 42.83  in range 2 s
+ok: TE2A a number
+09:09:48 TE2B_FV = 0.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:10:00 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:10:41 HEAT_SP = 44.92  in range 6 s
+ok: HEAT_SP back at about 45
+09:11:02 TE2A_IN = 44.66  in range 10 s
+ok: TE2A back at its set value
+09:11:04 TE2B_F =  -4.87  in range 2 s
+ok: outdoor filter itself back in range
+09:11:07 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/minimumOutput = nan
+note: OUTDOOR/TE2B_F/minimumOutput took nan
+09:11:20 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:11:22 TV2_OUT = 24.15  in range 2 s
+ok: TV2 a number 0..100
+09:11:25 HEAT_SP = 45.21  in range 2 s
+ok: HEAT_SP a number 18..70
+09:11:27 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:11:29 TE2A_IN = 44.92  in range 2 s
+ok: TE2A a number
+09:11:32 TE2B_FV =  -4.97  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:11:43 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:11:50 HEAT_SP = 45.24  in range 6 s
+ok: HEAT_SP back at about 45
+09:12:01 TE2A_IN = 45.04  in range 10 s
+ok: TE2A back at its set value
+09:12:03 TE2B_F =  -4.99  in range 2 s
+ok: outdoor filter itself back in range
+09:12:05 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/minimumOutput = +inf
+note: OUTDOOR/TE2B_F/minimumOutput took +inf
+09:12:18 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:12:21 TV2_OUT = 15.65  in range 2 s
+ok: TV2 a number 0..100
+09:12:23 HEAT_SP = 41.00  in range 2 s
+ok: HEAT_SP a number 18..70
+09:12:26 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:12:28 TE2A_IN = 42.39  in range 2 s
+ok: TE2A a number
+09:12:31 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:12:42 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:13:23 HEAT_SP = 44.92  in range 6 s
+ok: HEAT_SP back at about 45
+09:13:52 TE2A_IN = 44.64  in range 10 s
+ok: TE2A back at its set value
+09:13:55 TE2B_F =  -4.92  in range 2 s
+ok: outdoor filter itself back in range
+09:13:57 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/minimumOutput = -inf
+ok: OUTDOOR/TE2B_F/minimumOutput refused -inf (nothing written)
+-- OUTDOOR/TE2B_F/minimumOutput = 1e300
+note: OUTDOOR/TE2B_F/minimumOutput took 1e300
+09:14:10 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:14:13 TV2_OUT = 16.41  in range 2 s
+ok: TV2 a number 0..100
+09:14:15 HEAT_SP = 41.00  in range 2 s
+ok: HEAT_SP a number 18..70
+09:14:18 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:14:20 TE2A_IN = 42.56  in range 2 s
+ok: TE2A a number
+09:14:23 TE2B_FV = 0.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:14:34 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:15:15 HEAT_SP = 44.91  in range 6 s
+ok: HEAT_SP back at about 45
+09:15:40 TE2A_IN = 44.64  in range 10 s
+ok: TE2A back at its set value
+09:15:42 TE2B_F =  -4.89  in range 2 s
+ok: outdoor filter itself back in range
+09:15:45 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/maximumOutput = nan
+note: OUTDOOR/TE2B_F/maximumOutput took nan
+09:15:58 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:16:00 TV2_OUT = 24.11  in range 2 s
+ok: TV2 a number 0..100
+09:16:03 HEAT_SP = 45.22  in range 2 s
+ok: HEAT_SP a number 18..70
+09:16:05 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:16:08 TE2A_IN = 44.89  in range 2 s
+ok: TE2A a number
+09:16:10 TE2B_FV =  -4.97  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:16:22 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:16:28 HEAT_SP = 45.24  in range 6 s
+ok: HEAT_SP back at about 45
+09:16:39 TE2A_IN = 45.02  in range 10 s
+ok: TE2A back at its set value
+09:16:41 TE2B_F =  -4.99  in range 2 s
+ok: outdoor filter itself back in range
+09:16:44 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/maximumOutput = +inf
+note: OUTDOOR/TE2B_F/maximumOutput took +inf
+09:16:57 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:16:59 TV2_OUT = 24.24  in range 2 s
+ok: TV2 a number 0..100
+09:17:02 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:17:04 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:17:07 TE2A_IN = 45.09  in range 2 s
+ok: TE2A a number
+09:17:09 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:17:21 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:17:27 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:17:38 TE2A_IN = 45.14  in range 10 s
+ok: TE2A back at its set value
+09:17:40 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:17:43 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/maximumOutput = -inf
+ok: OUTDOOR/TE2B_F/maximumOutput refused -inf (nothing written)
+-- OUTDOOR/TE2B_F/maximumOutput = 1e300
+note: OUTDOOR/TE2B_F/maximumOutput took 1e300
+09:17:56 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:17:59 TV2_OUT = 24.33  in range 2 s
+ok: TV2 a number 0..100
+09:18:01 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:18:04 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:18:06 TE2A_IN = 45.17  in range 2 s
+ok: TE2A a number
+09:18:09 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:18:20 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:18:27 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:18:37 TE2A_IN = 45.19  in range 10 s
+ok: TE2A back at its set value
+09:18:40 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:18:42 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/out = nan (memory)
+note: TC1_DHW/TC1/out took nan
+09:18:55 TV1_OUT = 5.75  in range 2 s
+ok: TV1 a number 0..100
+09:18:58 TV2_OUT = 24.37  in range 2 s
+ok: TV2 a number 0..100
+09:19:00 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:19:03 TE1_IN = 58.14  in range 2 s
+ok: TE1 a number
+09:19:05 TE2A_IN = 45.21  in range 2 s
+ok: TE2A a number
+09:19:07 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:19:18 TE1_IN = 58.05  in range 10 s
+ok: TE1 back at 58
+09:19:25 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:19:35 TE2A_IN = 45.22  in range 10 s
+ok: TE2A back at its set value
+09:19:38 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:19:40 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1/out = +inf (memory)
+ok: TC1_DHW/TC1/out refused +inf
+-- TC1_DHW/TC1/out = -inf (memory)
+ok: TC1_DHW/TC1/out refused -inf
+-- TC1_DHW/TC1/out = 1e300 (memory)
+ok: TC1_DHW/TC1/out refused 1e300
+-- TC2_HEAT/TC2/out = nan (memory)
+note: TC2_HEAT/TC2/out took nan
+09:19:54 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:19:57 TV2_OUT = 24.40  in range 2 s
+ok: TV2 a number 0..100
+09:19:59 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:20:02 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:20:04 TE2A_IN = 45.23  in range 2 s
+ok: TE2A a number
+09:20:07 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:20:17 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:20:24 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:20:35 TE2A_IN = 45.24  in range 10 s
+ok: TE2A back at its set value
+09:20:37 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:20:40 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/TC2/out = +inf (memory)
+ok: TC2_HEAT/TC2/out refused +inf
+-- TC2_HEAT/TC2/out = -inf (memory)
+ok: TC2_HEAT/TC2/out refused -inf
+-- TC2_HEAT/TC2/out = 1e300 (memory)
+ok: TC2_HEAT/TC2/out refused 1e300
+-- OUTDOOR/TE2B_F/out = nan (memory)
+note: OUTDOOR/TE2B_F/out took nan
+09:20:54 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:20:56 TV2_OUT = 24.41  in range 2 s
+ok: TV2 a number 0..100
+09:20:59 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:21:01 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:21:04 TE2A_IN = 45.24  in range 2 s
+ok: TE2A a number
+09:21:06 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:21:17 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:21:23 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:21:34 TE2A_IN = 45.24  in range 10 s
+ok: TE2A back at its set value
+09:21:36 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:21:39 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/out = +inf (memory)
+note: OUTDOOR/TE2B_F/out took +inf
+09:21:52 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:21:54 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:21:57 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:21:59 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:22:02 TE2A_IN = 45.24  in range 2 s
+ok: TE2A a number
+09:22:04 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:22:15 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:22:21 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:22:32 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:22:35 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:22:37 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_F/out = -inf (memory)
+ok: OUTDOOR/TE2B_F/out refused -inf
+-- OUTDOOR/TE2B_F/out = 1e300 (memory)
+note: OUTDOOR/TE2B_F/out took 1e300
+09:22:50 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:22:53 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:22:55 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:22:58 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:23:00 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:23:02 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:23:13 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:23:19 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:23:30 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:23:33 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:23:35 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Plant/TE1/out = nan (memory)
+note: Plant/TE1/out took nan
+09:23:48 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:23:50 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:23:53 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:23:55 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:23:58 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:24:00 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:24:11 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:24:17 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:24:28 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:24:30 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:24:33 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Plant/TE1/out = +inf (memory)
+note: Plant/TE1/out took +inf
+09:24:46 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:24:48 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:24:51 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:24:53 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:24:56 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:24:58 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:25:09 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:25:15 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:25:26 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:25:28 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:25:31 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Plant/TE1/out = -inf (memory)
+ok: Plant/TE1/out refused -inf
+-- Plant/TE1/out = 1e300 (memory)
+note: Plant/TE1/out took 1e300
+09:25:44 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:25:46 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:25:49 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:25:51 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:25:54 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:25:56 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:26:07 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:26:13 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:26:24 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:26:26 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:26:29 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Plant/TE2A/out = nan (memory)
+note: Plant/TE2A/out took nan
+09:26:42 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:26:44 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:26:47 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:26:50 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:26:52 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:26:54 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:27:05 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:27:12 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:27:22 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:27:25 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:27:27 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Plant/TE2A/out = +inf (memory)
+note: Plant/TE2A/out took +inf
+09:27:40 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:27:43 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:27:45 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:27:48 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:27:50 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:27:52 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:28:03 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:28:10 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:28:20 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:28:23 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:28:25 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Plant/TE2A/out = -inf (memory)
+ok: Plant/TE2A/out refused -inf
+-- Plant/TE2A/out = 1e300 (memory)
+note: Plant/TE2A/out took 1e300
+09:28:38 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:28:41 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:28:43 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:28:46 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:28:49 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:28:51 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:29:02 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:29:08 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:29:19 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:29:21 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:29:24 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/CRV/out = nan (memory)
+note: TC2_HEAT/CRV/out took nan
+09:29:37 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:29:39 TV2_OUT = 28.13  in range 2 s
+ok: TV2 a number 0..100
+09:29:42 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:29:44 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:29:46 TE2A_IN = 44.88  in range 2 s
+ok: TE2A a number
+09:29:49 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:30:00 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:30:06 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:30:17 TE2A_IN = 45.53  in range 10 s
+ok: TE2A back at its set value
+09:30:19 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:30:21 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/CRV/out = +inf (memory)
+note: TC2_HEAT/CRV/out took +inf
+09:30:34 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:30:37 TV2_OUT = 24.73  in range 2 s
+ok: TV2 a number 0..100
+09:30:39 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:30:42 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:30:44 TE2A_IN = 45.82  in range 2 s
+ok: TE2A a number
+09:30:47 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:30:57 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:31:04 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:31:14 TE2A_IN = 45.60  in range 10 s
+ok: TE2A back at its set value
+09:31:17 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:31:19 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/CRV/out = -inf (memory)
+ok: TC2_HEAT/CRV/out refused -inf
+-- TC2_HEAT/CRV/out = 1e300 (memory)
+note: TC2_HEAT/CRV/out took 1e300
+09:31:33 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:31:35 TV2_OUT = 24.27  in range 2 s
+ok: TV2 a number 0..100
+09:31:38 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:31:40 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:31:42 TE2A_IN = 46.06  in range 2 s
+ok: TE2A a number
+09:31:45 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:31:55 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:32:02 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:32:12 TE2A_IN = 45.68  in range 10 s
+ok: TE2A back at its set value
+09:32:15 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:32:17 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/HEAT_SP/out = nan (memory)
+note: TC2_HEAT/HEAT_SP/out took nan
+09:32:30 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:32:33 TV2_OUT = 24.75  in range 2 s
+ok: TV2 a number 0..100
+09:32:35 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:32:38 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:32:40 TE2A_IN = 45.54  in range 2 s
+ok: TE2A a number
+09:32:43 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:32:53 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:33:00 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:33:10 TE2A_IN = 45.45  in range 10 s
+ok: TE2A back at its set value
+09:33:13 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:33:15 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/HEAT_SP/out = +inf (memory)
+note: TC2_HEAT/HEAT_SP/out took +inf
+09:33:28 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:33:31 TV2_OUT = 28.20  in range 2 s
+ok: TV2 a number 0..100
+09:33:33 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:33:36 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:33:38 TE2A_IN = 45.02  in range 2 s
+ok: TE2A a number
+09:33:41 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:33:51 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:33:58 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:34:08 TE2A_IN = 45.64  in range 10 s
+ok: TE2A back at its set value
+09:34:11 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:34:13 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC2_HEAT/HEAT_SP/out = -inf (memory)
+ok: TC2_HEAT/HEAT_SP/out refused -inf
+-- TC2_HEAT/HEAT_SP/out = 1e300 (memory)
+note: TC2_HEAT/HEAT_SP/out took 1e300
+09:34:26 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:34:29 TV2_OUT = 76.03  in range 2 s
+ok: TV2 a number 0..100
+09:34:31 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:34:34 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:34:36 TE2A_IN = 55.57  in range 2 s
+ok: TE2A a number
+09:34:38 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:34:49 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:34:55 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:39:48 TE2A_IN = 45.92  in range 10 s
+ok: TE2A back at its set value
+09:39:51 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:39:53 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_FV/out = nan (memory)
+note: OUTDOOR/TE2B_FV/out took nan
+09:40:06 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:40:09 TV2_OUT = 28.78  in range 2 s
+ok: TV2 a number 0..100
+09:40:11 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:40:14 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:40:16 TE2A_IN = 45.33  in range 2 s
+ok: TE2A a number
+09:40:19 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:40:29 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:40:36 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:40:46 TE2A_IN = 45.88  in range 10 s
+ok: TE2A back at its set value
+09:40:49 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:40:51 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_FV/out = +inf (memory)
+note: OUTDOOR/TE2B_FV/out took +inf
+09:41:04 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:41:07 TV2_OUT = 25.57  in range 2 s
+ok: TV2 a number 0..100
+09:41:09 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:41:12 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:41:14 TE2A_IN = 45.20  in range 2 s
+ok: TE2A a number
+09:41:17 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:41:27 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:41:34 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:41:44 TE2A_IN = 45.37  in range 10 s
+ok: TE2A back at its set value
+09:41:47 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:41:49 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- OUTDOOR/TE2B_FV/out = -inf (memory)
+ok: OUTDOOR/TE2B_FV/out refused -inf
+-- OUTDOOR/TE2B_FV/out = 1e300 (memory)
+note: OUTDOOR/TE2B_FV/out took 1e300
+09:42:02 TV1_OUT = 5.72  in range 2 s
+ok: TV1 a number 0..100
+09:42:05 TV2_OUT = 24.87  in range 2 s
+ok: TV2 a number 0..100
+09:42:07 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:42:10 TE1_IN = 58.00  in range 2 s
+ok: TE1 a number
+09:42:12 TE2A_IN = 44.77  in range 2 s
+ok: TE2A a number
+09:42:15 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:42:25 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+09:42:32 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:42:43 TE2A_IN = 45.04  in range 10 s
+ok: TE2A back at its set value
+09:42:45 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:42:48 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/DHW_SP_V/out = nan (memory)
+note: Set/DHW_SP_V/out took nan
+09:43:01 TV1_OUT = 10.47  in range 2 s
+ok: TV1 a number 0..100
+09:43:03 TV2_OUT = 24.29  in range 2 s
+ok: TV2 a number 0..100
+09:43:06 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:43:08 TE1_IN = 62.59  in range 2 s
+ok: TE1 a number
+09:43:11 TE2A_IN = 45.12  in range 2 s
+ok: TE2A a number
+09:43:13 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:43:56 TE1_IN = 58.27  in range 10 s
+ok: TE1 back at 58
+09:44:03 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:44:13 TE2A_IN = 45.19  in range 10 s
+ok: TE2A back at its set value
+09:44:16 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:44:18 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/DHW_SP_V/out = +inf (memory)
+note: Set/DHW_SP_V/out took +inf
+09:44:32 TV1_OUT = 5.86  in range 2 s
+ok: TV1 a number 0..100
+09:44:34 TV2_OUT = 24.37  in range 2 s
+ok: TV2 a number 0..100
+09:44:37 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:44:39 TE1_IN = 58.55  in range 2 s
+ok: TE1 a number
+09:44:42 TE2A_IN = 45.21  in range 2 s
+ok: TE2A a number
+09:44:44 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:44:55 TE1_IN = 58.22  in range 10 s
+ok: TE1 back at 58
+09:45:01 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:45:12 TE2A_IN = 45.22  in range 10 s
+ok: TE2A back at its set value
+09:45:14 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:45:17 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- Set/DHW_SP_V/out = -inf (memory)
+ok: Set/DHW_SP_V/out refused -inf
+-- Set/DHW_SP_V/out = 1e300 (memory)
+note: Set/DHW_SP_V/out took 1e300
+09:45:30 TV1_OUT = 51.70  in range 2 s
+ok: TV1 a number 0..100
+09:45:33 TV2_OUT = 24.39  in range 2 s
+ok: TV2 a number 0..100
+09:45:35 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:45:37 TE1_IN = 81.04  in range 2 s
+ok: TE1 a number
+09:45:40 TE2A_IN = 45.23  in range 2 s
+ok: TE2A a number
+09:45:42 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:47:00 TE1_IN = 58.28  in range 10 s
+ok: TE1 back at 58
+09:47:06 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:47:17 TE2A_IN = 45.24  in range 10 s
+ok: TE2A back at its set value
+09:47:19 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:47:22 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1_V/out = nan (memory)
+note: TC1_DHW/TC1_V/out took nan
+09:47:35 TV1_OUT = 5.59  in range 2 s
+ok: TV1 a number 0..100
+09:47:37 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:47:40 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:47:42 TE1_IN = 57.48  in range 2 s
+ok: TE1 a number
+09:47:45 TE2A_IN = 45.24  in range 2 s
+ok: TE2A a number
+09:47:47 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:47:58 TE1_IN = 57.79  in range 10 s
+ok: TE1 back at 58
+09:48:05 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:48:15 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:48:18 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:48:20 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1_V/out = +inf (memory)
+note: TC1_DHW/TC1_V/out took +inf
+09:48:33 TV1_OUT = 5.58  in range 2 s
+ok: TV1 a number 0..100
+09:48:36 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:48:38 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:48:41 TE1_IN = 57.43  in range 2 s
+ok: TE1 a number
+09:48:43 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:48:46 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:48:56 TE1_IN = 57.78  in range 10 s
+ok: TE1 back at 58
+09:49:03 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:49:13 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:49:16 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:49:18 ALARM_SUM = false  in range 2 s
+ok: no alarm
+-- TC1_DHW/TC1_V/out = -inf (memory)
+ok: TC1_DHW/TC1_V/out refused -inf
+-- TC1_DHW/TC1_V/out = 1e300 (memory)
+note: TC1_DHW/TC1_V/out took 1e300
+09:49:31 TV1_OUT = 5.70  in range 2 s
+ok: TV1 a number 0..100
+09:49:34 TV2_OUT = 24.42  in range 2 s
+ok: TV2 a number 0..100
+09:49:36 HEAT_SP = 45.25  in range 2 s
+ok: HEAT_SP a number 18..70
+09:49:39 TE1_IN = 57.93  in range 2 s
+ok: TE1 a number
+09:49:41 TE2A_IN = 45.25  in range 2 s
+ok: TE2A a number
+09:49:44 TE2B_FV =  -5.00  in range 2 s
+ok: outdoor value of the curve a number -45..50
+09:49:54 TE1_IN = 57.97  in range 10 s
+ok: TE1 back at 58
+09:50:01 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP back at about 45
+09:50:12 TE2A_IN = 45.25  in range 10 s
+ok: TE2A back at its set value
+09:50:14 TE2B_F =  -5.00  in range 2 s
+ok: outdoor filter itself back in range
+09:50:16 ALARM_SUM = false  in range 2 s
+ok: no alarm
+ok: /DH/OUTDOOR/TE2B_F back at 900 s
+ok: /DH/Plant/TE1 back at 8 s
+ok: /DH/Plant/TE2A back at 30 s
+T8 PASSED

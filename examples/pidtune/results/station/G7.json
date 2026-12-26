@@ -2,11 +2,11 @@
  "test": "G7",
  "what": "the loop's enable (heating on) goes off during its test, the LoopPoint's disableAction zero: wanted: the valve closed at once (within one LoopPoint and one tuner tick), test ended; also during the hand-back",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "1f35ba3",
+ "commit": "6483f17b+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 20:03",
+ "date": "2026-12-26 11:01",
  "checks": [
   {
    "check": "loop settled",

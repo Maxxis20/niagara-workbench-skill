@@ -2,11 +2,11 @@
  "test": "T2",
  "what": "model B: Ku 1.9..3.8, Tu 17..27 s (program cycle 0.5 s)",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "c38cf77",
+ "commit": "3c77d9e+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 19:40",
+ "date": "2026-12-26 10:03",
  "checks": [
   {
    "check": "loop settled before the test",
@@ -22,67 +22,67 @@
   },
   {
    "check": "Ku",
-   "value": 2.28,
+   "value": 2.3,
    "limit": "1.9..3.8",
    "pass": true
   },
   {
    "check": "Tu, s",
-   "value": 23.06,
+   "value": 22.81,
    "limit": "17.0..27.0",
    "pass": true
   },
   {
    "check": "finished within 10 min (Start to Result), s",
-   "value": 140.5,
+   "value": 142.2,
    "limit": "..600.0",
    "pass": true
   }
  ],
  "notes": [
-  "PV range during the test 44.04 .. 55.76 % (set value 50; B swings about 4.9 %: the +- 5 % band is a T1 condition in the requirements, recorded here, not judged)"
+  "PV range during the test 43.98 .. 56.51 % (set value 50; B swings about 4.9 %: the +- 5 % band is a T1 condition in the requirements, recorded here, not judged)"
  ],
  "data": {
   "result": {
    "step": 4.0,
    "seq": 1234.0,
-   "ku": 2.28,
-   "tu": 23.06,
-   "amp": 5.6,
+   "ku": 2.3,
+   "tu": 22.81,
+   "amp": 5.56,
    "hz": 0.5,
    "dz": 10.0,
-   "noise": 0.03,
+   "noise": 0.01,
    "halfMin": 10.9,
-   "out0": 24.93,
-   "runT": 140.5,
+   "out0": 24.95,
+   "runT": 142.2,
    "reason": 0.0,
    "refused": 0.0,
    "kp": 2.0,
    "ti": 120.0,
    "td": 0.0,
-   "pKp": 0.71,
-   "pTi": 50.7,
+   "pKp": 0.72,
+   "pTi": 50.2,
    "pTd": 0.0,
-   "pKpN": 0.71,
+   "pKpN": 0.72,
    "valid": true,
    "mode": "Auto",
-   "log": "25-Dec-26 7:39 PM EET B2 result: Ku 2.284, Tu 23.1 s, a 5.597, h 0.5, d 10.0; proposal Kp 0.714, Ti 50.7 s",
+   "log": "26-Dec-26 10:03 AM EET B2 result: Ku 2.299, Tu 22.8 s, a 5.561, h 0.5, d 10.0; proposal Kp 0.718, Ti 50.2 s",
    "reasonText": "",
    "handBack": false,
    "drv": null,
    "drvOk": false,
-   "rec.pvMax": 55.76,
-   "rec.pvMin": 44.04,
+   "rec.pvMax": 56.51,
+   "rec.pvMin": 43.98,
    "rec.j0": 9.99,
-   "rec.jb": -2.51,
-   "rec.eb": 1.11,
+   "rec.jb": -3.37,
+   "rec.eb": 1.55,
    "rec.jh": 0.0,
    "rec.tx": 0.0,
    "rec.ta": 0.0,
-   "rec.eAbsDrv": 5.96,
+   "rec.eAbsDrv": 6.51,
    "rec.sp0": 50.0,
-   "rec.t": 155.5,
-   "act": 18.5
+   "rec.t": 157.4,
+   "act": 17.5
   }
  },
  "verdict": "PASS"

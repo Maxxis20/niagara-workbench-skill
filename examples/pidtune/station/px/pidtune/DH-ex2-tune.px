@@ -15,7 +15,7 @@
   <CanvasPane name="content" viewSize="1000.0,800.0" background="#f3f4f6">
     <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,8.0,560.0,784.0"/>
     <Label layout="24.0,16.0,520.0,34.0" text="DH-ex2  district heating substation" font="bold 18.0pt SansSerif" foreground="#2b2f33" halign="left"/>
-    <Label layout="16.0,100.0,84.0,18.0" text="district heating" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
+    <Label layout="16.0,100.0,100.0,18.0" text="district heating" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
     <Path stroke="#d9534f" pen="8.0 capRound" geom="M42.0,126.0 L42.0,702.0"/>
     <Path stroke="#3b7dd8" pen="8.0 capRound" geom="M70.0,126.0 L70.0,702.0"/>
     <Label layout="12.0,710.0,48.0,18.0" text="supply" font="9.0pt SansSerif" foreground="#d9534f" halign="center"/>
@@ -133,7 +133,7 @@
         </IBooleanToSimple>
       </ValueBinding>
     </Ellipse>
-    <Label layout="622.0,60.0,168.0,24.0" text="Outdoor sensor TE2B fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="622.0,60.0,168.0,24.0" text="TE2B outdoor sensor" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="592.0,108.0,20.0,20.0">
       <ValueBinding ord="slot:TC1_DHW/TE1_FAULT/out">
         <IBooleanToSimple name="fill">
@@ -142,7 +142,7 @@
         </IBooleanToSimple>
       </ValueBinding>
     </Ellipse>
-    <Label layout="622.0,106.0,168.0,24.0" text="Hot water sensor TE1 fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="622.0,106.0,168.0,24.0" text="TE1 hot water sensor" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="592.0,154.0,20.0,20.0">
       <ValueBinding ord="slot:TC2_HEAT/TE2A_FAULT/out">
         <IBooleanToSimple name="fill">
@@ -151,7 +151,7 @@
         </IBooleanToSimple>
       </ValueBinding>
     </Ellipse>
-    <Label layout="622.0,152.0,168.0,24.0" text="Heating sensor TE2A fault" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <Label layout="622.0,152.0,168.0,24.0" text="TE2A heating sensor" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <Ellipse fill="#b8bcbf" stroke="#203040" pen="1.5" geom="592.0,200.0,20.0,20.0">
       <ValueBinding ord="slot:ALARM/ALARM_SUM/out">
         <IBooleanToSimple name="fill">
@@ -199,32 +199,35 @@
     <Label layout="822.0,198.0,168.0,24.0" text="Pump P2 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="576.0,266.0,416.0,526.0"/>
     <Label layout="592.0,276.0,384.0,27.0" text="Plant model (test)" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
-    <Label layout="592.0,338.0,160.0,24.0" text="Outdoor temperature" font="12.0pt SansSerif" foreground="#2b2f33" halign="left"/>
-    <BoundLabel layout="748.0,335.0,84.0,30.0" font="bold 15.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <Label layout="592.0,338.0,140.0,24.0" text="Outdoor temperature" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="736.0,335.0,64.0,30.0" font="bold 13.0pt SansSerif" foreground="#1f5fd0" halign="left">
       <BoundLabelBinding ord="slot:Sim/SIM_TOUT" statusEffect="none">
         <ObjectToString name="text" format="%out.value%"/>
       </BoundLabelBinding>
     </BoundLabel>
-    <ImageButton layout="824.0,330.0,72.0,40.0" text="-5">
-      <IncrementSetPointBinding ord="slot:Sim/SIM_TOUT" widgetEvent="actionPerformed" increment="-5.0"/>
+    <ImageButton layout="824.0,330.0,72.0,40.0" text="-1">
+      <IncrementSetPointBinding ord="slot:Sim/SIM_TOUT" widgetEvent="actionPerformed" increment="-1.0"/>
     </ImageButton>
-    <ImageButton layout="904.0,330.0,72.0,40.0" text="+5">
-      <IncrementSetPointBinding ord="slot:Sim/SIM_TOUT" widgetEvent="actionPerformed" increment="5.0"/>
+    <ImageButton layout="904.0,330.0,72.0,40.0" text="+1">
+      <IncrementSetPointBinding ord="slot:Sim/SIM_TOUT" widgetEvent="actionPerformed" increment="1.0"/>
     </ImageButton>
-    <Label layout="592.0,402.0,160.0,24.0" text="Hot water tapping" font="12.0pt SansSerif" foreground="#2b2f33" halign="left"/>
-    <BoundLabel layout="748.0,399.0,84.0,30.0" font="bold 15.0pt SansSerif" foreground="#1f5fd0" halign="left">
+    <Label layout="592.0,402.0,140.0,24.0" text="Hot water tapping" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="736.0,399.0,64.0,30.0" font="bold 13.0pt SansSerif" foreground="#1f5fd0" halign="left">
       <BoundLabelBinding ord="slot:Sim/SIM_TAP" statusEffect="none">
         <ObjectToString name="text" format="%out.value%"/>
       </BoundLabelBinding>
     </BoundLabel>
-    <ImageButton layout="824.0,394.0,72.0,40.0" text="-3">
-      <IncrementSetPointBinding ord="slot:Sim/SIM_TAP" widgetEvent="actionPerformed" increment="-3.0"/>
+    <ImageButton layout="804.0,394.0,52.0,40.0" text="0">
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="0.0"/>
     </ImageButton>
-    <ImageButton layout="904.0,394.0,72.0,40.0" text="+3">
-      <IncrementSetPointBinding ord="slot:Sim/SIM_TAP" widgetEvent="actionPerformed" increment="3.0"/>
+    <ImageButton layout="864.0,394.0,52.0,40.0" text="6">
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="6.0"/>
     </ImageButton>
-    <Label layout="592.0,466.0,160.0,24.0" text="P1 motor protection" font="12.0pt SansSerif" foreground="#2b2f33" halign="left"/>
-    <BoundLabel layout="752.0,466.0,76.0,22.0" font="bold 12.0pt SansSerif" halign="left">
+    <ImageButton layout="924.0,394.0,52.0,40.0" text="12">
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="12.0"/>
+    </ImageButton>
+    <Label layout="592.0,466.0,140.0,24.0" text="P1 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="740.0,466.0,76.0,22.0" font="bold 12.0pt SansSerif" halign="left">
       <BoundLabelBinding ord="slot:Sim/P1_TRIP/out" statusEffect="none">
         <IBooleanToSimple name="text">
           <String name="trueValue" value="TRIPPED"/>
@@ -242,8 +245,8 @@
     <ImageButton layout="904.0,458.0,72.0,40.0" text="Reset">
       <ActionBinding ord="slot:Sim/P1_TRIP/set" widgetEvent="actionPerformed" actionArg="false"/>
     </ImageButton>
-    <Label layout="592.0,530.0,160.0,24.0" text="P2 motor protection" font="12.0pt SansSerif" foreground="#2b2f33" halign="left"/>
-    <BoundLabel layout="752.0,530.0,76.0,22.0" font="bold 12.0pt SansSerif" halign="left">
+    <Label layout="592.0,530.0,140.0,24.0" text="P2 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
+    <BoundLabel layout="740.0,530.0,76.0,22.0" font="bold 12.0pt SansSerif" halign="left">
       <BoundLabelBinding ord="slot:Sim/P2_TRIP/out" statusEffect="none">
         <IBooleanToSimple name="text">
           <String name="trueValue" value="TRIPPED"/>

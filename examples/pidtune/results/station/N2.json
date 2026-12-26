@@ -2,11 +2,11 @@
  "test": "N2",
  "what": "the tuner Program stops (reloaded) in the relay: wanted: it lets go of the valve and the group lock at once",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "ebc3293",
+ "commit": "09f65224+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:17",
+ "date": "2026-12-26 11:18",
  "checks": [
   {
    "check": "loop settled",

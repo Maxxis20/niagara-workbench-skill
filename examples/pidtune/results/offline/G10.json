@@ -2,11 +2,11 @@
  "test": "G10",
  "what": "relay cycles that do not agree (plant gain toggled 1 <-> 1.6 at every counted cycle): wanted: only cycles that agree count, in the result and in the \"cycle n of 3\" display",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "e02afb9",
+ "commit": "0b13bf4c+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:06",
+ "date": "2026-12-26 13:13",
  "checks": [
   {
    "check": "loop settled",

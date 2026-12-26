@@ -1,0 +1,85 @@
+DH-ex2 test T9, 2026-12-26 14:31, example at d7da3050+dirty
+== T9 on-delays with TICK running; SET_BAD / OUT_BAD on the station
+14:31:48 TE1_IN = 58.00  in range 10 s
+ok: TE1 at 58
+14:31:55 HEAT_SP = 45.24  in range 6 s
+ok: HEAT_SP about 45 (45.25)
+14:32:05 TE2A_IN = 45.33  in range 10 s
+ok: TE2A at its set value
+14:32:10 TV2_OUT = 24.50  in range 4 s
+ok: TV2 open
+14:32:12 ALARM_SUM = false  in range 2 s
+ok: no alarm
+14:32:14 TICK = 0.20  in range 2 s
+ok: TICK runs
+14:32:18 DHW_LIM_EN = true  in range 2 s
+ok: hot water out of its limits
+ok: hot water temperature alarm after 21 s (onDelay 20 s, TICK running)
+14:32:41 ALARM_SUM = true  in range 2 s
+ok: common alarm
+14:32:44 DHW_TEMP_ALM = false  in range 2 s
+ok: alarm gone with its condition
+14:32:46 HEAT_LIM = true  in range 2 s
+ok: heating out of its limits
+ok: heating temperature alarm after 23 s (onDelay 20 s, TICK running)
+14:33:12 HEAT_TEMP_ALM = false  in range 2 s
+ok: alarm gone with its condition
+14:33:38 SUM_ABOVE = true  in range 2 s
+ok: outdoor above SUM_STOP
+ok: summer stop after 20 s (onDelay 20 s, TICK running)
+14:34:01 SUMMER = true  in range 2 s
+ok: summer
+14:34:03 TV2_OUT = 0.00  in range 2 s
+ok: heating valve shut in summer
+14:34:06 SUMMER = false  in range 2 s
+ok: winter again below SUM_START
+14:34:09 SET_BAD = true  in range 2 s
+ok: CRV_0 not a number: SET_BAD
+14:34:11 ALARM_SUM = true  in range 2 s
+ok: CRV_0 not a number: common alarm
+14:34:14 HEAT_SP = 37.69  in range 2 s
+ok: heating set value a number
+14:34:16 SET_BAD = false  in range 2 s
+ok: SET_BAD gone
+14:34:44 OUT_BAD = true  in range 2 s
+ok: TC2 output 1e300: OUT_BAD
+14:34:48 ALARM_SUM = true  in range 2 s
+ok: TC2 output 1e300: common alarm
+14:34:50 TV2_OUT = 0.00  in range 2 s
+ok: TV2 shut
+14:34:53 OUT_BAD = false  in range 2 s
+ok: OUT_BAD gone
+14:34:55 ALARM_SUM = false  in range 2 s
+ok: no alarm before the write
+note: DHW_TEMP_ALM_DLY/out took true
+14:34:58 DHW_TEMP_ALM = false  in range 2 s
+ok: written true: the alarm stays off (the And, within one tick)
+14:35:00 ALARM_SUM = false  in range 2 s
+ok: written true: no common alarm
+note: /DH/TC1_DHW/DHW_TEMP_ALM_DLY                 true {ok}                    kitControl:BooleanDelay
+14:35:04 DHW_LIM_EN = true  in range 2 s
+ok: hot water out of its limits again
+14:35:07 DHW_TEMP_ALM = true  in range 2 s
+ok: the next hot water alarm comes
+note: the first alarm after the write came after 3 s (its delay 20 s: skipped once)
+14:35:09 DHW_TEMP_ALM = false  in range 2 s
+ok: alarm gone with its condition
+14:35:34 DHW_TEMP_ALM = true  in range 2 s
+ok: hot water alarm on
+note: false written while the condition holds; 30 s later: false (held off until the input changes)
+14:36:08 DHW_TEMP_ALM = false  in range 2 s
+ok: alarm off with its condition
+ok: /DH/OUTDOOR/TE2B_F back at 900 s
+ok: /DH/Plant/TE1 back at 8 s
+ok: /DH/Plant/TE2A back at 30 s
+14:36:30 TE1_IN = 58.00  in range 10 s
+ok: TE1 back at 58
+14:36:36 HEAT_SP = 45.23  in range 6 s
+ok: HEAT_SP back at about 45
+14:40:24 TE2A_IN = 45.90  in range 10 s
+ok: TE2A back at its set value
+14:40:26 TE2B_F =  -4.98  in range 2 s
+ok: outdoor filter itself back in range
+14:40:28 ALARM_SUM = false  in range 2 s
+ok: no alarm
+T9 PASSED

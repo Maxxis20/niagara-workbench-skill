@@ -1,0 +1,283 @@
+{
+ "test": "G17",
+ "what": "a client writes NaN, +inf, -inf, 1e300 or 3e38 (a Boolean: the other value) into one slot of the tuner, the recorder or the plant model Program at a time, past its pins, in Idle, in Relay, while a Result waits, and before a reload of that Program (the value kept). Inputs and properties are written back by their source after one tick; outputs are left to the Program. Faulty build (another one): the number stays for ever, output NaN or frozen, a test that never ends. Wanted: memory that is no number thrown away, the block starts again from its inputs, a running test ends with its own abort code and gives the loop back, the LoopPoint never gets NaN, nothing stays frozen",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "0b13bf4c+uncommitted",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 13:14",
+ "checks": [
+  {
+   "check": "programs/_common.java: outNull drops a value that is no number (bad(v) || Math.abs(v) > 1e9 -> 0)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "offline/Prog.java: outNull drops a value that is no number (bad(v) || Math.abs(v) > 1e9 -> 0)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "tun/idle: writes that left something wrong (of 306)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "tun/relay: writes that left something wrong (of 306)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "tun/result: writes that left something wrong (of 306)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "tun/reload: writes that left something wrong (of 306)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "rec/idle: writes that left something wrong (of 136)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "rec/relay: writes that left something wrong (of 136)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "rec/result: writes that left something wrong (of 136)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "rec/reload: writes that left something wrong (of 136)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "plant/idle: writes that left something wrong (of 66)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "plant/relay: writes that left something wrong (of 66)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "plant/result: writes that left something wrong (of 66)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "plant/reload: writes that left something wrong (of 66)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "slots from PidTune.bog (Tune_GA, Model_GA: every copy runs the same Programs); the Java fields of the Programs (step chain, timers, peaks, the plant's state) are not slots and cannot be written by a client"
+ ],
+ "data": {
+  "slots": {
+   "tun": [
+    "en",
+    "pvBad",
+    "tf",
+    "d",
+    "h",
+    "tSet",
+    "band",
+    "tMax",
+    "guard",
+    "kpMin",
+    "kpMax",
+    "tiMin",
+    "tiMax",
+    "pvLo",
+    "pvHi",
+    "tdUnitS",
+    "drv",
+    "seq",
+    "step",
+    "stepT",
+    "runT",
+    "cycle",
+    "good",
+    "progress",
+    "reason",
+    "refused",
+    "out0",
+    "dz",
+    "hz",
+    "noise",
+    "halfMin",
+    "ku",
+    "tu",
+    "amp",
+    "rule",
+    "pKpN",
+    "kp",
+    "ti",
+    "td",
+    "kpN",
+    "ki",
+    "pKp",
+    "pTi",
+    "pTd",
+    "pKi",
+    "chKp",
+    "chTi",
+    "chTd",
+    "pv",
+    "sp",
+    "u",
+    "err",
+    "errPct",
+    "outLo",
+    "outHi",
+    "oldKp",
+    "oldTi",
+    "oldTd",
+    "rDz",
+    "rLo",
+    "rHi",
+    "free",
+    "handBack",
+    "marker",
+    "running",
+    "valid",
+    "clamp",
+    "hasOld",
+    "lock",
+    "rRev"
+   ],
+   "rec": [
+    "pv",
+    "sp",
+    "act",
+    "drv",
+    "tstep",
+    "out0",
+    "arm",
+    "tf",
+    "span",
+    "guard",
+    "band",
+    "div",
+    "jbAfter",
+    "t",
+    "seq",
+    "pvMax",
+    "pvMin",
+    "eAbsDrv",
+    "j0",
+    "jb",
+    "eb",
+    "jh",
+    "tx",
+    "ta",
+    "over",
+    "tIn",
+    "rt",
+    "sp0"
+   ],
+   "plant": [
+    "u",
+    "gainF",
+    "noise",
+    "dist",
+    "bad",
+    "tf",
+    "K",
+    "tau",
+    "L",
+    "uref",
+    "load",
+    "seed",
+    "y",
+    "yClean"
+   ]
+  },
+  "counts": {
+   "tun/idle": [
+    306,
+    0
+   ],
+   "tun/relay": [
+    306,
+    0
+   ],
+   "tun/result": [
+    306,
+    0
+   ],
+   "tun/reload": [
+    306,
+    0
+   ],
+   "rec/idle": [
+    136,
+    0
+   ],
+   "rec/relay": [
+    136,
+    0
+   ],
+   "rec/result": [
+    136,
+    0
+   ],
+   "rec/reload": [
+    136,
+    0
+   ],
+   "plant/idle": [
+    66,
+    0
+   ],
+   "plant/relay": [
+    66,
+    0
+   ],
+   "plant/result": [
+    66,
+    0
+   ],
+   "plant/reload": [
+    66,
+    0
+   ]
+  },
+  "relay_ends": {
+   "plant: Result": 65,
+   "plant: abort 2.0": 1,
+   "rec: Result": 136,
+   "tun: Result": 257,
+   "tun: abort 18.0": 47,
+   "tun: abort 2.0": 1,
+   "tun: abort 5.0": 1
+  },
+  "wrong": [],
+  "wrong_total": 0
+ },
+ "verdict": "PASS"
+}

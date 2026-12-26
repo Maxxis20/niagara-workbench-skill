@@ -2,11 +2,11 @@
  "test": "G10",
  "what": "relay cycles that do not agree (plant gain toggled 1 <-> 1.6 at every counted cycle): wanted: only cycles that agree count, in the result and in the \"cycle n of 3\" display",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "1e151ae",
+ "commit": "0a3c433c+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:26",
+ "date": "2026-12-26 10:50",
  "checks": [
   {
    "check": "loop settled",

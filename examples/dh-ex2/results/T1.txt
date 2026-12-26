@@ -1,0 +1,19 @@
+DH-ex2 test T1, 2026-12-26 13:56, example at abb62f57+dirty
+== T1 settled at -5 degC outdoor
+== settle: lags at 10 s for 120 s
+ok: /DH/OUTDOOR/TE2B_F back at 900 s
+ok: /DH/Plant/TE1 back at 8 s
+ok: /DH/Plant/TE2A back at 30 s
+13:58:32 TE1_IN = 58.00  in range 10 s
+ok: TE1 at 58
+13:58:39 HEAT_SP = 45.25  in range 6 s
+ok: HEAT_SP about 45 (45.25)
+13:58:49 TE2A_IN = 45.24  in range 10 s
+ok: TE2A at its set value
+13:58:54 TV2_OUT = 24.41  in range 4 s
+ok: TV2 open
+13:58:56 ALARM_SUM = false  in range 2 s
+ok: no alarm
+time           TE1_IN      TV1_OUT      HEAT_SP      TE2A_IN      TV2_OUT       TE2B_F    ALARM_SUM
+13:58:56        58.00         5.72        45.25        45.24        24.41        -5.00        false
+T1 PASSED

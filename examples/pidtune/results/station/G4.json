@@ -2,11 +2,11 @@
  "test": "G4",
  "what": "a second Start while a test runs: wanted: refused, and no \"already runs\" text left on the finished result nor after closing it",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "4b93ad2",
+ "commit": "0a3c433c+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 19:54",
+ "date": "2026-12-26 10:52",
  "checks": [
   {
    "check": "loop settled",
@@ -59,7 +59,7 @@
   "second": {
    "step": 3.0,
    "refused": 17.0,
-   "log": "25-Dec-26 7:50 PM EET GA refused 17: start refused: the tuner already runs",
+   "log": "26-Dec-26 10:47 AM EET GA refused 17: start refused: the tuner already runs",
    "reasonText": "start refused: the tuner already runs"
   },
   "end": {

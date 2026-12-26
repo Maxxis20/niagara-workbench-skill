@@ -2,11 +2,11 @@
  "test": "G11",
  "what": "Ti negative or 0: integralConstant written negative into the LoopPoint; the edit buttons with the tuner limits kpMin / tiMin typed 0 or negative; the PID rule's Td. Wanted: nothing negative, zero or infinite written by the tuner, a negative value not shown as a valid one",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "e02afb9",
+ "commit": "0b13bf4c+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:06",
+ "date": "2026-12-26 13:13",
  "checks": [
   {
    "check": "loop settled",

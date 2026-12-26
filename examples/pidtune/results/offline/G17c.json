@@ -1,0 +1,16 @@
+{
+ "test": "G17c",
+ "what": "a client writes NaN, +inf or 1e300 into the tuner Program's output drv while the tuner drives nothing (status null): the station's outNull (programs/_common.java). Faulty build: the value kept behind the null status (a reader of the value, not of the status, saw NaN). Wanted: 0 behind the null within one Program tick; a number within 1e9 is kept as it is",
+ "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
+ "commit": "0659b2c8+uncommitted",
+ "warp": "simulated, 0.5 s steps",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-26 14:44",
+ "checks": [],
+ "notes": [
+  "station only: the offline bench runs its own copy of outNull (offline/Prog.java; G17 checks both texts)"
+ ],
+ "data": {},
+ "verdict": "not run on this bench"
+}

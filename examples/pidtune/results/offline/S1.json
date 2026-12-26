@@ -2,11 +2,11 @@
  "test": "S1",
  "what": "a tick of the tuner fails (an exception inside its execute) during the relay, every tick for a while: wanted: the test ends (abort 20), the valve and the group lock are let go and stay so",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "e02afb9",
+ "commit": "0b13bf4c+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 21:06",
+ "date": "2026-12-26 13:13",
  "checks": [
   {
    "check": "loop settled",

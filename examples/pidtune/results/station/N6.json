@@ -2,11 +2,11 @@
  "test": "N6",
  "what": "Apply, then Abort, while the hand-back drives after a Result: wanted: Apply refused (no bump), Abort ends the hand-back only, the result stays and Apply works after it",
  "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
- "commit": "5eb270e",
+ "commit": "09f65224+uncommitted",
  "warp": "none (factor 1): the LoopPoint integrates in real seconds",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-25 20:17",
+ "date": "2026-12-26 11:16",
  "checks": [
   {
    "check": "loop settled",
@@ -67,7 +67,7 @@
     "kp": 2.0,
     "handBack": true,
     "step": 4.0,
-    "log": "25-Dec-26 8:17 PM EET GA apply refused: wait until the hand-back ends (a few s)"
+    "log": "26-Dec-26 11:16 AM EET GA apply refused: wait until the hand-back ends (a few s)"
    },
    "abort": {
     "handBack": false,

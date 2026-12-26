@@ -66,11 +66,26 @@ fresh generation.
 
 | Folder | What |
 |---|---|
+| `examples/dh-ex2` | A district heating substation: hot water and heating loops with exchanger, valve and pump, outdoor temperature with sensor supervision and a slow filter, heating curve with summer stop, sensor, temperature and pump alarms into a common alarm, a plant model of kitControl blocks; an operator page with both loops drawn and a trend pop-up per loop; kitControl blocks only (no Program objects); scripted tests offline and on a station |
 | `examples/confroom` | A floor of eight conference rooms from one room template: sensors, VAV box, heating and cooling valves, modes, PI sequence with tracking, condensation guard, alarms with inhibits, weekly schedule with holidays, aggregates, duct pressure reset for the air handling unit, a floor plan and one shared room pop-up; 38 scripted tests |
 | `examples/chillerplant` | A chiller plant with free cooling: two chillers on a buffer tank, duty / standby secondary pumps on differential pressure, a dry cooler with a plate exchanger; one pump type and one chiller type instantiated from `plant.json`; staging with rotation, trim and respond reset, free-cooling modes, frost protection, alarms in three classes, KPIs; the step logic, timers, PI loops and the plant model as Program objects (Java); scripted tests |
 | `examples/energyev` | Energy management and EV charging for an office building: twelve chargers from one charger type in `chargers.json`, dynamic load management per phase on the main fuse, an hourly peak limit with a shedding ladder, charging in the cheapest spot-price hours (prices over MQTT), PV surplus charging, metering with roll-over and meter swap, KPIs; Program objects with an offline emulator; scripted tests |
 | `examples/yard` | A housing company's yard and common areas: 24 car heating outlets from one outlet type with departure times and a feeder limit, snow melting zones, lighting with an astronomical clock and a lux sensor, garage ventilation on CO / NO2, a bookable sauna and laundry, a site power budget with shedding and a price signal; Program objects on a model clock with a date; scripted tests |
 | `examples/pidtune` | A relay PID auto-tuner as one reusable Program object, copied beside any `kitControl:LoopPoint` and bound to it by slot paths (no change inside the loop): relay test, calm / fast PI and PID rules, guards and abort reasons, Apply and Undo, LoopPoint unit conversion, one shared Px pop-up with the test trend; tested on model loops and on a copy of a district heating substation; scripted tests offline and on a station |
+
+Pictures from the published examples, as their tests left the station:
+
+![Floor plan of eight conference rooms](examples/confroom/page-plan.png)
+The conference floor in use: each room with its temperature, CO2, mode and valves, faults and guards marked,
+the floor's aggregates on the right ([examples/confroom](examples/confroom)).
+
+![Tuning pop-up with a result](examples/pidtune/img/popup-result.png)
+The auto-tuner's pop-up after a relay test: the measured Ku and Tu, the proposal against the present tuning, and
+the test's trend ([examples/pidtune](examples/pidtune)).
+
+![Chiller plant operator settings](examples/chillerplant/pictures/page-operator.png)
+The chiller plant's operator settings: limits, timers and modes, each set by a button on the page
+([examples/chillerplant](examples/chillerplant)).
 
 ## What you need
 

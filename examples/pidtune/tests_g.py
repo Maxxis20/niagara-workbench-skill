@@ -6,7 +6,9 @@ reader of its finished blocks; the README lists them), one test each, on the sam
     python3 tests_g.py G1 G2 ...     some        python3 tests_g.py all
 
 Copies (loops.json): GA model A (G1 G3 G8 G4 G6 G11, one after the other), GB model A whose LoopPoint is disabled by a
-bad PV and holds (G2), GC model A with disableAction zero (G5 G7), GD (G9 G10), GE (G12). On the station run one
+bad PV and holds (G2), GC model A with disableAction zero (G5 G7), GD (G9 G10), GE (G12 G13 G14 G16), GF + GG in one
+group (G15), GH (G17: every Program slot written past its pins, offline only, the loop built again per write). G13..G16: four more faults of the other build (G16 a reading of the pop-up and station files, not a
+two-browser run; G13 (b) and G15 (b) offline only: the bench's loopAction, a lock with the time of now). On the station run one
 process per copy: run_station.sh-like, `tests_g.py GA` runs the GA tests in their order.
 Each test states the stimulus, what the faulty build did, and what is wanted; a check that fails = the fault is
 present.
@@ -413,6 +415,569 @@ def G12():
     return t.save()
 
 
+# ---- four more faults of the other build (G13..G16), and the tiny-number hole of Undo (G14 c)
+def _apply_unchanged(T, kp0, label, t):
+    """Apply pressed on a waiting result: wanted refused 21, LoopPoint unchanged, no proposal shown."""
+    v = g(T, 'step', 'valid', 'resHead', 'sPKp')
+    B().set(T, 'cmd', 3)
+    B().run(2.0)
+    w = g(T, 'lp.proportionalConstant', 'step', 'hasOld', 'log')
+    t.data[label] = {'before_apply': v, 'apply': w, 'kp_before': kp0}
+    t.check('%s: the pop-up shows no proposal (sPKp)' % label, v['sPKp'], eq='-')
+    t.check('%s: Apply refused 21, the LoopPoint\'s Kp unchanged, nothing kept for Undo' % label,
+            ('apply refused 21' in (w['log'] or ''), w['lp.proportionalConstant'] == kp0, w['hasOld']), eq=(True, True, False))
+    if w['hasOld']:                                   # a build that applied: undo it, so the next test starts clean
+        B().set(T, 'cmd', 4)
+        B().run(1.0)
+    return w
+
+
+def G13():
+    t = Test('G13', 'span (pvHi 100 -> 50) or direction (loopAction reverse -> direct) of the controller changed while a '
+                    'result waits for Apply. Faulty build: Apply wrote a gain for the old span (twice the loop gain). '
+                    'Wanted: the result void: Apply refused (21), the LoopPoint unchanged, no proposal shown')
+    T = 'GE'
+    # (a) the span halved while the result waits
+    t.check('loop settled', prep(T), eq=True)
+    r = run_tune(T)
+    t.check('Result, hand-back over', (r['step'], r['handBack']), eq=(4.0, False))
+    kp0 = g(T, 'lp.proportionalConstant')['lp.proportionalConstant']
+    B().set(T, 'pvHi', 50.0)
+    B().run(2.0)
+    _apply_unchanged(T, kp0, 'span halved', t)
+    B().set(T, 'pvHi', 100.0)
+    B().run(2.0)
+    v = g(T, 'sPKp', 'resHead')
+    t.data['span_back'] = v
+    t.check('span set back: the result is offered again', (v['sPKp'] != '-', v['resHead']), eq=(True, 'result of this test'))
+    close(T)
+    # (b) the direction changed while the result waits (offline only: the bench's loopAction)
+    if tt.MODE != 'offline':
+        t.note('(b) direction: offline only (loopAction is not written by bench.py on the station)')
+        return t.save()
+    t.check('loop settled again', prep(T), eq=True)
+    r2 = run_tune(T)
+    t.check('Result, hand-back over (b)', (r2['step'], r2['handBack']), eq=(4.0, False))
+    kp0 = g(T, 'lp.proportionalConstant')['lp.proportionalConstant']
+    B().set(T, 'reverse', False)
+    B().run(1.0)
+    _apply_unchanged(T, kp0, 'direction changed', t)
+    B().set(T, 'reverse', True)
+    t.note('the span is the tuner\'s own pvLo / pvHi (not the LoopPoint\'s facets), the direction the LoopPoint\'s '
+           'loopAction; the result keeps both (slots rLo, rHi, rRev)')
+    close(T)
+    return t.save()
+
+
+def G14():
+    t = Test('G14', 'the kept old tuning not fit to write: (a) Td NaN in the LoopPoint when Apply runs, (b) the kept '
+                    'oldKp / oldTi / oldTd written NaN past the pop-up after an Apply, (c) oldTi 1e-310 (60 / Ti = '
+                    'infinite) and oldKp 1e300, then Undo; (d) an earlier hand tuning outside today\'s limits, Apply, Undo; (e) '
+                    'limits changed while a result waits, Apply. Faulty build: Undo wrote the NaN (or an infinite integral) '
+                    'into the controller. Wanted: Undo refused, the controller keeps its values; (d) the earlier tuning back, its log '
+                    'line naming today\'s limits; (e) Apply refused')
+    # (a) uses Td: Kp NaN takes the same guard (okSet), and on the bench it would turn the LoopPoint's output NaN
+    T = 'GE'
+    t.check('loop settled', prep(T), eq=True)
+    r = run_tune(T)
+    t.check('Result, hand-back over', (r['step'], r['handBack']), eq=(4.0, False))
+    kp0 = g(T, 'lp.proportionalConstant')['lp.proportionalConstant']
+    B().set(T, 'derivativeConstant', NAN)
+    B().run(1.0)
+    B().set(T, 'cmd', 3)
+    B().run(2.0)
+    a = g(T, 'hasOld', 'oldTd', 'step', 'log')
+    t.data['apply_td_nan'] = a
+    t.check('Td NaN at Apply: Apply refused, nothing kept for Undo (hasOld false, the result waits)',
+            (a['hasOld'], 'refused' in (a['log'] or ''), a['step']), eq=(False, True, 4.0))
+    B().set(T, 'derivativeConstant', 0.0)
+    B().run(1.0)
+    B().set(T, 'cmd', 3)
+    B().run(2.0)
+    lp = ('lp.proportionalConstant', 'lp.integralConstant', 'lp.derivativeConstant')
+    b_ = g(T, 'hasOld', 'oldKp', 'oldTi', 'oldTd', *lp)
+    t.data['apply'] = b_
+    t.check('Apply with good values: taken, old values kept as numbers',
+            (b_['hasOld'], isnum(b_['oldKp']), isnum(b_['oldTi']), isnum(b_['oldTd'])), eq=(True, True, True, True))
+    applied = tuple(b_[k] for k in lp)
+    # (b) each kept value written NaN by a client, then Undo; (c) a tiny Ti and a huge Kp. A value that is no number
+    # (NaN, infinite, beyond 1e9) is thrown away with the whole old tuning (G17): Undo then has nothing to undo. A tiny
+    # Ti is a number: kept, and Undo refused because of what it would write.
+    for slot, bad in (('oldKp', NAN), ('oldTi', NAN), ('oldTd', NAN), ('oldTi', 1e-310), ('oldKp', 1e300)):
+        if not g(T, 'hasOld')['hasOld']:                  # thrown away by the case before: a new result, applied
+            t.check('loop settled (%s %r)' % (slot, bad), prep(T), eq=True)
+            r = run_tune(T)
+            B().set(T, 'cmd', 3)
+            B().run(2.0)
+            b_ = g(T, 'hasOld', 'oldKp', 'oldTi', 'oldTd', *lp)
+            applied = tuple(b_[k] for k in lp)
+        keep = b_[slot]
+        B().set(T, slot, bad)
+        B().run(1.0)
+        B().set(T, 'cmd', 4)
+        B().run(2.0)
+        c = g(T, 'hasOld', 'log', *lp)
+        t.data['%s_%r_undo' % (slot, bad)] = c
+        number = bad == bad and abs(bad) <= 1e9
+        t.check('%s %r, Undo: refused, the controller keeps the applied values; %s' % (
+                slot, bad, 'Undo still offered (a number)' if number else 'the old tuning thrown away (no number)'),
+                (tuple(c[k] for k in lp) == applied, c['hasOld'], 'undo refused' in (c['log'] or '')), eq=(True, number, True))
+        if number:
+            B().set(T, slot, keep)
+            B().run(1.0)
+    if not g(T, 'hasOld')['hasOld']:
+        t.check('loop settled (last)', prep(T), eq=True)
+        run_tune(T)
+        B().set(T, 'cmd', 3)
+        B().run(2.0)
+        b_ = g(T, 'hasOld', 'oldKp', 'oldTi', 'oldTd', *lp)
+    B().set(T, 'cmd', 4)
+    B().run(2.0)
+    d = g(T, 'hasOld', *lp)
+    t.data['undo_good'] = d
+    t.check('the kept values numbers: Undo puts the old Kp back, difference', round(d['lp.proportionalConstant'] - b_['oldKp'], 3),
+            -0.0015, 0.0015)
+    # (d) an earlier tuning outside today's limits (a hand Kp 2.0 above kpMax 1.5, a hand Ti 0.5 s): Undo puts it back
+    # and says so (an Undo that checked the tuner's limits refused it: the loop could not get its tuning back)
+    lim = g(T, 'kpMax', 'tiMin', 'tiMax', *lp)
+    t.check('loop settled (d)', prep(T), eq=True)
+    B().set(T, 'kpMax', 1.5)
+    B().run(1.0)
+    run_tune(T)
+    B().set(T, 'proportionalConstant', 2.0)            # the hand tuning just before Apply: what Undo must give back
+    B().set(T, 'integralConstant', 120.0)              # Ti 0.5 s
+    B().run(1.0)
+    B().set(T, 'cmd', 3)
+    B().run(2.0)
+    e = g(T, 'hasOld', 'oldKp', 'oldTi', *lp)
+    t.data['hand_apply'] = e
+    t.check('hand Kp 2.0 / Ti 0.5 s, kpMax 1.5: Apply taken, Kp within kpMax, the hand values kept',
+            (e['hasOld'], e['lp.proportionalConstant'] <= 1.5 + 1e-9, round(e['oldKp'], 3), round(e['oldTi'], 3)),
+            eq=(True, True, 2.0, 0.5))
+    B().set(T, 'cmd', 4)
+    B().run(2.0)
+    f = g(T, 'hasOld', 'log', *lp)
+    t.data['hand_undo'] = f
+    t.check('Undo puts the earlier tuning back (Kp 2.0, integral 120 = Ti 0.5 s) and names today\'s limits',
+            (f['hasOld'], round(f['lp.proportionalConstant'], 3), round(f['lp.integralConstant'], 3),
+             "outside today's limits" in (f['log'] or '')), eq=(False, 2.0, 120.0, True))
+    B().set(T, 'kpMax', lim['kpMax'])
+    for k in lp:
+        B().set(T, k.split('.')[1], lim[k])
+    B().run(1.0)
+    # (e) Apply's own check: limits changed while a result waits clamp the proposal again (tiMin 0.2, tiMax 0.5:
+    # Ti 0.5 s); Apply refuses to write a Ti under 1 s, the controller unchanged
+    t.check('loop settled (e)', prep(T), eq=True)
+    run_tune(T)
+    B().set(T, 'tiMin', 0.2)
+    B().set(T, 'tiMax', 0.5)
+    B().run(2.0)
+    B().set(T, 'cmd', 3)
+    B().run(2.0)
+    h = g(T, 'hasOld', 'log', *lp)
+    t.data['apply_ti_small'] = h
+    t.check('tiMax 0.5 while the result waits: Apply refused (would write Ti 0.5 s), the controller unchanged',
+            (h['hasOld'], 'apply refused: the proposal would write Ti' in (h['log'] or ''),
+             round(h['lp.integralConstant'], 6) == round(lim['lp.integralConstant'], 6)), eq=(False, True, True))
+    B().set(T, 'tiMin', lim['tiMin'])
+    B().set(T, 'tiMax', lim['tiMax'])
+    B().run(1.0)
+    close(T)
+    return t.save()
+
+
+def G15():
+    t = Test('G15', 'the group lock: (a) set to OTHER (no tuner of that name, no time) while no test of the group runs, '
+                    'then Start; (b) OTHER with the time of now (a live holder), then Start; (c) GF and GG in one group, '
+                    'GF runs, GG Start. Faulty build: every start refused for ever by a left-over lock. Wanted: a stale '
+                    'lock released with a log line and the start goes on; a live holder still refuses 16 and is named')
+    T, U = 'GF', 'GG'
+    t.check('loop settled', prep(T), eq=True)
+    # (a) a stale foreign lock
+    B().set(T, 'grp', 1)
+    B().run(2.0)
+    B().set(T, 'cmd', 1)
+    B().run(2.0)
+    a = g(T, 'step', 'running', 'refused', 'log', 'lock')
+    t.data['stale'] = a
+    t.check('stale lock OTHER: released (logged), the start goes on, the lock is GF\'s',
+            ('group lock of OTHER released (stale' in (a['log'] or ''), a['running'], a['lock']), eq=(True, True, True))
+    B().set(T, 'cmd', 2)
+    B().run(2.0)
+    close(T)
+    # (b) a lock with the time of now: refused 16, the holder named
+    t.check('loop settled (b)', prep(T), eq=True)
+    if tt.MODE == 'offline':                          # offline only: the bench writes the lock with its own time
+        B().set(T, 'grpLive', 1)
+        B().run(1.0)
+        B().set(T, 'cmd', 1)
+        B().run(1.0)
+        b_ = g(T, 'step', 'running', 'refused', 'reasonText')
+        t.data['live'] = b_
+        t.check('lock OTHER@now: refused 16, idle, the holder named',
+                (b_['refused'], b_['step'], 'OTHER holds the group lock' in (b_['reasonText'] or '')), eq=(16.0, 0.0, True))
+        B().set(T, 'grp', 0)
+        close(T)
+    # (c) two tuners of one group: GF runs, GG's start refused 16 naming GF, also 30 s later (the lock refreshed)
+    t.check('GG settled', prep(U), eq=True)
+    v = relay_wait(T)
+    t.check('GF in Relay', v['step'], eq=3.0)
+    B().set(U, 'cmd', 1)
+    B().run(2.0)
+    c = g(U, 'step', 'refused', 'reasonText', 'drvOk')
+    B().run(30.0)
+    B().set(U, 'cmd', 1)
+    B().run(2.0)
+    c2 = g(U, 'step', 'refused', 'reasonText', 'drvOk', 'log')
+    f = g(T, 'step', 'running')
+    t.data.update(gg=c, gg30=c2, gf=f)
+    t.check('GG start while GF runs: refused 16, idle, not driving, GF named',
+            (c['refused'], c['step'], c['drvOk'], 'GF holds the group lock' in (c['reasonText'] or '')), eq=(16.0, 0.0, False, True))
+    t.check('30 s later: still refused 16 (a live lock is not stale), GF still runs',
+            (c2['refused'], 'released' in (c2['log'] or ''), f['running']), eq=(16.0, False, True))
+    B().set(T, 'cmd', 2)
+    B().run(2.0)
+    close(T)
+    close(U)
+    return t.save()
+
+
+def G17c():
+    t = Test('G17c', 'a client writes NaN, +inf or 1e300 into the tuner Program\'s output drv while the tuner drives '
+                     'nothing (status null): the station\'s outNull (programs/_common.java). Faulty build: the value '
+                     'kept behind the null status (a reader of the value, not of the status, saw NaN). Wanted: 0 behind '
+                     'the null within one Program tick; a number within 1e9 is kept as it is')
+    T = 'GH'
+    if tt.MODE != 'station':
+        t.note('station only: the offline bench runs its own copy of outNull (offline/Prog.java; G17 checks both texts)')
+        t.notrun = True
+        return t.save()
+    Bn = B()
+    path = '/PidTune/Tune_%s' % T
+
+    def drv():
+        row = Bn._bql(path, "select name, drv.value, drv.status from program:Program where name = 'Tuner'")[1]
+        return row[1], row[2]
+    for v in ('nan', '+inf', '1e300', '33'):
+        Bn.box.set(path + '/Tuner/drv', v)
+        Bn.run(2.0)
+        got = drv()
+        t.data['drv_' + v] = got
+        want = ('33.00' if v == '33' else '0.00', '{null}')
+        t.check('drv written %s: reads %s behind the null' % (v, want[0]), tuple(got), eq=want)
+    return t.save()
+
+
+def G17b():
+    t = Test('G17b', 'a client writes NaN, +inf or 1e300 into the out slot of each control point of a loop copy and its '
+                     'tuner copy (the points and kitControl blocks, not the LoopPoint and the Programs): out is readonly, '
+                     'but the station takes an admin\'s write. A kitControl block computes only when an input changes, '
+                     'so the number would stay while its inputs hold still. Wanted: each back from its inputs within one '
+                     'TICK (5 s; nb.tick links a Ramp to every block\'s execute action), the loop at its set value')
+    T = 'GH'
+    if tt.MODE != 'station':
+        t.note('station only: the offline bench has no kitControl blocks')
+        t.notrun = True
+        return t.save()
+    import xml.etree.ElementTree as ET
+    root = ET.parse(os.path.join(HERE, 'PidTune.bog')).getroot()
+    pts = []
+    for folder in ('Model_' + T, 'Tune_' + T):
+        f = [e for e in root.iter('p') if e.get('n') == folder][0]
+        for c in f.findall('p'):
+            ty = c.get('t', '')
+            if ty.split(':')[-1] in ('NumericWritable', 'BooleanWritable', 'And', 'Not', 'Or') and c.get('n'):
+                pts.append((folder, c.get('n'), 'b' if ty.split(':')[-1] in ('BooleanWritable', 'And', 'Not', 'Or') else 'n'))
+    Bn = B()
+    base = '/PidTune'
+
+    def read(folder):
+        rows = Bn._bql('%s/%s' % (base, folder), 'select name, out from control:ControlPoint')
+        return {r[0]: Bn._val(r[1]) for r in rows[1:] if len(r) > 1}
+
+    prep(T)
+    wrong, n, sent, unsent = [], 0, 0, []
+    for folder, name, kind in pts:
+        before = read(folder).get(name)
+        for val in (('nan', '+inf', '1e300') if kind == 'n' else ('flip',)):
+            n += 1
+            v = ('false' if before in (True, 'Auto', 'true') else 'true') if kind == 'b' else val
+            try:
+                for i in range(4):                      # a BOX session expires during the test: a new one
+                    try:
+                        Bn.box.set('%s/%s/%s/out' % (base, folder, name), v)
+                        break
+                    except Exception as e:
+                        if 'Session' not in str(e) or i == 3:
+                            raise
+                        Bn.run(2)
+                        Bn.renew()
+            except Exception as e:                      # refused by the station: nothing written, fine; no session: no test
+                t.note('%s/%s out %s refused: %s' % (folder, name, val, str(e)[:60]))
+                if 'Session' in str(e):
+                    unsent.append('%s/%s %s' % (folder, name, val))
+                continue
+            sent += 1
+            Bn.run(7)
+            after = read(folder).get(name)
+            ok = (after == before and after is not None) if kind == 'b' else (   # a Boolean may read its text (Auto)
+                isnum(after) and abs(after) < 1e9)
+            if not ok:
+                wrong.append('%s/%s out=%s -> %r (before %r)' % (folder, name, val, after, before))
+    lp = g(T, 'pv', 'act')
+    for w_ in wrong[:20]:
+        t.note('not back: ' + w_)
+    t.check('every out back from its inputs within 7 s (%d writes, %d points): wrong' % (n, len(pts)), len(wrong), eq=0)
+    t.check('writes the station took (each one tested)', sent, lo=1)
+    t.check('writes lost to an expired session (not tested)', len(unsent), eq=0)
+    t.check('loop still a number (pv, act)', isnum(lp.get('pv')) and isnum(lp.get('act')), eq=True)
+    return t.save()
+
+
+def G16():
+    t = Test('G16', 'two browsers open the pop-ups of two loops at the same time. Faulty build: the trend of one showed '
+                    'the other\'s curve. Wanted: each browser sees its own loop. OFFLINE READING of the files, not a '
+                    'two-browser run: every ord of the pop-up relative to the tuner folder, the trend charts on the '
+                    'folder\'s own Err / U, and their histories named per tuner, unique in the station files')
+    import re
+    import xml.etree.ElementTree as ET
+    pxs = [p for p in (os.path.join(HERE, 'px', 'PidTune.px'),
+                       os.path.join(HERE, 'station', 'px', 'pidtune', 'PidTune.px')) if os.path.exists(p)]
+    t.check('a pop-up file found', len(pxs) >= 1, eq=True)
+    for px in pxs:
+        txt = open(px, encoding='utf-8').read()
+        ords = re.findall(r'\b(?:ord|hyperlink)="([^"]*)"', txt)
+        absol = sorted(set(o for o in ords if not o.startswith('slot:') or o.startswith('slot:/')
+                           or any(k in o for k in ('station:', 'history:', 'file:', 'local:', 'h:', 'ip:'))))
+        charts = re.findall(r'<WbViewBinding ord="([^"]*)"', txt)
+        rel = os.path.relpath(px, HERE)
+        t.data[rel] = {'ords': len(ords), 'absolute': absol, 'charts': charts}
+        t.check('%s: ords that are not relative to the tuner folder (%d ords)' % (rel, len(ords)), absol, eq=[])
+        t.check('%s: the trend charts on the folder\'s own Err and U' % rel, charts, eq=['slot:Err', 'slot:U'])
+    names, wrong, views = {}, [], set()
+    for bog in ('PidTune.bog', os.path.join('dh', 'DHT.bog')):
+        p = os.path.join(HERE, bog)
+        if not os.path.exists(p):
+            continue
+        for e in ET.parse(p).getroot().iter('p'):
+            n = e.get('n', '')
+            if not n.startswith('Tune_'):
+                continue
+            tag = n[5:]
+            for c in e.findall('p'):
+                if c.get('n') in ('Err', 'U'):
+                    for h in [x.get('v') for x in c.iter('p') if x.get('n') == 'historyName']:
+                        names.setdefault(h, []).append('%s:%s/%s' % (bog, n, c.get('n')))
+                        if h != 'PidTune_%s_%s' % (tag, c.get('n')):
+                            wrong.append((bog, n, c.get('n'), h))
+                if c.get('n') == 'Tuning':
+                    views.update(x.get('v') for x in c.iter('p') if x.get('v'))
+    dup = {h: w for h, w in names.items() if len(w) > 1}
+    t.data.update(histories=len(names), wrong=wrong, duplicates=dup, tuning_views=sorted(views))
+    t.check('trend histories found in the station files (Err and U of every tuner)', len(names), 2, None)
+    t.check('every trend history named after its own tuner (PidTune_<tag>_Err / _U)', wrong, eq=[])
+    t.check('no trend history shared by two tuners', dup, eq={})
+    t.note('a reading, not a two-browser run. The pop-up is one shared file (%s) whose ords resolve against the folder '
+           'it is the view of. A station check would need: two logins in two browsers (or two web sessions), the '
+           'Tuning views of two copies (e.g. Tune_GA and Tune_GD) open at once, a test running on one only, and per '
+           'browser the chart\'s history ids (from the web chart\'s requests) and its last values compared with that '
+           'copy\'s Err / U; also a tag used twice in one station (history names collide: nothing checks it)'
+           % ', '.join(sorted(views)))
+    return t.save()
+
+
+# ---- G17: a client writes the memory of the Programs past their pins (every slot), offline
+G17_BAD = (NAN, float('inf'), float('-inf'), 1e300, 3e38)
+G17_PROGS = (('tun', ('Tune_', 'Tuner')), ('rec', ('Tune_', 'Rec')), ('plant', ('Model_', 'Plant')))
+G17_ENDS = {}                                         # how the relay tests ended after a write (prog, end) -> count
+G17_LIMIT = 1e9                                       # a slot above this (or not a number) counts as garbage kept
+
+
+def g17_slots(like='GA'):
+    """The Program slots as generated: PidTune.bog, the copy `like` (every copy is the same Program type).
+    -> {prog: [(slot, 'n' | 'b', readonly)]}; strings, the code and links left out."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(os.path.join(HERE, 'PidTune.bog')).getroot()
+    out = {}
+    for prog, (folder, name) in G17_PROGS:
+        f = [e for e in root.iter('p') if e.get('n') == folder + like][0]
+        p = [e for e in f.findall('p') if e.get('n') == name][0]
+        sl = []
+        for c in p.findall('p'):
+            t = c.get('t', '')
+            k = 'n' if t in ('b:StatusNumeric', 'b:Double') else 'b' if t == 'b:StatusBoolean' else None
+            if k:
+                sl.append((c.get('n'), k, 'r' in (c.get('f') or '')))
+        out[prog] = sl
+    return out
+
+
+def _g17_names(sl):
+    names = []
+    for prog, _ in G17_PROGS:
+        names += ['%s.%s' % (prog, s) for s, k, ro in sl[prog] if k == 'n']
+    return names + ['lp.proportionalConstant', 'lp.integralConstant', 'lp.derivativeConstant', 'lp.minimumOutput',
+                    'lp.maximumOutput', 'act', 'lpOut', 'pv']
+
+
+def _g17_garbage(T, sl, skip=()):
+    names = [n for n in _g17_names(sl) if n not in skip]
+    v = g(T, *names)
+    return sorted(n for n in names if v[n] is None or abs(v[n]) > G17_LIMIT)
+
+
+def _g17_lp_ok(T):
+    v = g(T, 'lp.proportionalConstant', 'lp.integralConstant', 'lp.derivativeConstant', 'lp.minimumOutput', 'lp.maximumOutput')
+    return all(isnum(x) for x in v.values())
+
+
+def _g17_setup(T, ph):
+    B().ensure(T, tt.tune_of(T))
+    B().reset(T)
+    if not prep(T):
+        return False
+    if ph == 'relay':
+        v = relay_wait(T)
+        B().run(10.0)
+        return v['step'] == 3.0 and g(T, 'step')['step'] == 3.0
+    if ph in ('result', 'reload'):
+        r = run_tune(T)
+        if r['step'] != 4.0:
+            return False
+        if ph == 'reload':                            # a result applied and closed: valid result and Undo kept
+            B().set(T, 'cmd', 3)
+            B().run(2.0)
+            close(T)
+        return True
+    B().set(T, 'arm', False)
+    B().run(1.0)
+    B().set(T, 'arm', True)
+    B().run(2.0)
+    return True
+
+
+def _g17_case(T, sl, prog, slot, kind, ro, val, ph):
+    """One write: -> None (fine) or a dict saying what went wrong."""
+    if not _g17_setup(T, ph):
+        return {'why': 'setup: phase %s not reached' % ph}
+    sp = tt.LOOPS[T]['pid']['sp']
+    base = set(_g17_garbage(T, sl))                   # not there offline (tf: read on the station only)
+    orig = g(T, '%s.%s' % (prog, slot))['%s.%s' % (prog, slot)]
+    if kind == 'b':
+        val = not bool(orig)
+    B().raw(T, prog, slot, val)
+    lp_bad = 0
+    if ph == 'reload':
+        if prog == 'tun':
+            B().restart_tuner(T)
+        else:
+            B().restart_prog(T, prog)
+    for _ in range(3):                                # the ticks right after the write
+        B().run(0.5)
+        lp_bad += 0 if _g17_lp_ok(T) else 1
+    if not ro and orig is not None:                   # an input or a property: its source writes it again
+        B().raw(T, prog, slot, orig)
+    bad = []
+    if ph == 'idle' or (ph == 'reload' and prog != 'tun'):
+        B().run(120.0)
+        e = g(T, 'step', 'running', 'drvOk', 'pv')
+        if e['step'] != 0.0 or e['running'] or e['drvOk']:
+            bad.append('idle: step %s running %s drv %s' % (e['step'], e['running'], e['drvOk']))
+    elif ph == 'relay':
+        e = until(T, ['step', 'handBack'], lambda x: x['step'] not in (2.0, 3.0) and not x['handBack'], 2400)
+        B().run(120.0)
+        e = g(T, 'step', 'reason', 'running', 'drvOk', 'handBack', 'pv')
+        G17_ENDS[(prog, 'Result' if e['step'] == 4.0 else 'abort %s' % e['reason'])] = G17_ENDS.get(
+            (prog, 'Result' if e['step'] == 4.0 else 'abort %s' % e['reason']), 0) + 1
+        if e['step'] not in (4.0, 9.0) or e['running'] or e['drvOk'] or e['handBack'] or (e['step'] == 9.0 and not (e['reason'] or 0) > 0):
+            bad.append('relay: test not ended or not given back: step %s reason %s running %s drv %s' % (
+                e['step'], e['reason'], e['running'], e['drvOk']))
+    elif ph == 'result':
+        B().run(60.0)
+        e = g(T, 'step', 'drvOk', 'pv')
+        if e['step'] not in (4.0, 0.0) or e['drvOk']:
+            bad.append('result: step %s drv %s' % (e['step'], e['drvOk']))
+        if e['step'] == 4.0:
+            B().set(T, 'cmd', 3)
+            B().run(2.0)
+            lp_bad += 0 if _g17_lp_ok(T) else 1
+    else:                                             # the tuner reloaded with the value kept: it starts, Undo is safe
+        B().run(2.0)
+        B().set(T, 'cmd', 1)
+        B().run(3.0)
+        e = g(T, 'step', 'running', 'refused', 'pv')
+        if not e['running']:
+            bad.append('reload: start not taken (step %s refused %s)' % (e['step'], e['refused']))
+        B().set(T, 'cmd', 2)
+        B().run(2.0)
+        close(T)
+        B().set(T, 'cmd', 4)
+        B().run(2.0)
+        lp_bad += 0 if _g17_lp_ok(T) else 1
+        B().run(60.0)
+        e = g(T, 'pv')
+    if lp_bad:
+        bad.append('the LoopPoint got a value that is no number (%d checks)' % lp_bad)
+    gb = [n for n in _g17_garbage(T, sl) if n not in base]
+    if gb:
+        bad.append('no number kept: ' + ', '.join(gb[:8]) + (' ...' if len(gb) > 8 else ''))
+    pv = e.get('pv')
+    if not isnum(pv) or abs(pv - sp) > 2.0:
+        bad.append('loop not back at its set value: pv %s' % pv)
+    return {'why': '; '.join(bad)} if bad else None
+
+
+def G17():
+    t = Test('G17', 'a client writes NaN, +inf, -inf, 1e300 or 3e38 (a Boolean: the other value) into one slot of the '
+                    'tuner, the recorder or the plant model Program at a time, past its pins, in Idle, in Relay, while a '
+                    'Result waits, and before a reload of that Program (the value kept). Inputs and properties are '
+                    'written back by their source after one tick; outputs are left to the Program. Faulty build '
+                    '(another one): the number stays for ever, output NaN or frozen, a test that never ends. Wanted: memory '
+                    'that is no number thrown away, the block starts again from its inputs, a running test ends with its '
+                    'own abort code and gives the loop back, the LoopPoint never gets NaN, nothing stays frozen')
+    T = 'GH'
+    # outNull runs in two copies: the station's (programs/_common.java) and the bench's (offline/Prog.java). The bench
+    # runs only its own, so the station's copy is checked here as text: the same rule, a value that is no number (or
+    # beyond 1e9) is not kept behind the null status
+    import re
+    here = os.path.dirname(os.path.abspath(__file__))
+    for f in ('programs/_common.java', 'offline/Prog.java'):
+        src = open(os.path.join(here, f)).read()
+        body = re.search(r'void outNull\(String \w+\) \{(.*?)\n  \S', src, re.S)
+        t.check('%s: outNull drops a value that is no number (bad(v) || Math.abs(v) > 1e9 -> 0)' % f,
+                bool(body) and 'bad(v) || Math.abs(v) > 1e9' in body.group(1) and '0.0' in body.group(1), eq=True)
+    if tt.MODE != 'offline':
+        t.note('offline only: raw writes past the pins and a fresh loop per case are bench functions')
+        t.notrun = True
+        return t.save()
+    sl = g17_slots()
+    phases = [a for a in sys.argv[1:] if a.startswith('ph=')]
+    phases = phases[0][3:].split(',') if phases else ['idle', 'relay', 'result', 'reload']
+    fails, counts = [], {}
+    for prog, _ in G17_PROGS:
+        for ph in phases:
+            n = nf = 0
+            for slot, kind, ro in sl[prog]:
+                for val in (G17_BAD if kind == 'n' else (None,)):
+                    n += 1
+                    r = _g17_case(T, sl, prog, slot, kind, ro, val, ph)
+                    if r:
+                        nf += 1
+                        fails.append(dict(prog=prog, phase=ph, slot=slot, readonly=ro, value=repr(val) if kind == 'n' else 'flip', **r))
+            counts['%s/%s' % (prog, ph)] = (n, nf)
+            print('  %s/%s: %d writes, %d wrong' % (prog, ph, n, nf), flush=True)
+    t.data.update(slots={p: [s for s, k, ro in v] for p, v in sl.items()}, counts=counts,
+                  relay_ends={'%s: %s' % k: v for k, v in sorted(G17_ENDS.items())}, wrong=fails[:600],
+                  wrong_total=len(fails))
+    for k, (n, nf) in counts.items():
+        t.check('%s: writes that left something wrong (of %d)' % (k, n), nf, eq=0)
+    B().ensure(T, tt.tune_of(T))
+    t.note('slots from PidTune.bog (Tune_GA, Model_GA: every copy runs the same Programs); the Java fields of the '
+           'Programs (step chain, timers, peaks, the plant\'s state) are not slots and cannot be written by a client')
+    B().reset(T)
+    return t.save()
+
+
 # ---- the second reader's items on the fixed build, N<n>
 def N1():
     t = Test('N1', 'a Start written while the binding is lost: wanted: refused 13 and cleared, no test when the '
@@ -652,16 +1217,18 @@ def S2():
 
 TESTS = {'G1': G1, 'G2': G2, 'G3': G3, 'G4': G4, 'G5': G5, 'G6': G6, 'G7': G7, 'G8': G8, 'G9': G9, 'G10': G10,
          'G11': G11, 'G12': G12, 'N1': N1, 'N2': N2, 'N4': N4, 'N5': N5, 'N6': N6, 'N7': N7, 'N9': N9, 'N10': N10,
-         'N16': N16, 'S1': S1, 'S2': S2}
+         'N16': N16, 'S1': S1, 'S2': S2, 'G13': G13, 'G14': G14, 'G15': G15, 'G16': G16, 'G17': G17, 'G17b': G17b, 'G17c': G17c}
 COPIES = {'GA': ['G1', 'G3', 'G8', 'G4', 'G6', 'G11', 'N6', 'N2', 'S1'], 'GB': ['G2'], 'GC': ['G5', 'G7', 'N10'],
-          'GD': ['G9', 'G10', 'N5', 'N16'], 'GE': ['N1', 'N4', 'N7', 'N9', 'S2', 'G12']}
+          'GD': ['G9', 'G10', 'N5', 'N16'], 'GE': ['N1', 'N4', 'N7', 'N9', 'S2', 'G13', 'G14', 'G16', 'G12']}
+COPIES['GF'] = ['G15']                  # GF and GG share the group G_GF: one process for both
+COPIES['GH'] = ['G17', 'G17b', 'G17c']          # G17: offline only, the loop built again before each case; G17b: station only
 COPIES['all'] = sum(COPIES.values(), [])
-STATION_NOT_RUN = {'N5', 'S2'}          # offline only: cutting a link / two writes in one tuner tick
+STATION_NOT_RUN = {'N5', 'S2', 'G17'}   # offline only: cutting a link / two writes in one tuner tick / raw slot writes
 
 
 def main(argv):
     names = []
-    for a in argv or ['all']:
+    for a in [x for x in argv if not x.startswith('ph=')] or ['all']:   # ph=idle,relay,...: G17's phases
         names += COPIES.get(a, [a])
     # a test not made on the station (STATION_NOT_RUN) writes its file without logging in to it
     if tt.MODE == 'offline' or any(n not in STATION_NOT_RUN for n in names):

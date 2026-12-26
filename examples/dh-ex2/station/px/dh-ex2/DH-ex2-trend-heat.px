@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Niagara Presentation XML -->
+<px version="1.0" media="workbench:WbPxMedia">
+<import>
+  <module name="baja"/>
+  <module name="bajaui"/>
+  <module name="bajaux"/>
+  <module name="converters"/>
+  <module name="gx"/>
+  <module name="kitPx"/>
+  <module name="workbench"/>
+</import>
+<content>
+<CanvasPane viewSize="520.0,330.0" scale="fitRatio" background="white">
+  <Label layout="10.0,4.0,400.0,22.0" text="Heating TC2" font="bold 12.0pt SansSerif" foreground="#203040" halign="left"/>
+  <WebWidget layout="4.0,28.0,512.0,298.0" js="view:webChart:ChartWidget">
+    <Boolean name="enabled" f="3" value="true"/>
+    <WbViewBinding ord="file:^charts/dh-ex2/DH-heat.chart"/>
+    <DisplayVisibility name="titleVisibility" f="3" value="hide"/>
+    <DisplayVisibility name="legendVisibility" f="3" value="responsive"/>
+  </WebWidget>
+</CanvasPane>
+</content>
+</px>
