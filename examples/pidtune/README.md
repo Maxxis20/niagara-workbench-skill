@@ -1,5 +1,18 @@
 # pidtune: a relay PID auto-tuner, one copy per LoopPoint (Niagara 4)
 
+**Known fault in this version: the PID rule (rule 3).** It writes the derivative time in minutes
+(`derivativeConstant` = Td / 60), but the LoopPoint takes seconds. Measured on a Niagara 4.15 station: the
+derivative part is `proportionalConstant` x `derivativeConstant` x (change of the error) / (seconds since the last
+execute). It acts for one execute only and has no filter. It works on the error, so a set value step kicks too: an
+error step of -10 with gain 1 and `derivativeConstant` 1 gave -17.8 % for one execute at `executeTime` 0.5 s and
+-4.8 % at 2 s. So the derivative that acts is 60 times smaller than the Td the tuner shows. In effect the PID rule gives
+a PI with Kp = Ku / 2.2 and Ti = 2.2 Tu: use the PI rules. Do not "repair" this by multiplying by 60: with Td in
+seconds, the rule would not be safe on a loop whose dead time is much longer than its lag (offline simulation only,
+lag 5 s, sampled every 0.5 s: the step response grows without end at a dead time of 6 and 10 times the lag). The
+integral unit was measured on the same station and is right: `integralConstant` is repeats per minute (Ti = 60 /
+`integralConstant`): error 10, gain 1, 30 s: 14.84 % against 14.92 % predicted with `integralConstant` 1, 39.23 %
+against 39.36 % with 6 (one execute = 0.08 and 0.5 %).
+
 **Tuning on a real plant needs a person present.** The test steps the valve by +- `d` (10 % by default) and makes
 the measured value swing round its set value for several minutes. Someone who knows the process starts it, watches
 it, and can stop it. The tuner only proposes: nothing changes the LoopPoint until the operator presses Apply, and
@@ -14,7 +27,7 @@ per minute. TC1 has a band of 60 K: `proportionalConstant` = 100 / 60 = **1.667 
 **1.78 %/K** and `integralConstant` 60 / 33.1 = **1.81 repeats/min**. On a span other than 100 the factor
 matters: a PV of 0..50 degC with `proportionalConstant` 4 %/K is a normalised 4 x 50 / 100 = 2.0. The span is set per
 copy (`pvLo` / `pvHi` on the tuner): a wrong span gives a proposal off by the same factor. Td is written as
-`derivativeConstant` = Td / 60 (minutes, `tdUnitS` 60): **not measured**, the loops here are PI.
+`derivativeConstant` = Td / 60 (minutes, `tdUnitS` 60): **not measured** when this was written, the loops here are PI. Measured since: the LoopPoint takes seconds, see the known fault at the top.
 
 **Limits of the hand-back.** A LoopPoint has no tracking input. After an abort the tuner drove into, its output is at
 Out0 in the hand-back tick, and the LoopPoint's next output is Out0 plus its P term Kp x e: -23.72 % in T7 (PV guard,
@@ -25,7 +38,7 @@ plant gain x 8). A result kept over a reload of the tuner is shown, marked "last
 true ultimate gain (about a third below on the models here). The proposal is on the calm side.
 
 **Not tested:** the pages in other browsers than Chrome (headless, TB), a real valve (dead band, stiction, characteristic), integrating processes, a noisy fast flow loop,
-the derivative unit of a LoopPoint (rule 3, PID, and an Apply that writes a Td), users and roles (no categories or
+the derivative unit of a LoopPoint (rule 3, PID, and an Apply that writes a Td; measured since and found wrong, see the known fault at the top), users and roles (no categories or
 permissions were built: anyone who can open the page can press Apply), a confirmation dialog at Start (the page shows
 the warning as a permanent text instead), a whole-station restart during a test (T12 reloads the tuner Program), two
 starts in the same tick, an Apply after a reload, G13 (b) and G15 (b) on the station (the bench cannot write a loop's
