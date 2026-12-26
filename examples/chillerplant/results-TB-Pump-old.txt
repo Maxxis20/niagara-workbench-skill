@@ -1,0 +1,14 @@
+note: the page before the repair, run with the first version of npxclick.py. Its lines "reloaded the page; nothing invoked"
+      are the fault. Its other FAIL lines are faults of that tester version, repaired before the run on the new page:
+      a boolean judged by its facet text, a click on a page still rebuilding after a reload, a value already set.
+npxclick 2026-12-26 15:40:59  nclick-old-chiller-pump.px  view station:|slot:/ChillerPlant/P01|view:Faceplate  (8 buttons)
+  opened <station>/ord?station:%7Cslot:/ChillerPlant/P01%7Cview:Faceplate
+  FAIL Auto             #0  /ChillerPlant/P01/HOA set 2  -> reloaded the page; audit: nothing invoked
+  FAIL Hand             #0  /ChillerPlant/P01/HOA set 1  -> reloaded the page; audit: nothing invoked
+  FAIL Off              #0  /ChillerPlant/P01/HOA set 0  -> reloaded the page; audit: nothing invoked
+  ok   -10              #0  /ChillerPlant/P01/Hand_Speed set 40.0  -> no reload; audit: Invoked,/ChillerPlant/P01/Hand_Speed,set,40 %,admin
+  ok   -5               #0  /ChillerPlant/P01/Hand_Speed set 45.0  -> no reload; audit: Invoked,/ChillerPlant/P01/Hand_Speed,set,45 %,admin
+  ok   +5               #0  /ChillerPlant/P01/Hand_Speed set 55.0  -> no reload; audit: Invoked,/ChillerPlant/P01/Hand_Speed,set,55 %,admin
+  ok   +10              #0  /ChillerPlant/P01/Hand_Speed set 60.0  -> no reload; audit: Invoked,/ChillerPlant/P01/Hand_Speed,set,60 %,admin
+  ok   Reset            #0  /ChillerPlant/P01/Reset_Pulse fire  -> no reload; audit: Invoked,/ChillerPlant/P01/Reset_Pulse,fire,,admin
+FAIL: 5 of 8 buttons acted

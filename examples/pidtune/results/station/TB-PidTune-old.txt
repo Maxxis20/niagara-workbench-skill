@@ -1,0 +1,19 @@
+note: the page before the repair, run with the first version of npxclick.py. Its lines "reloaded the page; nothing invoked"
+      are the fault. Its other FAIL lines are faults of that tester version, repaired before the run on the new page:
+      a boolean judged by its facet text, a click on a page still rebuilding after a reload, a value already set.
+npxclick 2026-12-26 16:11:27  nclick-old-tune-popup.px  view station:|slot:/PidTune/Tune_A|view:Tuning  (13 buttons)
+  opened <station>/ord?station:%7Cslot:/PidTune/Tune_A%7Cview:Tuning
+  FAIL -0.1             #0  /PidTune/Tune_A/Cmd set 21  -> reloaded the page; audit: nothing invoked
+  FAIL +0.1             #0  /PidTune/Tune_A/Cmd set 22  -> reloaded the page; audit: nothing invoked
+  FAIL -10              #0  /PidTune/Tune_A/Cmd set 23  -> reloaded the page; audit: nothing invoked
+  FAIL +10              #0  /PidTune/Tune_A/Cmd set 24  -> reloaded the page; audit: nothing invoked
+  FAIL -10              #1  /PidTune/Tune_A/Cmd set 25  -> reloaded the page; audit: nothing invoked
+  FAIL +10              #1  /PidTune/Tune_A/Cmd set 26  -> reloaded the page; audit: nothing invoked
+  FAIL Start test       #0  /PidTune/Tune_A/Cmd set 1  -> reloaded the page; audit: nothing invoked
+  FAIL Abort / close    #0  /PidTune/Tune_A/Cmd set 2  -> reloaded the page; audit: nothing invoked
+  FAIL Calm PI          #0  /PidTune/Tune_A/Cmd set 11  -> reloaded the page; audit: nothing invoked
+  FAIL Fast PI          #0  /PidTune/Tune_A/Cmd set 12  -> reloaded the page; audit: nothing invoked
+  FAIL PID              #0  /PidTune/Tune_A/Cmd set 13  -> reloaded the page; audit: nothing invoked
+  FAIL Apply            #0  /PidTune/Tune_A/Cmd set 3  -> reloaded the page; audit: nothing invoked
+  FAIL Undo             #0  /PidTune/Tune_A/Cmd set 4  -> reloaded the page; audit: nothing invoked
+FAIL: 0 of 13 buttons acted

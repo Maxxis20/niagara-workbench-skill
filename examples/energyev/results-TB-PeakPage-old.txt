@@ -1,0 +1,9 @@
+npxclick 2026-12-26 17:42:37  nclick-old-ev-peak.px  view station:|slot:/EnergyEV|view:PeakPage  (6 buttons)
+  opened <station>/ord?station:%7Cslot:/EnergyEV%7Cview:PeakPage
+  ok   -5               #0  /EnergyEV/Peak/Limit_kW set 115.0  -> no reload; audit: Invoked,/EnergyEV/Peak/Limit_kW,set,115.0 kW,admin
+  ok   +5               #0  /EnergyEV/Peak/Limit_kW set 125.0  -> no reload; audit: Invoked,/EnergyEV/Peak/Limit_kW,set,125.0 kW,admin
+  FAIL 60 min           #0  /EnergyEV/Peak/Period_min set 60  -> reloaded the page; audit: nothing invoked
+  FAIL 15 min           #0  /EnergyEV/Peak/Period_min set 15  -> reloaded the page; audit: nothing invoked
+  FAIL Raise            #0  /EnergyEV/Peak/Raise_To_Month_Peak set true  -> reloaded the page; audit: nothing invoked
+  FAIL Fixed            #0  /EnergyEV/Peak/Raise_To_Month_Peak set false  -> reloaded the page; audit: nothing invoked
+FAIL: 2 of 6 buttons acted

@@ -1,0 +1,4 @@
+W1 2026-12-26 17:56 /ChillerPlant/P01 view Faceplate in Workbench (iC Workbench 4.15), the page with typed action arguments
+  click on Hand: 26-Dec-26 5:56:08.360 PM EET,Invoked,/ChillerPlant/P01/HOA,set,1,admin
+  click on Auto: 26-Dec-26 5:56:17.775 PM EET,Invoked,/ChillerPlant/P01/HOA,set,2,admin
+W1 PASS (both invoked with the button's value)

@@ -1,0 +1,5 @@
+npxclick 2026-12-26 17:03:56  Prices.px  view station:|slot:/EnergyEV|view:Prices  (2 buttons)
+  opened <station>/ord?station:%7Cslot:/EnergyEV%7Cview:Prices
+  ok   Bridge           #0  /EnergyEV/Price/Price_Src set 0.0  -> no reload; audit: Invoked,/EnergyEV/Price/Price_Src,set,0,admin
+  ok   Test profile     #0  /EnergyEV/Price/Price_Src set 1.0  -> no reload; audit: Invoked,/EnergyEV/Price/Price_Src,set,1,admin
+PASS: 2 of 2 buttons acted

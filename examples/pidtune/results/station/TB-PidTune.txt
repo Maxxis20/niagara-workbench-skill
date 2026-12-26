@@ -1,0 +1,16 @@
+npxclick 2026-12-26 17:12:42  PidTune.px  view station:|slot:/PidTune/Tune_A|view:Tuning  (13 buttons)
+  opened <station>/ord?station:%7Cslot:/PidTune/Tune_A%7Cview:Tuning
+  ok   -0.1             #0  /PidTune/Tune_A/Cmd set 21.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,21,admin
+  ok   +0.1             #0  /PidTune/Tune_A/Cmd set 22.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,22,admin
+  ok   -10              #0  /PidTune/Tune_A/Cmd set 23.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,23,admin
+  ok   +10              #0  /PidTune/Tune_A/Cmd set 24.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,24,admin
+  ok   -10              #1  /PidTune/Tune_A/Cmd set 25.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,25,admin
+  ok   +10              #1  /PidTune/Tune_A/Cmd set 26.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,26,admin
+  ok   Start test       #0  /PidTune/Tune_A/Cmd set 1.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,1,admin
+  ok   Abort / close    #0  /PidTune/Tune_A/Cmd set 2.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,2,admin
+  ok   Calm PI          #0  /PidTune/Tune_A/Cmd set 11.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,11,admin
+  ok   Fast PI          #0  /PidTune/Tune_A/Cmd set 12.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,12,admin
+  ok   PID              #0  /PidTune/Tune_A/Cmd set 13.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,13,admin
+  ok   Apply            #0  /PidTune/Tune_A/Cmd set 3.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,3,admin
+  ok   Undo             #0  /PidTune/Tune_A/Cmd set 4.0  -> no reload; audit: Invoked,/PidTune/Tune_A/Cmd,set,4,admin
+PASS: 13 of 13 buttons acted

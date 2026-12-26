@@ -1,0 +1,27 @@
+npxclick 2026-12-26 17:09:55  Room.px  view station:|slot:/Floor1/CR101|view:Room  (24 buttons)
+  opened <station>/ord?station:%7Cslot:/Floor1/CR101%7Cview:Room
+  ok   Auto             #0  /Floor1/CR101/Set/Mode_Ovr set 0.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/Mode_Ovr,set,0,admin
+  ok   Occ.             #0  /Floor1/CR101/Set/Mode_Ovr set 1.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/Mode_Ovr,set,1,admin
+  ok   Stby             #0  /Floor1/CR101/Set/Mode_Ovr set 2.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/Mode_Ovr,set,2,admin
+  ok   Unocc            #0  /Floor1/CR101/Set/Mode_Ovr set 3.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/Mode_Ovr,set,3,admin
+  ok   -50              #0  /Floor1/CR101/Set/CO2_SP set 750.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/CO2_SP,set,750 ppm,admin
+  ok   +50              #0  /Floor1/CR101/Set/CO2_SP set 850.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/CO2_SP,set,850 ppm,admin
+  ok   -50              #1  /Floor1/CR101/Set/CO2_Lim set 950.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/CO2_Lim,set,950 ppm,admin
+  ok   +50              #1  /Floor1/CR101/Set/CO2_Lim set 1050.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/CO2_Lim,set,1050 ppm,admin
+  ok   -5               #0  /Floor1/CR101/Set/RH_Lim set 55.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/RH_Lim,set,55 %RH,admin
+  ok   +5               #0  /Floor1/CR101/Set/RH_Lim set 65.0  -> no reload; audit: Invoked,/Floor1/CR101/Set/RH_Lim,set,65 %RH,admin
+  ok   -0.5             #0  /Floor1/CR101/Set/Offset set -0.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/Offset,set, -0.5 K,admin
+  ok   +0.5             #0  /Floor1/CR101/Set/Offset set 0.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/Offset,set,0.5 K,admin
+  ok   -                #0  /Floor1/CR101/Set/H_Occ set 20.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/H_Occ,set,20.5 °C,admin
+  ok   +                #0  /Floor1/CR101/Set/H_Occ set 21.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/H_Occ,set,21.5 °C,admin
+  ok   -                #1  /Floor1/CR101/Set/C_Occ set 23.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/C_Occ,set,23.5 °C,admin
+  ok   +                #1  /Floor1/CR101/Set/C_Occ set 24.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/C_Occ,set,24.5 °C,admin
+  ok   -                #2  /Floor1/CR101/Set/H_Stby set 18.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/H_Stby,set,18.5 °C,admin
+  ok   +                #2  /Floor1/CR101/Set/H_Stby set 19.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/H_Stby,set,19.5 °C,admin
+  ok   -                #3  /Floor1/CR101/Set/C_Stby set 25.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/C_Stby,set,25.5 °C,admin
+  ok   +                #3  /Floor1/CR101/Set/C_Stby set 26.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/C_Stby,set,26.5 °C,admin
+  ok   -                #4  /Floor1/CR101/Set/H_Unocc set 15.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/H_Unocc,set,15.5 °C,admin
+  ok   +                #4  /Floor1/CR101/Set/H_Unocc set 16.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/H_Unocc,set,16.5 °C,admin
+  ok   -                #5  /Floor1/CR101/Set/C_Unocc set 27.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/C_Unocc,set,27.5 °C,admin
+  ok   +                #5  /Floor1/CR101/Set/C_Unocc set 28.5  -> no reload; audit: Invoked,/Floor1/CR101/Set/C_Unocc,set,28.5 °C,admin
+PASS: 24 of 24 buttons acted

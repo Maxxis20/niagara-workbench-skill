@@ -1,0 +1,61 @@
+npxclick 2026-12-26 17:44:14  nclick-old-yard-outlet.px  view station:|slot:/Yard/Outlets/P01|view:Faceplate  (58 buttons)
+  opened <station>/ord?station:%7Cslot:/Yard/Outlets/P01%7Cview:Faceplate
+  ok   -1 h             #0  /Yard/Outlets/P01/Dep_Mon set 6.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Mon,set,6.00 hr,admin
+  ok   -15              #0  /Yard/Outlets/P01/Dep_Mon set 6.75  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Mon,set,6.75 hr,admin
+  ok   +15              #0  /Yard/Outlets/P01/Dep_Mon set 7.25  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Mon,set,7.25 hr,admin
+  ok   +1 h             #0  /Yard/Outlets/P01/Dep_Mon set 8.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Mon,set,8.00 hr,admin
+  FAIL 07:00            #0  /Yard/Outlets/P01/Dep_Mon set 7  -> reloaded the page; audit: nothing invoked
+  FAIL none             #0  /Yard/Outlets/P01/Dep_Mon set -1  -> reloaded the page; audit: nothing invoked
+  ok   -1 h             #1  /Yard/Outlets/P01/Dep_Tue set 6.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Tue,set,6.00 hr,admin
+  ok   -15              #1  /Yard/Outlets/P01/Dep_Tue set 6.75  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Tue,set,6.75 hr,admin
+  ok   +15              #1  /Yard/Outlets/P01/Dep_Tue set 7.25  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Tue,set,7.25 hr,admin
+  ok   +1 h             #1  /Yard/Outlets/P01/Dep_Tue set 8.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Tue,set,8.00 hr,admin
+  FAIL 07:00            #1  /Yard/Outlets/P01/Dep_Tue set 7  -> reloaded the page; audit: nothing invoked
+  FAIL none             #1  /Yard/Outlets/P01/Dep_Tue set -1  -> reloaded the page; audit: nothing invoked
+  ok   -1 h             #2  /Yard/Outlets/P01/Dep_Wed set 6.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Wed,set,6.00 hr,admin
+  ok   -15              #2  /Yard/Outlets/P01/Dep_Wed set 6.75  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Wed,set,6.75 hr,admin
+  ok   +15              #2  /Yard/Outlets/P01/Dep_Wed set 7.25  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Wed,set,7.25 hr,admin
+  ok   +1 h             #2  /Yard/Outlets/P01/Dep_Wed set 8.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Wed,set,8.00 hr,admin
+  FAIL 07:00            #2  /Yard/Outlets/P01/Dep_Wed set 7  -> reloaded the page; audit: nothing invoked
+  FAIL none             #2  /Yard/Outlets/P01/Dep_Wed set -1  -> reloaded the page; audit: nothing invoked
+  ok   -1 h             #3  /Yard/Outlets/P01/Dep_Thu set 6.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Thu,set,6.00 hr,admin
+  ok   -15              #3  /Yard/Outlets/P01/Dep_Thu set 6.75  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Thu,set,6.75 hr,admin
+  ok   +15              #3  /Yard/Outlets/P01/Dep_Thu set 7.25  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Thu,set,7.25 hr,admin
+  ok   +1 h             #3  /Yard/Outlets/P01/Dep_Thu set 8.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Thu,set,8.00 hr,admin
+  FAIL 07:00            #3  /Yard/Outlets/P01/Dep_Thu set 7  -> reloaded the page; audit: nothing invoked
+  FAIL none             #3  /Yard/Outlets/P01/Dep_Thu set -1  -> reloaded the page; audit: nothing invoked
+  ok   -1 h             #4  /Yard/Outlets/P01/Dep_Fri set 6.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Fri,set,6.00 hr,admin
+  ok   -15              #4  /Yard/Outlets/P01/Dep_Fri set 6.75  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Fri,set,6.75 hr,admin
+  ok   +15              #4  /Yard/Outlets/P01/Dep_Fri set 7.25  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Fri,set,7.25 hr,admin
+  ok   +1 h             #4  /Yard/Outlets/P01/Dep_Fri set 8.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Fri,set,8.00 hr,admin
+  FAIL 07:00            #4  /Yard/Outlets/P01/Dep_Fri set 7  -> reloaded the page; audit: nothing invoked
+  FAIL none             #4  /Yard/Outlets/P01/Dep_Fri set -1  -> reloaded the page; audit: nothing invoked
+  ok   -1 h             #5  /Yard/Outlets/P01/Dep_Sat set -2.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Sat,set, -2.00 hr,admin
+  ok   -15              #5  /Yard/Outlets/P01/Dep_Sat set -1.25  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Sat,set, -1.25 hr,admin
+  ok   +15              #5  /Yard/Outlets/P01/Dep_Sat set -0.75  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Sat,set, -0.75 hr,admin
+  ok   +1 h             #5  /Yard/Outlets/P01/Dep_Sat set 0.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Sat,set,0.00 hr,admin
+  FAIL 07:00            #5  /Yard/Outlets/P01/Dep_Sat set 7  -> reloaded the page; audit: nothing invoked
+  FAIL none             #5  /Yard/Outlets/P01/Dep_Sat set -1  -> reloaded the page; audit: nothing invoked
+  ok   -1 h             #6  /Yard/Outlets/P01/Dep_Sun set -2.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Sun,set, -2.00 hr,admin
+  ok   -15              #6  /Yard/Outlets/P01/Dep_Sun set -1.25  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Sun,set, -1.25 hr,admin
+  ok   +15              #6  /Yard/Outlets/P01/Dep_Sun set -0.75  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Sun,set, -0.75 hr,admin
+  ok   +1 h             #6  /Yard/Outlets/P01/Dep_Sun set 0.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/Dep_Sun,set,0.00 hr,admin
+  FAIL 07:00            #6  /Yard/Outlets/P01/Dep_Sun set 7  -> reloaded the page; audit: nothing invoked
+  FAIL none             #6  /Yard/Outlets/P01/Dep_Sun set -1  -> reloaded the page; audit: nothing invoked
+  FAIL 06:00            #0  /Yard/Outlets/P01/One_Off set 6  -> reloaded the page; audit: nothing invoked
+  FAIL 07:00            #7  /Yard/Outlets/P01/One_Off set 7  -> reloaded the page; audit: nothing invoked
+  FAIL 08:00            #0  /Yard/Outlets/P01/One_Off set 8  -> reloaded the page; audit: nothing invoked
+  FAIL Cancel           #0  /Yard/Outlets/P01/One_Off set -1  -> reloaded the page; audit: nothing invoked
+  ok   -1 h             #7  /Yard/Outlets/P01/One_Off set -2.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/One_Off,set, -2.00 hr,admin
+  ok   -15              #7  /Yard/Outlets/P01/One_Off set -1.25  -> no reload; audit: Invoked,/Yard/Outlets/P01/One_Off,set, -1.25 hr,admin
+  ok   +15              #7  /Yard/Outlets/P01/One_Off set -0.75  -> no reload; audit: Invoked,/Yard/Outlets/P01/One_Off,set, -0.75 hr,admin
+  ok   +1 h             #7  /Yard/Outlets/P01/One_Off set 0.0  -> no reload; audit: Invoked,/Yard/Outlets/P01/One_Off,set,0.00 hr,admin
+  FAIL Allow            #0  /Yard/Outlets/P01/Cabin_En set true  -> reloaded the page; audit: nothing invoked
+  FAIL Block            #0  /Yard/Outlets/P01/Cabin_En set false  -> reloaded the page; audit: nothing invoked
+  FAIL Start            #0  /Yard/Outlets/P01/Manual_On set true  -> reloaded the page; audit: nothing invoked
+  FAIL Stop             #0  /Yard/Outlets/P01/Manual_On set false  -> reloaded the page; audit: nothing invoked
+  FAIL Enable           #0  /Yard/Outlets/P01/Enabled set true  -> reloaded the page; audit: nothing invoked
+  FAIL Disable          #0  /Yard/Outlets/P01/Enabled set false  -> reloaded the page; audit: nothing invoked
+  FAIL Reset            #0  /Yard/Outlets/P01/Reset set true  -> reloaded the page; audit: nothing invoked
+  FAIL Release          #0  /Yard/Outlets/P01/Reset set false  -> reloaded the page; audit: nothing invoked
+FAIL: 32 of 58 buttons acted

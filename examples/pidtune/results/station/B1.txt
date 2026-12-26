@@ -1,0 +1,10 @@
+B1 2026-12-26 17:56:28 /PidTune/Tune_A view Tuning
+  rule before: 3.00
+15:56:35.280 button "Fast PI" at 371,647 (37x16) in SPAN.-t-Label-text < DIV.ux-Label-content < SPAN.defaultNssFont.ux-Label.-t-Label-cursor-pointer < BUTTON < 
+15:56:47.423   answer to the event ifier=false&_lastUpdated=1798300598793&content.top=0&content.left=0&id=mousedown: setTimeout(function(){ hx.poll(); }, 100);
+  ok   click on Fast PI: rule 3.00 -> 2.00
+15:56:56.012 button "Calm PI" at 189,647 (43x16) in SPAN.-t-Label-text < DIV.ux-Label-content < SPAN.defaultNssFont.ux-Label.-t-Label-cursor-pointer < BUTTON < 
+15:57:08.143   answer to the event ifier=false&_lastUpdated=1798300619524&content.top=0&content.left=0&id=mousedown: setTimeout(function(){ hx.poll(); }, 100);
+  ok   click on Calm PI: rule 2.00 -> 1.00
+  log                        26-Dec-26 5:57 PM EET A rule calm PI (Tyreus-Luyben) {ok} baja:StatusString  (added slot)
+B1 PASS

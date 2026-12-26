@@ -121,7 +121,9 @@
     </BoundLabel>
     <Label layout="660.0,72.0,200.0,20.0" text="Strategy" font="bold 13.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <ImageButton layout="660.0,100.0,104.0,26.0" text="First come">
-      <ActionBinding ord="slot:Set/Strategy/set" widgetEvent="actionPerformed" actionArg="0"/>
+      <ActionBinding ord="slot:Set/Strategy/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="0.0"/>
+      </ActionBinding>
     </ImageButton>
     <Ellipse fill="#1e8e3e" stroke="#203040" pen="1.5" geom="772.0,107.0,12.0,12.0">
       <ValueBinding ord="slot:Status/Is_EDF/out">
@@ -132,7 +134,9 @@
       </ValueBinding>
     </Ellipse>
     <ImageButton layout="796.0,100.0,160.0,26.0" text="Earliest departure">
-      <ActionBinding ord="slot:Set/Strategy/set" widgetEvent="actionPerformed" actionArg="1"/>
+      <ActionBinding ord="slot:Set/Strategy/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="1.0"/>
+      </ActionBinding>
     </ImageButton>
     <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="964.0,107.0,12.0,12.0">
       <ValueBinding ord="slot:Status/Is_EDF/out">

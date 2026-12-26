@@ -440,10 +440,14 @@
       </BoundLabelBinding>
     </BoundLabel>
     <ImageButton layout="844.0,102.0,64.0,26.0" text="Auto">
-      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed" actionArg="true"/>
+      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="true"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="914.0,102.0,64.0,26.0" text="Off">
-      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed" actionArg="false"/>
+      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="false"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="686.0,140.0,90.0,18.0" text="free cooling" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <BoundLabel layout="776.0,140.0,66.0,18.0" font="bold 11.0pt SansSerif" halign="left">
@@ -459,10 +463,14 @@
       </BoundLabelBinding>
     </BoundLabel>
     <ImageButton layout="844.0,136.0,64.0,26.0" text="Enable">
-      <ActionBinding ord="slot:Set/FC_Enable/set" widgetEvent="actionPerformed" actionArg="true"/>
+      <ActionBinding ord="slot:Set/FC_Enable/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="true"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="914.0,136.0,64.0,26.0" text="Disable">
-      <ActionBinding ord="slot:Set/FC_Enable/set" widgetEvent="actionPerformed" actionArg="false"/>
+      <ActionBinding ord="slot:Set/FC_Enable/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="false"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="686.0,176.0,150.0,18.0" text="latched faults" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <ImageButton layout="844.0,172.0,134.0,26.0" text="Fault reset">
@@ -471,13 +479,19 @@
     <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="672.0,224.0,320.0,164.0"/>
     <Label layout="688.0,234.0,288.0,27.0" text="Lead chiller" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
     <ImageButton layout="686.0,264.0,64.0,26.0" text="Auto">
-      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed" actionArg="0"/>
+      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="0.0"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="756.0,264.0,64.0,26.0" text="CH01">
-      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed" actionArg="1"/>
+      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="1.0"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="826.0,264.0,64.0,26.0" text="CH02">
-      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed" actionArg="2"/>
+      <ActionBinding ord="slot:Set/Lead_Sel/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="2.0"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="900.0,269.0,28.0,16.0" text="set" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
     <BoundLabel layout="928.0,268.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">
@@ -518,13 +532,19 @@
     <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="672.0,396.0,320.0,228.0"/>
     <Label layout="688.0,406.0,288.0,27.0" text="Secondary pumps" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
     <ImageButton layout="686.0,436.0,64.0,26.0" text="Auto">
-      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed" actionArg="0"/>
+      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="0.0"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="756.0,436.0,64.0,26.0" text="P11">
-      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed" actionArg="1"/>
+      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="1.0"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="826.0,436.0,64.0,26.0" text="P12">
-      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed" actionArg="2"/>
+      <ActionBinding ord="slot:Set/Duty_Sel/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="2.0"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="900.0,441.0,28.0,16.0" text="set" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
     <BoundLabel layout="928.0,440.0,52.0,18.0" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left">

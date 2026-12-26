@@ -1,0 +1,6 @@
+npxclick 2026-12-26 16:54:29  Plant.px  view station:|slot:/ChillerPlant|view:Plant  (3 buttons)
+  opened <station>/ord?station:%7Cslot:/ChillerPlant%7Cview:Plant
+  ok   Auto             #0  /ChillerPlant/Set/Plant_Auto set true  -> no reload; audit: Invoked,/ChillerPlant/Set/Plant_Auto,set,auto,admin
+  ok   Off              #0  /ChillerPlant/Set/Plant_Auto set false  -> no reload; audit: Invoked,/ChillerPlant/Set/Plant_Auto,set,off,admin
+  ok   Fault reset      #0  /ChillerPlant/Set/Fault_Reset fire  -> no reload; audit: Invoked,/ChillerPlant/Set/Fault_Reset,fire,,admin
+PASS: 3 of 3 buttons acted

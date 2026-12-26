@@ -85,7 +85,9 @@
     </BoundLabelBinding>
   </BoundLabel>
   <ImageButton layout="22.0,142.0,56.0,26.0" text="Auto">
-    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed" actionArg="0"/>
+    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="0.0"/>
+    </ActionBinding>
   </ImageButton>
   <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="81.0,150.0,10.0,10.0">
     <ValueBinding ord="slot:Ctrl/Ovr_Auto/out">
@@ -96,7 +98,9 @@
     </ValueBinding>
   </Ellipse>
   <ImageButton layout="98.0,142.0,56.0,26.0" text="Occ.">
-    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed" actionArg="1"/>
+    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="157.0,150.0,10.0,10.0">
     <ValueBinding ord="slot:Ctrl/Ovr_1/out">
@@ -107,7 +111,9 @@
     </ValueBinding>
   </Ellipse>
   <ImageButton layout="174.0,142.0,56.0,26.0" text="Stby">
-    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed" actionArg="2"/>
+    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="2.0"/>
+    </ActionBinding>
   </ImageButton>
   <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="233.0,150.0,10.0,10.0">
     <ValueBinding ord="slot:Ctrl/Ovr_2/out">
@@ -118,7 +124,9 @@
     </ValueBinding>
   </Ellipse>
   <ImageButton layout="250.0,142.0,56.0,26.0" text="Unocc">
-    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed" actionArg="3"/>
+    <ActionBinding ord="slot:Set/Mode_Ovr/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="3.0"/>
+    </ActionBinding>
   </ImageButton>
   <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="309.0,150.0,10.0,10.0">
     <ValueBinding ord="slot:Ctrl/Ovr_3/out">

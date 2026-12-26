@@ -1,0 +1,15 @@
+note: the page before the repair, run with the first version of npxclick.py. Its lines "reloaded the page; nothing invoked"
+      are the fault. Its other FAIL lines are faults of that tester version, repaired before the run on the new page:
+      a boolean judged by its facet text, a click on a page still rebuilding after a reload, a value already set.
+npxclick 2026-12-26 16:09:52  nclick-old-dh-overview.px  view station:|slot:/DH|view:Overview  (9 buttons)
+  opened <station>/ord?station:%7Cslot:/DH%7Cview:Overview
+  ok   -1               #0  /DH/Sim/SIM_TOUT set -6.0  -> no reload; audit: Invoked,/DH/Sim/SIM_TOUT,set, -6.0 °C,admin
+  ok   +1               #0  /DH/Sim/SIM_TOUT set -4.0  -> no reload; audit: Invoked,/DH/Sim/SIM_TOUT,set, -4.0 °C,admin
+  FAIL 0                #0  /DH/Sim/SIM_TAP set 0.0  -> reloaded the page; audit: nothing invoked
+  FAIL 6                #0  /DH/Sim/SIM_TAP set 6.0  -> reloaded the page; audit: nothing invoked
+  FAIL 12               #0  /DH/Sim/SIM_TAP set 12.0  -> reloaded the page; audit: nothing invoked
+  FAIL Trip             #0  /DH/Sim/P1_TRIP set true  -> reloaded the page; audit: nothing invoked
+  FAIL Reset            #0  /DH/Sim/P1_TRIP set false  -> reloaded the page; audit: nothing invoked
+  FAIL Trip             #1  /DH/Sim/P2_TRIP set true  -> reloaded the page; audit: nothing invoked
+  FAIL Reset            #1  /DH/Sim/P2_TRIP set false  -> reloaded the page; audit: nothing invoked
+FAIL: 2 of 9 buttons acted

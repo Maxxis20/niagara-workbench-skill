@@ -29,10 +29,14 @@
       </BoundLabelBinding>
     </BoundLabel>
     <ImageButton layout="312.0,20.0,60.0,26.0" text="Auto">
-      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed" actionArg="true"/>
+      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="true"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="378.0,20.0,60.0,26.0" text="Off">
-      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed" actionArg="false"/>
+      <ActionBinding ord="slot:Set/Plant_Auto/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="false"/>
+      </ActionBinding>
     </ImageButton>
     <BoundLabel layout="450.0,23.0,160.0,20.0" font="11.0pt SansSerif" foreground="#2b2f33" halign="left">
       <BoundLabelBinding ord="slot:Status/Step_Text" statusEffect="none">

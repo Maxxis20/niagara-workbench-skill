@@ -566,6 +566,15 @@ lamp).
 - No Program objects: everything is kitControl blocks, which costs about 515 components per room (the PI with
   tracking alone is 2 x 28 blocks). A Program per loop would be smaller; the sheets would no longer show the logic.
 
+## Buttons in a browser
+
+Until 2026-12-26 the 4 buttons of the room pop-up `Room.px` that set a value did nothing when clicked in a browser (in
+Workbench they worked): the argument of each `ActionBinding` was written as a text attribute, and the station answers
+such a click with a page reload and invokes nothing. The generator (the skill's `npx.button()`) now writes the argument
+typed; the pages look as before. Test: the skill's `scripts/npxclick.py` clicks every button of a page in headless
+Chrome and reads the station's audit after each click (the action invoked, with the button's value), then writes the
+old value back. Results: `results-TB-Room.txt`; each `-old` file is the page before the repair (its value buttons fail).
+
 ## Not tested / not done
 
 - A JACE, real VAV boxes, valves or sensors: everything ran on a soft station against the plant models, except

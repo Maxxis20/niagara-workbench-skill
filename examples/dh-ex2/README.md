@@ -218,12 +218,21 @@ four faults (their records are not shipped); each was repaired and T8 passes in 
   `./test.sh settle`. Without it the heating curve reads the filtered outdoor value rising from 0 for most of an
   hour; in summer weather P2 would run until the filter and then the 3600 s summer delay have passed.
 
+## Buttons in a browser
+
+Until 2026-12-26 the 7 buttons of the operator page `DH-ex2.px` (and as many in the `--svg` / `--lib` variants, not clicked) that set a value did nothing when clicked in a browser (in
+Workbench they worked): the argument of each `ActionBinding` was written as a text attribute, and the station answers
+such a click with a page reload and invokes nothing. The generator (the skill's `npx.button()`) now writes the argument
+typed; the pages look as before. Test: the skill's `scripts/npxclick.py` clicks every button of a page in headless
+Chrome and reads the station's audit after each click (the action invoked, with the button's value), then writes the
+old value back. Results: `results/TB-Overview.txt`; each `-old` file is the page before the repair (its value buttons fail).
+
 ## Not tested
 
 The temperature alarms and the summer stop at their own delays (300 s, 600 s, 3600 s: T9 runs them at 20 s); T8 on the build
 with the And blocks after the delays (above); a whole station restart
 (only the settle step after an apply); a sensor with a `{down}` or `{stale}` status from a real driver (the tests cut
-the link, which gives `{null}`, and write not-a-number); the page in a browser; the `--svg` / `--lib` page variants
+the link, which gives `{null}`, and write not-a-number); the page in a browser beyond its buttons (clicked in headless Chrome, above); the `--svg` / `--lib` page variants
 on the station; what the trend pop-ups' charts draw (they open, with their series, but start at the range "Today"
 and scale their own axes: their curves were not checked against the histories); a real plant, valves or pumps; bad numbers into the plant model's own properties (it is the test rig: a far value
 there reads as a sensor out of range, the case of T6), into Boolean outputs, and into the `out` of every block (T8

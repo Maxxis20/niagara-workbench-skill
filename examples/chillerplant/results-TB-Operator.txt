@@ -1,0 +1,92 @@
+npxclick 2026-12-26 17:17:36  Operator.px  view station:|slot:/ChillerPlant|view:Operator  (89 buttons)
+  opened <station>/ord?station:%7Cslot:/ChillerPlant%7Cview:Operator
+  ok   -0.5             #0  /ChillerPlant/Set/CHW_Min set 6.5  -> no reload; audit: Invoked,/ChillerPlant/Set/CHW_Min,set,6.5 °C,admin
+  ok   +0.5             #0  /ChillerPlant/Set/CHW_Min set 7.5  -> no reload; audit: Invoked,/ChillerPlant/Set/CHW_Min,set,7.5 °C,admin
+  ok   -0.5             #1  /ChillerPlant/Set/CHW_Max set 13.5  -> no reload; audit: Invoked,/ChillerPlant/Set/CHW_Max,set,13.5 °C,admin
+  ok   +0.5             #1  /ChillerPlant/Set/CHW_Max set 14.5  -> no reload; audit: Invoked,/ChillerPlant/Set/CHW_Max,set,14.5 °C,admin
+  ok   -5               #0  /ChillerPlant/Set/DP_Min set 20.0  -> no reload; audit: Invoked,/ChillerPlant/Set/DP_Min,set,20 kPa,admin
+  ok   +5               #0  /ChillerPlant/Set/DP_Min set 30.0  -> no reload; audit: Invoked,/ChillerPlant/Set/DP_Min,set,30 kPa,admin
+  ok   -5               #1  /ChillerPlant/Set/DP_Max set 55.0  -> no reload; audit: Invoked,/ChillerPlant/Set/DP_Max,set,55 kPa,admin
+  ok   +5               #1  /ChillerPlant/Set/DP_Max set 65.0  -> no reload; audit: Invoked,/ChillerPlant/Set/DP_Max,set,65 kPa,admin
+  ok   -5               #2  /ChillerPlant/Set/TR_Start set 45.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Start,set,45 %,admin
+  ok   +5               #2  /ChillerPlant/Set/TR_Start set 55.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Start,set,55 %,admin
+  ok   -60              #0  /ChillerPlant/Set/TR_Freeze set 540.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Freeze,set,540 s,admin
+  ok   +60              #0  /ChillerPlant/Set/TR_Freeze set 660.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Freeze,set,660 s,admin
+  ok   -60              #1  /ChillerPlant/Set/TR_Interval set 240.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Interval,set,240 s,admin
+  ok   +60              #1  /ChillerPlant/Set/TR_Interval set 360.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Interval,set,360 s,admin
+  ok   -1               #0  /ChillerPlant/Set/TR_Ignore set 0.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Ignore,set,0,admin
+  ok   +1               #0  /ChillerPlant/Set/TR_Ignore set 2.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Ignore,set,2,admin
+  ok   -0.5             #2  /ChillerPlant/Set/TR_Trim set -2.5  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Trim,set, -2.5 %,admin
+  ok   +0.5             #2  /ChillerPlant/Set/TR_Trim set -1.5  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Trim,set, -1.5 %,admin
+  ok   -0.5             #3  /ChillerPlant/Set/TR_Respond set 2.5  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Respond,set,2.5 %,admin
+  ok   +0.5             #3  /ChillerPlant/Set/TR_Respond set 3.5  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_Respond,set,3.5 %,admin
+  ok   -1               #1  /ChillerPlant/Set/TR_MaxResp set 6.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_MaxResp,set,6.0 %,admin
+  ok   +1               #1  /ChillerPlant/Set/TR_MaxResp set 8.0  -> no reload; audit: Invoked,/ChillerPlant/Set/TR_MaxResp,set,8.0 %,admin
+  ok   -1               #2  /ChillerPlant/Set/Dem_On_Pct set 9.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Dem_On_Pct,set,9 %,admin
+  ok   +1               #2  /ChillerPlant/Set/Dem_On_Pct set 11.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Dem_On_Pct,set,11 %,admin
+  ok   -30              #0  /ChillerPlant/Set/Dem_On_Delay set 90.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Dem_On_Delay,set,90 s,admin
+  ok   +30              #0  /ChillerPlant/Set/Dem_On_Delay set 150.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Dem_On_Delay,set,150 s,admin
+  ok   -1               #3  /ChillerPlant/Set/Dem_Off_Pct set 4.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Dem_Off_Pct,set,4 %,admin
+  ok   +1               #3  /ChillerPlant/Set/Dem_Off_Pct set 6.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Dem_Off_Pct,set,6 %,admin
+  ok   -60              #2  /ChillerPlant/Set/Dem_Off_Delay set 1140.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Dem_Off_Delay,set,1140 s,admin
+  ok   +60              #2  /ChillerPlant/Set/Dem_Off_Delay set 1260.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Dem_Off_Delay,set,1260 s,admin
+  ok   -0.5             #4  /ChillerPlant/Set/Part_In set 7.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Part_In,set,7.5 K,admin
+  ok   +0.5             #4  /ChillerPlant/Set/Part_In set 8.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Part_In,set,8.5 K,admin
+  ok   -0.5             #5  /ChillerPlant/Set/Part_Out set 4.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Part_Out,set,4.5 K,admin
+  ok   +0.5             #5  /ChillerPlant/Set/Part_Out set 5.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Part_Out,set,5.5 K,admin
+  ok   -0.5             #6  /ChillerPlant/Set/Full_In set 7.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Full_In,set,7.5 K,admin
+  ok   +0.5             #6  /ChillerPlant/Set/Full_In set 8.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Full_In,set,8.5 K,admin
+  ok   -60              #3  /ChillerPlant/Set/Mode_Delay set 840.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Mode_Delay,set,840 s,admin
+  ok   +60              #3  /ChillerPlant/Set/Mode_Delay set 960.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Mode_Delay,set,960 s,admin
+  ok   -300             #0  /ChillerPlant/Set/Mode_Min set 1500.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Mode_Min,set,1500 s,admin
+  ok   +300             #0  /ChillerPlant/Set/Mode_Min set 2100.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Mode_Min,set,2100 s,admin
+  ok   -0.5             #7  /ChillerPlant/Set/Fall_K set 0.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Fall_K,set,0.5 K,admin
+  ok   +0.5             #7  /ChillerPlant/Set/Fall_K set 1.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Fall_K,set,1.5 K,admin
+  ok   -60              #4  /ChillerPlant/Set/Fall_Delay set 540.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Fall_Delay,set,540 s,admin
+  ok   +60              #4  /ChillerPlant/Set/Fall_Delay set 660.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Fall_Delay,set,660 s,admin
+  ok   -600             #0  /ChillerPlant/Set/Block_Time set 3000.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Block_Time,set,3000 s,admin
+  ok   +600             #0  /ChillerPlant/Set/Block_Time set 4200.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Block_Time,set,4200 s,admin
+  ok   -0.5             #8  /ChillerPlant/Set/Block_Fall set 1.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Block_Fall,set,1.5 K,admin
+  ok   +0.5             #8  /ChillerPlant/Set/Block_Fall set 2.5  -> no reload; audit: Invoked,/ChillerPlant/Set/Block_Fall,set,2.5 K,admin
+  ok   -60              #5  /ChillerPlant/Set/Up_Delay set 540.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Up_Delay,set,540 s,admin
+  ok   +60              #5  /ChillerPlant/Set/Up_Delay set 660.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Up_Delay,set,660 s,admin
+  ok   -60              #6  /ChillerPlant/Set/Fast_Delay set 120.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Fast_Delay,set,120 s,admin
+  ok   +60              #6  /ChillerPlant/Set/Fast_Delay set 240.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Fast_Delay,set,240 s,admin
+  ok   -60              #7  /ChillerPlant/Set/Down_Delay set 840.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Down_Delay,set,840 s,admin
+  ok   +60              #7  /ChillerPlant/Set/Down_Delay set 960.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Down_Delay,set,960 s,admin
+  ok   -60              #8  /ChillerPlant/Set/Stage_Gap set 540.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Stage_Gap,set,540 s,admin
+  ok   +60              #8  /ChillerPlant/Set/Stage_Gap set 660.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Stage_Gap,set,660 s,admin
+  ok   -10              #0  /ChillerPlant/Set/Step_Timeout set 50.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Step_Timeout,set,50 s,admin
+  ok   +10              #0  /ChillerPlant/Set/Step_Timeout set 70.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Step_Timeout,set,70 s,admin
+  ok   -30              #1  /ChillerPlant/Set/P21_RunOn set 150.0  -> no reload; audit: Invoked,/ChillerPlant/Set/P21_RunOn,set,150 s,admin
+  ok   +30              #1  /ChillerPlant/Set/P21_RunOn set 210.0  -> no reload; audit: Invoked,/ChillerPlant/Set/P21_RunOn,set,210 s,admin
+  ok   -30              #2  /ChillerPlant/Set/Sec_RunOn set 270.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Sec_RunOn,set,270 s,admin
+  ok   +30              #2  /ChillerPlant/Set/Sec_RunOn set 330.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Sec_RunOn,set,330 s,admin
+  ok   Auto             #0  /ChillerPlant/Set/Plant_Auto set true  -> no reload; audit: Invoked,/ChillerPlant/Set/Plant_Auto,set,auto,admin
+  ok   Off              #0  /ChillerPlant/Set/Plant_Auto set false  -> no reload; audit: Invoked,/ChillerPlant/Set/Plant_Auto,set,off,admin
+  ok   Enable           #0  /ChillerPlant/Set/FC_Enable set true  -> no reload; audit: Invoked,/ChillerPlant/Set/FC_Enable,set,enabled,admin
+  ok   Disable          #0  /ChillerPlant/Set/FC_Enable set false  -> no reload; audit: Invoked,/ChillerPlant/Set/FC_Enable,set,disabled,admin
+  ok   Fault reset      #0  /ChillerPlant/Set/Fault_Reset fire  -> no reload; audit: Invoked,/ChillerPlant/Set/Fault_Reset,fire,,admin
+  ok   Auto             #1  /ChillerPlant/Set/Lead_Sel set 0.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Lead_Sel,set,0,admin
+  ok   CH01             #0  /ChillerPlant/Set/Lead_Sel set 1.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Lead_Sel,set,1,admin
+  ok   CH02             #0  /ChillerPlant/Set/Lead_Sel set 2.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Lead_Sel,set,2,admin
+  ok   -10              #1  /ChillerPlant/Set/Rot_Thr set 90.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Rot_Thr,set,90 hr,admin
+  ok   +10              #1  /ChillerPlant/Set/Rot_Thr set 110.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Rot_Thr,set,110 hr,admin
+  ok   -1               #4  /ChillerPlant/Set/Rot_Hour set 5.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Rot_Hour,set,5.00 hr,admin
+  ok   +1               #4  /ChillerPlant/Set/Rot_Hour set 7.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Rot_Hour,set,7.00 hr,admin
+  ok   Auto             #2  /ChillerPlant/Set/Duty_Sel set 0.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Duty_Sel,set,0,admin
+  ok   P11              #0  /ChillerPlant/Set/Duty_Sel set 1.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Duty_Sel,set,1,admin
+  ok   P12              #0  /ChillerPlant/Set/Duty_Sel set 2.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Duty_Sel,set,2,admin
+  ok   -1               #5  /ChillerPlant/Set/Chg_Day set -1.0 (outside 0.0..6.0: must not act)  -> reloaded the page; audit: nothing invoked
+  ok   +1               #5  /ChillerPlant/Set/Chg_Day set 1.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Chg_Day,set,1,admin
+  ok   -1               #6  /ChillerPlant/Set/Chg_Hour set 9.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Chg_Hour,set,9.00 hr,admin
+  ok   +1               #6  /ChillerPlant/Set/Chg_Hour set 11.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Chg_Hour,set,11.00 hr,admin
+  ok   -1               #7  /ChillerPlant/Set/Exe_Day set 1.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Exe_Day,set,1,admin
+  ok   +1               #7  /ChillerPlant/Set/Exe_Day set 3.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Exe_Day,set,3,admin
+  ok   -1               #8  /ChillerPlant/Set/Exe_Hour set 9.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Exe_Hour,set,9.00 hr,admin
+  ok   +1               #8  /ChillerPlant/Set/Exe_Hour set 11.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Exe_Hour,set,11.00 hr,admin
+  ok   -1               #9  /ChillerPlant/Set/Req_Hi set 94.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Req_Hi,set,94 %,admin
+  ok   +1               #9  /ChillerPlant/Set/Req_Hi set 96.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Req_Hi,set,96 %,admin
+  ok   -1               #10  /ChillerPlant/Set/Req_Lo set 84.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Req_Lo,set,84 %,admin
+  ok   +1               #10  /ChillerPlant/Set/Req_Lo set 86.0  -> no reload; audit: Invoked,/ChillerPlant/Set/Req_Lo,set,86 %,admin
+PASS: 89 of 89 buttons acted

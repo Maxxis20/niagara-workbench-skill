@@ -392,6 +392,15 @@ Marked **[changes what a test proves]** where it does.
   plans nothing ahead). Ladder tiles show shed / not shed by colour, min on and max off as the stage's state word
   and countdown. The departure is entered as the hour of the model week with -1 / +1 h steps.
 
+## Buttons in a browser
+
+Until 2026-12-26 the 17 buttons of `Charger.px` (9), `PeakPage.px` (4), `Prices.px` (2) and `CarPark.px` (2) that set a value did nothing when clicked in a browser (in
+Workbench they worked): the argument of each `ActionBinding` was written as a text attribute, and the station answers
+such a click with a page reload and invokes nothing. The generator (the skill's `npx.button()`) now writes the argument
+typed; the pages look as before. Test: the skill's `scripts/npxclick.py` clicks every button of a page in headless
+Chrome and reads the station's audit after each click (the action invoked, with the button's value), then writes the
+old value back. Results: `results-TB-Charger.txt`, `results-TB-PeakPage.txt`, `results-TB-Prices.txt`, `results-TB-CarPark.txt`; each `-old` file is the page before the repair (its value buttons fail).
+
 ## Not tested
 
 - A JACE or other embedded controller, and Niagara 5: only a Niagara 4.15 soft station on Windows.
@@ -401,6 +410,6 @@ Marked **[changes what a test proves]** where it does.
   the bridge's midnight shift; the station clock as the source (`Clock_Station`).
 - The alarms no test provokes (charger fault input, the price beat standing still); the 15 min peak period; the
   option "raise to the month's peak"; the month roll-over and the top three.
-- The pages in a browser (the pictures are from the Workbench Px viewer).
+- The pages in a browser beyond their buttons (clicked in headless Chrome, above; the pictures are from the Workbench Px viewer).
 - Not built (beyond the prompt): a battery for peak shaving and price arbitrage, priority by RFID user group,
   demand response.

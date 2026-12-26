@@ -81,10 +81,14 @@
     <IncrementSetPointBinding ord="slot:Dep_Mon" widgetEvent="actionPerformed" increment="1.0"/>
   </ImageButton>
   <ImageButton layout="346.0,112.0,56.0,22.0" text="07:00">
-    <ActionBinding ord="slot:Dep_Mon/set" widgetEvent="actionPerformed" actionArg="7"/>
+    <ActionBinding ord="slot:Dep_Mon/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="7.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="406.0,112.0,56.0,22.0" text="none">
-    <ActionBinding ord="slot:Dep_Mon/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:Dep_Mon/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="20.0,141.0,40.0,18.0" text="Tue" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
   <BoundLabel layout="64.0,141.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
@@ -123,10 +127,14 @@
     <IncrementSetPointBinding ord="slot:Dep_Tue" widgetEvent="actionPerformed" increment="1.0"/>
   </ImageButton>
   <ImageButton layout="346.0,138.0,56.0,22.0" text="07:00">
-    <ActionBinding ord="slot:Dep_Tue/set" widgetEvent="actionPerformed" actionArg="7"/>
+    <ActionBinding ord="slot:Dep_Tue/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="7.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="406.0,138.0,56.0,22.0" text="none">
-    <ActionBinding ord="slot:Dep_Tue/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:Dep_Tue/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="20.0,167.0,40.0,18.0" text="Wed" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
   <BoundLabel layout="64.0,167.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
@@ -165,10 +173,14 @@
     <IncrementSetPointBinding ord="slot:Dep_Wed" widgetEvent="actionPerformed" increment="1.0"/>
   </ImageButton>
   <ImageButton layout="346.0,164.0,56.0,22.0" text="07:00">
-    <ActionBinding ord="slot:Dep_Wed/set" widgetEvent="actionPerformed" actionArg="7"/>
+    <ActionBinding ord="slot:Dep_Wed/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="7.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="406.0,164.0,56.0,22.0" text="none">
-    <ActionBinding ord="slot:Dep_Wed/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:Dep_Wed/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="20.0,193.0,40.0,18.0" text="Thu" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
   <BoundLabel layout="64.0,193.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
@@ -207,10 +219,14 @@
     <IncrementSetPointBinding ord="slot:Dep_Thu" widgetEvent="actionPerformed" increment="1.0"/>
   </ImageButton>
   <ImageButton layout="346.0,190.0,56.0,22.0" text="07:00">
-    <ActionBinding ord="slot:Dep_Thu/set" widgetEvent="actionPerformed" actionArg="7"/>
+    <ActionBinding ord="slot:Dep_Thu/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="7.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="406.0,190.0,56.0,22.0" text="none">
-    <ActionBinding ord="slot:Dep_Thu/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:Dep_Thu/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="20.0,219.0,40.0,18.0" text="Fri" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
   <BoundLabel layout="64.0,219.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
@@ -249,10 +265,14 @@
     <IncrementSetPointBinding ord="slot:Dep_Fri" widgetEvent="actionPerformed" increment="1.0"/>
   </ImageButton>
   <ImageButton layout="346.0,216.0,56.0,22.0" text="07:00">
-    <ActionBinding ord="slot:Dep_Fri/set" widgetEvent="actionPerformed" actionArg="7"/>
+    <ActionBinding ord="slot:Dep_Fri/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="7.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="406.0,216.0,56.0,22.0" text="none">
-    <ActionBinding ord="slot:Dep_Fri/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:Dep_Fri/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="20.0,245.0,40.0,18.0" text="Sat" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
   <BoundLabel layout="64.0,245.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
@@ -291,10 +311,14 @@
     <IncrementSetPointBinding ord="slot:Dep_Sat" widgetEvent="actionPerformed" increment="1.0"/>
   </ImageButton>
   <ImageButton layout="346.0,242.0,56.0,22.0" text="07:00">
-    <ActionBinding ord="slot:Dep_Sat/set" widgetEvent="actionPerformed" actionArg="7"/>
+    <ActionBinding ord="slot:Dep_Sat/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="7.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="406.0,242.0,56.0,22.0" text="none">
-    <ActionBinding ord="slot:Dep_Sat/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:Dep_Sat/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="20.0,271.0,40.0,18.0" text="Sun" font="bold 11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
   <BoundLabel layout="64.0,271.0,80.0,18.0" font="bold 12.0pt SansSerif" foreground="#1f5fd0" halign="left">
@@ -333,10 +357,14 @@
     <IncrementSetPointBinding ord="slot:Dep_Sun" widgetEvent="actionPerformed" increment="1.0"/>
   </ImageButton>
   <ImageButton layout="346.0,268.0,56.0,22.0" text="07:00">
-    <ActionBinding ord="slot:Dep_Sun/set" widgetEvent="actionPerformed" actionArg="7"/>
+    <ActionBinding ord="slot:Dep_Sun/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="7.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="406.0,268.0,56.0,22.0" text="none">
-    <ActionBinding ord="slot:Dep_Sun/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:Dep_Sun/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,310.0,268.0,170.0"/>
   <Label layout="24.0,320.0,236.0,27.0" text="One-off departure" font="bold 15.0pt SansSerif" foreground="#2b2f33" halign="left"/>
@@ -376,16 +404,24 @@
     </BoundLabelBinding>
   </BoundLabel>
   <ImageButton layout="20.0,376.0,56.0,24.0" text="06:00">
-    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed" actionArg="6"/>
+    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="6.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="80.0,376.0,56.0,24.0" text="07:00">
-    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed" actionArg="7"/>
+    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="7.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="140.0,376.0,56.0,24.0" text="08:00">
-    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed" actionArg="8"/>
+    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="8.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="200.0,376.0,64.0,24.0" text="Cancel">
-    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:One_Off/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="20.0,406.0,44.0,24.0" text="-1 h">
     <IncrementSetPointBinding ord="slot:One_Off" widgetEvent="actionPerformed" increment="-1.0"/>
@@ -439,10 +475,14 @@
     </BoundLabelBinding>
   </BoundLabel>
   <ImageButton layout="420.0,350.0,62.0,24.0" text="Allow">
-    <ActionBinding ord="slot:Cabin_En/set" widgetEvent="actionPerformed" actionArg="true"/>
+    <ActionBinding ord="slot:Cabin_En/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="true"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="486.0,350.0,62.0,24.0" text="Block">
-    <ActionBinding ord="slot:Cabin_En/set" widgetEvent="actionPerformed" actionArg="false"/>
+    <ActionBinding ord="slot:Cabin_En/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="false"/>
+    </ActionBinding>
   </ImageButton>
   <BoundLabel layout="296.0,383.0,120.0,18.0" font="bold 11.0pt SansSerif" halign="left">
     <BoundLabelBinding ord="slot:Manual_On/out" statusEffect="none">
@@ -457,10 +497,14 @@
     </BoundLabelBinding>
   </BoundLabel>
   <ImageButton layout="420.0,380.0,62.0,24.0" text="Start">
-    <ActionBinding ord="slot:Manual_On/set" widgetEvent="actionPerformed" actionArg="true"/>
+    <ActionBinding ord="slot:Manual_On/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="true"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="486.0,380.0,62.0,24.0" text="Stop">
-    <ActionBinding ord="slot:Manual_On/set" widgetEvent="actionPerformed" actionArg="false"/>
+    <ActionBinding ord="slot:Manual_On/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="false"/>
+    </ActionBinding>
   </ImageButton>
   <BoundLabel layout="296.0,413.0,120.0,18.0" font="bold 11.0pt SansSerif" halign="left">
     <BoundLabelBinding ord="slot:Enabled/out" statusEffect="none">
@@ -475,10 +519,14 @@
     </BoundLabelBinding>
   </BoundLabel>
   <ImageButton layout="420.0,410.0,62.0,24.0" text="Enable">
-    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed" actionArg="true"/>
+    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="true"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="486.0,410.0,62.0,24.0" text="Disable">
-    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed" actionArg="false"/>
+    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="false"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="296.0,449.0,244.0,16.0" text="cabin: last 30 min before departure" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
   <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,488.0,268.0,196.0"/>
@@ -671,10 +719,14 @@
   </Ellipse>
   <Label layout="258.0,750.0,102.0,18.0" text="max on-time" font="10.0pt SansSerif" foreground="#2b2f33" halign="left"/>
   <ImageButton layout="390.0,746.0,70.0,24.0" text="Reset">
-    <ActionBinding ord="slot:Reset/set" widgetEvent="actionPerformed" actionArg="true"/>
+    <ActionBinding ord="slot:Reset/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="true"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="466.0,746.0,74.0,24.0" text="Release">
-    <ActionBinding ord="slot:Reset/set" widgetEvent="actionPerformed" actionArg="false"/>
+    <ActionBinding ord="slot:Reset/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="false"/>
+    </ActionBinding>
   </ImageButton>
 </CanvasPane>
 </content>

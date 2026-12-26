@@ -140,17 +140,25 @@
       </BoundLabelBinding>
     </BoundLabel>
     <ImageButton layout="824.0,132.0,72.0,24.0" text="60 min">
-      <ActionBinding ord="slot:Peak/Period_min/set" widgetEvent="actionPerformed" actionArg="60"/>
+      <ActionBinding ord="slot:Peak/Period_min/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="60.0"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="902.0,132.0,72.0,24.0" text="15 min">
-      <ActionBinding ord="slot:Peak/Period_min/set" widgetEvent="actionPerformed" actionArg="15"/>
+      <ActionBinding ord="slot:Peak/Period_min/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="15.0"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="668.0,169.0,150.0,18.0" text="raise to month peak" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <ImageButton layout="824.0,164.0,72.0,24.0" text="Raise">
-      <ActionBinding ord="slot:Peak/Raise_To_Month_Peak/set" widgetEvent="actionPerformed" actionArg="true"/>
+      <ActionBinding ord="slot:Peak/Raise_To_Month_Peak/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="true"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="902.0,164.0,72.0,24.0" text="Fixed">
-      <ActionBinding ord="slot:Peak/Raise_To_Month_Peak/set" widgetEvent="actionPerformed" actionArg="false"/>
+      <ActionBinding ord="slot:Peak/Raise_To_Month_Peak/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="false"/>
+      </ActionBinding>
     </ImageButton>
     <BoundLabel layout="668.0,190.0,150.0,16.0" font="bold 10.0pt SansSerif" halign="left">
       <BoundLabelBinding ord="slot:Peak/Raise_To_Month_Peak/out" statusEffect="none">

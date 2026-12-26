@@ -463,3 +463,12 @@ state with a stage-up on temperature; here CH02 is the faulted machine.
 - `keep.py` as a scripted test: it was proven by hand in the build B apply (`Set/CHW_Min` set to 7.5 before,
   "restored" and read back after, 16 values carried, then set back to 7.0).
 - Binding to real valves, sensors and drives.
+
+## Buttons in a browser
+
+Until 2026-12-26 the 20 buttons of `Pump.px` (3), `Chiller.px` (5), `Plant.px` (2) and `Operator.px` (10) that set a value did nothing when clicked in a browser (in
+Workbench they worked): the argument of each `ActionBinding` was written as a text attribute, and the station answers
+such a click with a page reload and invokes nothing. The generator (the skill's `npx.button()`) now writes the argument
+typed; the pages look as before. Test: the skill's `scripts/npxclick.py` clicks every button of a page in headless
+Chrome and reads the station's audit after each click (the action invoked, with the button's value), then writes the
+old value back. Results: `results-TB-Pump.txt`, `results-TB-Chiller.txt`, `results-TB-Plant.txt`, `results-TB-Operator.txt`; each `-old` file is the page before the repair (its value buttons fail).

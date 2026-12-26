@@ -1,0 +1,8 @@
+note: the page before the repair, run with the first version of npxclick.py. Its lines "reloaded the page; nothing invoked"
+      are the fault. Its other FAIL lines are faults of that tester version, repaired before the run on the new page:
+      a boolean judged by its facet text, a click on a page still rebuilding after a reload, a value already set.
+npxclick 2026-12-26 15:58:12  nclick-old-ev-prices.px  view station:|slot:/EnergyEV|view:Prices  (2 buttons)
+  opened <station>/ord?station:%7Cslot:/EnergyEV%7Cview:Prices
+  FAIL Bridge           #0  /EnergyEV/Price/Price_Src set 0  -> reloaded the page; audit: nothing invoked
+  FAIL Test profile     #0  /EnergyEV/Price/Price_Src set 1  -> reloaded the page; audit: nothing invoked
+FAIL: 0 of 2 buttons acted

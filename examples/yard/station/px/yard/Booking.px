@@ -674,10 +674,14 @@
     </Ellipse>
     <Label layout="278.0,726.0,202.0,18.0" text="max on-time" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <ImageButton layout="20.0,750.0,90.0,24.0" text="Reset">
-      <ActionBinding ord="slot:Sauna/Reset/set" widgetEvent="actionPerformed" actionArg="true"/>
+      <ActionBinding ord="slot:Sauna/Reset/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="true"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="116.0,750.0,90.0,24.0" text="Release">
-      <ActionBinding ord="slot:Sauna/Reset/set" widgetEvent="actionPerformed" actionArg="false"/>
+      <ActionBinding ord="slot:Sauna/Reset/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="false"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="220.0,755.0,36.0,16.0" text="note" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
     <BoundLabel layout="258.0,754.0,218.0,16.0" font="10.0pt SansSerif" foreground="#2b2f33" halign="left">

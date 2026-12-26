@@ -24,7 +24,7 @@ plant gain x 8). A result kept over a reload of the tuner is shown, marked "last
 **The relay with hysteresis reads `Ku` low**: the relay switches late by `h`, so the measured `Ku` lies below the
 true ultimate gain (about a third below on the models here). The proposal is on the calm side.
 
-**Not tested:** the pop-up's buttons in a browser (a click did nothing there, in Workbench they work; not traced), a real valve (dead band, stiction, characteristic), integrating processes, a noisy fast flow loop,
+**Not tested:** the pages in other browsers than Chrome (headless, TB), a real valve (dead band, stiction, characteristic), integrating processes, a noisy fast flow loop,
 the derivative unit of a LoopPoint (rule 3, PID, and an Apply that writes a Td), users and roles (no categories or
 permissions were built: anyone who can open the page can press Apply), a confirmation dialog at Start (the page shows
 the warning as a permanent text instead), a whole-station restart during a test (T12 reloads the tuner Program), two
@@ -51,6 +51,7 @@ models; the district heating loops got a dead time added for the test (below).
 | `make_popup.py` | | the shared pop-up `px/PidTune.px` (shipped as `station/px/pidtune/PidTune.px`): one wide window, values and tuner on the left, the trend on the right |
 | `dh/make_hmi_tune.py` | | the plant page with an "i" button per controller and a TUNE marker, and the copy's two trend pages and charts on `/DHT`: shipped generated as `station/px/pidtune/DH-ex2-tune.px`, `DHT-trend-*.px` and `station/charts/pidtune/DHT-*.chart` (the script runs `../dh-ex2/make_hmi.py` and reads its trend pages) |
 | `tests.py`, `tests_dh.py`, `bench.py` | | T1..T12 offline (`offline/`, the same Java) and on the station; T13a / T13 / T14 on the station only |
+| `test_browser.sh`, `browser_click.mjs` | | B1: Fast PI and Calm PI clicked in headless Chrome (Node 22, the DevTools protocol, no packages), the tuner's rule read back after each click; every button: the skill's `npxclick.py` (TB) |
 | `tests_g.py` | | seventeen faults G1..G17 found in other builds of the same tuner, the second reading's N1..N16 and the last read's S1, S2, offline and on the station (copies GA..GE, GF + GG in one group; GH for G17, offline only) |
 | `pictures.py`, `plot.py` | | the trend pictures from the result files |
 
@@ -188,7 +189,7 @@ tuning, which no tuner sets) read 40.8 % against 15..40 (earlier station runs 33
 loop, which has no dead time, gave a relay result instead of abort 10: scheduling jitter of a busy station reads as
 dead time) and passed alone; the file is the run alone. G16 was also tried with two real browsers (Edge and Brave,
 two logins, GA and GD open at once, a test on GA only): GD's pop-up and charts stayed on GD (screenshots not shipped). In a
-browser the pop-up's buttons did nothing on a click (in Workbench they work): not traced, listed under "Not tested".
+browser the pop-up's buttons did nothing on a click at that time; traced and repaired since (TB, under Pop-up).
 
 After an independent read, three more changes: Undo puts back an earlier tuning outside today's limits (G14 (d)),
 Apply's own check got a case (G14 (e)), and the station's `outNull` got a test (G17c). G14 and G17c ran again on the
@@ -284,6 +285,15 @@ in %, Apply and Undo; the trend shows the relay cycles and the hand-back.
 The pictures other than the refused start are from the first build: the layout is the same; since then the mode
 text in the header is left-aligned (right-aligned bold, "Manual" lost its last letter) and "relay d" beside Ku is
 the step of that result, not of the test now running.
+
+**Buttons in a browser (TB).** Until 2026-12-26 the pop-up's buttons did nothing on a click in a browser (in Workbench
+they worked): their `ActionBinding`s carried the argument as a text attribute (`actionArg="1"`); the station answered
+the click with a page reload and invoked nothing. The generator now writes the argument typed (`<Double
+name="actionArg" .../>`, `npx.button()`), the tuner is unchanged. Test: `npxclick.py` (the skill's scripts) clicks
+every button of the pop-up once in headless Chrome and reads the station's audit after each:
+`results/station/TB-PidTune-old.txt` (the page before, every action button fails) and `TB-PidTune.txt` (after);
+the plant page's buttons the same (`TB-DH-ex2-tune*.txt`). Every click is a real command: the pop-up's run started and aborted a test on copy A and moved Kp, Ti and Td by -/+ (each pair puts it back; the last click, Td +10, was put back with Td -10 after the run). `test_browser.sh` (B1) is the first, narrower test: it
+clicks Fast PI and Calm PI and reads the tuner's rule back.
 
 The charts start at range "Today"; zoom to the test with the chart's own controls. The pop-up is one file for every
 loop (`station/px/pidtune/PidTune.px`, ords relative to the tuner folder), opened as the view `Tuning` of that folder.

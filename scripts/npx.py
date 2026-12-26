@@ -16,7 +16,7 @@ Python 3 standard library only. A Px file is XML:
           <BoundLabel layout=".."> <BoundLabelBinding ord="slot:Folder/Point" statusEffect="none">
               <ObjectToString name="text" format="%out.value%"/> </BoundLabelBinding> </BoundLabel>
           <ImageButton layout=".." text="Trip"> <ActionBinding ord="slot:Folder/Point/set"
-              widgetEvent="actionPerformed" actionArg="true"/> </ImageButton>
+              widgetEvent="actionPerformed"> <Boolean name="actionArg" value="true"/> </ActionBinding> </ImageButton>
 
 A widget property is animated by a binding child (BoundLabelBinding on a BoundLabel, ValueBinding on anything)
 that holds one converter per property, named after the property: ObjectToString name="text",
@@ -115,6 +115,14 @@ def _cross(a, b, c, e):
     if 0.02 < t < 0.98 and 0.02 < u < 0.98:
         return a[0] + t * r[0], a[1] + t * r[1]
     return None
+
+
+def _number(a):
+    try:
+        float(a)
+        return True
+    except ValueError:
+        return False
 
 
 class Page:
@@ -329,12 +337,22 @@ class Page:
         return self.el('WebWidget', {'layout': self.layout(x, y, w, h), 'js': 'view:webChart:ChartWidget'}, kids)
 
     # ---- operator actions ------------------------------------------------------------------------------------------
-    def button(self, x, y, w, text, action_ord, arg=None, h=26):
+    def button(self, x, y, w, text, action_ord, arg=None, h=26, arg_type=None):
         """A button that invokes an action. action_ord ends in the action: slot:Sim/Trip/set ; arg: its argument
-        as text ('true', 'false', '6'). With an argument given the action runs at once, without a question."""
+        as text ('true', 'false', '6'). With an argument given the action runs at once, without a question.
+        The argument is written typed (<Boolean name="actionArg" value="true"/>, <Double ../>, <String ../>; arg_type
+        names the baja type when the guess from the text is wrong): written as a plain text attribute it works in
+        Workbench only, in a browser (Hx) the click reloads the page and invokes nothing (proven 4.15)."""
         self.buttons.append((text, action_ord + ('' if arg is None else ' ' + str(arg)), x + w / 2.0, y + h / 2.0))
+        kids = ()
+        if arg is not None:
+            a = str(arg)
+            typ = arg_type or ('Boolean' if a in ('true', 'false') else 'Double' if _number(a) else 'String')
+            if typ == 'Double' and _number(a):
+                a = repr(float(a))
+            kids = ('<%s name="actionArg" value=%s/>' % (typ, quoteattr(a)),)
         return self.el('ImageButton', {'layout': self.layout(x, y, w, h), 'text': text},
-                       [self.binding('ActionBinding', action_ord, widgetEvent='actionPerformed', actionArg=arg)])
+                       [self.binding('ActionBinding', action_ord, kids, widgetEvent='actionPerformed')])
 
     def link(self, x, y, w, text, view_ord, h=26):
         """A button that opens another view: link(.., 'Trends', 'station:|slot:/Plant|view:Trends')."""
@@ -477,8 +495,8 @@ def selftest():
     for tag in ('Label', 'Path', 'Rect', 'Line', 'Polygon', 'Ellipse', 'BoundLabel', 'Bargraph', 'ImageButton'):
         t(tag in tags, 'has ' + tag)
     b = canvas.find("ImageButton/ActionBinding")
-    t(b.get('ord') == 'slot:Trip/set' and b.get('actionArg') == 'true' and b.get('widgetEvent') == 'actionPerformed',
-      'action button')
+    t(b.get('ord') == 'slot:Trip/set' and b.get('actionArg') is None and b.get('widgetEvent') == 'actionPerformed'
+      and b.find("Boolean[@name='actionArg']").get('value') == 'true', 'action button, typed argument')
     s = canvas.find("ImageButton/IncrementSetPointBinding")
     t(s.get('increment') == '-1.0' and s.get('ord') == 'slot:Outdoor', 'step button')
     e = canvas.find("Ellipse/ValueBinding/IBooleanToSimple")

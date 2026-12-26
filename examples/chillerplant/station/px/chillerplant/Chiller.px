@@ -26,7 +26,9 @@
   <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="8.0,56.0,444.0,112.0"/>
   <Label layout="24.0,66.0,412.0,27.0" text="Mode" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>
   <ImageButton layout="22.0,96.0,64.0,26.0" text="Auto">
-    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed" actionArg="2"/>
+    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="2.0"/>
+    </ActionBinding>
   </ImageButton>
   <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="92.0,103.0,12.0,12.0">
     <ValueBinding ord="slot:Is_Auto/out">
@@ -37,7 +39,9 @@
     </ValueBinding>
   </Ellipse>
   <ImageButton layout="120.0,96.0,64.0,26.0" text="Hand">
-    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed" actionArg="1"/>
+    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="190.0,103.0,12.0,12.0">
     <ValueBinding ord="slot:Is_Hand/out">
@@ -48,7 +52,9 @@
     </ValueBinding>
   </Ellipse>
   <ImageButton layout="218.0,96.0,64.0,26.0" text="Off">
-    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed" actionArg="0"/>
+    <ActionBinding ord="slot:HOA/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="0.0"/>
+    </ActionBinding>
   </ImageButton>
   <Ellipse fill="#c8ccd0" stroke="#203040" pen="1.5" geom="288.0,103.0,12.0,12.0">
     <ValueBinding ord="slot:Is_Off/out">
@@ -59,10 +65,14 @@
     </ValueBinding>
   </Ellipse>
   <ImageButton layout="22.0,132.0,90.0,26.0" text="Lock out">
-    <ActionBinding ord="slot:Lockout/set" widgetEvent="actionPerformed" actionArg="true"/>
+    <ActionBinding ord="slot:Lockout/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="true"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="120.0,132.0,90.0,26.0" text="Release">
-    <ActionBinding ord="slot:Lockout/set" widgetEvent="actionPerformed" actionArg="false"/>
+    <ActionBinding ord="slot:Lockout/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="false"/>
+    </ActionBinding>
   </ImageButton>
   <BoundLabel layout="222.0,136.0,120.0,18.0" font="bold 11.0pt SansSerif" halign="left">
     <BoundLabelBinding ord="slot:Lockout/out" statusEffect="none">

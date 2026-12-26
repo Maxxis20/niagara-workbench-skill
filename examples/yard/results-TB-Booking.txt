@@ -1,0 +1,9 @@
+npxclick 2026-12-26 17:09:16  Booking.px  view station:|slot:/Yard|view:Booking  (6 buttons)
+  opened <station>/ord?station:%7Cslot:/Yard%7Cview:Booking
+  ok   -5               #0  /Yard/Sauna/Set_T set 75.0  -> no reload; audit: Invoked,/Yard/Sauna/Set_T,set,75.0 °C,admin
+  ok   -1               #0  /Yard/Sauna/Set_T set 79.0  -> no reload; audit: Invoked,/Yard/Sauna/Set_T,set,79.0 °C,admin
+  ok   +1               #0  /Yard/Sauna/Set_T set 81.0  -> no reload; audit: Invoked,/Yard/Sauna/Set_T,set,81.0 °C,admin
+  ok   +5               #0  /Yard/Sauna/Set_T set 85.0  -> no reload; audit: Invoked,/Yard/Sauna/Set_T,set,85.0 °C,admin
+  ok   Reset            #0  /Yard/Sauna/Reset set true  -> no reload; audit: Invoked,/Yard/Sauna/Reset,set,reset,admin
+  ok   Release          #0  /Yard/Sauna/Reset set false  -> no reload; audit: Invoked,/Yard/Sauna/Reset,set, -,admin
+PASS: 6 of 6 buttons acted

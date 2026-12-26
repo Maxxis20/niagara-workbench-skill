@@ -156,7 +156,7 @@ best example of how a thing made in Workbench is written: make it once by hand, 
 Planned, in this order (each becomes a verb once it is proven):
 
 1. **Logic** (partly proven: Add, And, LoopPoint, history and alarm extension): the rest of kitControl, schedules.
-2. **Graphics**: pictures, tabs, the browser side (*untested*).
+2. **Graphics**: pictures, tabs, the browser side (*untested*, except buttons: an action argument written as text does nothing on a click in a browser, typed it works; `scripts/npxclick.py` clicks every button of a page in a browser: `reference/px.md`, Buttons in a browser).
 3. **Drivers**: Modbus TCP, BACnet/IP and MQTT clients proven (`reference/drivers.md`); servers, export,
    publish and serial drivers untested.
 
@@ -201,6 +201,7 @@ Access Bridge. Measure before building on it.
 | `scripts/nsched.py` | weekly schedules, special events, calendars on top of nbog (`reference/schedules.md`) |
 | `scripts/nprog.py` | Program objects: compile Java for a `program:Program` without Workbench (`reference/blocks.md`) |
 | `scripts/npx.py` | write Px graphics (operator pages): the `Page` builder, `example`, `--selftest` |
+| `scripts/npxclick.py`, `scripts/nclick.mjs` | click every button of a page in headless Chrome and check each on the station's audit (`reference/px.md`, Buttons in a browser) |
 | `scripts/nweb.py` | the running station over https. Read: `login`, `get`, `ord`, `bql`, `points`, `tree`, `read`, `type`. Write: `invoke`, `set`, `add`, `link`, `unlink`, `remove`, `rename`, `apply`, `pxview`, `save`, `box`, `alarms`, `program`. Checked writes: `change`; reports: `commission` |
 | `scripts/nchange.py` | `nweb.py change`: `propose` (current values, flags, nothing written), `apply` (after a yes; read-back, change log), `undo`, `log` |
 | `scripts/ncommission.py` | `nweb.py commission`: commissioning report of a folder (points, links, alarms, schedules, test steps whose overrides are put back on success, failure, error, SIGINT and SIGTERM, not on kill -9); CSV, HTML that prints, PDF through a headless browser |

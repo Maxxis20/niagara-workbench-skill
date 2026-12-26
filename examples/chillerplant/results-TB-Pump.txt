@@ -1,0 +1,11 @@
+npxclick 2026-12-26 16:53:05  Pump.px  view station:|slot:/ChillerPlant/P01|view:Faceplate  (8 buttons)
+  opened <station>/ord?station:%7Cslot:/ChillerPlant/P01%7Cview:Faceplate
+  ok   Auto             #0  /ChillerPlant/P01/HOA set 2.0  -> no reload; audit: Invoked,/ChillerPlant/P01/HOA,set,2,admin
+  ok   Hand             #0  /ChillerPlant/P01/HOA set 1.0  -> no reload; audit: Invoked,/ChillerPlant/P01/HOA,set,1,admin
+  ok   Off              #0  /ChillerPlant/P01/HOA set 0.0  -> no reload; audit: Invoked,/ChillerPlant/P01/HOA,set,0,admin
+  ok   -10              #0  /ChillerPlant/P01/Hand_Speed set 40.0  -> no reload; audit: Invoked,/ChillerPlant/P01/Hand_Speed,set,40 %,admin
+  ok   -5               #0  /ChillerPlant/P01/Hand_Speed set 45.0  -> no reload; audit: Invoked,/ChillerPlant/P01/Hand_Speed,set,45 %,admin
+  ok   +5               #0  /ChillerPlant/P01/Hand_Speed set 55.0  -> no reload; audit: Invoked,/ChillerPlant/P01/Hand_Speed,set,55 %,admin
+  ok   +10              #0  /ChillerPlant/P01/Hand_Speed set 60.0  -> no reload; audit: Invoked,/ChillerPlant/P01/Hand_Speed,set,60 %,admin
+  ok   Reset            #0  /ChillerPlant/P01/Reset_Pulse fire  -> no reload; audit: Invoked,/ChillerPlant/P01/Reset_Pulse,fire,,admin
+PASS: 8 of 8 buttons acted

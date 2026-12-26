@@ -1,0 +1,5 @@
+npxclick 2026-12-26 17:03:35  CarPark.px  view station:|slot:/EnergyEV|view:CarPark  (2 buttons)
+  opened <station>/ord?station:%7Cslot:/EnergyEV%7Cview:CarPark
+  ok   First come       #0  /EnergyEV/Set/Strategy set 0.0  -> no reload; audit: Invoked,/EnergyEV/Set/Strategy,set,0,admin
+  ok   Earliest departu #0  /EnergyEV/Set/Strategy set 1.0  -> no reload; audit: Invoked,/EnergyEV/Set/Strategy,set,1,admin
+PASS: 2 of 2 buttons acted

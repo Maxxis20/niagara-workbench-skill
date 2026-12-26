@@ -55,6 +55,24 @@ screen without scrolling; the viewer centres a smaller canvas (`Page.origin()`).
 - **A selector** (off / manual / auto): three buttons `set 0|1|2` on one numeric writable, a `lamp()` beside each
   bound to an `Equal` block: which one is active reads at a glance, no enum point needed.
 
+## Buttons in a browser (**proven** 4.15, headless Chrome on the station's Hx pages)
+
+- An `ActionBinding` whose argument is written as a text attribute (`actionArg="true"`, `actionArg="6"`) works in
+  Workbench and **does nothing in a browser**. What the user sees there: the click makes the whole page reload (it
+  goes blank for a moment and comes back as it was), the value stays as it was, no message. Behind it: the page posts
+  the mouse press, the station answers `window.location.reload(true);`, no action is invoked (nothing in
+  `nweb.py audit`). Same for any argument, ord form, target media, a scaled or a plain page.
+- Written **typed**, as a child of the binding, it acts in both: `<ActionBinding ord="slot:Pt/set"
+  widgetEvent="actionPerformed"><Boolean name="actionArg" value="true"/></ActionBinding>` (`<Double ...
+  value="6.0"/>` for a number, `<String .../>` for a text). `npx.button()` writes it so since 2026-12-26; pages
+  generated before carry the text form: generate them again.
+- An `ActionBinding` without an argument (`fire`) opens a confirm dialog in the browser; it acts after its Ok.
+  `step()` (`IncrementSetPointBinding`) acts at once in both.
+- Test a page's buttons in a real browser, never only in Workbench: `scripts/npxclick.py PAGE.px BASE VIEW_ORD` clicks
+  every action and step button of the page in headless Chrome (`scripts/nclick.mjs`: Node 22, the DevTools protocol,
+  no packages; it logs in through the station's own pages), reads the station's audit after each click (the action
+  invoked, with the button's value) and writes the old value back. Every click is a real write: a plant that may take it.
+
 ## Symbols: drawn, or from a library
 
 Drawn (`pump`, `valve`, `rect` + `line` for a plate exchanger): any size, any colour, a pump filled green or red
@@ -171,7 +189,7 @@ set a command point the Program reads and sets back to 0 (`examples/pidtune/make
 
 ## Not proven
 
-Tabs and includes, the page in a browser (Hx / HTML5 profile), an arrow
+Tabs and includes, the page in a browser beyond the buttons above and Chrome (other browsers, the HTML5 profile), an arrow
 head element (draw it with `polygon`).
 
 ## Hiding a widget by a boolean

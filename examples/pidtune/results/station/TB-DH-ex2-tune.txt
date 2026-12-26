@@ -1,0 +1,12 @@
+npxclick 2026-12-26 17:13:49  DH-ex2-tune.px  view station:|slot:/DHT|view:Overview  (9 buttons)
+  opened <station>/ord?station:%7Cslot:/DHT%7Cview:Overview
+  ok   -1               #0  /DHT/Sim/SIM_TOUT set -6.0  -> no reload; audit: Invoked,/DHT/Sim/SIM_TOUT,set, -6.0 °C,admin
+  ok   +1               #0  /DHT/Sim/SIM_TOUT set -4.0  -> no reload; audit: Invoked,/DHT/Sim/SIM_TOUT,set, -4.0 °C,admin
+  ok   0                #0  /DHT/Sim/SIM_TAP set 0.0  -> no reload; audit: Invoked,/DHT/Sim/SIM_TAP,set,0.0,admin
+  ok   6                #0  /DHT/Sim/SIM_TAP set 6.0  -> no reload; audit: Invoked,/DHT/Sim/SIM_TAP,set,6.0,admin
+  ok   12               #0  /DHT/Sim/SIM_TAP set 12.0  -> no reload; audit: Invoked,/DHT/Sim/SIM_TAP,set,12.0,admin
+  ok   Trip             #0  /DHT/Sim/P1_TRIP set true  -> no reload; audit: Invoked,/DHT/Sim/P1_TRIP,set,tripped,admin
+  ok   Reset            #0  /DHT/Sim/P1_TRIP set false  -> no reload; audit: Invoked,/DHT/Sim/P1_TRIP,set,ok,admin
+  ok   Trip             #1  /DHT/Sim/P2_TRIP set true  -> no reload; audit: Invoked,/DHT/Sim/P2_TRIP,set,tripped,admin
+  ok   Reset            #1  /DHT/Sim/P2_TRIP set false  -> no reload; audit: Invoked,/DHT/Sim/P2_TRIP,set,ok,admin
+PASS: 9 of 9 buttons acted

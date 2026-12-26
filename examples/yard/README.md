@@ -232,6 +232,15 @@ Marked **[changes what a test proves]** where it does.
   and "departure at" by `Has_Dep`, every weekday row, the one-off and its "at" by a flag each (`Has_Mon` ..
   `Has_Sun`, `Has_One_Off`, `Has_One_Off_At`: the value >= 0); the sauna trend runs in station time (a test at TF 10 compresses a heat-up).
 
+## Buttons in a browser
+
+Until 2026-12-26 the 28 buttons of `Outlet.px` (26) and `Booking.px` (2) that set a value did nothing when clicked in a browser (in
+Workbench they worked): the argument of each `ActionBinding` was written as a text attribute, and the station answers
+such a click with a page reload and invokes nothing. The generator (the skill's `npx.button()`) now writes the argument
+typed; the pages look as before. Test: the skill's `scripts/npxclick.py` clicks every button of a page in headless
+Chrome and reads the station's audit after each click (the action invoked, with the button's value), then writes the
+old value back. Results: `results-TB-Outlet.txt`, `results-TB-Booking.txt`; each `-old` file is the page before the repair (its value buttons fail).
+
 ## Not tested
 
 - A JACE or other embedded controller, and Niagara 5: only a Niagara 4.15 soft station on Windows.
@@ -240,5 +249,5 @@ Marked **[changes what a test proves]** where it does.
   drying beyond the RH thermostat.
 - The idle hold under an expensive price, the outlet cabin allowance at the feeder limit beyond T5, a CO alarm with a
   bad NO2 sensor (a fix with no test of its own), the station clock as the source (`Clock_Station`).
-- The pages in a browser (the pictures are from the Workbench Px viewer); a click on the site plan's place opening
+- The pages in a browser beyond their buttons (clicked in headless Chrome, above; the pictures are from the Workbench Px viewer); a click on the site plan's place opening
   its pop-up (the pop-up was shown as a view).

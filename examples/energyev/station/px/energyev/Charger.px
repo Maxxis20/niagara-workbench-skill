@@ -223,7 +223,9 @@
     <IncrementSetPointBinding ord="slot:Departure_h" widgetEvent="actionPerformed" increment="1.0"/>
   </ImageButton>
   <ImageButton layout="498.0,280.0,46.0,24.0" text="none">
-    <ActionBinding ord="slot:Departure_h/set" widgetEvent="actionPerformed" actionArg="-1"/>
+    <ActionBinding ord="slot:Departure_h/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="-1.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="296.0,309.0,244.0,16.0" text="hour of the week, Monday 00:00 = 0" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
   <Label layout="296.0,329.0,54.0,16.0" text="left" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
@@ -283,13 +285,19 @@
     </BoundLabelBinding>
   </BoundLabel>
   <ImageButton layout="120.0,450.0,38.0,24.0" text="1">
-    <ActionBinding ord="slot:Class/set" widgetEvent="actionPerformed" actionArg="1"/>
+    <ActionBinding ord="slot:Class/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="1.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="164.0,450.0,38.0,24.0" text="2">
-    <ActionBinding ord="slot:Class/set" widgetEvent="actionPerformed" actionArg="2"/>
+    <ActionBinding ord="slot:Class/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="2.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="208.0,450.0,38.0,24.0" text="3">
-    <ActionBinding ord="slot:Class/set" widgetEvent="actionPerformed" actionArg="3"/>
+    <ActionBinding ord="slot:Class/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="3.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="256.0,455.0,284.0,16.0" text="1 fleet, 2 normal, 3 surplus or cheap hours only" font="9.0pt SansSerif" foreground="#6b7178" halign="left"/>
   <Label layout="20.0,485.0,56.0,16.0" text="PV mode" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
@@ -299,13 +307,19 @@
     </BoundLabelBinding>
   </BoundLabel>
   <ImageButton layout="136.0,480.0,70.0,24.0" text="Off">
-    <ActionBinding ord="slot:Budget/PV_Mode/set" widgetEvent="actionPerformed" actionArg="0"/>
+    <ActionBinding ord="slot:Budget/PV_Mode/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="0.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="212.0,480.0,70.0,24.0" text="Surplus">
-    <ActionBinding ord="slot:Budget/PV_Mode/set" widgetEvent="actionPerformed" actionArg="1"/>
+    <ActionBinding ord="slot:Budget/PV_Mode/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="1.0"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="288.0,480.0,70.0,24.0" text="Blend">
-    <ActionBinding ord="slot:Budget/PV_Mode/set" widgetEvent="actionPerformed" actionArg="2"/>
+    <ActionBinding ord="slot:Budget/PV_Mode/set" widgetEvent="actionPerformed">
+      <Double name="actionArg" value="2.0"/>
+    </ActionBinding>
   </ImageButton>
   <Label layout="372.0,485.0,36.0,16.0" text="state" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
   <BoundLabel layout="408.0,484.0,56.0,18.0" font="bold 11.0pt SansSerif" foreground="#1f5fd0" halign="left">
@@ -372,10 +386,14 @@
     </BoundLabelBinding>
   </BoundLabel>
   <ImageButton layout="362.0,694.0,86.0,24.0" text="Enable">
-    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed" actionArg="true"/>
+    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="true"/>
+    </ActionBinding>
   </ImageButton>
   <ImageButton layout="456.0,694.0,86.0,24.0" text="Disable">
-    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed" actionArg="false"/>
+    <ActionBinding ord="slot:Enabled/set" widgetEvent="actionPerformed">
+      <Boolean name="actionArg" value="false"/>
+    </ActionBinding>
   </ImageButton>
   <Rect fill="white" stroke="#d5d9dd" pen="1.0" geom="560.0,8.0,332.0,354.0"/>
   <Label layout="576.0,18.0,300.0,27.0" text="Actual current, charger phase 1" font="bold 15.0pt SansSerif" foreground="#203040" halign="left"/>

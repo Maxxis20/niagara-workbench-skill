@@ -1,0 +1,16 @@
+npxclick 2026-12-26 17:38:49  nclick-old-ev-charger.px  view station:|slot:/EnergyEV/CH01|view:Faceplate  (13 buttons)
+  opened <station>/ord?station:%7Cslot:/EnergyEV/CH01%7Cview:Faceplate
+  ok   -1               #0  /EnergyEV/CH01/Departure_h set -2.0 (outside -1.0..168.0: must not act)  -> reloaded the page; audit: nothing invoked
+  ok   +1               #0  /EnergyEV/CH01/Departure_h set 0.0  -> no reload; audit: Invoked,/EnergyEV/CH01/Departure_h,set,0.00 hr,admin
+  FAIL none             #0  /EnergyEV/CH01/Departure_h set -1  -> reloaded the page; audit: nothing invoked
+  ok   -5               #0  /EnergyEV/CH01/Req_kWh set -5.0 (outside 0.0..200.0: must not act)  -> reloaded the page; audit: nothing invoked
+  ok   +5               #0  /EnergyEV/CH01/Req_kWh set 5.0  -> no reload; audit: Invoked,/EnergyEV/CH01/Req_kWh,set,5.0 kW-hr,admin
+  FAIL 1                #0  /EnergyEV/CH01/Class set 1  -> reloaded the page; audit: nothing invoked
+  FAIL 2                #0  /EnergyEV/CH01/Class set 2  -> reloaded the page; audit: nothing invoked
+  FAIL 3                #0  /EnergyEV/CH01/Class set 3  -> reloaded the page; audit: nothing invoked
+  FAIL Off              #0  /EnergyEV/CH01/Budget/PV_Mode set 0  -> reloaded the page; audit: nothing invoked
+  FAIL Surplus          #0  /EnergyEV/CH01/Budget/PV_Mode set 1  -> reloaded the page; audit: nothing invoked
+  FAIL Blend            #0  /EnergyEV/CH01/Budget/PV_Mode set 2  -> reloaded the page; audit: nothing invoked
+  FAIL Enable           #0  /EnergyEV/CH01/Enabled set true  -> reloaded the page; audit: nothing invoked
+  FAIL Disable          #0  /EnergyEV/CH01/Enabled set false  -> reloaded the page; audit: nothing invoked
+FAIL: 4 of 13 buttons acted

@@ -218,13 +218,19 @@
       </BoundLabelBinding>
     </BoundLabel>
     <ImageButton layout="804.0,394.0,52.0,40.0" text="0">
-      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="0.0"/>
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="0.0"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="864.0,394.0,52.0,40.0" text="6">
-      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="6.0"/>
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="6.0"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="924.0,394.0,52.0,40.0" text="12">
-      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed" actionArg="12.0"/>
+      <ActionBinding ord="slot:Sim/SIM_TAP/set" widgetEvent="actionPerformed">
+        <Double name="actionArg" value="12.0"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="592.0,466.0,140.0,24.0" text="P1 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <BoundLabel layout="740.0,466.0,76.0,22.0" font="bold 12.0pt SansSerif" halign="left">
@@ -240,10 +246,14 @@
       </BoundLabelBinding>
     </BoundLabel>
     <ImageButton layout="824.0,458.0,72.0,40.0" text="Trip">
-      <ActionBinding ord="slot:Sim/P1_TRIP/set" widgetEvent="actionPerformed" actionArg="true"/>
+      <ActionBinding ord="slot:Sim/P1_TRIP/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="true"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="904.0,458.0,72.0,40.0" text="Reset">
-      <ActionBinding ord="slot:Sim/P1_TRIP/set" widgetEvent="actionPerformed" actionArg="false"/>
+      <ActionBinding ord="slot:Sim/P1_TRIP/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="false"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="592.0,530.0,140.0,24.0" text="P2 motor protection" font="11.0pt SansSerif" foreground="#2b2f33" halign="left"/>
     <BoundLabel layout="740.0,530.0,76.0,22.0" font="bold 12.0pt SansSerif" halign="left">
@@ -259,10 +269,14 @@
       </BoundLabelBinding>
     </BoundLabel>
     <ImageButton layout="824.0,522.0,72.0,40.0" text="Trip">
-      <ActionBinding ord="slot:Sim/P2_TRIP/set" widgetEvent="actionPerformed" actionArg="true"/>
+      <ActionBinding ord="slot:Sim/P2_TRIP/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="true"/>
+      </ActionBinding>
     </ImageButton>
     <ImageButton layout="904.0,522.0,72.0,40.0" text="Reset">
-      <ActionBinding ord="slot:Sim/P2_TRIP/set" widgetEvent="actionPerformed" actionArg="false"/>
+      <ActionBinding ord="slot:Sim/P2_TRIP/set" widgetEvent="actionPerformed">
+        <Boolean name="actionArg" value="false"/>
+      </ActionBinding>
     </ImageButton>
     <Label layout="592.0,754.0,110.0,20.0" text="Outdoor, filtered" font="10.0pt SansSerif" foreground="#6b7178" halign="left"/>
     <BoundLabel layout="702.0,753.0,80.0,22.0" font="10.0pt SansSerif" foreground="#6b7178" halign="left">

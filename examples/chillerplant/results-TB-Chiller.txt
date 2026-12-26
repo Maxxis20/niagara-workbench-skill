@@ -1,0 +1,9 @@
+npxclick 2026-12-26 16:53:52  Chiller.px  view station:|slot:/ChillerPlant/CH01|view:Faceplate  (6 buttons)
+  opened <station>/ord?station:%7Cslot:/ChillerPlant/CH01%7Cview:Faceplate
+  ok   Auto             #0  /ChillerPlant/CH01/HOA set 2.0  -> no reload; audit: Invoked,/ChillerPlant/CH01/HOA,set,2,admin
+  ok   Hand             #0  /ChillerPlant/CH01/HOA set 1.0  -> no reload; audit: Invoked,/ChillerPlant/CH01/HOA,set,1,admin
+  ok   Off              #0  /ChillerPlant/CH01/HOA set 0.0  -> no reload; audit: Invoked,/ChillerPlant/CH01/HOA,set,0,admin
+  ok   Lock out         #0  /ChillerPlant/CH01/Lockout set true  -> no reload; audit: Invoked,/ChillerPlant/CH01/Lockout,set,LOCKED OUT,admin
+  ok   Release          #0  /ChillerPlant/CH01/Lockout set false  -> no reload; audit: Invoked,/ChillerPlant/CH01/Lockout,set,free,admin
+  ok   Reset            #0  /ChillerPlant/CH01/Reset_Pulse fire  -> no reload; audit: Invoked,/ChillerPlant/CH01/Reset_Pulse,fire,,admin
+PASS: 6 of 6 buttons acted
