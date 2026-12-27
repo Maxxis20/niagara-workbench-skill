@@ -32,7 +32,15 @@ integral.** The published `PI.java` bounds its integral from the P part of the s
 + |P|)`), so ONE wrong sample of the measurement pulls the integral: offline, side by side with the plain law, the
 output stayed 17.75 % off for the time of Ti. The next version drops that bound (the limit test alone keeps it from
 winding up). A repair for all builds (the median of the last three good samples in the release call, and for a held
-output) is chosen and follows as its own version.
+output) is chosen and follows as its own version. **Known weak point (by reading, not tested on a station): a client
+can clear a lockout.** The Programs keep their fault latches in output slots they read back (ChillerCore
+`failStart`, `faultLatched`, `noFlow`; PumpCore `failStart`, `tripped`; DutyPumps `coFault`, `chgFailed`), and
+those slots are not read-only: a client that writes false clears the lockout without the operator's reset, so the
+unit or pump may start again; a fault that is still present latches again in the next pass. In the same way the
+interlock inputs `Evap_OK`, `Gly_OK`, `Fault` and the pump `Trip` are writable points fed at priority 10: an
+override above it satisfies the interlock (the plant model still stops a chiller without flow; a real unit then
+relies on its own flow switch). Until a version keeps them away from clients: give no client user write access to
+those slots and points, or set the latch slots read-only.
 
 ## Files and commands
 

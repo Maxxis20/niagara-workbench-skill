@@ -38,6 +38,33 @@ release call left the valve more than 5 % off for 40 to 62 min. Here the sensor 
 0.5 K/s and the 3 s tracking spreads it over several samples, so the size is smaller; it is not measured on this
 example.
 
+**Known fault: hand to auto and a station restart start the valve from 0 (measured 2026-12-27 on the station, this
+version's program, not repaired in it).** (1) Hand to auto: heating valve of CR103 overridden to 100 % for 180 s
+(the room rose 5.2 K, past its cooling set value of 24 degC), then auto, beside CR104 (same template and size, not
+touched), signs CR103 minus CR104 against their difference before. The override makes the loop blocked (the final
+value differs from the command) with no demand (the room more than 0.3 K above the set value), and a blocked loop
+without demand drains its integral to 0 with 3 s (`make_program.py`: `blocked = S.gt(n + '_Blocked', ...)`,
+`trk_n = S.mul(n + '_Drop', i, -1.0 / tt, ...)  # no demand: I -> 0`). The integral was 0.0 at auto (the twin's:
+about 26); the heating valve stayed at 0 % for 280 s and was up to 29.7 % too closed (more than 5 % too closed for
+350 s, more than 1 % for 380 s), then up to 3.4 % too open while it caught up; the room came down from 5.2 K too
+warm to 1.09 K too cold (more than 0.5 K too cold from 300 to 600 s after auto); within 0.5 K and 1 % after 10 min.
+The cooling valve opened for 50 s on the way down. (2) Station restart (stop and start through the platform, a stop
+saves): the station keeps no block state, so every integrator, timer and limiter starts afresh. Both rooms
+restarted alike, so the signs are against the room's own value before: the first reading after the start was the
+room model's 0.00 (in range, so taken as good) and equal to the temperature limiter's start value, so the latch
+that decides when the loops take the limited value (`Sensors/T_Sync`) was set by that one sample, and for about
+40 s the loops saw a ramp from 0 degC (0.5 K/s) instead of the room; meanwhile the integrator, started at its
+floor, was pulled up only to an output of 0 (`below = ...`, `u_tgt = ...` in `pi_loop`). The heating valve stayed at
+0 % for 40 s and then opened from 0: up to 26.5 % too closed (more than 5 % too closed for 110 s, more than 1 % for
+470 s), then up to 5.7 % too open for about 20 min while the integral recovered; the room fell to 2.13 K too cold
+2 min after the start (more than 1 K too cold for 350 s, more than 0.5 K for 510 s). Of the 2.13 K, up to 0.75 K
+is the bench: the room models are kitControl lags that also restart from their floors, and were put back to their
+values before (room, damper, airflow, CO2, RH; the valve models not, as a real actuator also starts from the
+restarted command) about 30 s after the start, 0.6 K below where they were. Same case on another platform: 80 %
+off the plain PI for 40 min, room 1.7 K cold. The repair (a loop blocked only by a named hold, the integral worn
+off as a plain PI would with no demand, the integrator kept over a restart, the latch set only once the limiter has
+left its start value) follows as its own version, with the two tests.
+
 Status: built, loaded on a Niagara 4.15 soft station and tested with 38 test verbs. The result cells below are
 written by `fill_results.py` from the result files of the last run of each verb, and each says when it ran.
 
