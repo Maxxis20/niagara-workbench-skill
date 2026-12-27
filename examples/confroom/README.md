@@ -11,6 +11,24 @@ extensions, a weekly schedule with a holiday calendar, generated as text and loa
 Program objects. The prompt a stranger would give their agent for this result: [PROMPT.md](PROMPT.md). Its full
 prompt is the task this README answers.
 
+**Known fault (measured 2026-12-27 on the station, not repaired in this version): a wrong temperature for a few
+seconds costs a loop most of its integral.** A room sensor value written 10 K or 3 K too high (heating) or 10 K too
+low (cooling), held 2, 5 or 10 s and then released, in room CR103 at low load and at half load (outdoor -15 degC):
+the loop's integral fell within seconds and was still far below its value 60 s later, where a plain PI law with
+the same Kp / Ti loses at most Kp/Ti x error x time (1.3 % for 10 K over 2 s, 6.7 % over 10 s). Measured losses
+(integral before -> 60 s after): heating low load, +10 K: 24.0 -> 11.1 (2 s), 24.1 -> 10.9 (5 s), 21.3 -> 10.0
+(10 s); +3 K: 22.2 -> 9.5, 23.0 -> 7.2, 23.7 -> 8.0. Heating half load, +10 K: 72.2 -> 21.6, 74.1 -> 11.5,
+71.2 -> 11.2; +3 K: 71.3 -> 32.8, 74.0 -> 15.8, 71.3 -> 13.7. Cooling, -10 K: 37.7 -> 18.5, 35.7 -> 13.2,
+35.8 -> 13.2. The valve went to 0 % in 10 of the 15 cases (every 5 s and 10 s case); the integral climbs back at the plain rate (about
+0.02 % per second at low load), so the room runs short of heat or cooling for many minutes. With +10 K held 10 s at
+low load the cooling valve also opened (to 18 %). Cause: the sensor guard lets the wrong value through at
+0.5 K/s, so the room temperature the loop sees passes the set value by more than 0.3 K (no demand); in the same
+seconds the valve's final value lags the loop's falling command by one block cycle, more than the 0.5 % that counts
+as "blocked", and a blocked loop without demand drains its integral to 0 with 3 s. Not measured yet: a wrong value
+for a single write (shorter than one 1 s read: the first test could not see it; a test that can is running), other
+rooms, and full load. The repair (a loop is blocked only by a named hold: interlock, guard, fault position,
+override; the gap compare only after a delay) follows as its own version.
+
 Status: built, loaded on a Niagara 4.15 soft station and tested with 38 test verbs. The result cells below are
 written by `fill_results.py` from the result files of the last run of each verb, and each says when it ran.
 
