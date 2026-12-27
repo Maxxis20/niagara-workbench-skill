@@ -2,11 +2,11 @@
  "test": "G15",
  "what": "the group lock: (a) set to OTHER (no tuner of that name, no time) while no test of the group runs, then Start; (b) OTHER with the time of now (a live holder), then Start; (c) GF and GG in one group, GF runs, GG Start. Faulty build: every start refused for ever by a left-over lock. Wanted: a stale lock released with a log line and the start goes on; a live holder still refuses 16 and is named",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "0b13bf4c+uncommitted",
+ "commit": "f8ec16c2+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-26 13:13",
+ "date": "2026-12-27 02:13",
  "checks": [
   {
    "check": "loop settled",
@@ -80,7 +80,7 @@
    "step": 2.0,
    "running": true,
    "refused": 0.0,
-   "log": "t+9133s GF group lock of OTHER released (stale: no time, written by a client or left over) | start: d 10.0 %, h 0.5 %, rule calm PI (Tyreus-Luyben)",
+   "log": "t+7398s GF group lock of OTHER released (stale: no time, written by a client or left over) | start: d 10.0 %, h 0.5 %, rule calm PI (Tyreus-Luyben)",
    "lock": true
   },
   "live": {
@@ -100,7 +100,7 @@
    "refused": 16.0,
    "reasonText": "another loop of the group is being tuned (start refused, or the lock taken over): GF holds the group lock /PidTune/Groups/G_GF",
    "drvOk": false,
-   "log": "t+9266s GG refused 16: another loop of the group is being tuned (start refused, or the lock taken over): GF holds the group lock /PidTune/Groups/G_GF"
+   "log": "t+7531s GG refused 16: another loop of the group is being tuned (start refused, or the lock taken over): GF holds the group lock /PidTune/Groups/G_GF"
   },
   "gf": {
    "step": 3.0,

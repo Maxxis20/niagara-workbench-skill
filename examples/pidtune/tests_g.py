@@ -14,6 +14,7 @@ Each test states the stimulus, what the faulty build did, and what is wanted; a 
 present.
 """
 import math
+import time
 import os
 import sys
 
@@ -1215,9 +1216,114 @@ def S2():
     return t.save()
 
 
+def G18():
+    t = Test('G18', 'command loss (lesson 23): the Cmd point is cleared by the tuner when seen; two presses sent back '
+                    'to back (the second may land inside the tuner\'s tick, between its read and its clear: on Niagara a '
+                    'client write lands inside a Program\'s execute, measured) and single presses: the LAST press '
+                    'is never lost')
+    T = 'GA'
+    t.check('loop settled', prep(T), eq=True)
+    import random
+    rnd = random.Random(18)
+    lost, n = [], int(os.environ.get('G18_PAIRS', '150'))
+    for k in range(n):
+        a, b2 = rnd.sample([11, 12, 13], 2)
+        B().set(T, 'cmd', a)
+        if rnd.random() < 0.5:
+            time.sleep(rnd.uniform(0.0, 0.6))            # sometimes in the same tick, sometimes in the next
+        B().set(T, 'cmd', b2)
+        B().run(1.5)
+        r = g(T, 'rule')['rule']
+        if r != b2 - 10:
+            lost.append((k, a, b2, r))
+    t.data['pairs'] = n
+    t.data['lost_last'] = lost
+    t.check('pairs of presses: the last one lost (of %d)' % n, len(lost), eq=0)
+    single = 0
+    for k in range(60):
+        c = 11 + k % 3
+        B().set(T, 'cmd', c)
+        B().run(1.0)
+        if g(T, 'rule')['rule'] != c - 10:
+            single += 1
+    t.check('single presses lost (of 60)', single, eq=0)
+    B().set(T, 'cmd', 11)
+    B().run(1.0)
+    return t.save()
+
+
+def l28(T):
+    """Lesson 28: the PID rule (rule 3) on a loop whose dead time is 4 / 6 / 10 times its lag (copies D4, D6, D10: lag
+    5 s, K 1). The tuner's proposal applied as the tuner writes it (Td / 60 into derivativeConstant), a set value step
+    of +10 %, the PV for 12 Tu; then Td written in SECONDS (what the LoopPoint takes, measured), a step of -10 %, 12 Tu.
+    Judged: the largest |error| in each Tu after the step; a loop is stable when the last 3 Tu stay below half the first
+    swing and below 2 %."""
+    t = Test('L28_' + T, 'PID rule on a dead time %s times the lag: the proposal applied, the loop closed'
+             % T[1:])
+    t.check('loop settled before the test', prep(T, settle_max=1800), eq=True)
+    B().set(T, 'cmd', 13)
+    B().run(1.0)
+    r = tt.run_tune(T, max_s=3000)
+    t.data['result'] = r
+    t.check('result reached', r['step'], eq=4.0)
+    if r['step'] != 4:
+        return t.save()
+    B().set(T, 'cmd', 3)
+    B().run(2.0)
+    v = g(T, 'kp', 'ti', 'td', 'lp.derivativeConstant', 'lp.proportionalConstant', 'lp.integralConstant')
+    t.data['applied'] = v
+    t.note('Ku %.3f Tu %.1f s; proposal Kp %.3f Ti %.1f s Td %.2f s; written derivativeConstant %s'
+           % (r['ku'], r['tu'], r['pKp'], r['pTi'], r['pTd'], v['lp.derivativeConstant']))
+    tu = r['tu']
+    sp0 = tt.LOOPS[T]['pid']['sp']
+
+    def run_step(label, sp1):
+        tt.settle(T, max_s=900)
+        B().set(T, 'sp', sp1)
+        tr, t0 = [], B().now()
+        while B().now() - t0 < 12 * tu:
+            x = g(T, 'pv', 'act')
+            tr.append((round(B().now() - t0, 1), x['pv'], x['act']))
+            B().run(2.0)
+        win = []
+        for k in range(12):
+            w = [abs(p - sp1) for (s, p, a) in tr if k * tu <= s < (k + 1) * tu and p is not None]
+            win.append(round(max(w), 2) if w else None)
+        t.data[label] = {'sp': sp1, 'max_err_per_Tu': win, 'trace': tr}
+        late = max(x for x in win[-3:] if x is not None)
+        first = max(x for x in win[1:3] if x is not None)
+        t.note('%s: largest |error| per Tu %s' % (label, win))
+        return late, first, win
+
+    late, first, win = run_step('as written (Td / 60)', sp0 + 10.0)
+    t.check('as written: stable (last 3 Tu below half the first swing and below 2 %), last 3 Tu max %%',
+            late, None, min(2.0, 0.5 * first) if first else 2.0)
+    B().set(T, 'derivativeConstant', r['pTd'])
+    B().run(2.0)
+    t.data['td_seconds'] = g(T, 'lp.derivativeConstant')
+    late2, first2, win2 = run_step('Td in seconds', sp0)
+    t.data['verdict_td_seconds'] = 'stable' if late2 < min(2.0, 0.5 * first2) else 'NOT stable'
+    t.note('Td in seconds (%.2f): %s (recorded; the rule as shipped does not write this)' % (r['pTd'], t.data['verdict_td_seconds']))
+    B().set(T, 'derivativeConstant', 0.0)
+    B().set(T, 'sp', sp0)
+    return t.save()
+
+
+def L28_D4():
+    return l28('D4')
+
+
+def L28_D6():
+    return l28('D6')
+
+
+def L28_D10():
+    return l28('D10')
+
+
 TESTS = {'G1': G1, 'G2': G2, 'G3': G3, 'G4': G4, 'G5': G5, 'G6': G6, 'G7': G7, 'G8': G8, 'G9': G9, 'G10': G10,
          'G11': G11, 'G12': G12, 'N1': N1, 'N2': N2, 'N4': N4, 'N5': N5, 'N6': N6, 'N7': N7, 'N9': N9, 'N10': N10,
-         'N16': N16, 'S1': S1, 'S2': S2, 'G13': G13, 'G14': G14, 'G15': G15, 'G16': G16, 'G17': G17, 'G17b': G17b, 'G17c': G17c}
+         'N16': N16, 'S1': S1, 'S2': S2, 'G13': G13, 'G14': G14, 'G15': G15, 'G16': G16, 'G17': G17, 'G17b': G17b, 'G17c': G17c, 'G18': G18, 'L28_D4': L28_D4, 'L28_D6': L28_D6, 'L28_D10': L28_D10}
 COPIES = {'GA': ['G1', 'G3', 'G8', 'G4', 'G6', 'G11', 'N6', 'N2', 'S1'], 'GB': ['G2'], 'GC': ['G5', 'G7', 'N10'],
           'GD': ['G9', 'G10', 'N5', 'N16'], 'GE': ['N1', 'N4', 'N7', 'N9', 'S2', 'G13', 'G14', 'G16', 'G12']}
 COPIES['GF'] = ['G15']                  # GF and GG share the group G_GF: one process for both

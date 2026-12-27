@@ -155,8 +155,8 @@
         outB("handBack", false); outB("lock", false);
       }
       if (cmdOk()) {                                          // a command now would be taken when the binding comes back
-        int c = (int) Math.round(cmdGet());
-        if (c != 0) { cmdClear(); log("refused 13: command " + c + " while the binding is lost"); }
+        double cD = cmdGet(); int c = (int) Math.round(cD);
+        if (c != 0) { cmdClearIf(cD); log("refused 13: command " + c + " while the binding is lost"); }
       }
       grpRelease(getString("tag"));                            // a lock of ours, also one kept over a restart
       lastDrive = false; mis = 0;
@@ -197,8 +197,8 @@
 
     // ---- commands: one value per tick, acted on when it appears. The same value in the next tick again means the point
     // is held at a higher level than the fallback the tuner clears (an override, a link): ignored until released.
-    int raw = (int) Math.round(cmdGet()), cmd = 0;
-    if (raw != 0) cmdClear();
+    double rawD = cmdGet(); int raw = (int) Math.round(rawD), cmd = 0;
+    if (raw != 0) cmdClearIf(rawD);
     if (fresh) { if (raw != 0) log("command " + raw + " from before the start ignored"); }
     else if (raw != 0 && raw == cmdOld) {
       if (!cmdStuck) log("Cmd held at " + raw + " by a higher level than its fallback: commands ignored until released");

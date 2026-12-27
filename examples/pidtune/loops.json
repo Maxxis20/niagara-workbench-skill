@@ -28,6 +28,9 @@
     {"tag": "GA", "like": "A"}, {"tag": "GB", "like": "A", "pid_over": {"pvgate": true}},
     {"tag": "GC", "like": "A", "pid_over": {"hold": false}}, {"tag": "GD", "like": "A"}, {"tag": "GE", "like": "A"},
     {"tag": "GF", "like": "A", "group": "GF"}, {"tag": "GG", "like": "A", "group": "GF"},
-    {"tag": "GH", "like": "A"}
+    {"tag": "GH", "like": "A"},
+    {"tag": "D4", "like": "A", "over": {"tau": 5.0, "L": 20.0, "kp": 0.3, "ti": 60.0, "tMax": 3000.0, "d": 5.0, "guard": 25.0}},
+    {"tag": "D6", "like": "A", "over": {"tau": 5.0, "L": 30.0, "kp": 0.3, "ti": 60.0, "tMax": 3000.0, "d": 5.0, "guard": 25.0}},
+    {"tag": "D10", "like": "A", "over": {"tau": 5.0, "L": 50.0, "kp": 0.3, "ti": 60.0, "tMax": 3000.0, "d": 5.0, "guard": 25.0}}
   ]
 }

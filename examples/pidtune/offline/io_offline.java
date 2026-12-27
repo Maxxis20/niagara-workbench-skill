@@ -10,6 +10,7 @@
   boolean actLevel(int i) { return !Double.isNaN(L.lvl[i]); }
   double cmdGet() { return L.cmd; }
   void cmdClear() { if (!L.cmdHeld) L.cmd = 0; }           // cmdHeld: the point held at a higher level (test)
+  void cmdClearIf(double seen) { if (L.cmd == seen) cmdClear(); }   // offline: one thread, the same as cmdClear
   boolean cmdOk() { return true; }
   String grpGet() { return L.grp[0]; }
   void grpSet(String s) { L.grp[0] = s; }

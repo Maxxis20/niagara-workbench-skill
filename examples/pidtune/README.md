@@ -6,12 +6,27 @@ derivative part is `proportionalConstant` x `derivativeConstant` x (change of th
 execute). It acts for one execute only and has no filter. It works on the error, so a set value step kicks too: an
 error step of -10 with gain 1 and `derivativeConstant` 1 gave -17.8 % for one execute at `executeTime` 0.5 s and
 -4.8 % at 2 s. So the derivative that acts is 60 times smaller than the Td the tuner shows. In effect the PID rule gives
-a PI with Kp = Ku / 2.2 and Ti = 2.2 Tu: use the PI rules. Do not "repair" this by multiplying by 60: with Td in
-seconds, the rule would not be safe on a loop whose dead time is much longer than its lag (offline simulation only,
-lag 5 s, sampled every 0.5 s: the step response grows without end at a dead time of 6 and 10 times the lag). The
+a PI with Kp = Ku / 2.2 and Ti = 2.2 Tu: use the PI rules. Do not "repair" this by multiplying by 60. Measured on the
+station (tests L28_D4, L28_D6, L28_D10: a lag of 5 s with a dead time of 20, 30 and 50 s, the tuner's own proposal
+applied, a set value step of 10 %): with the derivative as the tuner writes it (Td / 60) all three settle without
+swinging, the largest error in the 12th Tu 0.94, 0.95 and 0.95 %. The same Td written in seconds does not settle: at
+a dead time of 6 and 10 times the lag the valve swings between 0 and 100 % and the error stays between 16 and 32 %
+for all 12 Tu; at 4 times the lag it still swings by 2.3..3.1 % after 10 Tu. The
 integral unit was measured on the same station and is right: `integralConstant` is repeats per minute (Ti = 60 /
 `integralConstant`): error 10, gain 1, 30 s: 14.84 % against 14.92 % predicted with `integralConstant` 1, 39.23 %
 against 39.36 % with 6 (one execute = 0.08 and 0.5 %).
+
+**A long dead time needs a smaller relay step.** With a dead time of 4, 6 and 10 times the lag, the default
+step `d` 10 % made the measured value swing past the guard (+- 10 %) within 95..156 s, and the test stopped (abort 3,
+`results/station/L28_*-d10-aborted.json`). The runs above used `d` 5 % and `guard` 25 %. Choose `d` so that the
+swing (about `d` x the process gain) stays well inside the guard.
+
+**Commands pressed close together are no longer lost** (G18). The version published before cleared the command point
+after reading it; a second press that arrived in between was wiped: 1 of 150 pairs of presses sent back to back lost
+the second one on the station. A lost Abort leaves the test running until the next press, the PV guard or the time
+limit. The tuner now clears the point only while it still holds the press it read, compared on the point's
+`fallback` (the `set` action writes it at once; `out` follows a moment later, and a first form that compared `out`
+still lost 6 of 500). Measured: 0 of 500 pairs and 0 of 60 single presses lost.
 
 **Tuning on a real plant needs a person present.** The test steps the valve by +- `d` (10 % by default) and makes
 the measured value swing round its set value for several minutes. Someone who knows the process starts it, watches
@@ -203,6 +218,11 @@ loop, which has no dead time, gave a relay result instead of abort 10: schedulin
 dead time) and passed alone; the file is the run alone. G16 was also tried with two real browsers (Edge and Brave,
 two logins, GA and GD open at once, a test on GA only): GD's pop-up and charts stayed on GD (screenshots not shipped). In a
 browser the pop-up's buttons did nothing on a click at that time; traced and repaired since (TB, under Pop-up).
+
+Added since (station, 2026-12-27): G18 (commands, above) on the repaired tuner, and L28_D4, L28_D6, L28_D10
+(the PID rule on a long dead time, above; `PASS` judges the rule as the tuner writes it, the run with Td in seconds is
+recorded in each file). The tuner change for G18 touches every command, so T1, T3 and T5 ran again on the station
+with it, and every offline test.
 
 After an independent read, three more changes: Undo puts back an earlier tuning outside today's limits (G14 (d)),
 Apply's own check got a case (G14 (e)), and the station's `outNull` got a test (G17c). G14 and G17c ran again on the

@@ -2,11 +2,11 @@
  "test": "G9",
  "what": "noise on the PV so that a swing of twice the hysteresis (h = 3 x noise) would pass the guard (noise 1.2 %, guard 6 %): wanted: refused before the valve moves",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "0b13bf4c+uncommitted",
+ "commit": "f8ec16c2+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-26 13:13",
+ "date": "2026-12-27 02:13",
  "checks": [
   {
    "check": "loop settled",
@@ -58,7 +58,7 @@
    "pKpN": 0.0,
    "valid": false,
    "mode": "Auto",
-   "log": "t+3710s GD abort 19: PV too noisy for this guard (2 x hysteresis >= guard): nothing was moved",
+   "log": "t+1975s GD abort 19: PV too noisy for this guard (2 x hysteresis >= guard): nothing was moved",
    "reasonText": "PV too noisy for this guard (2 x hysteresis >= guard): nothing was moved",
    "drvOk": false,
    "act": 48.86860833333331,

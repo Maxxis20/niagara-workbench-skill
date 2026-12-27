@@ -30,6 +30,14 @@
   boolean cmdOk() { return cmd_ != null && cmd_.isRunning(); }
   double cmdGet() { BStatusNumeric v = (BStatusNumeric) cmd_.get("out"); return v.getStatus().isValid() ? v.getValue() : 0.0; }
   void cmdClear() { cmd_.invoke(cmd_.getAction("set"), BDouble.make(0.0)); }
+  // clear the command point only if it still holds the press that was read: a client write lands inside an execute
+  // (measured), and a second press that came after the read must not be wiped by our clear (G18, lesson 23). It is
+  // then read in the next tick. Compared on the FALLBACK, which the set action writes at once: `out` follows only when
+  // the point executes, so a press already in the fallback can still show the old `out` (first form: 6 of 500 lost).
+  void cmdClearIf(double seen) {
+    BStatusNumeric f = (BStatusNumeric) cmd_.get("fallback");
+    if (f != null && f.getValue() == seen) cmdClear();
+  }
   String grpGet() { BStatusString v = (BStatusString) grp_.get("out"); return v.getValue() == null ? "" : v.getValue(); }
   void grpSet(String s) { grp_.invoke(grp_.getAction("set"), BString.make(s)); }
   void grpRelease(String tag) { if (grp_ != null && grp_.isRunning() && lkHolder(grpGet()).equals(tag)) grpSet(""); }

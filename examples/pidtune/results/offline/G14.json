@@ -2,11 +2,11 @@
  "test": "G14",
  "what": "the kept old tuning not fit to write: (a) Td NaN in the LoopPoint when Apply runs, (b) the kept oldKp / oldTi / oldTd written NaN past the pop-up after an Apply, (c) oldTi 1e-310 (60 / Ti = infinite) and oldKp 1e300, then Undo; (d) an earlier hand tuning outside today's limits, Apply, Undo; (e) limits changed while a result waits, Apply. Faulty build: Undo wrote the NaN (or an infinite integral) into the controller. Wanted: Undo refused, the controller keeps its values; (d) the earlier tuning back, its log line naming today's limits; (e) Apply refused",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "0b13bf4c+uncommitted",
+ "commit": "f8ec16c2+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-26 13:13",
+ "date": "2026-12-27 02:13",
  "checks": [
   {
    "check": "loop settled",
@@ -175,7 +175,7 @@
    "hasOld": false,
    "oldTd": 0.0,
    "step": 4.0,
-   "log": "t+5818s GE apply refused 18: a setting not a number or out of order (limits, d, h, guard, times, tuning)"
+   "log": "t+4083s GE apply refused 18: a setting not a number or out of order (limits, d, h, guard, times, tuning)"
   },
   "apply": {
    "hasOld": true,
@@ -188,35 +188,35 @@
   },
   "oldKp_nan_undo": {
    "hasOld": false,
-   "log": "t+5824s GE undo refused: nothing to undo",
+   "log": "t+4089s GE undo refused: nothing to undo",
    "lp.proportionalConstant": 2.0620139027221653,
    "lp.integralConstant": 0.5623242736644798,
    "lp.derivativeConstant": 0.0
   },
   "oldTi_nan_undo": {
    "hasOld": false,
-   "log": "t+6273s GE undo refused: nothing to undo",
+   "log": "t+4538s GE undo refused: nothing to undo",
    "lp.proportionalConstant": 2.0618299343362185,
    "lp.integralConstant": 0.5623242736644798,
    "lp.derivativeConstant": 0.0
   },
   "oldTd_nan_undo": {
    "hasOld": false,
-   "log": "t+6742s GE undo refused: nothing to undo",
+   "log": "t+5007s GE undo refused: nothing to undo",
    "lp.proportionalConstant": 2.0618299343362185,
    "lp.integralConstant": 0.5623242736644798,
    "lp.derivativeConstant": 0.0
   },
   "oldTi_1e-310_undo": {
    "hasOld": true,
-   "log": "t+7211s GE undo refused: the old values would write Ti 1.0E-310 s: negative, or too small to write (60 / Ti); the controller is unchanged",
+   "log": "t+5476s GE undo refused: the old values would write Ti 1.0E-310 s: negative, or too small to write (60 / Ti); the controller is unchanged",
    "lp.proportionalConstant": 2.0618299343362185,
    "lp.integralConstant": 0.5623242736644798,
    "lp.derivativeConstant": 0.0
   },
   "oldKp_1e+300_undo": {
    "hasOld": false,
-   "log": "t+7215s GE undo refused: nothing to undo",
+   "log": "t+5480s GE undo refused: nothing to undo",
    "lp.proportionalConstant": 2.0618299343362185,
    "lp.integralConstant": 0.5623242736644798,
    "lp.derivativeConstant": 0.0
@@ -237,14 +237,14 @@
   },
   "hand_undo": {
    "hasOld": false,
-   "log": "t+8133s GE undo: Kp 1.5 -> 2.0, Ti 106.7 -> 0.5 s (the earlier tuning, outside today's limits: Kp 2.0: not above 0, or above kpMax 1.5 (normalised))",
+   "log": "t+6398s GE undo: Kp 1.5 -> 2.0, Ti 106.7 -> 0.5 s (the earlier tuning, outside today's limits: Kp 2.0: not above 0, or above kpMax 1.5 (normalised))",
    "lp.proportionalConstant": 2.0,
    "lp.integralConstant": 120.0,
    "lp.derivativeConstant": 0.0
   },
   "apply_ti_small": {
    "hasOld": false,
-   "log": "t+8907s GE apply refused: the proposal would write Ti 0.5 s: neither 0 (no integral) nor at least 1 s; the controller is unchanged",
+   "log": "t+7172s GE apply refused: the proposal would write Ti 0.5 s: neither 0 (no integral) nor at least 1 s; the controller is unchanged",
    "lp.proportionalConstant": 2.0,
    "lp.integralConstant": 0.5,
    "lp.derivativeConstant": 0.0

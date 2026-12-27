@@ -1,0 +1,36 @@
+{
+ "test": "G18",
+ "what": "command loss (lesson 23): the Cmd point is cleared by the tuner when seen; two presses sent back to back (the second may land inside the tuner's tick, between its read and its clear: on Niagara a client write lands inside a Program's execute, measured) and single presses: the LAST press is never lost",
+ "bench": "station (Niagara 4.15, Workbench machine soft station, real time)",
+ "commit": "f8ec16c2+uncommitted",
+ "warp": "none (factor 1): the LoopPoint integrates in real seconds",
+ "program_cycle_s": 0.5,
+ "loop_execute_s": 0.5,
+ "date": "2026-12-27 02:10",
+ "checks": [
+  {
+   "check": "loop settled",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "pairs of presses: the last one lost (of 500)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "single presses lost (of 60)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "pairs": 500,
+  "lost_last": []
+ },
+ "verdict": "PASS"
+}

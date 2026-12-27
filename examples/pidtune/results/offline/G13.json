@@ -2,11 +2,11 @@
  "test": "G13",
  "what": "span (pvHi 100 -> 50) or direction (loopAction reverse -> direct) of the controller changed while a result waits for Apply. Faulty build: Apply wrote a gain for the old span (twice the loop gain). Wanted: the result void: Apply refused (21), the LoopPoint unchanged, no proposal shown",
  "bench": "offline (offline/Bench.java: the Programs' own Java against stand-in classes, LoopPoint stand-in)",
- "commit": "0b13bf4c+uncommitted",
+ "commit": "f8ec16c2+uncommitted",
  "warp": "simulated, 0.5 s steps",
  "program_cycle_s": 0.5,
  "loop_execute_s": 0.5,
- "date": "2026-12-26 13:13",
+ "date": "2026-12-27 02:13",
  "checks": [
   {
    "check": "loop settled",
@@ -95,7 +95,7 @@
     "lp.proportionalConstant": 2.0,
     "step": 4.0,
     "hasOld": false,
-    "log": "t+4980s GE apply refused 21: span or direction changed since the test: run the test again (test: span 0.0..100.0, reverse; now 0.0..50.0, reverse)"
+    "log": "t+3245s GE apply refused 21: span or direction changed since the test: run the test again (test: span 0.0..100.0, reverse; now 0.0..50.0, reverse)"
    },
    "kp_before": 2.0
   },
@@ -114,7 +114,7 @@
     "lp.proportionalConstant": 2.0,
     "step": 4.0,
     "hasOld": false,
-    "log": "t+5330s GE apply refused 21: span or direction changed since the test: run the test again (test: span 0.0..100.0, reverse; now 0.0..100.0, direct)"
+    "log": "t+3595s GE apply refused 21: span or direction changed since the test: run the test again (test: span 0.0..100.0, reverse; now 0.0..100.0, direct)"
    },
    "kp_before": 2.0
   }
