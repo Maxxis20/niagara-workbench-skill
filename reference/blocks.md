@@ -64,8 +64,12 @@ limits of a `Limiter` are plain numbers on the block: set them, they cannot be l
   speed. A LoopPoint cannot be preloaded with another value: hold the output with a `NumericSwitch` behind it.
 - **A LoopPoint does not hold on a bad `controlledVariable`** (measured 4.15, `examples/pidtune` T10): a heating loop
   at set value 50 % with gain 2 went to its output limit (100 %) when its PV went bad, consistent with the PV taken
-  as 0. Put the PV's status into `loopEnable`: the sensor's fault flag inverted, AND-ed with the loop's other enable
-  conditions, with `disableAction hold`.
+  as 0. Do NOT feed the sensor's fault flag straight into `loopEnable`: one bad sample then switches the loop off
+  (with `disableAction zero` the output drops to 0 and the integral restarts: measured on `examples/dh-ex2`, the
+  heating valve more than 1 % off for about 3 min after ONE out-of-range write), and with `hold` the loop holds the
+  output it computed from the last, often wild, sample before the fault. Give the loop the last good value instead,
+  at once and moved at most a small step per sample (a rate limiter whose input is its own output while the sensor
+  is bad, as `examples/confroom` `T_Good`), and let the fault, its alarm and the safe state follow after a delay.
 - No tracking input: a LoopPoint cannot follow an output someone else drove. For a hand-back without a bump, hold it
   (`disableAction hold`) while the other source drives, or hand back where the error is near 0.
 - `bias`, `rampTime`: plain numbers, not tried.

@@ -16,6 +16,24 @@ The step logic, every timer, the PI controllers and the plant model are Program 
 small and single-purpose); kitControl blocks carry the selections, interlocks, split range, alarms and status
 points, so the wire sheets still read.
 
+**Known properties of the PI Programs** (`programs/PI.java`: secondary dp, free cooling, fans, partial free
+cooling). (1) They track while the applied value and their output differ by more than 0.5 % (dp: and a pump is on),
+and in every tracking call set the integral to the tracked value minus Kp x error of that call. Measured on the dp
+loop at TF 1 (2026-12-27), with `PI.java` as it will be in the next version (see the known fault at the end), PDT01
+20 kPa too high for one write, 2 s and 10 s, beside an undisturbed window: the pump speed was more than 1 % off its
+value before in 2, 7 and 17 reads, and 60 s later within 0.7 % of it (undisturbed: 0.84 % at most). The loops that
+track on the gap alone (fans, free cooling, partial) are not measured: in the two plant states tried (outdoor 30 and
+14 degC, load 100 kW) the fan loop settled at 0 %. (2) A start without a bump reads one sample: the error of the
+last tracking call (end of a hold, hand to auto, a sensor back after a fault) is where the loop starts; on another
+build of the same form (offline), one sample 10 K wrong in that call left the output more than 5 % off for 40 to 62
+min; not measured here. (3) While a pump is wanted and none is commanded (a change of duty pump), the dp loop holds
+its own last output, the one computed from the last sample. **Known fault of this version: one bad sample pulls the
+integral.** The published `PI.java` bounds its integral from the P part of the same call (`i = clamp(i, lo - |P|, hi
++ |P|)`), so ONE wrong sample of the measurement pulls the integral: offline, side by side with the plain law, the
+output stayed 17.75 % off for the time of Ti. The next version drops that bound (the limit test alone keeps it from
+winding up). A repair for all builds (the median of the last three good samples in the release call, and for a held
+output) is chosen and follows as its own version.
+
 ## Files and commands
 
 | File | What |

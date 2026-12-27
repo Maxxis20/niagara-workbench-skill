@@ -10,6 +10,18 @@ same plant is built on other platforms by the sister skills (PLCnext, EBO), from
 
 The prompt a stranger would give for this result: [PROMPT.md](PROMPT.md).
 
+**Known fault (measured 2026-12-27 on the station, not repaired in this version): one bad sample switches a loop
+off.** Each controller's `loopEnable` takes its sensor's fault flag at once (no delay), and a LoopPoint that is
+disabled gives 0 % and restarts its integral from 0. Measured on a copy of this program with a twin of each
+controller beside it (enabled by its pump only), a sensor value of 150 degC (range -20..120) for one write, 2 s
+and 10 s: heating TC2 (output 24.4 % before): the valve went to 0 % and was more than 1 % off for 171 to 177 s;
+the heating flow fell 4.9 K (one write, 2 s) and 6.8 K (10 s). Hot water TC1 (output 5.7 %, fast exchanger): more
+than 1 % off for 5, 9 and 24 s; the hot water fell 9.1, 16.9 and 38.3 K. A plain PI fed the same raw value is no
+answer either: the twins took the 150 degC into their integral (their output more than 1 % off for the whole 280 s
+watched). The repair (a value out of range replaced by the last good value at once, the controller goes on; the
+fault, its alarm and the safe state only after a delay) follows as its own version. Bench files: the twin copy and
+its test are not part of this example.
+
 **What was built** (as `make_program.py` prints it): **217 components**, the folder `/DH` and 216 under it (kitControl blocks and control
 points; no Program objects), three Px pages, two chart files.
 

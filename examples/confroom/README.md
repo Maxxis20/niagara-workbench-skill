@@ -24,10 +24,19 @@ the same Kp / Ti loses at most Kp/Ti x error x time (1.3 % for 10 K over 2 s, 6.
 low load the cooling valve also opened (to 18 %). Cause: the sensor guard lets the wrong value through at
 0.5 K/s, so the room temperature the loop sees passes the set value by more than 0.3 K (no demand); in the same
 seconds the valve's final value lags the loop's falling command by one block cycle, more than the 0.5 % that counts
-as "blocked", and a blocked loop without demand drains its integral to 0 with 3 s. Not measured yet: a wrong value
-for a single write (shorter than one 1 s read: the first test could not see it; a test that can is running), other
-rooms, and full load. The repair (a loop is blocked only by a named hold: interlock, guard, fault position,
-override; the gap compare only after a delay) follows as its own version.
+as "blocked", and a blocked loop without demand drains its integral to 0 with 3 s. A wrong value for a single write
+(override and release at once, shorter than one 1 s read; measured by the integral): heating low load +10 K / +3 K:
+33.5 -> 32.7, 32.4 -> 31.5; half load: 72.3 -> 72.7, 72.9 -> 73.1; cooling -10 K: 36.0 -> 36.7; the valve moved at
+most 2.1 %: under 1 % of the integral, the size of its own drift (the loop showed "tracking" for one read in 4 of
+the 5 cases). Not measured: other rooms and full load. The repair (a loop is blocked only by a named hold:
+interlock, guard, fault position, override; the gap compare only after a delay) follows as its own version.
+
+**A start without a bump reads one sample (not measured here).** While a loop tracks, its integral follows the
+applied value minus the P part of the current error (time constant 3 s), so the temperature it sees in the last
+seconds of a hold sets where it starts. The same form on another build (offline): one sample 10 K wrong in the
+release call left the valve more than 5 % off for 40 to 62 min. Here the sensor guard limits a wrong value to
+0.5 K/s and the 3 s tracking spreads it over several samples, so the size is smaller; it is not measured on this
+example.
 
 Status: built, loaded on a Niagara 4.15 soft station and tested with 38 test verbs. The result cells below are
 written by `fill_results.py` from the result files of the last run of each verb, and each says when it ran.

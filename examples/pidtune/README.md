@@ -52,6 +52,12 @@ plant gain x 8). A result kept over a reload of the tuner is shown, marked "last
 **The relay with hysteresis reads `Ku` low**: the relay switches late by `h`, so the measured `Ku` lies below the
 true ultimate gain (about a third below on the models here). The proposal is on the calm side.
 
+**A bad PV holds the last output (option `pvgate`, not measured).** A bench loop built with `pvgate` disables its
+LoopPoint while the PV is bad, with `disableAction hold`: it holds the output it computed in the call that saw the
+last sample before the fault, and that sample is often already wild. On another build of the same form (offline),
+the held output left the loop 1.1 K off after 5 s and 2.9 K after 600 s of an outage. A repair for all builds
+(the held output is the median of the last three) follows as its own version.
+
 **Not tested:** the pages in other browsers than Chrome (headless, TB), a real valve (dead band, stiction, characteristic), integrating processes, a noisy fast flow loop,
 the derivative unit of a LoopPoint (rule 3, PID, and an Apply that writes a Td; measured since and found wrong, see the known fault at the top), users and roles (no categories or
 permissions were built: anyone who can open the page can press Apply), a confirmation dialog at Start (the page shows
