@@ -65,6 +65,19 @@ off the plain PI for 40 min, room 1.7 K cold. The repair (a loop blocked only by
 off as a plain PI would with no demand, the integrator kept over a restart, the latch set only once the limiter has
 left its start value) follows as its own version, with the two tests.
 
+**Both measurements above were made with AHU01 stopped (found 2026-12-31).** AHU01 stood held off by its freeze,
+fire and stop latches, with none of their causes present and no reset after them; CR103 and its twin CR104 both
+read 16.43 l/s at a fully open damper in the bench's own dumps of the room models before every station stop of
+2026-12-27 and later, the restart measurement's included. The two rooms had the same air, so the comparisons
+between them stand as made. Findings that do not depend on supply air: hand to auto, the integral at 0.0 when auto
+came back (the drain is the program's law); restart, the first reading 0.00 taken as good, the latch set by that
+one sample, the 40 s ramp from 0 degC, the integrator started at its floor, the valve at 0 % for those 40 s. Sizes
+and times that can: everything that comes from the room's heat balance: the 5.2 K rise, the valve at 0 % for 280 s,
+29.7 % too closed with its 350 / 380 s, 3.4 % too open, the room 1.09 K too cold and its 300 to 600 s, the cooling
+valve's 50 s; at the restart 26.5 % too closed with its 110 / 470 s, 5.7 % too open for about 20 min, the 2.13 K
+with its 350 / 510 s and the 0.75 K bench share. With supply air these sizes would differ; how much, and in which
+direction, is not measured. A rerun with AHU01 running is pending.
+
 Status: built, loaded on a Niagara 4.15 soft station and tested with 38 test verbs. The result cells below are
 written by `fill_results.py` from the result files of the last run of each verb, and each says when it ran.
 
