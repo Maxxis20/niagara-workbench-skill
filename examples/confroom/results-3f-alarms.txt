@@ -1,0 +1,17 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:12
+== 6. alarms with their delays' lower bound (B2): CO2 high 600 -> 30 s, sensor fault 30 s
+no clean start: the first sample already has the state (10 samples)
+FAILED: CO2-high alarm 30 s after the CO2 went above 1200 ppm (latched), edge to edge
+FAILED: CO2 back below 1150 ppm: normal  (nweb wait: /Floor1/CR103/Alarms/Alm_CO2 not within false..false for 2.0 s after 30.0 s (last true))
+source true at 21:13:38, target at 21:14:08: 30 s (set 30 s)
+ok: sensor-fault alarm 30 s after the temperature went out of range, edge to edge
+ok: heating valve at its fault position 30 %  (21:14:16 HV_Out = 30.00  in range 2 s)
+ok: cooling valve shut  (21:14:18 CV_Out = 0.00  in range 2 s)
+ok: sensor-fault alarm back to normal  (21:14:21 Alm_Sensor = false  in range 2 s)
+30-Dec-26 5:10:16 PM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_CO2/AlarmExt,ConfRoomComfort,Normal,Unacked
+30-Dec-26 8:40:08 PM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_CO2/AlarmExt,ConfRoomComfort,Normal,Unacked
+30-Dec-26 9:05:07 PM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_Cond/AlarmExt,ConfRoomComfort,Normal,Unacked
+30-Dec-26 9:14:07 PM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_Sensor/AlarmExt,ConfRoomFault,Normal,Unacked
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:14:22         2.00        false        17.01        19.00        26.00        30.96         0.00      1098.68        55.38        12.00        96.00        16.43        false
+SOME CHECKS FAILED

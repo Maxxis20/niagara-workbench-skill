@@ -1,0 +1,12 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 22:18
+== 1. unoccupied: schedule forced closed, nobody in, outdoor 0 degC
+ok: mode 3 unoccupied  (22:19:18 Mode = 3.00  in range 2 s)
+ok: heating set value 16  (22:19:20 H_SP = 16.00  in range 2 s)
+ok: cooling set value 28  (22:19:22 C_SP = 28.00  in range 2 s)
+ok: room held at 16 degC (+-0.3 K for 60 s)  (22:24:53 T = 15.92  in range 61 s)
+ok: cooling valve shut  (22:25:00 CV_Out = 0.00  in range 6 s)
+ok: VAV at the unoccupied minimum 0 l/s  (22:25:06 VAV_SP = 0.00  in range 6 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+22:25:06         3.00        false        15.96        16.00        28.00        54.59         0.00       502.36        49.53         0.00         0.00         0.00        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

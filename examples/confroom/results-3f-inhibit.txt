@@ -1,0 +1,30 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 22:25
+== A4: alarm inhibits
+-- airflow: AHU01 stopped, the damper stuck shut
+ok: AHU01 stopped  (22:25:43 Run = false  in range 2 s)
+ok: airflow collapsed: below half its set value 38.00 l/s for 30 s (AHU01's model leaves 1.5 Pa in the duct, the wide open damper passes some air)  (22:26:14 Flow = 12.18  in range 30 s)
+ok: no airflow deviation while AHU01 is stopped (set value 38.00 l/s)  (22:27:15 VAV_Dev = false  in range 61 s)
+AHU_Run did not turn true in 318 samples
+FAILED: start-up time: the airflow alarm is enabled 60 s (test value) after AHU01 runs, not before
+VAV_Dev did not turn true in 318 samples
+FAILED: airflow alarm 20 s (test value) after the deviation counts (stuck damper), not before
+FAILED: airflow alarm on  (nweb wait: /Floor1/CR103/Alarms/Alm_VAV not within true..true for 1.0 s after 60.0 s (last false))
+ok: airflow back: normal  (22:33:49 Alm_VAV = false  in range 2 s)
+-- temperature: held off 60 min (90 s for the test) after a mode change
+ok: standby, room cooled below 18.5 degC  (22:33:58 T = 17.59  in range 2 s)
+Occ true at 22:34:02, Occ_Held at 22:35:31: 89 s (set 90 s, allowed 89..94)
+ok: mode hold-off: the temperature alarm is enabled 90 s (test value) after the mode change, not before
+Temp_Dev true at 22:35:31, Alm_Temp at 22:35:52: 21 s (set 20 s, allowed 19..24)
+ok: temperature alarm 20 s (test value) after the deviation counts, not before
+ok: more than 2 K below the new set value 21  (22:36:30 T_Dev = true  in range 2 s)
+ok: temperature alarm on  (22:36:32 Alm_Temp = true  in range 2 s)
+-- CO2: 50 ppm hysteresis, never from a faulted value (delay 600 -> 10 s)
+ok: 1210 ppm: alarm  (22:36:46 Alm_CO2 = true  in range 2 s)
+ok: 1170 ppm: still in alarm (hysteresis)  (22:37:07 Alm_CO2 = true  in range 20 s)
+ok: 1140 ppm: normal  (22:37:10 Alm_CO2 = false  in range 2 s)
+ok: 1210 ppm again: alarm  (22:37:22 Alm_CO2 = true  in range 2 s)
+ok: 6000 ppm (faulted): no CO2-high alarm  (22:37:25 Alm_CO2 = false  in range 2 s)
+ok: and it does not come back from the faulted value  (22:37:46 CO2_Hi_L = false  in range 20 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+22:37:48         1.00        false        21.54        21.00        24.00        57.90         0.00       430.67        33.78        38.00        38.00        16.43        false
+SOME CHECKS FAILED

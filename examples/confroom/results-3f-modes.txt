@@ -1,0 +1,22 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:40
+== mode override and offset
+ok: Mode_Ovr 1: mode 1  (21:40:25 Mode = 1.00  in range 2 s)
+ok:   heating 21  (21:40:28 H_SP = 21.00  in range 2 s)
+ok:   cooling 24  (21:40:30 C_SP = 24.00  in range 2 s)
+ok: Mode_Ovr 2: mode 2  (21:40:33 Mode = 2.00  in range 2 s)
+ok:   heating 19  (21:40:35 H_SP = 19.00  in range 2 s)
+ok:   cooling 26  (21:40:37 C_SP = 26.00  in range 2 s)
+ok: Mode_Ovr 3: mode 3  (21:40:40 Mode = 3.00  in range 2 s)
+ok:   heating 16  (21:40:42 H_SP = 16.00  in range 2 s)
+ok:   cooling 28  (21:40:44 C_SP = 28.00  in range 2 s)
+ok: occupied, offset +2: heating 23  (21:40:47 H_SP = 23.00  in range 2 s)
+ok:   cooling 26  (21:40:50 C_SP = 26.00  in range 2 s)
+ok: offset outside -3..+3 K: set 5 refused (nweb invoke: The value is too high: 5.0 K > 3.0 K [-3.0 K - 3.0 K])
+ok:   heating stays 23  (21:40:52 H_SP = 23.00  in range 2 s)
+ok: offset 5 written as a property (past the set action): refused by the station too (nweb set: The value is too high: 5.0 K > 3.0 K [-3.0 K - 3.0 K])
+ok:   heating stays 23 (the logic's own limit Ofs_Lim was NOT provoked: no route for a value outside the facets)  (21:40:55 H_SP = 23.00  in range 2 s)
+ok: unoccupied: no offset (16)  (21:40:58 H_SP = 16.00  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:40:58         3.00        false        19.26        16.00        28.00         0.00         0.00      1304.66        51.66         0.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

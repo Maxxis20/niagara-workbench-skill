@@ -1,0 +1,9 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun after the AHU01 reset, 2026-12-31 02:45
+== 3. 8 people: CO2 rises; VAV set value from 38.00 (CO2 800 ppm) to 96.00 l/s (1000 ppm)
+ok: CO2 demand above the occupied minimum  (02:45:50 D_CO2 = 95.20  in range 30 s)
+ok: CO2 held between set value 800 and limit 1000 ppm (180 s)  (02:52:17 CO2 = 949.54  in range 180 s)
+ok: VAV set value raised by the CO2 demand  (02:52:48 VAV_SP = 80.98  in range 30 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+02:52:48         1.00         true        22.02        21.00        24.00         8.34         0.00       948.16        38.87        38.00        80.97        81.82        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

@@ -1,0 +1,30 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun with CR105 fed by the lab bridge, 2026-12-31 05:12
+== F1, F3: a sensor fault from the source's STATUS alone (the value stays plausible): T, CO2, RH in turn
+ok: stage: all eight rooms count  (05:12:55 T_Sensors_OK = 8.00  in range 2 s)
+ok: T arrives with a bad status: IO/T reads - {null} @ def  (05:12:58 T_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (05:13:00 T_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (05:13:11 T_Bad = true  in range 10 s)
+ok:   heating valve at its fault position 30 % (after the 5 s debounce)  (05:13:13 HV_Out = 30.00  in range 2 s)
+ok:   cooling valve shut  (05:13:15 CV_Out = 0.00  in range 2 s)
+ok:   left out of the floor aggregates (7 of 8)  (05:13:18 T_Sensors_OK = 7.00  in range 2 s)
+ok:   status good again: the fault is gone  (05:13:20 T_Bad = false  in range 2 s)
+ok:   back in the aggregates  (05:13:22 T_Sensors_OK = 8.00  in range 2 s)
+ok: CO2 arrives with a bad status: IO/CO2 reads - {null} @ def  (05:13:25 CO2_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (05:13:28 CO2_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (05:13:38 CO2_Bad = true  in range 10 s)
+ok:   CO2 demand = the fallback 67.0 l/s  (05:13:40 D_CO2_F = 67.00  in range 2 s)
+ok:   left out of the floor aggregates (7 of 8)  (05:13:43 CO2_Sensors_OK = 7.00  in range 2 s)
+ok:   status good again: the fault is gone  (05:13:45 CO2_Bad = false  in range 2 s)
+ok:   back in the aggregates  (05:13:48 CO2_Sensors_OK = 8.00  in range 2 s)
+ok: RH arrives with a bad status: IO/RH reads - {null} @ def  (05:13:51 RH_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (05:13:53 RH_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (05:14:03 RH_Bad = true  in range 10 s)
+ok:   RH demand = the fallback 67.0 l/s  (05:14:06 D_RH_F = 67.00  in range 2 s)
+ok:   condensation guard on  (05:14:08 DP_Limit = true  in range 2 s)
+ok:   left out of the floor aggregates (7 of 8)  (05:14:10 RH_Sensors_OK = 7.00  in range 2 s)
+ok:   status good again: the fault is gone  (05:14:13 RH_Bad = false  in range 2 s)
+ok:   back in the aggregates  (05:14:15 RH_Sensors_OK = 8.00  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+05:14:16         1.00        false        19.09        21.00        24.00        29.71         0.00       435.36        40.05        38.00        38.00        56.44        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

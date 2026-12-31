@@ -1,0 +1,4 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f); 2026-12-31 01:47:45
+Floor1.bog in the tree: sha256 80b5927ffb7f3b90 (pinned 80b5927ffb7f3b90)
+BOG 4625 components, station 8780 under /Floor1 (4166 of them frozen children of BOG components); only in the BOG 0, only on the station 0, type differs 0
+rc 0

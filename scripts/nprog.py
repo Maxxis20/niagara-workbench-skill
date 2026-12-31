@@ -147,19 +147,22 @@ def missing_jars(jars=JARS):
     return [j for j in ('baja.jar', 'nre.jar', 'program-rt.jar') if not os.path.isfile(os.path.join(jars, j))]
 
 
-def code_bson(source, slots, jars=JARS):
+def code_bson(source, slots, jars=JARS, imports=()):
     """The whole `code` struct for a Program whose dynamic slots are `slots` (BOX loads: dicts with n, t, f)."""
     props = [[s['n'], s['t'], s.get('f', '')] for s in slots
              if s.get('t') not in ('baja:Link', 'baja:ConversionLink', 'baja:WsAnnotation', 'program:ProgramAction', None)]
     cls_name = 'Prog_' + uuid.uuid4().hex
-    cls = compile_class(cls_name, wrapper(cls_name, source, props, DEFAULT_IMPORTS), jars)
+    imps = DEFAULT_IMPORTS + [tuple(i.split(':', 1)) for i in imports]
+    cls = compile_class(cls_name, wrapper(cls_name, source, props, imps), jars)
+    deps = ['program-rt', 'nre', 'baja'] + [m for m, _ in imps if m not in ('java', 'nre', 'baja', 'program-rt')]
     cs = checksum(source, [(s['n'], s['t']) for s in slots if s.get('t')])     # links and wsAnnotation included
     return cls_name, len(cls), cs, {'nm': 'p', 't': 'program:ProgramCode', 's': [
         {'nm': 'p', 'n': 'className', 'v': cls_name},
         {'nm': 'p', 'n': 'classFile', 'v': base64.b64encode(cls).decode()},
-        {'nm': 'p', 'n': 'dependencies', 'v': 'program-rt;nre;baja'},
+        {'nm': 'p', 'n': 'dependencies', 'v': ';'.join(dict.fromkeys(deps))},
         {'nm': 'p', 'n': 'checksum', 'v': str(cs)},
-        {'nm': 'p', 'n': 'source', 'v': source}]}
+        {'nm': 'p', 'n': 'source', 'v': source}]
+        + ([{'nm': 'p', 'n': 'userDefinedImports', 'v': ';'.join(imports)}] if imports else [])}
 
 
 def main(argv):

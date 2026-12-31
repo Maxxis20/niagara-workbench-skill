@@ -281,14 +281,25 @@ of valve against the smallest load.
   restart without a jump is a small Program PI with a track input (below), or a PI from blocks:
   - `E`, `P` = Kp x E, an integrator `I` (the LoopPoint integrator above), `U` = P + I, command = Limiter(U, 0, 100);
   - the integrator's rate is a NumericSwitch: normally Kp / Ti x E, 0 while U is at a limit and E pushes further
-    (conditional integration); while the applied value differs from the command (blocked), tracking;
-  - track DOWN only, rate = (min(applied, max(U, 0)) - U) / Tt, and take `I` to 0 while the loop has no demand
-    (the measurement past its set value). Then a block never adds demand: when it ends the valve never steps
-    open, and it is shut at once when the room is past the set value. Tracking both ways leaves the integrator
-    wound up after a forced-open valve (measured: 186 % after 30 s at 100 %, the valve then open for minutes
-    against the room);
+    (conditional integration);
+  - blocked = NAMED holds only (`examples/confroom` `pi_loop`: the sensor's fault position and its blend, a valve
+    in manual, the yield to the other loop, the change-over permission, the condensation guard), never "the applied
+    value differs from the command"; while blocked WITH demand, track down only, rate = (min(applied, max(U, 0)) -
+    U) / Tt (Tt 3 s) (tracking both ways leaves the integrator wound up after a forced-open valve: measured on
+    an earlier build, 186 % after 30 s at 100 %, the valve then open for minutes against the room); while there is no demand (the measurement past its set value) the integral wears off at the
+    plain rate Kp / Ti x E and only while U > 0, it is not taken to 0;
+  - a loop held by the interlock (the other valve open, or the change-over wait) that has demand AND was in use
+    when the interlock came (a latch: set while its own valve is open with no interlock, reset when its own loop
+    shut it) keeps its integral (rate 0) and comes back with P + the kept integral, as a plain PI would;
   - the integrator starts at its `minimumOutput` after a load: with a range below 0, pull U up to 0 while there is
-    demand. 28 blocks per loop (**proven** 4.15: override, manual, guard and spike tests of a room template).
+    demand. About 41 blocks per loop.
+  Measured on the earlier form (blocked = "applied differs from command", I to 0 without demand; 28 blocks per
+  loop, the published confroom build): a wrong temperature inside the sensor range for 2 s cost the loop 51 to
+  70 % of its integral (up to 84 % held 5 or 10 s), hand to auto and the interlock restarted the valve from 0. Prices of the form above
+  (confroom README, measured 4.15): after an interlock release the kept integral steps the valve to P + I at the
+  end of the wait (heating to 100 %, the room up to 1.27 K above its twin); a loop held by the wait whose valve was
+  shut starts from zero output when the wait ends (P is swallowed: it opens late, at the integral's pace; by the law, the record shows the valve shut for 300 s); no block
+  state survives a station restart.
 - **A block that starts at its lower limit after a load must be safe there.** A lag or integrator (LoopPoint)
   starts at `minimumOutput`. A blend weight built as "lag of the fault flag" with the fault at the lower limit
   put every copy at its fault position for a minute after each apply. Turn the signal round so the start value
@@ -314,6 +325,20 @@ of valve against the smallest load.
 - Operator values over an `apply --replace`: `bql <base> "select slotPath, fallback.value, in8.value, in8.status
   from control:ControlPoint"` lists every writable's set value and active override; read before, write back
   after, read again (seen working: 171 values checked).
+
+- **A `BooleanDelay` on a constant TRUE never fires** (measured 4.15, 2026-12-27, on a bench build of `examples/confroom`; record not published): `in` set to
+  true as a constant (no link) gives no change event, so `out` stayed false 26 min after the load (onDelay 15 s and
+  120 s). A "seconds since the start" signal: a LoopPoint as integrator, rate 1/s, floor 0 (`Sheet.integ(name, 1.0,
+  1.0, 0.0, 600.0, True, 'hold', 's', 0, kp=1e-5)` in `examples/confroom/roomlib.py`), compared with the time
+  wanted; a LoopPoint executes on its own clock. Checked on the station: 397.7 s after a load the clock read 397.73
+  and the compare had switched. It starts again at 0 after every station start and after a load that replaces it.
+- **Order at a station start** (measured 4.15, 2026-12-27): the station keeps the values of saved slots, inputs and
+  outputs alike, but no block's internal state (LoopPoint integral, delays, the room models' lags). At the start the
+  links push the blocks' first outputs into the inputs they feed before any logic has run on the new values, so a
+  value kept in a linked property is overwritten: an integrator kept in the fallback of a NumericWritable fed from
+  the integrator through a switch was saved (the config read after the stop held 24.78 %), and came back 0.07 after
+  the start, with either switch polarity. kitControl offers no order to prevent this; keeping a value over a restart
+  needs a Program object (its own properties, `rt_*`) or a store outside the links.
 
 ## Reading and testing
 
@@ -539,6 +564,11 @@ public void onExecute() throws Exception {
   above the Program's own fallback (an override, a link) would otherwise repeat the command every tick.
 - **NaN passes every `<` check** in Program Java (`Math.min` with NaN is NaN, `Math.round(NaN)` is 0): check limits,
   times and gains with `Double.isNaN` / order before they reach an output.
+- **One Program that runs others like a PLC scan** (**proven** 4.15 on a bench pump-station model; record not published):
+  call `((BProgram) c).doExecute()` on each, in order: it runs at once in the caller's thread, and a link set by one
+  reaches the next before it runs (synchronous). The action `execute` (`c.invoke(c.getAction("execute"), null)`) is
+  posted instead: under load the calls are merged, at x600 only 471 of 62 400 steps ran. 22 Programs at a 0.5 s step
+  kept x3600 on the bench station.
 - Where kitControl is weak (step sequences, staging, trim and respond, a PI with a tracking input, timers a test
   must speed up, a plant model with layers), use small single-purpose Programs with their inputs and outputs as
   slots linked on the sheet; PI loops, points and alarms that need none of that stay kitControl.

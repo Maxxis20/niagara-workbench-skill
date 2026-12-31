@@ -11,8 +11,20 @@ extensions, a weekly schedule with a holiday calendar, generated as text and loa
 Program objects. The prompt a stranger would give their agent for this result: [PROMPT.md](PROMPT.md). Its full
 prompt is the task this README answers.
 
-Status: built, loaded on a Niagara 4.15 soft station and tested with 38 test verbs. The result cells below are
-written by `fill_results.py` from the result files of the last run of each verb, and each says when it ran.
+Status: build 3f, the last build of the integral repair (below: the room loops keep their integral through a short
+wrong value, a hold or a hand operation; the builds of that work are named 3b to 3f in the records),
+loaded on a Niagara 4.15 soft station. The result cells below are written by `fill_results.py`
+(`RUN_TAG="3fa 3fs 3fr 3f"`) from the run of all 38 test verbs on build 3f
+(`RUN_TAG=3f ./run-all.sh`, then `persist`; files `results-3f-<verb>.txt`, each naming its build in its first line)
+and its reruns on the same build after two bench repairs (`results-3fr-*`: supply air back; `results-3fs-*`: CR105's
+live sensor back; `results-3fa-rogue.txt`: `rogue` once more on a settled floor with supply air): each cell is the newest record of its verb and says when it ran; the table names the older
+records and why they failed (`results-BENCH.txt`). The
+lanes that run for hours on two rooms (`handauto`, `ilkside`, `l29`) ran on 3f separately (tables of the integral repair
+below). The records of the published build before this one stay as `results-<verb>.txt`, except `floor` and
+`aggfault`: they printed the live room sensor's own value, and no value of it is published (it is a real room);
+the 3f records run while it was up (`results-3fs-*`) print the judgement only ("agrees with the live sensor within 0.15 K", and "agrees" for the
+floor's temperature minimum, average and maximum, which take that sensor in); in `results-3f-*` and `results-3fr-*`
+the sensor was down, so CR105 shows 0.0 and is left out of the floor's figures.
 
 ## What was asked
 
@@ -87,7 +99,7 @@ cd examples/confroom
 
 `./apply.sh --only CR103` builds a floor with one room. Order when the AHU is re-applied too: the AHU first, then
 the floor (links whose source is removed go with it; `apply.sh` makes them again). A full apply takes 3 to 5
-minutes (4223 components, 6008 links in one BOG, about 515 components per room). After the load `apply.sh` reads
+minutes (4655 components, 6736 links in one BOG; a ninth room adds 573 components: `results-3fs-persist.txt`). After the load `apply.sh` reads
 `Out/Ret_W` = 1.00 back in every room (no room at its fault position).
 
 ## Load it without the generator
@@ -112,7 +124,8 @@ minutes (4223 components, 6008 links in one BOG, about 515 components per room).
   `nia.sh web link <source> <target>`. That is what `apply.sh` does after generating.
 - **Check that they are the generators' output**: `python3 make_program.py rooms.json && python3 make_hmi.py &&
   python3 make_anim.py`, then `cmp Floor1.bog station/Floor1.bog` (and the same for the other files; the GIFs are in
-  `anim/`). Byte for byte the same (checked when they were published).
+  `anim/`). Byte for byte the same (checked when they were published). `station/Floor1.bog` of this version, build 3f,
+  has sha256 `80b5927ffb7f3b90f73e1cc072b1d11fbac34b85202868319b1ea01fe099e107` (`shasum -a 256 station/Floor1.bog`), the hash the first line of every 3f record names.
 
 ## The floor
 
@@ -168,16 +181,100 @@ side, four on the south, one on the west, a corridor ring, the core and a lounge
   pure integrator). Not kitControl's LoopPoint as the PI: it cannot track a value from outside.
   - **No wind-up**: conditional integration. The integrator stands still while u is at a limit and the error pushes
     further.
-  - **Tracking and the release rule.** A loop is *blocked* while the value that really reaches its valve
-    (`Out/HV_Out`, `CV_Out`) differs from its command by more than 0.5 %: interlock, condensation guard, fault
-    position, an operator override. While blocked the integrator **only tracks down**, so that u is never above
-    the applied value (time constant 3 s): a block never adds demand. If the loop has **no demand** (the
-    temperature more than 0.3 K on the far side of its set value) the integrator goes to 0. So when the block
-    ends: a valve **never steps open** (it goes on from the applied value, or from the loop's own lower value, at
-    the loop's pace), and it **is shut at once** when the room is past the set value. Seen before this rule:
+  - **Tracking and the release rule.** A loop is *blocked* only by a **named hold**, taken at once from its own
+    signal: the interlock (the other valve open, or not yet shut for the change-over wait), the condensation guard,
+    the fault position and its 20 s blend back, an operator override (`Out/Heat_Hold`, `Cool_Hold`). While blocked
+    and with demand, the integrator **only tracks down**, so that u is never above the value that really reaches the
+    valve (`Out/HV_Out`, `CV_Out`; time constant 3 s): a block never adds demand, and the valve never steps open when
+    it ends, except after the interlock on a loop that was in use (below: it comes back with P + its kept integral). With **no demand** (the temperature more than 0.3 K on the far side of its set value) the integrator
+    **wears off as the plain integral would** (Kp / Ti x e) and only while u > 0: the kept load survives a short wrong
+    value or a hand operation, and is gone only where a plain PI would have lost it too. Seen before the first rule:
     a heating valve forced to 100 % for 30 s left the integrator at 186 % and the valve open with the room above
     its cooling set value (`trace-override-CR107.txt`).
+  - The integral repair (the repair of this version: the loops keep their integral through holds, wrong values and hand
+    operation; 3b..3f are its builds on the bench station, 3f is the one shipped), measured: two earlier forms emptied
+    the kept load. (1) A gap between command and final value read as
+    "blocked": the final value follows the loop's own moves one block cycle late, so a wrong sensor value for 2 s
+    cost 51 to 70 % of the integral, held 5 or 10 s up to 84 % (`results-l29-held.txt`); read after 2 s it was the same fault (the gap lasts as long as the
+    rate-limited temperature ramps). The gap is now shown (`Loops/Heat_Gap_B`) and not used. Price: a hold that does
+    not report itself (a valve stuck) is not tracked; conditional integration still stops the integrator at the
+    limits of u. (2) No demand drained the integrator to 0 in 3 s: valve by hand at 100 % for 180 s with the room
+    5.3 K above its value, then auto: the valve started from 0 and was up to 29.7 % too closed, more than 1 % for
+    580 s, room down to 1.1 K colder than an undisturbed twin room. The valve figure is the same in 3f (-27.8 /
+    -29.7 / -29.6 % against the twin after 180 / 1200 / 3600 s by hand, at 0 % for 230 / 370 / 370 s): that is a
+    plain PI's answer to a room 5 to 15 K too warm; the gain of 3f is the kept integral (25.4 / 26.3 / 27.6 % at
+    auto) and the room (within 0.5 K of the twin from its return, `results-l29-3f-handauto-*.txt`). With supply air
+    (`3fa`) the valve was -33.8 / -33.9 / -33.6 % against the twin and at 0 % in 16 / 31 / 32 of the 10 s samples
+    after auto (about 160 / 310 / 320 s), the integral at auto 26.4 / 31.0 / 31.9 % (`results-l29-3fa-handauto-*.txt`). "No demand" alone (blocked false) never tracks:
+    tracking needs a hold, or u below 0 with demand.
   - 0.3 K: the sensor's noise band. Inside it a released valve goes on bumpless like a PI that was never blocked.
+  - **Interlock with demand: the integral is frozen** (the integral repair, builds 3e / 3f). A loop held by the valve
+    interlock (the other valve open, its yield, or the change-over wait: `Loops/Heat_Ilk`, `Cool_Ilk`) that has
+    demand AND was in use when the interlock came keeps its integral unchanged (`Loops/Heat_Frozen`), and on
+    release comes back with P + the kept integral, as a plain PI would. `Loops/Heat_In_Use` (a latch) sets while the
+    loop's own final value is open (above 0.5 %) and no interlock holds it; it resets while its final value is shut
+    with no interlock (its own loop shut it); while an interlock holds, it keeps its state. After a station start
+    it is false (no block state survives a restart) until the valve opens again, so a loop held right after a start
+    tracks. Every other hold keeps the bumpless rule above: the fault position and its blend, a valve in manual
+    (hand to auto), the condensation guard, an interlock on a loop whose valve was shut, and no demand. A frozen
+    integral that is hours old is still the load the loop had before the interlock, bounded like any integral
+    (I_LO..100 %); the room has moved meanwhile, but its error acts through P at once and the integral corrects at
+    the plain rate, so an old value costs what a wrong load estimate costs a plain PI.
+    Price (measured, `results-l29-3f-seq-split.txt`): a loop whose valve was shut and that is held by the change-over
+    wait tracks too, so when the wait ends it starts from zero output, not from P: in `seq` the cooling stayed shut
+    with the room 1.16 K above its set value and built up at Ki x error only.
+    Why (measured, CR103 beside its twin CR104, `results-ilkside-*`): with the bumpless rule for this hold too
+    (build 3d), the heating after 1 min of forced cooling (room 12 K below its set value) restarted from 0 and was
+    at 19.1 % after 600 s against the twin's 27.0 %; the published build was at 41 % after 20 s. A bumpless start out
+    of a standing error cancels the P part. Why only a loop in use (build 3e froze every loop held with demand): a
+    loop whose valve was shut holds an idle integral, the value where it stopped at u = 0 in the dead band; frozen,
+    it came back with P. After a hand of 1200 / 3600 s at 100 % heating the cooling then opened for 100 / 110 s at
+    auto and the room ended 1.17 / 1.55 K colder than its twin (published 1.09 K); and in a change-over the cooling
+    waited with its integral frozen at -9 % and started later (`seq`: room 25.18 degC, 3d 24.55). Build 3f
+    (measured 2026-12-30): hand to auto 1200 / 3600 s, room from its return -0.32..+0.44 / -0.25..+0.40 K against
+    the twin; heating back after 1 min of forced cooling at 28.0 % after 600 s (twin 28.1 %), room -0.01 K.
+  - **A start without a bump reads one sample (not measured here).** While a loop tracks (every hold but the
+    interlock on a loop in use), its integral follows the applied value minus the P part of the current error (time
+    constant 3 s), so the temperature it sees in the last seconds of a hold sets where it starts. The same form on
+    another build (offline): one sample 10 K wrong in the release call left the valve more than 5 % off for 40 to 62
+    min. Here the sensor guard limits a wrong value to 0.5 K/s and the 3 s tracking spreads it over several samples,
+    so the size is smaller; it is not measured on this example.
+  - **Change-over wait** (the integral repair): a SHUT valve opens only when the other one has been shut for 120 s
+    (`CHANGE_WAIT`); an open valve keeps its permission and follows its loop at once; a sensor fault and a valve in
+    manual end the wait. Without it a wrong temperature for 10 s swung the room past the other set value, the cooling
+    opened and the heating loop, held with no demand, lost its integral (`l29`, +10 K held 10 s, run without the
+    wait: cooling opened, 84 % of the heating integral lost (25.06 to 4.12); `results-l29-repair-run1-no-wait.txt`). Price: a real
+    change-over from heating to cooling (or back) comes up to 2 min later. Measured in `seq` (gain 0 -> 650 W, the
+    dead band stage): the room read 23.33 degC at the check in 3f (published, without the wait: 23.30; 3d: 24.55;
+    3e: 25.18, its cooling integral frozen at -9.25 through the wait). The 3f stage started 3.6 K colder than the 3e
+    one, so 23.33 is not a like-for-like gain: in 3f the room reached the cooling set value 120 s after the step, the
+    cooling integral was not frozen (Cool_Frozen false, Cool_I held at -6.38) and the wait still held the valve then
+    with a demand of +0.6 %. Run again from the 3e start (`SEQ_T0=20.16`, stepped at 20.01 degC,
+    `results-l29-3f-seq-split.txt`; the expectation was written before the run): 25.15 degC at the check, FAILED,
+    as 3e's 25.18, with the cooling integral never frozen. So the excess at the check is the wait on this fast room,
+    not the frozen integral: the check comes about 67 s after the heating shut, inside the wait, where no build's
+    cooling integral can act. **Price of 3f, measured in the same run: after the wait the cooling did not open.** The
+    loop held by the wait with its valve shut tracks (bumpless), so its integral stood at -Kp x error (-24.3 % at
+    +1.22 K) when the wait ended (121 s after the heating shut, room 25.16 degC): u stayed at -0.2..-0.6 % and the
+    valve at 0 % for the 300 s recorded; the room came down by itself with 18 degC supply air (24.36 degC after
+    300 s), above the cooling set value for more than 4 min with no cooling. 3e (integral frozen at -9.25) would have opened
+    with P at the end of the wait (about +14 %, by the law). The bench room is fast (room time constant 300 s: +3.8 K in the 60 s after the
+    heating shut). By the model (a first-order room, the same gains, marked as a model, not measured): with a time
+    constant of 3 h the same step raises the room about 0.1 K per minute, so the 120 s wait costs about 0.2 K. The first 120 s after a station start count as waited (every timer
+    starts at 0 then; measured without this: the heating valve held at 0 % for exactly 120 s after a restart).
+  - **Restart** (the integral repair): the station keeps no block state over a stop / start (measured: integrators, timers and
+    the room models all start from their floors), so every integrator starts at its floor and every valve from 0.
+    Measured on the published program with AHU01 stopped, as every restart record here (stop and start through the
+    platform, all models but the valves put back; the published build was never run with air, so its sizes with air
+    are not measured):
+    the heating valve up to 26.5 % too closed, more than 1 % off for 30 min, the room up to 2.13 K colder of which
+    up to 0.75 K is the bench. NOT repaired: keeping the integrator in the fallback of a NumericWritable (saved
+    with the station: the saved file held the value) failed, because at the start the link from the integrator
+    wrote its start value into that fallback before any block could hold it. A kept integrator over a restart needs
+    a Program object or a driver-side store; this template has neither (records `results-restart-*.txt`, one per
+    build). Repaired: the temperature limiter
+    (`Sensors/T_Sync`) catches up only once it has left its start value (a first reading of 0.00 after the start,
+    in range and so good, had set the latch at once and the loops saw a ramp from 0 degC for 40 s).
 - **The temperature the loops see** (`Sensors/T_Good`): the last good value, never a bad one. A sample-and-hold
   switched by "bad" was not enough on this platform: the bad value can reach the hold before its own flag does
   (measured: -40 degC held, heating 100 %). The value goes through a rate limiter (`T_Dly`, NumericDelay, 0.05 K
@@ -242,7 +339,14 @@ side, four on the south, one on the west, a corridor ring, the core and a lounge
   (`Set/CHW_T`, 15 degC, a parameter: the test station has no point) -> cooling valve shut, alarm "condensation
   risk" (only while a wanted cooling is held, E4). Hysteresis 0.5 K (`Out/DP_Raw`, a latch), 60 s on and off
   (`Out/DP_Delay`). T or RH faulted for 5 s (`T_Bad_D`, `RH_Bad_D`) -> guard ON (the dew point is not known); a
-  3 s spike of either does not touch the cooling valve.
+  3 s spike of either does not touch the cooling valve. The guard lets go by itself, no reset: when the dew point
+  falls 0.5 K below its limit the latch resets, and the valve is free 60 s later.
+  Bench trap (the integral repair, run 3c): the valve tests forced RH to 25 % to keep the guard out. A forced RH stays put
+  while the bench room heats, so its dew point follows the temperature (a real room's would not): at 35.9 degC,
+  25 % is a dew point of about 13 degC, above the 13 degC limit. Before the integral repair the cooling opened at
+  once and pulled the room down first; the new 120 s change-over wait gave the fast bench room the time to reach
+  it, the guard latched and the cooling never came (override, emerg, the l29 cooling rows). The guard was right
+  for the reading it had. The tests now force 10 % (dew point -1 degC at 36 degC).
 - **Airflow**: `IO/VAV_SP` = min(max(CO2 demand, cooling assist, RH demand, mode minimum), `Q_Max`):
   - CO2: a ramp from the mode minimum at `CO2_SP` 800 ppm to `Q_Max` at the limit; the limit in force is at least
     `CO2_SP` + 50 ppm whatever the operator writes (`Air/CO2_Lim_Eff`: no zero or negative slope);
@@ -347,7 +451,131 @@ Timing precision is not a goal of this example: a delay test has to show that th
 fits (not there clearly before, there clearly after). The edge-to-edge checks stay as they are; a miss of a second
 that is a sampling effect is named, not chased.
 
+Build 3f, every verb (newest record first; `results-3f-<verb>.txt`, reruns `results-3fr-*`, `results-3fs-*`):
+
 {RESULTS_TABLE}
+
+The table above is build 3f. The repaired builds were run on the station in steps, each with its records
+kept: 3c (named holds, kept integral, 120 s change-over wait; `results-l29-repair-<verb>-3c.txt`, 12-27/28), 3d (the
+same law, the test changes below; `results-l29-repair-<verb>.txt`), 3e (the integral frozen under the interlock with
+demand; `results-l29-3e-*`), 3f (frozen only for a loop that was in use; `results-l29-3f-*`, the build of this
+version). Side by side with the published build: `results-ilkside-<build>-*`.
+
+Which build each record belongs to (the record headers of `ilkside` say "3e side by side" for every build: the
+build is the one in the file name):
+
+| Build | Records | Supply air (AHU01) |
+|---|---|---|
+| published (the law of the public version before this one) | `results-<verb>.txt` (12-10), `results-pub-*`, `results-ilkside-pub-*`, `results-l29-held.txt` and `results-l29-onewrite.txt` (the fault as found, 12-27), `results-restart-pub.txt` | running for the 12-10 records (CR103 49 l/s in `seq`); stopped for `results-ilkside-pub-*` (12-28), `results-restart-pub.txt` (12-27 15:55) and `results-pub-handauto-180.txt` (12-27 about 17:00); not known for `-held` and `-onewrite` (12-27 04:21 to 07:49) |
+| exploration builds before 3c (12-27/28; their laws were not kept; the file does not say which) | `results-l29-repair-run1-no-wait.txt`, `-run2-gapdelay.txt`, `-gaptime.txt`, `-clock.txt` | not known for `run1`, `run2`, `gaptime` (12-27 11:09 to 13:01); stopped for `-clock` (12-27 19:27) |
+| 3c | `results-l29-repair-<verb>-3c.txt`, `results-l29-repair-3c.txt`, `results-l29-repair-handauto-{180,1200,3600}.txt`, `results-handauto-trace.txt` (an older column layout), `results-restart-3c.txt` | stopped for the `<verb>-3c` records (12-28 from 03:28); stopped for the 12-27 ones from 14:58 and `handauto-*` (12-27 21:20 to 12-28 00:24) |
+| 3d (the 3c law, the test changes below) | `results-l29-repair-<verb>.txt` without a build in the name (`results-l29-repair-seq.txt` ends in a shell syntax error: the script was edited while it ran), `results-l29-repair-cooling.txt`, `results-ilkside-3d-*` | stopped (12-28) |
+| 3c or 3d (the same law; which test version is not recorded) | `results-l29.txt`, `results-l29-repair-spike.txt`, `-guard.txt`, `-dew.txt`, `-handauto.txt` | stopped for `-spike`, `-guard`, `-dew` (12-28); not known for `results-l29.txt` (12-27 04:21 to 07:08) and `-handauto.txt` (12-27 11:43) |
+| 3e | `results-l29-3e-*`, `results-ilkside-3e-*`, `results-restart-3e.txt` | stopped |
+| 3f (this version) | `results-l29-3f-*`, `results-ilkside-3f-*`, `results-handauto-{180,1200,3600}-trace.txt`, `results-restart-3f.txt`, `results-3f-*` (the full run of 12-30/31), `results-3fr-*` (its reruns after the AHU01 reset, 12-31), `results-3fs-*` (the reruns of the five lanes that read CR105's live sensor, on the bench bridge, 12-31), and the supply-air lanes `results-ilkside-3fa-*`, `results-l29-3fa-*`, `results-handauto-3fa-*-trace.txt` (`3fa`: the same law rerun with AHU01 running, 12-31) | stopped for `results-3f-*` and the older 3f records; free to run (latches reset) for `results-3fr-*` and `results-3fs-*`, where each lane runs AHU01 as its test sets it (`rogue` starts it itself); running for the `3fa` records (those lanes hold the building schedule open, since the bench ran them at night) |
+
+**AHU01 stood stopped during the work on the integral repair.** On 12-31 01:48 the station showed AHU01 held off by its
+Freeze, Fire and Stop latches with none of their causes present and nobody having reset it; CR103's airflow reads
+16.43 l/s, unchanged, in every record that prints it from 12-28 03:19 on (49 l/s in the published `seq` of 12-10).
+The station keeps no record old enough to say when the latches set (bench evidence: histories, alarm and audit
+records, the console log of every station start), but the room models saved before every station stop of the
+restart tests read the same 16.43 l/s at a fully open damper from 12-27 14:58 on: AHU01 stood stopped from then at
+the latest. The first station stop of that work was at 12-27 13:32, so a station restart is the likely cause;
+records from before 13:32 on 12-27 say "not known". The watched restart of 12-31 (`results-3f-restart-latch.txt`)
+shows how: the station started (no refusal); right after the start all three latches stood set with all three
+causes true (the model's inputs start from 0); Fire and Stop's causes cleared within a minute, the freeze cause only
+when the return-water model passed its 7.0 degC limit, about 4 min after the start. A reset in that time cleared
+Fire and Stop and left Freeze set (its cause still there), so AHU01 stayed stopped; a second reset after it cleared
+all three and AHU01 ran. Nothing resets them by itself: after a restart AHU01 stays stopped until somebody resets
+it after the freeze cause has cleared, as it did from 12-27 to 12-31. The lanes above that ran with AHU01 stopped passed because their checks do not need supply air: the
+heating and cooling valves, the integral, the room temperature. Of the full run of 12-30/31 (`results-3f-*`) the
+verbs that need supply air read FAILED for it; they were rerun after a reset of AHU01 (`results-3fr-*`), and
+`test.sh` now checks this first: a verb that needs supply air ends with `BENCH` (not judged) while AHU01 is
+latched off.
+
+**Which source CR105's live sensor had in each record** (the same point, `/Drivers/RoomModbus/RoomSensor/points/RoomTemp`,
+read from the server's own Modbus TCP; no value of it is printed anywhere: it is a real room): `results-<verb>.txt` (12-10)
+and the records up to 12-30: a Modbus TCP test unit, since taken offline for good; `results-3f-*` and
+`results-3fr-*`: that unit gone, the point down, so CR105 counts as a bad sensor there (`floor`, `aggfault`,
+`status`, `rogue` and `persist` failed on it: `results-BENCH.txt`); `results-3fs-*` (12-31 05:04 to 07:16): a
+bench bridge that served the same room sensor's radio messages as Modbus TCP (`results-3fs-cr105-source.txt`;
+`results-3fs-floor.txt` and `-aggfault.txt` were run again at 13:22 on the server's source with the floor average
+masked too, and replace the runs of 05:0x, whose average took the live reading in); from
+12-31 07:16 (`results-3f-cr105-source-server.txt`): the Modbus TCP server of the LoRaWAN network server that
+receives that sensor, which is the bench's source from now on. One script, run after the runs, reworded the records
+in three places: the first line of the 3f records named a private commit for the law (now the law in words), and
+the two CR105 source records named the server's register and where the sensor stands, and the restart records'
+first line now says that lane is not judged (the PASSED in it is its staging's); a bench tool's error line in
+`results-3f-restart-latch.txt` lost a machine id. Nothing else in a record was
+changed after its run. The records of the supply-air lanes (`3fa`) read
+CR103 and CR104 only. `seq` depends on where the room starts and on CR103's air:
+the step to 650 W came at 16.52 degC (12-30, HV_Pos 14.9 %), 19.00 degC (`results-3f-seq.txt`, no
+supply air, HV_Pos 22.0 %) and 18.79 degC (`results-3fr-seq.txt`, air back, HV_Pos 26.2 %), against 19.78 degC with
+49 l/s in the published record; it passed only with air. `crowd` without air (`results-3f-crowd.txt`) let CO2 reach
+the sensor's 5000 ppm top: there CO2_Bad is right (out of range), the room leaves the CO2 aggregates (7 of 8) and its
+room temperature reached 39.9 degC; with air (`results-3fr-crowd.txt`) CO2 rose to about 1620 ppm at the maximum
+airflow of 96 l/s, no sensor fault or warning, 8 of 8 counted: PASSED. Of the rerun, `rogue` and `persist` failed
+on CR105 as well: a sensor fault counts as a rogue zone (2 where the test expects 1), and the room sits at its fault
+position, which `persist`'s apply check takes for a load not running; they are rerun with `floor`, `aggfault` and
+`status` once CR105 has a source again. `persist` also counted the records of a full history (500, rolling) and
+found no growth; it now checks for a newer last record instead.
+`rogue` failed a third time with its source back (`results-3fs-rogue.txt`, the AHU just started) and a fourth on a
+settled floor (`results-3fa-rogue.txt`: AHU01 running more than 10 min, CR101's duct pressure 50.0 Pa without a move
+for 10 min first; a 2 s watch beside it in `results-3fa-rogue-watch.txt`). Both readings written before that run are
+ruled out: not a start transient (the floor was settled; `VAV_Dev` true in 106 of the 2 s samples from 13:00:12 to 13:03:52, one false at 13:00:21, 64 of them up to the
+airflow alarm's check at about 13:02:25; `P_Ok` and
+`Fan_Ok_D` true throughout), and not the reset serving the restricted branch (the duct pressure rose only to 55 Pa,
+CR101's flow stayed far below its set value). What fails is the 20 s on-delay behind `VAV_Dev` (`VAV_Dev_D` to
+`Alm_VAV`): it never gave true in the test, while the same staging by hand with a 0.5 s watch
+(`results-3fa-rogue-diag.txt`) gave `Alm_VAV` 21 s after `VAV_Dev`. **Not traced**: in the test the set value first switched between 30 and
+96 l/s with the flow about 10 l/s from it, at the alarm's tolerance, where a break shorter than the 2 s sample would
+restart the delay; but from 13:01:06 the deviation was large (set value 102..240 l/s, flow 50.5..71.0 l/s) and still no
+alarm came by the check at about 13:02:25. A5's rogue zone counts as not shown on 3f; the published record (12-10) passed it.
+
+Changed expectations (the integral repair), old / new / why, with the record of the new one passing and, where it exists, the
+old one failing on the new law:
+
+| Verb / check | Old | New | Why | Old fails on the new law | New passes |
+|---|---|---|---|---|---|
+| `dry` (override, emerg, faultret, manual, l29) | RH forced 25 % | RH forced 10 % | a forced RH stays put while the bench room heats: the guard latched (condensation guard above) | `results-l29-repair-override-3c.txt` (cooling back: 0.00 %), `-emerg-3c.txt` (5.94 %), l29 cooling in `results-l29-repair-3c.txt` (never started) | `results-l29-repair-override.txt` (the cooling check passes, 46.4 %; the record is 20 / 1: its heating-back check failed on the 3d law, 19.56 % after 600 s), `-emerg.txt` 9/0, `-cooling.txt`; on 3f `results-l29-3f-override.txt` 21/0 |
+| `manual` part 1, after 3 min at 10 % below demand | u = 10 +- 0.6 % | u not above 10.6 % | a hold never adds demand; u may lie below the applied value (the integral is kept) | `results-l29-repair-manual-3c.txt` (u 3.57 %) | `results-l29-repair-manual.txt` |
+| `manual` part 2, room 1 K above set value at 100 % | I to 0 +- 0.5 (no demand drains) | u at or below 0.5 % within 60 s | the integral wears off at the plain rate while u > 0, it is not drained | `-manual-3c.txt` (I -0.58, outside 0 +- 0.5) | `results-l29-repair-manual.txt` |
+| `manual` part 2, after release | valve shut within 5 s, for 15 s | valve at most u at release + 1 %, then shut (<= 0.5 %) within 900 s | a kept integral may hold the valve open after release where the drained one could not | - (in this case both hold: below) | `results-l29-repair-manual.txt` |
+| `handauto` | room within 0.5 K of the twin from auto | from its first return within 0.5 K | the warm excursion before it is the hand's own (+5.3 / +14.6 K) | `results-l29-repair-handauto-*.txt` (FAILED by the excursion only) | `results-l29-3f-handauto-*.txt`: PASSED, room -0.29..+0.49 / -0.32..+0.44 / -0.25..+0.40 K from its return |
+| `l29` plain law | Ki x sum(T_Good - T_Good before) | Ki x sum(real error), the set value in the watch | the old form assumed the loop sat at zero error; a room not settled drifts by Ki x its standing error (about +1 %/min here): all 5 FAILs of 3e and the drift of the 3d cooling rows were this | `results-l29-3e.txt` (one-write rows with the wrong value seen in 0 reads: +0.72 / +1.16 / +0.90 / +1.25 % beside a plain law of -0.27..-0.02 %) | `results-l29-3f.txt`: 19 of 20 cases within, 1 FAILED (cooling -10 K held 10 s, against the reference without the output limit; in all four 3f cooling rows `Cool_Tracking` was true, a hold the limit rerun did not have: not the same condition); `results-l29-3f-limit.txt`: cooling 4 / 4 with it |
+| `l29` one write | FAIL when no read saw the wrong value | judged as no effect: the integral within the plain law +- 1 % | a write shorter than one 1 s read may never show | same records | `results-l29-3f.txt`: 19 of 20 cases within, 1 FAILED (cooling -10 K held 10 s, against the reference without the output limit; in all four 3f cooling rows `Cool_Tracking` was true, a hold the limit rerun did not have: not the same condition); `results-l29-3f-limit.txt`: cooling 4 / 4 with it |
+| `l29` plain law and the output limit | Ki x sum(e) without a bound | the plain law with the loop's 0..100 % limit (no integration while the plain output would pass 0 or 100 % in the direction of the error), bound unchanged; put into `test.sh` after the 3f FAIL was seen and committed before its own run | a plain PI does not integrate an error that drives its output past a limit; the reference did. The one FAIL of 3f: cooling -10 K held 10 s, change +1.44 %, plain law -0.91 % (the record's line); test.sh's limited law on the printed trace gives +1.43 % | `results-l29-3f.txt` (FAILED against the old reference: it stays a FAIL) | `results-l29-3f-limit.txt`: cooling section 4 / 4 within the bound (held 10 s: change +1.35 %, plain law with the limit +1.31 %, without it -1.03 %); `results-3f-l29-heating.txt` (`L29_COOL=0`, 12-31): heating section 16 / 16 within, PASSED. Both with AHU01 stopped; the cooling section again with supply air (`results-l29-3fa-cooling.txt`, 12-31): 4 / 4 within (held 10 s: change +0.82 %, plain law with the limit +0.91 %, without it -1.66 %) |
+| `l29` sections | heating and cooling | `L29_LOADS=none`: the cooling section only | rerun of the cooling rows alone (3d) | - | `results-l29-repair-cooling.txt` |
+
+`manual` part 2 after release: no price in this case. The integral had worn off during the 100 % hand while u > 0
+(I 1.49 at release, u -24.2 %), and the valve was at 0 within 16 s, as in the published build (shut at once). A
+price shows where the room is above its set value with a large kept integral: `handauto` above.
+
+Prices of the repaired law, measured beside the twin CR104 and the published build (signed: valve or room of
+CR103 minus CR104 against their difference before; negative = more closed, colder):
+
+| Case | Published | 3d | 3e | 3f (this version) | 3f with supply air (`3fa`, 12-31; the other columns ran with AHU01 stopped: 3d, 3e and 3f all, Published all but `seq` (12-10, with air). The published build was never run with air, so this column stands beside a baseline without air; the published sizes with air are not measured) |
+|---|---|---|---|---|---|
+| 1 min cooling forced, heating back: valve at 20 / 60 / 600 s (twin about 27 %) | 41.4 / 32.7 / 22.4 % | 0.0 / 0.0 / 19.1 % | 0.0 / 0.0 / 27.9 % | 0.0 / 0.0 / 28.0 % | 0.0 / 0.0 / 30.0 % (twin 30.2) |
+| same: room at 600 s | -1.38 K | +1.82 K (start not settled) | -0.55 K | -0.01 K | +0.22 K |
+| same: room over the 600 s (above the twin: the overshoot after the wait) | -10.25..-0.55 K | -6.75..+3.18 K | -11.66..+1.08 K | -11.12..+1.27 K: the heating stepped to 100 % at the end of the wait, room above +0.5 K from 196 to 258 s | -6.09..+0.87 K: same overshoot, smaller, from a start 5 K nearer the twin (CR103 16.31 degC at release, twin 20.92; without air 10.95 against 21.00): not like for like |
+| 1 min heating forced, cooling back: valve at 20 / 60 / 600 s (twin about 40 %) | 61.0 / 41.3 / 37.2 % | 0.0 / 0.0 / 31.6 % | 0.0 / 0.0 / 40.5 % | 0.0 / 0.0 / 38.6 % | 0.0 / 0.0 / 32.2 % (twin 33.5) |
+| same: room at 600 s | +1.41 K | +3.25 K | +0.19 K | +0.77 K | -0.45 K |
+| same: room over the 600 s | +0.57..+10.99 K | +1.37..+11.45 K | -0.94..+13.22 K | +0.35..+11.61 K | -0.64..+5.15 K: the room dips 0.64 K below its twin after the wait (the cooling's overshoot, the mirror of +0.87 K; not seen without air) |
+| 30 min cooling forced, heating back: valve at 20 / 60 / 600 s (twin about 27.5 %) | 46.6 / 9.2 / 23.0 % | 0.0 / 0.0 / 20.4 % | 0.0 / 100.0 / 27.3 % | 0.0 / 100.0 / 25.9 % | 0.0 / 100.0 / 28.6 % (twin 31.4) |
+| same: room over the 600 s | -10.89..-0.59 K | -11.96..-2.15 K | -11.08..+1.49 K | -11.07..-0.45 K | -11.31..-0.61 K |
+| hand 100 % for 180 / 1200 / 3600 s, then auto: integral at auto (twin about 27) | 0.0 (180 s) | 26.9 / 27.6 / 29.0 (3c) | 26.9 / 27.8 / 29.2 | 25.4 / 26.3 / 27.6 | 26.4 / 31.0 / 31.9 (`results-l29-3fa-handauto-*.txt`; with air the twin heats more too: CR104 at 31.8 / 34.6 / 36.7 % when it settled) |
+| same: room from its return within 0.5 K | -1.09 K (180 s, from auto) | -0.36..+0.43 K (3c) | -0.64 / -1.17 / -1.55 K (min) | -0.29..+0.49 / -0.32..+0.44 / -0.25..+0.40 K | -0.24..+0.46 / -0.28..+0.48 / -0.24..+0.42 K (back 230 / 360 / 360 s after auto); the condensation guard (CR103 `Out/DP_Limit`) on in none of 292 / 394 / 632 samples |
+| `seq` dead band: room at the check (cooling set value 24 degC) | 23.30 degC | 24.55 degC | 25.18 degC (start 20.16) | 25.15 degC FAILED from the same start (20.01); 23.33 passed from a start 3.6 K colder; with AHU01 stopped (`results-3f-seq.txt`) the step came at 19.00 degC and the room peaked at 24.94 in that stage (the failed check read 24.81); rerun with supply air (`results-3fr-seq.txt`): 22.37 and 21.61 degC at the two checks, step at 18.79 degC, peak 22.48 in the judged stage, PASSED | checks passed (23.63 degC at the check, from a start of 21.00: with air the room did not come down to 20.16); the case of the split (room above the cooling set value at the change-over) DID NOT OCCUR with air |
+| `seq` after the change-over wait: cooling valve with the room 1.16 K above its set value | opens (no wait; by the law, not recorded) | - | opens with P (about +14 %, by the law, not recorded) | stays 0 % for the 300 s recorded (integral tracked to -Kp x e) | DID NOT OCCUR with air (the room stayed below its cooling set value, peak 23.74 degC): not confirmed with air; the 3f number keeps "measured with AHU01 stopped" |
+| restart: room after - before (CR103 / CR104; `results-restart-{pub,3c,3e,3f}.txt`) | -2.13 K | -1.20 / -1.53 K (3c) | -1.24 / -1.20 K | -1.21 / -1.63 K | the watched restart: not tested yet |
+
+The first 20 to 60 s after a forced valve: the published build reopens at once; the repaired builds keep the valve
+at 0 % for the 120 s change-over wait (the other valve was open until the release), then 3e / 3f step to P + the
+kept integral (up to 100 %): after 1 min of forced cooling the room went up to 1.08 K (3e) and 1.27 K (3f) above
+its twin, where the published build stayed below it (-0.55 K at most): a step back of 3f, stated. The starts are
+not like for like: in `cool 60` the published CR103 was at 34.50 degC against its twin's 24.85 at the release
+(valve at 100 % before), 3f at 37.81 against 29.21; the 3e / 3f cooling held at 0 % for the wait in each.
 
 ## Requirements beyond the short prompt, item by item
 
@@ -376,18 +604,18 @@ The full prompt asks for all of them.
 | C1 nothing cut off in the pop-up's trend | not solved: the chart widget cuts its own date line by about 4 px in a narrow box (Deviations) | `page-popup-CR103.png` |  | open |  |
 | C2 bars scaled to the room | pop-up airflow bar = `Air/Flow_Pct` (0..the room's maximum) | `page-popup-CR106.png` (one of the two smallest rooms) |  | seen | ask |
 | C3 no small grey text on a tinted fill | 11 px minimum, dark on the tints | `page-plan.png` |  | seen | ask |
-| C4 the plan shows forced mode, interlock, sensor fault, rogue zone | each word its own signal and place: FORCED (`Ctrl/Ovr_Act`), INTERLOCK / GUARD / MANUAL (`Alarms/Status_Text` from `Out/Ilk_Act`, `Guard_Act`, `Man`), ROGUE (`Alarms/Rogue`); a faulted value is replaced by the word "fault" (the number hidden) | `page-plan.png`: all five words on one picture; the signals behind them in `override`, `dew`, `faultret`, `rogue` |  | seen; signals {override} {dew} {faultret} {rogue} | ask |
+| C4 the plan shows forced mode, interlock, sensor fault, rogue zone | each word its own signal and place: FORCED (`Ctrl/Ovr_Act`), INTERLOCK / GUARD / MANUAL (`Alarms/Status_Text` from `Out/Ilk_Act`, `Guard_Act`, `Man`), ROGUE (`Alarms/Rogue`); a faulted value is replaced by the word "fault" (the number hidden) | `page-plan.png`: all five words on one picture (the published build's picture; on 3f the rogue signal did not fire in `rogue`, so ROGUE is not seen on 3f); the signals behind them in `override`, `dew`, `faultret`, `rogue` |  | seen on the published build; signals {override} {dew} {faultret} {rogue} | ask |
 | C5 screenshots taken after the last change, date said | | "The pages" below |  | 2026-12-10, after the last load |  |
 | **D  a second list: edge cases** | |  | | |  |
 | D1 a crowded room is not a sensor fault (the flat-line part is replaced by F2) | at or above the CO2 limit: maximum airflow and the CO2-high alarm, nothing else | `crowd` (three times the seats for 10 min: no fault, no warning, still in the aggregates) | maximum airflow in every sample of 10 min; 8 of 8 count | {crowd} | ask |
-| D2 a blocked controller does not wind up, never sees a bad measurement; release rule | `pi_loop()` (tracking down only, integrator to 0 without demand, conditional integration); `Sensors/T_Good` | `guard` (10 min, no step above 10 %), `manual` (both parts), `spike` (2 %), `override` (shut at once after a force) | guard off: no step above 10 % between 1 s samples; manual -> automatic: no step above 5 %; without demand shut within 5 s; spike: no valve moves more than 2 % in 30 s | {guard} {manual} {spike} | ask |
+| D2 a blocked controller does not wind up, never sees a bad measurement; release rule | `pi_loop()` (named holds; with demand tracking down only; without demand the integral wears off at the plain rate while u > 0; the interlock on a loop in use keeps the integral; conditional integration); `Sensors/T_Good` | `guard` (10 min, no step above 10 %), `manual` (both parts), `spike` (2 %), `override` (after a force the other loop is back after the 120 s wait: with P + its kept integral when it was in use) | guard off: no step above 10 % between 1 s samples; manual -> automatic: no step above 5 %; without demand at most u at release + 1 %, shut within 900 s; spike: no valve moves more than 2 % in 30 s | {guard} {manual} {spike} | ask |
 | D3 the interlock acts on the final commands, one threshold | `OPEN = 0.5` % in loops, interlock and latch; an operator cannot force the final value (it is a block) | `override`, `emerg` | as A2; one threshold 0.5 % | {override} {emerg} | ask |
 | D4 the AHU request follows the mode; the run-on is not doubled by accident | `Use/Any_Occ` from the rooms' `Ctrl/Occ`; 15 min PIR hold + 15 min run-on = 30 min, by choice | `night` (second part: a room forced to occupied at night starts the AHU) | as A3 (50 s / 85 s on a 60 s run-on); elapsed run-on stays elapsed 15 s after its time is raised | {night} | ask |
 | D5 the guard fails to the safe side and does not chatter | T or RH faulted -> on; 0.5 K hysteresis; 60 s on and off | `dew` (on 60 s after the dew point crossed and off 60 s after it fell back, each measured edge to edge; on for a faulted RH and for a faulted temperature after 5 s) | 60 s within +4 / -1 s on and off; on within 5 s debounce + 10 s of a fault; cooling valve within 3 % through a 3 s spike | {dew} | ask |
 | D6 the clock | the station's schedule objects in local time with the time zone's daylight saving | `clock` (the schedules' own next change on the last Sundays of March and October 2027, a holiday range over the month end and the year end, an empty holiday list), `holiday`. The station clock itself was not changed (Deviations) | the schedule's next change, to the second and with its UTC offset | {clock} {holiday} |  |
 | D7 guards an operator can trip | `Air/CO2_Lim_Eff`; NaN fails the in-range test; `Agg/*_V` null when no room is good; `AhuReset/All_Rogue` | `guards` | limit in force = set value + 50 ppm; demand at the ramp's half; aggregates read {null}; the reset holds 60 s where a trim would be 10 Pa | {guards} | ask |
 | D8 the shared pop-up cannot write into the wrong room | by construction: the pop-up is a view of the room's own folder (`slot:/Floor1/CR103|view:Room`), every binding and button ord is relative to that folder; there is no selection value in the station, so two operator stations cannot steer each other | seen: three rooms' pop-ups each showed and wrote their own room; the pop-up pictures here (`page-popup-CR103.png`, `-CR104`, `-CR106`, `-CR107`) each show their own room |  | by construction |  |
-| D9 operator set values survive a regenerate that adds a room | `apply.sh` + `operator_values.py`; history names fixed per room | `persist` | the kept values read back equal; the history's record count goes on rising | {persist} | ask |
+| D9 operator set values survive a regenerate that adds a room | `apply.sh` + `operator_values.py`; history names fixed per room | `persist` | the kept values read back equal; the history goes on: a newer last record, no fewer records (changed after a miss: the first form asked for a rising record count, which a full history of 500 records, rolling, never shows; the failed records `results-3f-persist.txt` and `results-3fr-persist.txt` stay) | {persist} | ask |
 | D10 tests set their own stage | `base` per verb; a valve test forces dry air (`dry`) so the condensation guard stays out of it; every restore read back | every verb | as B5 | as B5: one stage fault found by the reverse run (`occ`), fixed | ask |
 | D11 "total airflow is what the AHU delivers" | NOT coupled: the AHU's model has no duct network. The label reads "Floor airflow = the 8 VAV boxes, measured" | |  | deviation |  |
 | D12 the room model's humidity follows temperature | `make_sim.py`: the model keeps the moisture CONTENT (`SIM/RH_M`, as %RH at 21 degC: base + people / airflow); the sensor value is that moisture read at the room's temperature by the Magnus ratio (`RH_Psat`) | `moist` (the room 5 K warmer: moisture content unchanged within 0.5 %RH, RH lower by the Magnus ratio within 1 %RH, dew point from T and RH unchanged within 0.5 K); valve tests force dry air (`dry`) | moisture +-0.5 %RH, RH within 1 %RH of the Magnus ratio, dew point +-0.5 K, over a rise of 5 K | {moist} | ask |
@@ -470,11 +698,15 @@ lamp).
     pressure link read "80 Pa {ok}". Tested in `links` by cutting each link. **Still with a fallback, a limit:**
     the contacts `IO/PIR` (false), `IO/AHU_Run` (false), `IO/Sched` (true), `IO/HV_Fault`, `IO/CV_Fault` (false):
     a dead link there reads as "no movement", "AHU stopped", "in use", "no fault" and is not detected.
-  - *Recovery after a long block is slow*: a loop held for minutes has tracked its integral far down; when the
-    block ends the valve opens at the loop's own pace (integral only, from the applied value). After 2 min of
-    forced heating with the room 16 K over, the cooling took about 10 min to pass 20 % (`results-override.txt`,
-    with the 60 s test room). That is the release rule ("never steps open") at work, not a fault; a site that
-    wants it faster shortens Ti or limits how far the integral tracks.
+  - *Recovery after a long block*: a loop held by the interlock while it was in use keeps its integral and comes
+    back with P + that integral at the end of the 120 s change-over wait (build 3f, `results-l29-3f-override.txt`:
+    cooling back at 73.2 %, heating at 100 %; after 1 min of forced cooling the heating stepped to 100 % and the
+    room went up to 1.27 K above its twin, `results-ilkside-3f-heat-60.txt`). A loop held while its valve was shut
+    tracks and starts from zero output when the block ends: P is swallowed, the valve opens at the integral's pace
+    (by the law: with a standing error within about 10 s, the P value after Ti = 300 s; the record,
+    `results-l29-3f-seq-split.txt`, shows the valve shut for the 300 s it watched). The
+    published build released every loop at its own pace: after 2 min of forced heating with the room 16 K over, the
+    cooling took about 10 min to pass 20 % (`results-override.txt`, published build, 60 s test room).
   - *Cooling assist reads the command* `IO/CV`, not the final value: an operator who forces the cooling valve's
     command raises the airflow even while interlock or guard hold the valve shut. Left as it is (more air in a
     warm room does no harm); to change it, feed `Out/CV_Out` into `Air/D_Cool`.
@@ -524,19 +756,38 @@ lamp).
 - CO2 is held between its set value and limit, not at 800 ppm: the ramp asked for has an offset by nature.
 - The building schedule is linked into an AHU point of its own and ANDed with the AHU's time program, not into
   its time schedule itself: the AHU's own page buttons and tests keep working.
-- No Program objects: everything is kitControl blocks, which costs about 515 components per room (the PI with
-  tracking alone is 2 x 28 blocks). A Program per loop would be smaller; the sheets would no longer show the logic.
+- No Program objects: everything is kitControl blocks, which costs about 570 components per room (the two PI
+  loops with tracking, wear-off and the kept integral are 82 blocks). A Program per loop would be smaller; the sheets would no longer show the logic.
+
+## Buttons in a browser
+
+Until 2026-12-26 the 4 buttons of the room pop-up `Room.px` that set a value did nothing when clicked in a browser (in
+Workbench they worked): the argument of each `ActionBinding` was written as a text attribute, and the station answers
+such a click with a page reload and invokes nothing. The generator (the skill's `npx.button()`) now writes the argument
+typed; the pages look as before. Test: the skill's `scripts/npxclick.py` clicks every button of a page in headless
+Chrome and reads the station's audit after each click (the action invoked, with the button's value), then writes the
+old value back. Results: `results-TB-Room.txt`; each `-old` file is the page before the repair (its value buttons fail).
 
 ## Not tested / not done
 
 - A JACE, real VAV boxes, valves or sensors: everything ran on a soft station against the plant models, except
   CR105's temperature (a live Modbus sensor). The pages were seen in Workbench's Px Viewer only, not in a browser.
-- That values survive a station restart. The station was restarted once with this content (it hung once inside
+- That the operator values survive a station restart alone (a restart of the control state was measured: the
+  Restart bullet above). The station was restarted once with this content (it hung once inside
   the second regenerate of `persist`: the floor there without its links and not started, every later remove timed
   out, nothing in the station's log; the cause was not found and the same sequence did not hang again), but the
   floor was applied again right after, so nothing here shows what a restart alone keeps. As built, every timer,
   latch and integrator starts fresh after one and the rate limiter re-synchronises; seen then: the AHU's start-up
-  latches were set by the restart and needed its reset.
+  latches were set by the restart and needed its reset (the watched restart of 12-31 shows why and when a reset
+  holds: the AHU01 paragraph above).
+- `l29` (a wrong temperature inside the sensor range): CR103 only, at low and half heating load and one cooling
+  load; other rooms and full load not measured.
+- `handauto` stages the room with RH forced to 25 % (the trap of the condensation guard named above, the room at
+  up to 36 degC puts the dew point near the 13 degC limit) and its record has no `DP_Limit` column: that the
+  cooling stayed shut after auto in 3f (open 0 s, against 100 / 110 s in 3e) is not shown to be the law rather
+  than the guard. With supply air the `3fa` records have the column: the guard was on in 0 of 292 / 394 / 632
+  samples (`results-l29-3fa-handauto-*.txt`), so there the guard is ruled out; for the 3f lanes without air it is
+  still not shown.
 - The status part of the sensor check on a real driver fault (the Modbus point going down); null, fault and
   not-a-number were written by the tests.
 - The valve-fault placeholders `Alm_HV`, `Alm_CV` (no source on the test station).

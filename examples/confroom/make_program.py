@@ -60,6 +60,7 @@ CLASS_MAINT = 'ConfRoomMaint'
 TRACK_TT = 3.0                      # s: a blocked loop's tracking time constant
 I_LO = -700.0                       # %: lowest integrator value (a shut valve tracked against Kp x 35 K of demand)
 NO_DEMAND = 0.3                     # K on the far side of the set value: the loop has no demand (release rule)
+CHANGE_WAIT = 120.0                 # s: a shut valve opens only when the other has been shut this long (the integral repair)
 T_RATE_STEP, T_RATE_STEP_S = 0.05, 0.1   # K per s: rate limit of the temperature the loops see (0.5 K/s)
 ROGUE_TIME = 1800.0                 # s at > 95 % damper with the airflow alarm: a rogue zone
 CO2_ALARM = 1200.0                  # ppm
@@ -158,10 +159,13 @@ def room(parent, name, bindings, params):
     L.wire(pre, 'inSwitch', t_bad); L.wire(pre, 'inTrue', dly); L.wire(pre, 'inFalse', R['T'])
     pre.set('facets', nb.facets(units='celsius', precision=2), 'baja:Facets'); Z.place(pre, 6)
     # the limiter starts at 0 after a load or a station start: until it has caught up with the room once (T_Sync, a
-    # latch), the loops get the good value directly
+    # latch), the loops get the good value directly. Caught only once the limiter has left its start value: measured
+    # on a station restart, the first reading was 0.00 (in range, so "good") and equal to the limiter's 0, the latch
+    # was set by that one sample and the loops saw a ramp from 0 degC for 40 s instead of the room
     t_good_now = Z.not_('T_Good_Now', t_bad)
     sync = Z.latch('T_Sync', Z.and_('T_Caught', Z.lt('T_Near', Z.abs('T_Lag_Abs', Z.sub('T_Lag', R['T'], dly, 'K', 2), 'K', 2),
-                                                     T_RATE_STEP * 1.2), t_good_now), False)
+                                                     T_RATE_STEP * 1.2), t_good_now,
+                                    Z.gt('T_Dly_Up', dly, 1.0)), False)
     R['T_Good'] = Z.nsw('T_Good', Z.and_('T_Direct', Z.not_('T_Not_Sync', sync), t_good_now), R['T'], dly, 'C', 2)
     R['T_Bad'], R['CO2_Bad'], R['RH_Bad'] = t_bad, co2_bad, rh_bad
     R['T_Bad_D'] = Z.ton('T_Bad_D', t_bad, T_FAULT_DEBOUNCE)               # A9: 5 s before the loops react
@@ -269,8 +273,8 @@ def room(parent, name, bindings, params):
     # the two loops (now that the final values exist as blocks to track)
     hv_out = O.f.add(nb.Block('NumericSwitch', 'HV_Out'))
     cv_out = O.f.add(nb.Block('NumericSwitch', 'CV_Out'))
-    R['Heat_PID'] = pi_loop(R['_loops'], 'Heat', R['H_SP'], R['T_Good'], hv_out, True)
-    R['Cool_PID'] = pi_loop(R['_loops'], 'Cool', R['C_SP'], R['T_Good'], cv_out, False)
+    R['Heat_PID'], heat_blk, heat_ilk = pi_loop(R['_loops'], 'Heat', R['H_SP'], R['T_Good'], hv_out, True)
+    R['Cool_PID'], cool_blk, cool_ilk = pi_loop(R['_loops'], 'Cool', R['C_SP'], R['T_Good'], cv_out, False)
     in10(R['HV'], R['Heat_PID'])
     in10(R['CV'], R['Cool_PID'])
 
@@ -295,9 +299,24 @@ def room(parent, name, bindings, params):
     hv_req, cv_req = O.gt('HV_Req', hv_f, OPEN), O.gt('CV_Req', cv_dp, OPEN)
     heat_yield = O.and_('Heat_Yield', hv_req, cv_req, cool_wins)
     cool_yield = O.and_('Cool_Yield', hv_req, cv_req, O.not_('Heat_Wins', cool_wins))
-    # a valve opens only 1 s after the other's FINAL value is shut: no order of link events can give an overlap
-    heat_perm = O.ton('Heat_Perm', O.le('CV_Shut', cv_out, OPEN), 1.0)
-    cool_perm = O.ton('Cool_Perm', O.le('HV_Shut', hv_out, OPEN), 1.0)
+    # a valve opens only 1 s after the other's FINAL value is shut: no order of link events can give an overlap.
+    # And (the integral repair) a SHUT valve opens only when the other has been shut for CHANGE_WAIT: a wrong temperature for a
+    # few seconds swung the room into the other side's demand, the other valve opened, and the loop that had to yield
+    # (blocked, no demand) lost its integral. The wait only stops a shut valve from opening: an open valve keeps its
+    # permission (the other one is shut) and goes on with its loop at once. A sensor fault (the fault position) and a
+    # valve in manual end the wait. Price: a real change-over from heating to cooling comes up to 2 min later.
+    cv_shut, hv_shut = O.le('CV_Shut', cv_out, OPEN), O.le('HV_Shut', hv_out, OPEN)
+    # after a station start or a load every timer starts at 0, so the wait would hold BOTH valves shut for 120 s
+    # (measured on a restart: the heating valve at 0 % for exactly 120 s, room 2.8 K down). The first CHANGE_WAIT
+    # after a start counts as waited: the 1 s interlock still keeps the two valves from overlapping.
+    start_win = O.lt('Start_Window', O.integ('Up_Wait', 1.0, 1.0, 0.0, 600.0, True, 'hold', 's', 0, kp=1e-5),
+                     CHANGE_WAIT)   # seconds since the start (a LoopPoint clock: see pi_loop)
+    heat_perm = O.and_('Heat_Perm', O.ton('Heat_Perm_1', cv_shut, 1.0),
+                       O.or_('Heat_Wait_Ok', O.ton('Heat_Wait', cv_shut, CHANGE_WAIT), hv_d_open := O.gt('HV_Open_Now', hv_out, OPEN),
+                             R['T_Bad_D'], (hv_d, 'overridden'), start_win))
+    cool_perm = O.and_('Cool_Perm', O.ton('Cool_Perm_1', hv_shut, 1.0),
+                       O.or_('Cool_Wait_Ok', O.ton('Cool_Wait', hv_shut, CHANGE_WAIT), O.gt('CV_Open_Now', cv_out, OPEN),
+                             R['T_Bad_D'], (cv_d, 'overridden'), start_win))
     O.col()
     for out, perm, yld, val in ((hv_out, heat_perm, heat_yield, hv_f), (cv_out, cool_perm, cool_yield, cv_dp)):
         L.wire(out, 'inSwitch', O.and_(out.name + '_Ok', perm, O.not_(out.name + '_NoYield', yld)))
@@ -326,6 +345,15 @@ def room(parent, name, bindings, params):
     R['HV_Man'] = O.or_('HV_Man', (hv_d, 'overridden'))
     R['CV_Man'] = O.or_('CV_Man', (cv_d, 'overridden'))
     R['Man'] = O.or_('Man', R['HV_Man'], R['CV_Man'])
+    # the named holds of each loop (the integral repair): each is a signal of its own, taken at once
+    blend = O.lt('Ret_Blend', ret_w, 1.0)                     # fault position, or the 20 s blend back from it
+    L.wire(heat_blk, 'inA', O.or_('Heat_Hold', R['T_Bad_D'], blend, R['HV_Man'], heat_yield,
+                                  O.not_('Heat_Perm_No', heat_perm)))
+    L.wire(cool_blk, 'inA', O.or_('Cool_Hold', R['T_Bad_D'], blend, R['CV_Man'], cool_yield,
+                                  R['DP_Limit'], O.not_('Cool_Perm_No', cool_perm)))
+    # 3e: the interlock holds (the other valve open or not yet shut long enough, the yield) freeze the integral with demand
+    L.wire(heat_ilk, 'inA', O.or_('Heat_Ilk_H', heat_yield, O.not_('Heat_Perm_No2', heat_perm)))
+    L.wire(cool_ilk, 'inA', O.or_('Cool_Ilk_H', cool_yield, O.not_('Cool_Perm_No2', cool_perm)))
     R['Hold_Text'] = O.ssw('Hold_Text', R['Ilk_Act'],
                            O.ssw('Hold_Text1', R['Guard_Act'], 'INTERLOCK and GUARD hold the valves', 'INTERLOCK: the other valve is open'),
                            O.ssw('Hold_Text2', R['Guard_Act'], 'GUARD: cooling held shut, condensation risk',
@@ -487,7 +515,7 @@ def flat_warning(A, n, pt, band, occ, hours):
     return A.and_(n + '_Flat_W', A.ge(n + '_Flat_Ge', age, hours), A.gt(n + '_Flat_On', hours, 0.0))
 
 
-def pi_loop(S, n, sp, pv, applied, reverse, kp=None, ti=None, tt=TRACK_TT):
+def pi_loop(S, n, sp, pv, applied, reverse, kp=None, ti=None, tt=TRACK_TT):   # -> cmd, blocked (Or), freeze (Or)
     """A PI built from proven blocks: u = Kp e + I, the valve command is u cut to 0..100, I a LoopPoint as pure
     integrator (0..100 in normal operation; down to I_LO while a shut valve is tracked against demand).
 
@@ -499,9 +527,29 @@ def pi_loop(S, n, sp, pv, applied, reverse, kp=None, ti=None, tt=TRACK_TT):
       - a block never ADDS demand: I only tracks DOWN, so that u <= applied (time constant tt). When the block ends
         the valve goes on from the applied value or from the loop's own lower value: it never steps open, opening
         goes at the loop's pace.
-      - no demand (the measurement more than NO_DEMAND on the far side of the set value): I goes to 0, so u < 0:
-        the valve is shut the moment the block ends, and opens again only below (above) the set value, from 0.
-    u below 0 with demand (after a load the integrator starts at I_LO): pulled up to u = 0, never further."""
+      - no demand (the measurement more than NO_DEMAND on the far side of the set value): I wears off as the plain
+        integral would (Kp / Ti e) and only while u > 0, so it stops where the valve would be shut. The integral repair: the
+        earlier rule (I to 0 in 3 s) emptied the kept load after a few seconds of a wrong value or a hand operation,
+        and the valve started from 0 when demand came back (measured: hand 100 % for 180 s, valve 29.7 % too closed,
+        room 1.1 K too cold). Price: a valve released after a hold with no demand can open to u = I + P at once
+        (the kept load less the P part), not from the applied value.
+    u below 0 with demand (after a load the integrator starts at I_LO): pulled up to u = 0, never further.
+
+    Interlock with demand (the integral repair, 3e / 3f): while the loop is held by the valve interlock (the other valve open,
+    its yield, or the change-over wait: `freeze`, wired by the caller), has demand, AND was in use when the
+    interlock came (`_In_Use`: its own valve open before; see below), I is FROZEN, and on release the valve comes
+    back with P + the kept I, as a plain PI would. A loop whose valve was shut when the interlock came tracks as
+    before (bumpless from the applied value): 3e froze it too, and its idle integral (where it had stopped at u = 0
+    in the dead band, up to Kp x 3 K) came back with P: after a hand of 1200 / 3600 s at 100 % heating the cooling
+    opened for 100 / 110 s and the room ended 1.17 / 1.55 K colder than its twin (3c: 0.25 / 0.23 K); and in a
+    change-over the cooling waited with I frozen at -9 % and started later (seq: room 25.18 degC, 3d 24.55). Measured on 3d (the bumpless rule above for this hold
+    too): after 1 min of forced cooling with the room 12 K below its set value the heating restarted from 0 and was
+    at 19.6 % after 600 s (the published build: 35 % within 20 s): a bumpless start out of a standing error cancels
+    the P part. The other holds (fault position, a valve in manual, the condensation guard) keep the bumpless rule:
+    the operator or the fault set the valve, and hand to auto must not step. An interlock and another hold at the
+    same time: frozen. A frozen I is the load the loop had before the interlock, bounded I_LO..100 like any I; after
+    hours the room has moved, but the error is in P at once and I goes on from the old load at the plain rate, so an
+    old value costs at most what a wrong load estimate costs a plain PI."""
     kp, ti = kp or T_GAIN, ti or T_TI
     e = S.sub(n + '_E', sp, pv, 'K', 2) if reverse else S.sub(n + '_E', pv, sp, 'K', 2)
     rate = S.f.add(nb.Block('NumericSwitch', n + '_Rate'))
@@ -512,23 +560,47 @@ def pi_loop(S, n, sp, pv, applied, reverse, kp=None, ti=None, tt=TRACK_TT):
     S.col()
     e_pos = S.gt(n + '_E_Pos', e, 0.0)
     demand = S.gt(n + '_Demand', e, -NO_DEMAND)
-    blocked = S.gt(n + '_Blocked', S.abs(n + '_Gap', S.sub(n + '_Gap_D', applied, cmd, '%', 2), '%', 2), OPEN)
+    # blocked: the NAMED holds only, at once (wired into inA by the caller: interlock and change-over wait,
+    # condensation guard, fault position and its blend, operator override). The integral repair, measured: a gap between command
+    # and final value read as "blocked" took the loop's own fast moves for a hold (the final value one block cycle
+    # behind) and with no demand that emptied the integral: a wrong sensor value for 2 s cost up to 63 % of it. A gap
+    # read only after 2 s was the same fault: while the command follows the rate-limited temperature (0.5 K/s) the
+    # gap stays above 0.5 % for as long as the ramp lasts. Every hold in this template reports itself; the gap is
+    # still shown (`_Gap_B`) for the operator, not used. Price: a hold that does not report itself (a valve stuck)
+    # is not tracked; conditional integration still stops the integrator at 0 and 100 % of u.
+    S.gt(n + '_Gap_B', S.abs(n + '_Gap', S.sub(n + '_Gap_D', applied, cmd, '%', 2), '%', 2), OPEN)
+    blocked = S.blk('Or', n + '_Blocked', [])
     below = S.and_(n + '_Below', S.lt(n + '_U_Neg', u, -OPEN), e_pos)
     track = S.or_(n + '_Tracking', blocked, below)
     # with demand: u -> min(applied, max(u, 0)): down to the applied value, up only as far as 0
     u_tgt = S.min(n + '_U_Tgt', applied, S.max(n + '_U_Pos', u, 0.0, u='%', prec=2), u='%', prec=2)
     trk_d = S.mul(n + '_Track', S.sub(n + '_Trk_D', u_tgt, u, '%', 2), 1.0 / tt, u='%', prec=3)
-    trk_n = S.mul(n + '_Drop', i, -1.0 / tt, u='%', prec=3)                 # no demand: I -> 0
+    ki_e = S.mul(n + '_Ki_E', e, kp / ti, u='%', prec=4)
+    trk_n = S.nsw(n + '_Drop', S.gt(n + '_U_Pos_B', u, 0.0), ki_e, 0.0, '%', 4)   # no demand: plain, stops at u = 0
     trk = S.nsw(n + '_Trk', demand, trk_d, trk_n, '%', 3)
     S.col()
     windup = S.or_(n + '_Windup', S.and_(n + '_At_Hi', S.ge(n + '_U_Hi', u, 100.0), e_pos),
                    S.and_(n + '_At_Lo', S.le(n + '_U_Lo', u, 0.0), S.lt(n + '_E_Neg', e, 0.0)))
-    integ = S.nsw(n + '_Rate_I', windup, 0.0, S.mul(n + '_Ki_E', e, kp / ti, u='%', prec=4), '%', 4)
-    L.wire(rate, 'inSwitch', track); L.wire(rate, 'inTrue', trk); L.wire(rate, 'inFalse', integ)
+    integ = S.nsw(n + '_Rate_I', windup, 0.0, ki_e, '%', 4)
+    # restart (the integral repair): the station keeps no block state over a stop / start, so the integrator starts at its
+    # floor and the valve from 0 (measured: README). Tried and dropped: the integrator kept in the fallback of a
+    # NumericWritable (saved with the station: config.bog held 24.78 %); at the start the link from the integrator
+    # wrote its start value 0 into that fallback before any block could hold it, so the saved value was lost.
+    run = S.nsw(n + '_Rate_R', track, trk, integ, '%', 4)
+    freeze = S.blk('Or', n + '_Ilk', [])                      # interlock hold, wired by the caller (3e)
+    # 3f: freeze only a loop that was IN USE when the interlock came. In_Use sets while the loop's own final value is
+    # open (applied > OPEN) and no interlock holds it; it resets while the final value is shut (<= OPEN) with no
+    # interlock (its own loop shut it); while an interlock holds, it keeps its state. After a station start it is
+    # false (no block state survives) until the valve opens again.
+    ilk_no = S.not_(n + '_Ilk_No', freeze)
+    in_use = S.latch(n + '_In_Use', S.and_(n + '_Use_Set', S.gt(n + '_App_Open', applied, OPEN), ilk_no),
+                     S.and_(n + '_Use_Rst', S.le(n + '_App_Shut', applied, OPEN), ilk_no))
+    frozen = S.and_(n + '_Frozen', freeze, demand, in_use)
+    L.wire(rate, 'inSwitch', frozen); L.wire(rate, 'inTrue', 0.0); L.wire(rate, 'inFalse', run)
     rate.set('facets', nb.facets(units='percent', precision=4), 'baja:Facets')
     S.place(rate, 6)
     S.col()
-    return cmd
+    return cmd, blocked, freeze
 
 
 def floor(root, cfg):

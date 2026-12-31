@@ -1,0 +1,17 @@
+restart lane, not judged: the PASSED below is the staging part only, the limits at the end are reported, not judged (station stopped and started through the platform, the room models put back), the published build; copied from the bench record
+ok: CR103 heating running  (15:55:40 HV_Out = 93.02  in range 31 s)
+ok: CR103 settled  (16:06:10 Heat_E = 0.18  in range 61 s)
+ok: CR104 heating running  (16:06:41 HV_Out = 27.09  in range 30 s)
+ok: CR104 settled  (16:07:42 Heat_E = 0.10  in range 61 s)
+PASSED
+models before the stop: CR103 T_M 20.86 CR103 Dmp_Pos 100.00 CR103 Flow_M 16.43 CR103 CO2_M 1513.62 CR103 RH_M 48.38 CR104 T_M 20.84 CR104 Dmp_Pos 100.00 CR104 Flow_M 16.43 CR104 CO2_M 1513.55 CR104 RH_M 48.37 
+stopping the station 16:12:37
+SEVERE [16:12:48 27-joulukuuta-26 EET][sys.registry] Missing super type "com.tridium.webeditors.fe.baja.BStatusValueEditor" for "nE2Link:NanoStatusValueEditor"
+INFO [16:12:55 27-Dec-26 EET][stopstation] Station Bench stopped
+starting the station 16:12:56
+INFO [16:13:03 27-Dec-26 EET][startstation] Station Bench started
+station answers 16:13:34; CR103 IO/T 10.16, room model 10.16
+models put back: CR103.T_M=20.26 CR103.Dmp_Pos=100.00 CR103.Flow_M=16.43 CR103.CO2_M=1516.45 CR103.RH_M=48.41 CR104.T_M=20.27 CR104.Dmp_Pos=100.00 CR104.Flow_M=16.43 CR104.CO2_M=1516.22 CR104.RH_M=48.40 
+CR103: valve 26.5 % and integral 25.3 before; first read after the start: valve 0.00, integral -288.65, room 20.19; valve after - before -26.5..+5.7 % (negative: more closed), more than 1 % off for 1810 s, more than 5 % for 220 s of 2690; room after - before -2.13..+0.16 K (negative: colder); limits (valve -5..+5 % from 20 min, room -0.5..+0.5 K): False
+CR104: valve 26.5 % and integral 24.7 before; first read after the start: valve 0.00, integral -288.65, room 20.23; valve after - before -26.5..+5.7 % (negative: more closed), more than 1 % off for 1810 s, more than 5 % for 220 s of 2690; room after - before -2.07..+0.19 K (negative: colder); limits (valve -5..+5 % from 20 min, room -0.5..+0.5 K): False
+CR103 T_Good first reads after the start: 7.50 11.75 16.05 19.59

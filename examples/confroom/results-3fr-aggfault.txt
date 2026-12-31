@@ -1,0 +1,39 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun after the AHU01 reset, 2026-12-31 04:42
+note, bench: the Modbus room sensor of CR105 is {down,stale}: CR105's T counts as a bad sensor in this run
+== B3 aggfault: CR106 temperature sensor broken, CR107 CO2 stuck at 6000 ppm
+ok: CR106 temperature faulted  (04:43:32 T_Bad = true  in range 2 s)
+ok: CR107 CO2 faulted  (04:43:34 CO2_Bad = true  in range 2 s)
+ok:     T   Min        floor    17.88  from the rooms    17.88  
+ok:     T   Avg        floor    19.18  from the rooms    19.18  
+ok:     T   Max        floor    19.91  from the rooms    19.91  
+FAILED: T   Sensors_OK floor     6.00  from the rooms     6.00  <--
+ok:     CO2 Min        floor   427.81  from the rooms   427.81  
+ok:     CO2 Avg        floor   524.48  from the rooms   524.48  
+ok:     CO2 Max        floor   855.54  from the rooms   855.54  
+ok:     CO2 Sensors_OK floor     7.00  from the rooms     7.00  
+ok:     RH  Min        floor    39.04  from the rooms    39.04  
+ok:     RH  Avg        floor    43.36  from the rooms    43.36  
+ok:     RH  Max        floor    60.09  from the rooms    60.09  
+ok:     RH  Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     Occupied       floor     0.00  sum of the rooms     0.00
+ok:     Flow_Total     floor   203.60  sum of the rooms   203.61
+ok:     Flow_SP_Total  floor   135.69  sum of the rooms   135.70
+ok:     Rooms_In_Alarm floor     1.00  sum of the rooms     1.00
+ok:     T   Min        floor    17.82  from the rooms    17.82  
+ok:     T   Avg        floor    19.16  from the rooms    19.16  
+ok:     T   Max        floor    19.84  from the rooms    19.84  
+FAILED: T   Sensors_OK floor     6.00  from the rooms     6.00  <--
+ok:     CO2 Min        floor   427.77  from the rooms   427.77  
+ok:     CO2 Avg        floor   522.78  from the rooms   522.78  
+ok:     CO2 Max        floor   848.12  from the rooms   848.12  
+ok:     CO2 Sensors_OK floor     7.00  from the rooms     7.00  
+ok:     RH  Min        floor    39.20  from the rooms    39.22  
+ok:     RH  Avg        floor    43.44  from the rooms    43.45  
+ok:     RH  Max        floor    60.11  from the rooms    60.11  
+ok:     RH  Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     Occupied       floor     0.00  sum of the rooms     0.00
+ok:     Flow_Total     floor   195.70  sum of the rooms   195.70
+ok:     Flow_SP_Total  floor   132.97  sum of the rooms   132.68
+ok:     Rooms_In_Alarm floor     1.00  sum of the rooms     1.00
+FAILED: aggregates differ from the rooms' values
+SOME CHECKS FAILED

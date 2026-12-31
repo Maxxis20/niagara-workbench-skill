@@ -1,0 +1,23 @@
+build 3f (the integral repair's last build, Floor1.bog sha256 80b5927f), AHU01 running (after the restart of 13:15 and its reset); CR105's live sensor from the network server's own Modbus TCP; 2026-12-31 13:24; replaces the run of this name of 05:0x (bridge), whose floor average printed a value that took the live sensor in
+== B3 aggfault: CR106 temperature sensor broken, CR107 CO2 stuck at 6000 ppm
+ok: CR106 temperature faulted  (13:25:29 T_Bad = true  in range 2 s)
+ok: CR107 CO2 faulted  (13:25:32 CO2_Bad = true  in range 2 s)
+ok:     T   Min        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Avg        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Max        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Sensors_OK floor     7.00  from the rooms     7.00  
+ok:     CO2 Min        floor   428.78  from the rooms   428.78  
+ok:     CO2 Avg        floor   461.52  from the rooms   461.52  
+ok:     CO2 Max        floor   561.27  from the rooms   561.27  
+ok:     CO2 Sensors_OK floor     7.00  from the rooms     7.00  
+ok:     RH  Min        floor    38.47  from the rooms    38.48  
+ok:     RH  Avg        floor    41.86  from the rooms    41.86  
+ok:     RH  Max        floor    63.15  from the rooms    63.15  
+ok:     RH  Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     Occupied       floor     0.00  sum of the rooms     0.00
+ok:     Flow_Total     floor   168.45  sum of the rooms   168.45
+ok:     Flow_SP_Total  floor   125.16  sum of the rooms   125.22
+ok:     Rooms_In_Alarm floor     0.00  sum of the rooms     0.00
+ok: snapshot 1: every aggregate within 0.1 of the value computed from the rooms
+restored and read back: 16 properties x 0 room(s), 3 floor
+PASSED

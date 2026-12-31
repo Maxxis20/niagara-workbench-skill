@@ -1,0 +1,13 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 20:24
+== 2. occupancy: 4 people in, occupied minimum 38.00 l/s
+ok: stage: the room aired before the people come in (CO2 200 ppm below its set value 800.00)  (20:24:47 CO2 = 437.93  in range 6 s)
+ok: PIR sees movement  (20:24:50 PIR = true  in range 2 s)
+ok: mode 1 occupied  (20:24:53 Mode = 1.00  in range 2 s)
+ok: heating set value 21  (20:24:55 H_SP = 21.00  in range 2 s)
+ok: cooling set value 24  (20:24:57 C_SP = 24.00  in range 2 s)
+ok: VAV set value at the occupied minimum  (20:25:08 VAV_SP = 38.00  in range 10 s)
+ok: room at 21 degC (+-0.3 K for 60 s)  (20:31:33 T = 21.09  in range 61 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+20:31:33         1.00         true        21.09        21.00        24.00        27.33         0.00      1286.92        45.12        38.00        96.00        16.43        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

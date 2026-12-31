@@ -1,0 +1,1 @@
+BOG 4625 components, station 8780 under /Floor1 (4166 of them frozen children of BOG components); only in the BOG 0, only on the station 0, type differs 0

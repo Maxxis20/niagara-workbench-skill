@@ -1,0 +1,2 @@
+time      Heat_In_Use  Heat_Frozen  Cool_In_Use  Cool_Frozen
+10:26:10         true        false        false        false

@@ -1,0 +1,13 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-31 00:20
+== A5 rogue zone: CR101 branch undersized (Restrict 0.3) and crowded: damper > 95 % with its airflow alarm
+FAILED: AHU01 runs  (nweb wait: /AHU01/Operation/Run not within true..true for 2.0 s after 30.0 s (last false))
+FAILED: AHU01 past its start-up time  (nweb wait: /Floor1/AhuReset/Run_D not within true..true for 1.0 s after 400.0 s (last false))
+FAILED: CR101 airflow deviation (its alarm follows after 20 s)  (nweb wait: /Floor1/CR101/Alarms/VAV_Dev not within true..true for 1.0 s after 600.0 s (last false))
+Rogue_C did not turn true in 73 samples
+FAILED: a rogue zone 30 s (test value for 30 min) after damper > 95 % with its airflow alarm, not before
+FAILED: CR101 airflow alarm  (nweb wait: /Floor1/CR101/Alarms/Alm_VAV not within true..true for 1.0 s after 30.0 s (last false))
+FAILED: CR101 a rogue zone  (nweb wait: /Floor1/CR101/Alarms/Rogue not within true..true for 1.0 s after 30.0 s (last false))
+ok: card: 1 rogue zone  (00:41:44 Rogue_N = 1.00  in range 2 s)
+FAILED: card names CR101  (nweb wait: /Floor1/Use/Rogue_Name_CR101 not within CR101..CR101 for 1.0 s after 10.0 s (last CR105))
+ok: reset sees the other rooms' most open damper (100.0 %), not CR101's 100.00 %  (00:41:57 Damper_Max = 100.00  in range 2 s)
+SOME CHECKS FAILED

@@ -1,0 +1,12 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-31 00:05
+== A5 freeze: AHU01 stopped, then started (start-up time 300 -> 60 s); dampers read wide open meanwhile
+FAILED: AHU01 runs  (nweb wait: /AHU01/Operation/Run not within true..true for 2.0 s after 30.0 s (last false))
+FAILED: AHU01 past its start-up time  (nweb wait: /Floor1/AhuReset/Run_D not within true..true for 1.0 s after 400.0 s (last false))
+ok: AHU01 stopped  (00:14:11 Run = false  in range 2 s)
+ok: reset frozen at 50.00 Pa while AHU01 is stopped (2 min)  (00:16:13 P_Int = 50.00  in range 122 s)
+AHU_Run did not turn true in 80 samples
+FAILED: start-up time: the reset is released 60 s (test value) after AHU01 runs, not before
+80 samples before the release: reset 50.00..50.00 Pa (frozen at 50.00)
+ok:   frozen within 0.3 Pa until the release
+FAILED: moves after the start-up time  (nweb wait: /Floor1/AhuReset/P_Int not within 50.5..150 for 1.0 s after 120.0 s (last 50.00))
+SOME CHECKS FAILED

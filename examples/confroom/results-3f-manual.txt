@@ -1,0 +1,16 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:18
+== D2, part 1: heating valve in manual BELOW the loop's demand (10 %) for 3 min, then automatic: no step
+ok: heating running on its own (above 15 %)  (21:21:20 HV_Out = 23.98  in range 30 s)
+ok: manual 10 % reaches the valve, 3 min  (21:24:21 HV_Out = 10.00  in range 181 s)
+ok: the loop is not above the applied value (u = 7.54 %, I = -78.49)  (21:24:24 Heat_U = 7.50  in range 2 s)
+58 samples: 10.0 % in manual, 19.3 % at the end (control error 4.16 K), largest step open 0.3 %, largest step closed 2.7 %
+ok: manual -> automatic with demand: the valve goes on from 10 % and opens at the loop's pace, no step above 5 % between 1 s samples
+-- part 2: in manual at 100 % until the room is 1 K above its heating set value, then automatic: shut at once
+ok: room 1 K above its heating set value 21.00 (and below the cooling set value 24.00)  (21:26:21 T = 22.36  in range 2 s)
+   at release: u = -27.40 %, I = 1.07 (room 22.49 degC)
+ok: manual -> automatic without demand: the valve goes to at most u at release (-27.40 %), no step open  (21:26:39 HV_Out = 0.00  in range 16 s)
+ok:   and shuts as the kept integral wears off at the plain rate (room 23.35 degC, I = 1.07)  (21:26:50 HV_Out = 0.00  in range 10 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:26:50         1.00         true        23.46        21.00        24.00         0.00         0.00      1517.89        10.00        38.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

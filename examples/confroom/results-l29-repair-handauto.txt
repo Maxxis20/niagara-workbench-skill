@@ -1,0 +1,8 @@
+== handauto: heating valve by hand at 100 % for 180 s, then auto, with the room pushed beyond its set value; CR103 beside CR104 (the same template and size, undisturbed), 45 min
+ok: CR103 heating running  (11:43:40 HV_Out = 93.03  in range 30 s)
+ok: CR103 settled  (11:55:41 Heat_E = 0.18  in range 61 s)
+ok: CR104 heating running  (11:56:11 HV_Out = 25.93  in range 30 s)
+ok: CR104 settled  (11:57:13 Heat_E = 0.08  in range 61 s)
+after auto: valve CR103 - CR104 off its difference before by up to 29.7 %, more than 1 % for 580 s, more than 5 % for 360 s; room CR103 - CR104 -1.09..5.38 K; CR103 room at most 5.29 K above its value before; valve CR103 at 0 % for 280 s; tracking seen False; integral 0.0 -> 27.9 (at the end)
+restored and read back: 16 properties x 2 room(s), 3 floor
+PASSED

@@ -20,7 +20,21 @@ than 1 % off for 5, 9 and 24 s; the hot water fell 9.1, 16.9 and 38.3 K. A plain
 answer either: the twins took the 150 degC into their integral (their output more than 1 % off for the whole 280 s
 watched). The repair (a value out of range replaced by the last good value at once, the controller goes on; the
 fault, its alarm and the safe state only after a delay) follows as its own version. Bench files: the twin copy and
-its test are not part of this example.
+its test are not part of this example. A not-a-number from a sensor takes the same path (the fault flag turns at
+once).
+
+**Known fault (found by reading 2026-12-30, not measured, not repaired in this version): one call of the pump P2
+trip switches the heating controller off.** `Sim/P2_TRIP` reaches TC2's `loopEnable` through `P2_OK` and `TC2_EN`
+with no delay, so the path is the one measured above: TC2 gives 0 % and restarts its integral from 0. The repair
+(the trip acts on the controller only after 1 s) follows with the sensor repair.
+
+**Known fault (by the lag's arithmetic 2026-12-30, not repaired in this version): the outdoor filter starts from 0,
+not from the outdoor temperature.** After an apply or a station start `TE2B_F` (900 s, a LoopPoint used as a lag)
+rises from 0 whatever the outdoor value is, so the heating curve reads a warmer outdoor temperature: with the curve's
+0.85 K per K, the heating set value is 1.6 K low at -5 degC and 6.3 K low at -20 degC 15 min after the start, and
+within 0.5 K only after 32 min (-5) and 53 min (-20). In summer weather the summer stop comes late the
+same way: at 20 degC P2 runs about 35 min (the filter reaching 18 degC) plus the 60 min summer delay after a start. On the bench `./test.sh settle` hides it (below). The repair
+(the mean of the values since the start until the filter time is over) follows as its own version.
 
 **What was built** (as `make_program.py` prints it): **217 components**, the folder `/DH` and 216 under it (kitControl blocks and control
 points; no Program objects), three Px pages, two chart files.

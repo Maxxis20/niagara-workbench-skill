@@ -1,0 +1,12 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun after the AHU01 reset, 2026-12-31 03:10
+== supply air: AHU01 supply curve 21.50 / 16.00 -> 4 K lower, three rooms (CR101 CR103 CR107)
+ok: CR101 settled at 21 degC  (03:12:47 T = 21.10  in range 30 s)
+ok: CR103 settled at 21 degC  (03:16:29 T = 20.66  in range 30 s)
+ok: CR107 settled at 21 degC  (03:20:02 T = 21.36  in range 30 s)
+ok: supply air down by 2.5 K or more (from 21.32)  (03:26:29 T_Sup = 18.55  in range 30 s)
+ok: CR101 heating valve opens further (from 43.17 %)  (03:27:00 HV_Out = 49.66  in range 30 s)
+ok: CR103 heating valve opens further (from 26.63 %)  (03:27:31 HV_Out = 36.03  in range 30 s)
+ok: CR107 heating valve opens further (from 32.00 %)  (03:28:01 HV_Out = 42.16  in range 30 s)
+ok: AHU01 curve restored (21.50 / 16.00), read back
+restored and read back: 16 properties x 3 room(s), 3 floor
+PASSED

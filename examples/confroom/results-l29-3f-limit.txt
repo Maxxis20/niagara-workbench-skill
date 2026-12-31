@@ -1,0 +1,18 @@
+== L29: a wrong temperature inside the sensor range against the loop's integral (plain PI law beside)
+ok: cooling running  (19:34:40 CV_Out = 29.42  in range 30 s)
+ok: settled  (19:55:09 Cool_E = 0.28  in range 30 s)
+ok: settled again  (19:55:30 Cool_E = 0.27  in range 20 s)
+cooling, -10 K, one write: integral 36.44 before, 37.52 60 s after: change +1.08 %; plain law on T_Good +1.04 % (with the 0..100 % limit; without it +1.04 %); limits -1.00..+2.04 %; wrong value seen in 0 reads of T, 0 of T_Good; tracking False; valve CV 41.6..41.9 %
+  the wrong value was not seen in any read: judged as no effect
+ok: cooling, -10 K, one write: the integral change within the plain law on T_Good -1 % .. +1 %
+ok: settled again  (19:57:05 Cool_E = 0.20  in range 20 s)
+cooling, -10 K, held 2 s: integral 37.90 before, 38.66 60 s after: change +0.76 %; plain law on T_Good +0.73 % (with the 0..100 % limit; without it +0.73 %); limits -1.00..+1.73 %; wrong value seen in 2 reads of T, 4 of T_Good; tracking False; valve CV 23.7..42.7 %
+ok: cooling, -10 K, held 2 s: the integral change within the plain law on T_Good -1 % .. +1 %
+ok: settled again  (19:58:41 Cool_E = 0.13  in range 20 s)
+cooling, -10 K, held 5 s: integral 38.92 before, 39.48 60 s after: change +0.56 %; plain law on T_Good +0.53 % (with the 0..100 % limit; without it +0.40 %); limits -1.00..+1.53 %; wrong value seen in 5 reads of T, 14 of T_Good; tracking False; valve CV 0.0..45.9 %
+ok: cooling, -10 K, held 5 s: the integral change within the plain law on T_Good -1 % .. +1 %
+ok: settled again  (20:00:17 Cool_E = 0.08  in range 20 s)
+cooling, -10 K, held 10 s: integral 39.69 before, 41.04 60 s after: change +1.35 %; plain law on T_Good +1.31 % (with the 0..100 % limit; without it -1.03 %); limits -1.00..+2.31 %; wrong value seen in 10 reads of T, 13 of T_Good; tracking False; valve CV 0.0..55.1 %
+ok: cooling, -10 K, held 10 s: the integral change within the plain law on T_Good -1 % .. +1 %
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

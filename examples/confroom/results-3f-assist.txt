@@ -1,0 +1,9 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:41
+== cooling assist: a large heat gain, cooling valve above 80 %
+ok: cooling valve above 85 %  (21:53:02 CV = 92.03  in range 10 s)
+ok: cooling assist raises the airflow demand  (21:53:09 D_Cool = 78.62  in range 6 s)
+ok: VAV set value above the minimum  (21:53:15 VAV_SP = 96.00  in range 6 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:53:16         1.00         true        39.09        21.00        24.00         0.00        93.45      1510.08        16.67        38.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

@@ -1217,7 +1217,7 @@ def S2():
 
 
 def G18():
-    t = Test('G18', 'command loss (lesson 23): the Cmd point is cleared by the tuner when seen; two presses sent back '
+    t = Test('G18', 'command loss (a press lost between the read and the clear): the Cmd point is cleared by the tuner when seen; two presses sent back '
                     'to back (the second may land inside the tuner\'s tick, between its read and its clear: on Niagara a '
                     'client write lands inside a Program\'s execute, measured) and single presses: the LAST press '
                     'is never lost')
@@ -1253,7 +1253,7 @@ def G18():
 
 
 def l28(T):
-    """Lesson 28: the PID rule (rule 3) on a loop whose dead time is 4 / 6 / 10 times its lag (copies D4, D6, D10: lag
+    """The PID rule (rule 3) on a loop whose dead time is 4 / 6 / 10 times its lag (copies D4, D6, D10: lag
     5 s, K 1). The tuner's proposal applied as the tuner writes it (Td / 60 into derivativeConstant), a set value step
     of +10 %, the PV for 12 Tu; then Td written in SECONDS (what the LoopPoint takes, measured), a step of -10 %, 12 Tu.
     Judged: the largest |error| in each Tu after the step; a loop is stable when the last 3 Tu stay below half the first

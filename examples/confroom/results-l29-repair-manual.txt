@@ -1,0 +1,15 @@
+== D2, part 1: heating valve in manual BELOW the loop's demand (10 %) for 3 min, then automatic: no step
+ok: heating running on its own (above 15 %)  (07:00:52 HV_Out = 19.83  in range 30 s)
+ok: manual 10 % reaches the valve, 3 min  (07:03:54 HV_Out = 10.00  in range 181 s)
+ok: the loop is not above the applied value (u = 10.31 %, I = -29.51)  (07:03:57 Heat_U = 10.21  in range 2 s)
+58 samples: 10.0 % in manual, 14.3 % at the end (control error 2.26 K), largest step open 0.2 %, largest step closed -0.0 %
+ok: manual -> automatic with demand: the valve goes on from 10 % and opens at the loop's pace, no step above 5 % between 1 s samples
+-- part 2: in manual at 100 % until the room is 1 K above its heating set value, then automatic: shut at once
+ok: room 1 K above its heating set value 21.00 (and below the cooling set value 24.00)  (07:05:47 T = 22.23  in range 2 s)
+   at release: u = -24.20 %, I = 1.49 (room 22.34 degC)
+ok: manual -> automatic without demand: the valve goes to at most u at release (-24.20 %), no step open  (07:06:05 HV_Out = 0.00  in range 16 s)
+ok:   and shuts as the kept integral wears off at the plain rate (room 23.07 degC, I = 1.49)  (07:06:16 HV_Out = 0.00  in range 10 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+07:06:16         1.00         true        23.11        21.00        24.00         0.00         0.00      1492.34        10.00        38.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

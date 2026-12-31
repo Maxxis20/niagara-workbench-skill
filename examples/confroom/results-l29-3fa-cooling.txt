@@ -1,0 +1,19 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), with supply air (AHU01 running since its reset 02:39; building schedule forced open for this lane), 2026-12-31 08:02
+== L29: a wrong temperature inside the sensor range against the loop's integral (plain PI law beside)
+ok: cooling running  (08:05:54 CV_Out = 16.75  in range 30 s)
+ok: settled  (08:24:56 Cool_E = 0.29  in range 30 s)
+ok: settled again  (08:25:17 Cool_E = 0.28  in range 20 s)
+cooling, -10 K, one write: integral 27.95 before, 29.04 60 s after: change +1.09 %; plain law on T_Good +1.05 % (with the 0..100 % limit; without it +1.05 %); limits -1.00..+2.05 %; wrong value seen in 0 reads of T, 0 of T_Good; tracking False; valve CV 33.3..33.5 %
+  the wrong value was not seen in any read: judged as no effect
+ok: cooling, -10 K, one write: the integral change within the plain law on T_Good -1 % .. +1 %
+ok: settled again  (08:26:53 Cool_E = 0.19  in range 20 s)
+cooling, -10 K, held 2 s: integral 29.42 before, 30.08 60 s after: change +0.66 %; plain law on T_Good +0.62 % (with the 0..100 % limit; without it +0.62 %); limits -1.00..+1.62 %; wrong value seen in 2 reads of T, 4 of T_Good; tracking False; valve CV 17.1..33.5 %
+ok: cooling, -10 K, held 2 s: the integral change within the plain law on T_Good -1 % .. +1 %
+ok: settled again  (08:28:28 Cool_E = 0.11  in range 20 s)
+cooling, -10 K, held 5 s: integral 30.31 before, 30.78 60 s after: change +0.47 %; plain law on T_Good +0.45 % (with the 0..100 % limit; without it +0.07 %); limits -1.00..+1.45 %; wrong value seen in 5 reads of T, 14 of T_Good; tracking False; valve CV 0.0..35.4 %
+ok: cooling, -10 K, held 5 s: the integral change within the plain law on T_Good -1 % .. +1 %
+ok: settled again  (08:30:04 Cool_E = 0.11  in range 20 s)
+cooling, -10 K, held 10 s: integral 31.02 before, 31.84 60 s after: change +0.82 %; plain law on T_Good +0.91 % (with the 0..100 % limit; without it -1.66 %); limits -1.00..+1.91 %; wrong value seen in 10 reads of T, 13 of T_Good; tracking False; valve CV 0.0..40.5 %
+ok: cooling, -10 K, held 10 s: the integral change within the plain law on T_Good -1 % .. +1 %
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

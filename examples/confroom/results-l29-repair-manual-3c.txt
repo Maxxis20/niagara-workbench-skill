@@ -1,0 +1,13 @@
+== D2, part 1: heating valve in manual BELOW the loop's demand (10 %) for 3 min, then automatic: no step
+ok: heating running on its own (above 15 %)  (03:22:26 HV_Out = 22.69  in range 30 s)
+ok: manual 10 % reaches the valve, 3 min  (03:25:28 HV_Out = 10.00  in range 181 s)
+FAILED: the loop tracked down to the applied value (u = 3.57 %, I = -80.06)  (nweb wait: /Floor1/CR103/Loops/Heat_U not within 9.4..10.6 for 2.0 s after 10.0 s (last 3.44))
+58 samples: 10.0 % in manual, 17.4 % at the end (control error 4.16 K), largest step open 0.4 %, largest step closed 6.6 %
+FAILED: manual -> automatic (above)
+-- part 2: in manual at 100 % until the room is 1 K above its heating set value, then automatic: shut at once
+ok: room 1 K above its heating set value 21.00 (and below the cooling set value 24.00)  (03:27:39 T = 22.49  in range 2 s)
+FAILED: no demand behind the override: the integrator went to 0, not up (I = -0.58)  (nweb wait: /Floor1/CR103/Loops/Heat_I not within -0.5..0.5 for 2.0 s after 30.0 s (last  -0.58))
+ok: manual -> automatic without demand: the valve is shut within 5 s and stays shut (room 25.90 degC)  (03:28:27 HV_Out = 0.00  in range 16 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+03:28:27         1.00         true        26.45        21.00        24.00         0.00         0.00      1515.66        25.00        38.00        96.00        16.43         true
+SOME CHECKS FAILED

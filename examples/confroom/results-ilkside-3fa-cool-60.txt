@@ -1,0 +1,8 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), with supply air (AHU01 running since its reset 02:39; building schedule forced open for this lane), 2026-12-31 05:56
+== 3e side by side: cool running, HV forced 100 % for 60 s on CR103, then auto; CR104 beside
+ok: CR103 cool running  (06:02:16 CV_Out = 11.03  in range 30 s)
+ok: CR104 cool running  (06:02:47 CV_Out = 16.76  in range 30 s)
+3fa cool 60 s: at release room CR103 31.90 degC, twin 26.27; valve back 20 s 0.0 % (twin 26.9), 60 s 0.0 % (twin 27.2), 600 s 32.2 % (twin 33.5)
+  room CR103 - CR104 after release -0.64..+5.15 K; at 20/60/600 s +5.11 / +4.05 / -0.45
+restored and read back: 16 properties x 2 room(s), 3 floor
+PASSED

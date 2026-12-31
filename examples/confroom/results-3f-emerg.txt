@@ -1,0 +1,15 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:45
+== D3: emergency override (level 1) of a valve command against the final-value stage
+ok: stage: dry air (RH forced 10 %), condensation guard off  (21:45:35 DP_Limit = false  in range 2 s)
+ok: cooling running on its own  (21:48:36 CV_Out = 23.79  in range 20 s)
+ok: heating command 100 % by emergency override  (21:48:38 HV = 100.00  in range 2 s)
+ok: cooling valve shut by the interlock  (21:48:45 CV_Out = 0.00  in range 6 s)
+ok: the forced heating reaches the valve only after the cooling valve is shut  (21:48:51 HV_Out = 100.00  in range 6 s)
+ok: interlock shown  (21:48:53 Ilk_Act = true  in range 2 s)
+ok: released: heating valve shut at once (release rule)  (21:49:04 HV_Out = 0.00  in range 10 s)
+ok: emergency override released: cooling back  (21:51:14 CV_Out = 35.75  in range 20 s)
+ok: both-open latch false through all of it  (21:51:17 Both_Open = false  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:51:17         1.00         true        35.92        21.00        24.00         0.00        35.74      1502.07        10.00        38.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

@@ -1,0 +1,13 @@
+== handauto: heating valve by hand at 100 % for 1200 s, then auto; CR103 beside CR104 (same template and size, undisturbed), 45 min after
+ok: CR103 heating running  (11:24:34 HV_Out = 59.39  in range 30 s)
+ok: CR103 settled  (11:26:52 Heat_E =  -0.20  in range 61 s)
+ok: CR104 heating running  (11:27:23 HV_Out = 28.23  in range 30 s)
+ok: CR104 settled  (11:31:06 Heat_E =  -0.21  in range 61 s)
+   CR103 cooling set value 24.00 degC
+at auto: CR103 room 35.96 degC (+14.74 K against its value before), cooling valve 0.0 %, heating integral 26.3
+after auto: valve CR103 - CR104 against its difference before -29.7..+3.4 % (negative: CR103 more closed); more than 1 % off for 670 s, more than 5 % for 450 s; room CR103 - CR104 against before -0.32..+14.68 K (negative: CR103 colder); CR103 cooling valve open (> 0.5 %) for 0 s; heating valve at 0 % for 370 s; integral 26.3 at auto, 28.1 at the end
+room back within 0.5 K of the twin 410 s after auto; from then on -0.32..+0.44 K
+limits: valve within -5..+5 % from 20 min after auto: True; room within -0.5..+0.5 K from its return: True
+ok: hand 1200 s: within the limits
+restored and read back: 16 properties x 2 room(s), 3 floor
+PASSED

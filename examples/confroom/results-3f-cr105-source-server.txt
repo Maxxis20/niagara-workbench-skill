@@ -1,0 +1,11 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f); 2026-12-31 07:16:22
+bench change: /Drivers/RoomModbus/RoomSensor from the lab bridge (results-3fs-cr105-source.txt) to the network
+server's own Modbus TCP (the same live room sensor, the same point: a float32 input register of the server);
+the device's ipAddress, port and deviceAddress changed, nothing else; the value is not printed (a real room).
+Records from this time on read CR105 from the server; the records before it (3fs) from the lab bridge.
+  status                     80                             baja:Status
+  health                     Ok [31-Dec-26 7:17 AM EET]     driver:PingHealth
+  socketStatus               opened                         modbusTcp:SocketStatusEnum
+point: /Drivers/RoomModbus/RoomSensor/points/RoomTemp {ok}
+/Floor1/Agg/T_Sensors_OK 8 {ok}
+note: the device was down for 7 s during the change (alarm 07:16:36, normal again 07:16:43, not acknowledged): its status 80 is the unacknowledged-alarm bit; the point and CR105's sensor checks read ok (Sensor_D false, Alm_Sensor normal at 07:18)

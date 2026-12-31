@@ -58,6 +58,12 @@ last sample before the fault, and that sample is often already wild. On another 
 the held output left the loop 1.1 K off after 5 s and 2.9 K after 600 s of an outage. A repair for all builds
 (the held output is the median of the last three) follows as its own version.
 
+**Security:** measured on the bench station (the record is not part of this example), a user of operator level (role
+`1=rwi`) was refused on every block input (`rwi < rwRW`) and on the Program slots tried (the write found no such
+slot for that user); only the writable points' actions such as `Cmd` work; while an admin-level user's write
+into a linked input (`loopEnable` false) was still in place 15 s later: admin rights on a station are engineering
+rights.
+
 **Not tested:** the pages in other browsers than Chrome (headless, TB), a real valve (dead band, stiction, characteristic), integrating processes, a noisy fast flow loop,
 the derivative unit of a LoopPoint (rule 3, PID, and an Apply that writes a Td; measured since and found wrong, see the known fault at the top), users and roles (no categories or
 permissions were built: anyone who can open the page can press Apply), a confirmation dialog at Start (the page shows
@@ -292,6 +298,8 @@ read from there). `station/DHT.bog`, its pages and its charts ship generated and
 `Tuning` with the group lock `G_DH` and the copies `Tune_T1` (TC1 hot water) and `Tune_T2` (TC2 heating). The PI
 blocks, their enables and limits are the example's own. Test conditions of the copy: outdoor -5 degC, tapping 6 l/min
 (the hot water valve near 40 %, as in the PLCnext example), outdoor filter 20 s instead of 900 s.
+The copy has the dh-ex2 example's known faults (its README): one bad sample or one call of the P2 trip
+switches a controller off, and the outdoor filter starts from 0 after an apply or a station start.
 
 - **T13a, the honest record** (delay 0, the example as it is): both loops abort with reason 10, "swing no wider
   than the hysteresis: no dead time to measure". The plant model has lags only; a relay on it gives no usable

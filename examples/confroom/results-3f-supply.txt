@@ -1,0 +1,11 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 22:58
+== supply air: AHU01 supply curve 21.50 / 16.00 -> 4 K lower, three rooms (CR101 CR103 CR107)
+ok: CR101 settled at 21 degC  (23:00:15 T = 21.17  in range 30 s)
+ok: CR103 settled at 21 degC  (23:01:54 T = 20.80  in range 30 s)
+ok: CR107 settled at 21 degC  (23:08:32 T = 21.37  in range 30 s)
+FAILED: supply air down by 2.5 K or more (from 19.60)  (nweb wait: /Floor1/CR103/IO/T_Sup not within -50..17.1 for 30.0 s after 900.0 s (last 19.60))
+ok: CR101 heating valve opens further (from 42.06 %)  (23:24:07 HV_Out = 46.14  in range 30 s)
+ok: CR103 heating valve opens further (from 25.36 %)  (23:24:37 HV_Out = 29.09  in range 30 s)
+ok: CR107 heating valve opens further (from 30.96 %)  (23:25:08 HV_Out = 34.07  in range 30 s)
+ok: AHU01 curve restored (21.50 / 16.00), read back
+SOME CHECKS FAILED

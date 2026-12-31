@@ -1,0 +1,32 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 22:04
+== F2: a flat line is a maintenance warning only, counted on occupied time (8 h -> 0.01 h = 36 s for the test)
+ok: stage: the room aired before its values are frozen (CO2 below 1000 ppm)  (22:14:32 CO2 = 988.98  in range 6 s)
+ok: stage: no alarm in the room before the test  (22:14:34 Any_Alarm = false  in range 2 s)
+-- part 1: standby (schedule in use, nobody in); T, CO2 and RH held dead steady for 2 min (the full prompt: 2 h against 8 h)
+ok: standby  (22:14:39 Mode = 2.00  in range 2 s)
+ok: stage: the CO2 count is 0 after one step of the frozen value (standby: it does not count)  (22:14:47 CO2_Flat_Age = 0.00  in range 2 s)
+24 samples in 2 min: rows with a fault or a warning: 0; hours counted: 0.0
+ok: steady values in standby for 3 warning times: no sensor fault, no warning, no hours counted
+-- part 2: the room occupied (forced), CO2 still frozen at 987.73 ppm, T and RH live again
+source true at 22:16:48, target at 22:17:25: 37 s (set 36 s)
+ok: maintenance warning 36 s after the room became occupied with its CO2 value frozen, edge to edge
+ok: occupied  (22:17:33 Mode = 1.00  in range 2 s)
+ok:   it is the CO2 sensor's  (22:17:35 CO2_Flat_W = true  in range 2 s)
+ok: NOT a sensor fault  (22:17:41 CO2_Bad = false  in range 6 s)
+ok:   no sensor-fault alarm  (22:17:44 Alm_Sensor = false  in range 2 s)
+ok: no fallback airflow: the CO2 demand in force is the ramp's own (92.44 l/s)
+ok:   no safe valve position  (22:17:46 T_Bad_D = false  in range 2 s)
+ok:   nothing held at the valves  (22:17:48 Ilk_Act = false  in range 2 s)
+ok:   no guard word either  (22:17:51 Guard_Act = false  in range 2 s)
+ok: still in the floor aggregates (8 of 8)  (22:17:53 CO2_Sensors_OK = 8.00  in range 2 s)
+ok: not a rogue zone  (22:17:55 Rogue = false  in range 2 s)
+ok: the room is not in alarm (the warning is not one of the alarms)  (22:17:58 Any_Alarm = false  in range 2 s)
+-- part 3: standby again: the hours are not counted; then the value moves
+ok: standby  (22:18:00 Mode = 2.00  in range 2 s)
+ok: 20 s in standby: the count stands at 0.02 h
+ok: released: the value moves, the warning clears by itself  (22:18:24 Wrn_Sensor = false  in range 2 s)
+ok:   hours back to 0  (22:18:26 CO2_Flat_Age = 0.00  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+22:18:27         2.00        false        19.84        19.00        26.00        42.67         0.00       695.44        42.04        12.00        12.00        16.20        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

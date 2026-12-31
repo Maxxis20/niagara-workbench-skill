@@ -1,0 +1,14 @@
+== D3: emergency override (level 1) of a valve command against the final-value stage
+ok: stage: dry air (RH forced 10 %), condensation guard off  (18:05:31 DP_Limit = false  in range 2 s)
+ok: cooling running on its own  (18:08:08 CV_Out = 100.00  in range 20 s)
+ok: heating command 100 % by emergency override  (18:08:11 HV = 100.00  in range 2 s)
+ok: cooling valve shut by the interlock  (18:08:17 CV_Out = 0.00  in range 6 s)
+ok: the forced heating reaches the valve only after the cooling valve is shut  (18:08:23 HV_Out = 100.00  in range 6 s)
+ok: interlock shown  (18:08:26 Ilk_Act = true  in range 2 s)
+ok: released: heating valve shut at once (release rule)  (18:08:36 HV_Out = 0.00  in range 10 s)
+ok: emergency override released: cooling back  (18:10:49 CV_Out = 100.00  in range 20 s)
+ok: both-open latch false through all of it  (18:10:51 Both_Open = false  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+18:10:51         1.00         true        33.54        21.00        24.00         0.00       100.00      1491.70        10.00        38.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

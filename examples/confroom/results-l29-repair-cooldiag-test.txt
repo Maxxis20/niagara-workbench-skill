@@ -1,0 +1,2 @@
+== A2: operator overrides against the interlock (the final values are Out/HV_Out, CV_Out)
+ok: stage: dry air (RH forced 25 %), condensation guard off  (06:07:45 DP_Limit = false  in range 2 s)

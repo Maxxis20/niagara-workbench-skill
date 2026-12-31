@@ -1,0 +1,11 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:51
+== A6: CO2 sensor stuck high (6000 ppm, out of range) while occupied
+ok: CO2 demand working  (21:52:13 D_CO2 = 96.00  in range 10 s)
+ok: CO2 sensor faulted  (21:52:16 CO2_Bad = true  in range 2 s)
+ok: CO2 demand replaced by the fixed 67.0 l/s (minimum + half the span)  (21:52:22 D_CO2_F = 67.00  in range 6 s)
+ok: VAV not pinned at the maximum 96.00  (21:52:33 VAV_SP = 67.00  in range 10 s)
+ok: RH faulted in standby: its demand = the standby minimum  (21:52:41 D_RH_F = 12.00  in range 6 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:52:42         2.00        false        23.32        19.00        26.00         0.00         0.00      1403.88        40.44        12.00        96.00        16.43        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

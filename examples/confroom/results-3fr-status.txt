@@ -1,0 +1,30 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun after the AHU01 reset, 2026-12-31 04:45
+note, bench: the Modbus room sensor of CR105 is {down,stale}: CR105's T counts as a bad sensor in this run
+== F1, F3: a sensor fault from the source's STATUS alone (the value stays plausible): T, CO2, RH in turn
+FAILED: stage: all eight rooms count  (nweb wait: /Floor1/Agg/T_Sensors_OK not within 8..8 for 1.0 s after 20.0 s (last 7.00))
+ok: T arrives with a bad status: IO/T reads - {null} @ def  (04:45:43 T_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (04:45:46 T_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (04:45:56 T_Bad = true  in range 10 s)
+ok:   heating valve at its fault position 30 % (after the 5 s debounce)  (04:45:58 HV_Out = 30.00  in range 2 s)
+ok:   cooling valve shut  (04:46:01 CV_Out = 0.00  in range 2 s)
+FAILED:   left out of the floor aggregates (7 of 8)  (nweb wait: /Floor1/Agg/T_Sensors_OK not within 7..7 for 1.0 s after 10.0 s (last 6.00))
+ok:   status good again: the fault is gone  (04:46:14 T_Bad = false  in range 2 s)
+FAILED:   back in the aggregates  (nweb wait: /Floor1/Agg/T_Sensors_OK not within 8..8 for 1.0 s after 10.0 s (last 7.00))
+ok: CO2 arrives with a bad status: IO/CO2 reads - {null} @ def  (04:46:27 CO2_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (04:46:30 CO2_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (04:46:40 CO2_Bad = true  in range 10 s)
+ok:   CO2 demand = the fallback 67.0 l/s  (04:46:43 D_CO2_F = 67.00  in range 2 s)
+ok:   left out of the floor aggregates (7 of 8)  (04:46:45 CO2_Sensors_OK = 7.00  in range 2 s)
+ok:   status good again: the fault is gone  (04:46:48 CO2_Bad = false  in range 2 s)
+ok:   back in the aggregates  (04:46:50 CO2_Sensors_OK = 8.00  in range 2 s)
+ok: RH arrives with a bad status: IO/RH reads - {null} @ def  (04:46:53 RH_St_Bad = true  in range 2 s)
+ok:   its value is in range: only the status tells  (04:46:55 RH_Out_Rng = false  in range 2 s)
+ok:   sensor faulted for the 10 s  (04:47:06 RH_Bad = true  in range 10 s)
+ok:   RH demand = the fallback 67.0 l/s  (04:47:08 D_RH_F = 67.00  in range 2 s)
+ok:   condensation guard on  (04:47:10 DP_Limit = true  in range 2 s)
+ok:   left out of the floor aggregates (7 of 8)  (04:47:13 RH_Sensors_OK = 7.00  in range 2 s)
+ok:   status good again: the fault is gone  (04:47:15 RH_Bad = false  in range 2 s)
+ok:   back in the aggregates  (04:47:18 RH_Sensors_OK = 8.00  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+04:47:19         1.00        false        17.40        21.00        24.00        31.36         0.00       645.48        47.68        38.00        38.00        57.21        false
+SOME CHECKS FAILED

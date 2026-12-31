@@ -1,0 +1,25 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-31 00:43
+== D7: guards an operator (or a driver) can trip
+FAILED: AHU01 runs  (nweb wait: /AHU01/Operation/Run not within true..true for 2.0 s after 30.0 s (last false))
+FAILED: AHU01 past its start-up time  (nweb wait: /Floor1/AhuReset/Run_D not within true..true for 1.0 s after 400.0 s (last false))
+-- the CO2 limit in force is at least the set value + 50 ppm
+ok: CO2_Lim written 600.0 (below the set value 800.00): limit in force 850.0  (00:51:53 CO2_Lim_Eff = 850.00  in range 2 s)
+ok: CO2 halfway up the 50 ppm ramp: demand halfway between 38.00 and 96.00 l/s  (00:51:56 D_CO2 = 67.00  in range 2 s)
+ok: CO2_Lim restored (1000.00), read back
+-- not-a-number from a driver counts as out of range
+ok: CO2 = NaN (reads nan): sensor faulted  (00:52:01 CO2_Bad = true  in range 2 s)
+ok: left out of the floor aggregates (7 of 8)  (00:52:03 CO2_Sensors_OK = 7.00  in range 2 s)
+ok: released: good again  (00:52:06 CO2_Bad = false  in range 2 s)
+-- no good room: the aggregate shows no value; all rooms rogue: the reset holds (integrator 10 times faster for the test)
+FAILED: stage: the reset raised above 65 Pa by two crowded rooms  (nweb wait: /Floor1/AhuReset/P_Int not within 65..150 for 1.0 s after 900.0 s (last 50.00))
+ok: all eight temperature sensors faulted: 0 of 8 count  (01:07:18 T_Sensors_OK = 0.00  in range 2 s)
+ok: Agg/T_Avg has no value (- {null} @ def)
+ok: Agg/T_Min has no value (- {null} @ def)
+ok: Agg/T_Max has no value (- {null} @ def)
+ok: all eight rooms rogue (sensor-fault alarm)  (01:07:23 Rogue_N = 8.00  in range 2 s)
+ok: all-rogue hold  (01:07:26 All_Rogue = true  in range 2 s)
+ok: no damper drives the reset (it reads 0: without the hold it would trim down)  (01:07:28 Damper_Max = 0.00  in range 2 s)
+ok: the reset holds at 50.00 Pa for 60 s (a trim would be 10 Pa in that time)  (01:08:29 P_Int = 50.00  in range 61 s)
+ok: seven rooms good again: no hold  (01:08:36 All_Rogue = false  in range 2 s)
+FAILED: and the reset trims down again (below 47.0 Pa)  (nweb wait: /Floor1/AhuReset/P_Int not within 50..47.0 for 1.0 s after 600.0 s (last 50.00))
+SOME CHECKS FAILED

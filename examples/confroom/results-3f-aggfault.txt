@@ -1,0 +1,38 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 23:29
+== B3 aggfault: CR106 temperature sensor broken, CR107 CO2 stuck at 6000 ppm
+ok: CR106 temperature faulted  (23:30:57 T_Bad = true  in range 2 s)
+ok: CR107 CO2 faulted  (23:31:00 CO2_Bad = true  in range 2 s)
+ok:     T   Min        floor    18.42  from the rooms    18.42  
+ok:     T   Avg        floor    18.97  from the rooms    18.96  
+ok:     T   Max        floor    19.28  from the rooms    19.28  
+FAILED: T   Sensors_OK floor     6.00  from the rooms     6.00  <--
+ok:     CO2 Min        floor   427.57  from the rooms   427.57  
+ok:     CO2 Avg        floor   561.38  from the rooms   561.38  
+ok:     CO2 Max        floor   794.49  from the rooms   794.49  
+ok:     CO2 Sensors_OK floor     7.00  from the rooms     7.00  
+ok:     RH  Min        floor    39.18  from the rooms    39.18  
+ok:     RH  Avg        floor    44.54  from the rooms    44.55  
+ok:     RH  Max        floor    60.79  from the rooms    60.79  
+ok:     RH  Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     Occupied       floor     0.00  sum of the rooms     0.00
+ok:     Flow_Total     floor   126.02  sum of the rooms   126.02
+ok:     Flow_SP_Total  floor   115.30  sum of the rooms   115.30
+ok:     Rooms_In_Alarm floor     1.00  sum of the rooms     1.00
+ok:     T   Min        floor    18.43  from the rooms    18.43  
+ok:     T   Avg        floor    18.95  from the rooms    18.95  
+ok:     T   Max        floor    19.26  from the rooms    19.26  
+FAILED: T   Sensors_OK floor     6.00  from the rooms     6.00  <--
+ok:     CO2 Min        floor   427.28  from the rooms   427.28  
+ok:     CO2 Avg        floor   558.80  from the rooms   558.80  
+ok:     CO2 Max        floor   787.93  from the rooms   787.93  
+ok:     CO2 Sensors_OK floor     7.00  from the rooms     7.00  
+ok:     RH  Min        floor    39.17  from the rooms    39.17  
+ok:     RH  Avg        floor    44.53  from the rooms    44.53  
+ok:     RH  Max        floor    60.78  from the rooms    60.78  
+ok:     RH  Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     Occupied       floor     0.00  sum of the rooms     0.00
+ok:     Flow_Total     floor   124.76  sum of the rooms   124.76
+ok:     Flow_SP_Total  floor   115.26  sum of the rooms   115.26
+ok:     Rooms_In_Alarm floor     1.00  sum of the rooms     1.00
+FAILED: aggregates differ from the rooms' values
+SOME CHECKS FAILED

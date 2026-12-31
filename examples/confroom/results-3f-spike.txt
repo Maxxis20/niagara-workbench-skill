@@ -1,0 +1,38 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:27
+== D2: a 3 s spike of -40 degC on the temperature: no valve moves by more than 2 %
+ok: heating running  (21:28:13 HV_Out = 25.74  in range 30 s)
+ok: settled (control error within 0.3 K for 30 s)  (21:35:36 Heat_E = 0.24  in range 30 s)
+time           HV_Out       CV_Out            T        T_Bad       T_Good      T_Bad_D
+21:35:36        27.95         0.00        20.76        false        20.76        false
+21:35:37        27.94         0.00        20.76        false        20.76        false
+21:35:38        27.93         0.00        20.76        false        20.76        false
+21:35:39        27.84         0.00        20.76        false        20.76        false
+21:35:40        27.83         0.00        20.77        false        20.77        false
+21:35:41        27.82         0.00        20.77        false        20.77        false
+21:35:42        27.82         0.00        20.77        false        20.77        false
+21:35:43        27.81         0.00        20.77        false        20.77        false
+21:35:44        27.72         0.00       -40.00         true        20.72        false
+21:35:45        28.74         0.00       -40.00         true        20.72        false
+21:35:46        28.76         0.00       -40.00         true        20.72        false
+21:35:47        27.69         0.00        20.78        false        20.78        false
+21:35:48        27.70         0.00        20.78        false        20.78        false
+21:35:49        27.69         0.00        20.78        false        20.78        false
+21:35:50        27.59         0.00        20.79        false        20.79        false
+21:35:51        27.58         0.00        20.79        false        20.79        false
+21:35:53        27.58         0.00        20.79        false        20.79        false
+21:35:54        27.57         0.00        20.79        false        20.79        false
+21:35:55        27.57         0.00        20.79        false        20.79        false
+21:35:56        27.46         0.00        20.80        false        20.80        false
+21:35:57        27.45         0.00        20.80        false        20.80        false
+21:35:58        27.46         0.00        20.80        false        20.80        false
+21:35:59        27.45         0.00        20.80        false        20.80        false
+21:36:00        27.44         0.00        20.80        false        20.80        false
+21:36:01        27.44         0.00        20.81        false        20.81        false
+21:36:02        27.33         0.00        20.81        false        20.81        false
+21:36:03        27.33         0.00        20.81        false        20.81        false
+21:36:04        27.33         0.00        20.81        false        20.81        false
+21:36:05        27.33         0.00        20.81        false        20.81        false
+spike seen in 3 samples (lowest reading -40.0 degC), debounced fault: False; heating valve 27.3..28.8 %, cooling 0.0..0.0 %
+ok: the spike reached the sensor value and no valve moved by more than 2 % in the 30 s around it
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

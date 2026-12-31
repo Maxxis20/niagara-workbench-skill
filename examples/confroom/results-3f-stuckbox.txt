@@ -1,0 +1,9 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 22:38
+== the VAV damper stuck (VAV_Fail) while the room fills
+FAILED: AHU01 runs  (nweb wait: /AHU01/Operation/Run not within true..true for 2.0 s after 30.0 s (last false))
+FAILED: AHU01 past its start-up time  (nweb wait: /Floor1/AhuReset/Run_D not within true..true for 1.0 s after 400.0 s (last false))
+ok: damper stays at 73.03 % for 120 s  (22:47:52 Damper = 73.03  in range 122 s)
+FAILED: airflow deviation shows (set value 96.00, flow 12.00 l/s)  (nweb wait: /Floor1/CR103/Alarms/VAV_Dev not within true..true for 1.0 s after 600.0 s (last false))
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+22:57:54         1.00         true        21.79        21.00        24.00         0.00         0.00      3107.86        63.29        38.00        96.00        12.00         true
+SOME CHECKS FAILED

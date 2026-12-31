@@ -1,0 +1,7 @@
+== 3e side by side: cool running, HV forced 100 % for 60 s on CR103, then auto; CR104 beside
+ok: CR103 cool running  (08:09:57 CV_Out = 20.77  in range 30 s)
+ok: CR104 cool running  (08:10:28 CV_Out = 22.10  in range 30 s)
+3d cool 60 s: at release room CR103 37.89 degC, twin 29.15; valve back 20 s 0.0 % (twin 30.2), 60 s 0.0 % (twin 31.4), 600 s 31.6 % (twin 39.8)
+  room CR103 - CR104 after release +1.37..+11.45 K; at 20/60/600 s +10.52 / +11.45 / +3.25
+restored and read back: 16 properties x 2 room(s), 3 floor
+PASSED

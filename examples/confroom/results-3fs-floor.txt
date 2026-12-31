@@ -1,0 +1,31 @@
+build 3f (the integral repair's last build, Floor1.bog sha256 80b5927f), AHU01 running (after the restart of 13:15 and its reset); CR105's live sensor from the network server's own Modbus TCP; 2026-12-31 13:21; replaces the run of this name of 05:0x (bridge), whose floor average printed a value that took the live sensor in
+== B3 floor: CR101 12 people, CR106 3; aggregates against the rooms' own values (all sensors good)
+ok: 2 rooms occupied  (13:22:26 Occupied = 2.00  in range 6 s)
+ok: CR101 mode 1  (13:22:29 Mode = 1.00  in range 2 s)
+ok: CR102 mode 2  (13:22:31 Mode = 2.00  in range 2 s)
+ok: CR103 mode 2  (13:22:33 Mode = 2.00  in range 2 s)
+ok: CR104 mode 2  (13:22:36 Mode = 2.00  in range 2 s)
+ok: CR105 mode 2  (13:22:38 Mode = 2.00  in range 2 s)
+ok: CR106 mode 1  (13:22:40 Mode = 1.00  in range 2 s)
+ok: CR107 mode 2  (13:22:43 Mode = 2.00  in range 2 s)
+ok: CR108 mode 2  (13:22:45 Mode = 2.00  in range 2 s)
+ok: CR105 temperature agrees with the live sensor within 0.15 K
+ok:     T   Min        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Avg        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Max        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     CO2 Min        floor   420.52  from the rooms   420.52  
+ok:     CO2 Avg        floor   460.18  from the rooms   460.18  
+ok:     CO2 Max        floor   583.20  from the rooms   583.20  
+ok:     CO2 Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     RH  Min        floor    35.49  from the rooms    35.49  
+ok:     RH  Avg        floor    39.20  from the rooms    39.20  
+ok:     RH  Max        floor    56.59  from the rooms    56.59  
+ok:     RH  Sensors_OK floor     8.00  from the rooms     8.00  
+ok:     Occupied       floor     2.00  sum of the rooms     2.00
+ok:     Flow_Total     floor   186.89  sum of the rooms   186.90
+ok:     Flow_SP_Total  floor   192.00  sum of the rooms   192.00
+ok:     Rooms_In_Alarm floor     0.00  sum of the rooms     0.00
+ok: snapshot 1: every aggregate within 0.1 of the value computed from the rooms
+restored and read back: 16 properties x 0 room(s), 3 floor
+PASSED

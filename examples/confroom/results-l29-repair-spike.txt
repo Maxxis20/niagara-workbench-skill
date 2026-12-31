@@ -1,0 +1,37 @@
+== D2: a 3 s spike of -40 degC on the temperature: no valve moves by more than 2 %
+ok: heating running  (03:32:19 HV_Out = 17.13  in range 30 s)
+ok: settled (control error within 0.3 K for 30 s)  (03:39:55 Heat_E = 0.24  in range 30 s)
+time           HV_Out       CV_Out            T        T_Bad       T_Good      T_Bad_D
+03:39:55        27.75         0.00        20.76        false        20.76        false
+03:39:56        27.74         0.00        20.76        false        20.76        false
+03:39:57        27.73         0.00        20.76        false        20.76        false
+03:39:58        27.74         0.00        20.76        false        20.76        false
+03:39:59        27.65         0.00        20.77        false        20.77        false
+03:40:00        27.64         0.00        20.77        false        20.77        false
+03:40:01        27.63         0.00        20.77        false        20.77        false
+03:40:02        27.63         0.00        20.77        false        20.77        false
+03:40:03        27.62         0.00       -40.00         true        20.77        false
+03:40:04        27.64         0.00       -40.00         true        20.77        false
+03:40:05        27.65         0.00       -40.00         true        20.77        false
+03:40:06        27.52         0.00        20.78        false        20.78        false
+03:40:07        27.52         0.00        20.78        false        20.78        false
+03:40:08        27.51         0.00        20.78        false        20.78        false
+03:40:09        27.41         0.00        20.79        false        20.79        false
+03:40:11        27.41         0.00        20.79        false        20.79        false
+03:40:12        27.41         0.00        20.79        false        20.79        false
+03:40:13        27.40         0.00        20.79        false        20.79        false
+03:40:14        27.31         0.00        20.79        false        20.79        false
+03:40:15        27.30         0.00        20.80        false        20.80        false
+03:40:16        27.30         0.00        20.80        false        20.80        false
+03:40:17        27.30         0.00        20.80        false        20.80        false
+03:40:18        27.30         0.00        20.80        false        20.80        false
+03:40:19        27.19         0.00        20.80        false        20.80        false
+03:40:20        27.19         0.00        20.80        false        20.80        false
+03:40:21        27.19         0.00        20.81        false        20.81        false
+03:40:22        27.19         0.00        20.81        false        20.81        false
+03:40:23        27.19         0.00        20.81        false        20.81        false
+03:40:24        27.08         0.00        20.81        false        20.81        false
+spike seen in 3 samples (lowest reading -40.0 degC), debounced fault: False; heating valve 27.1..27.8 %, cooling 0.0..0.0 %
+ok: the spike reached the sensor value and no valve moved by more than 2 % in the 30 s around it
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

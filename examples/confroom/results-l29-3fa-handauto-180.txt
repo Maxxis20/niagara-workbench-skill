@@ -1,0 +1,15 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), with supply air (AHU01 running since its reset 02:39; building schedule forced open for this lane), 2026-12-31 08:33
+== the integral repair: heating valve by hand at 100 % for 180 s, then auto; CR103 beside CR104 (same template and size, undisturbed), 45 min after
+ok: CR103 heating running  (08:34:41 HV_Out = 53.57  in range 30 s)
+ok: CR103 settled  (08:53:14 Heat_E = 0.20  in range 61 s)
+ok: CR104 heating running  (08:53:44 HV_Out = 31.79  in range 30 s)
+ok: CR104 settled  (08:54:46 Heat_E =  -0.11  in range 61 s)
+   CR103 cooling set value 24.00 degC
+at auto: CR103 room 24.23 degC (+3.27 K against its value before), cooling valve 0.0 %, heating integral 26.4
+after auto: valve CR103 - CR104 against its difference before -33.8..+1.0 % (negative: CR103 more closed); more than 1 % off for 390 s, more than 5 % for 320 s; room CR103 - CR104 against before -0.24..+3.42 K (negative: CR103 colder); CR103 cooling valve open (> 0.5 %) for 0 s; heating valve at 0 % for 160 s; integral 26.4 at auto, 32.2 at the end
+room back within 0.5 K of the twin 230 s after auto; from then on -0.24..+0.46 K
+condensation guard (CR103 Out/DP_Limit) on in 0 of 292 samples
+limits: valve within -5..+5 % from 20 min after auto: True; room within -0.5..+0.5 K from its return: True
+ok: hand 180 s: within the limits
+restored and read back: 16 properties x 2 room(s), 3 floor
+PASSED

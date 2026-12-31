@@ -1,0 +1,19 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun after the AHU01 reset, 2026-12-31 03:33
+== A3: after hours: a room occupied starts AHU01, run-on 900 -> 60 s
+ok: closed, nobody in: AHU01 stopped  (03:35:13 Run = false  in range 6 s)
+ok: a room occupied after hours  (03:35:16 After_Hours = true  in range 2 s)
+ok: AHU01 starts  (03:35:18 Run = true  in range 2 s)
+ok: the room gets air  (03:35:29 Flow = 12.97  in range 10 s)
+After_Hours false at 03:35:39, Occ_Run_On at 03:36:38: 59 s (set 60 s, allowed 59..64)
+ok: run-on: AHU01's request ends 60 s (test value) after the last room emptied, not before
+ok: room empty: unoccupied  (03:37:01 Mode = 3.00  in range 2 s)
+ok:   AHU01 stopped after the run-on  (03:37:03 Run = false  in range 2 s)
+-- D4: a room FORCED to occupied by the operator at night (nobody in) also starts AHU01
+ok: room forced to occupied, PIR false  (03:37:06 Mode = 1.00  in range 2 s)
+ok: counts as after-hours use  (03:37:09 After_Hours = true  in range 2 s)
+ok: AHU01 starts  (03:37:11 Run = true  in range 2 s)
+ok: force released: AHU01 runs on, still running at 50 s  (03:38:03 Run = true  in range 51 s)
+ok:   stopped after the run-on  (03:38:15 Run = false  in range 2 s)
+ok: the elapsed run-on stays elapsed when its time is raised again (60 s -> 15 min: AHU01 stays stopped 15 s)  (03:38:32 Run = false  in range 16 s)
+restored and read back: 16 properties x 8 room(s), 3 floor
+PASSED

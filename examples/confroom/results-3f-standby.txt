@@ -1,0 +1,14 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:10
+== 5. everybody leaves: PIR off-delay 900 -> 30 s
+ok: occupied before  (21:10:59 Mode = 1.00  in range 2 s)
+PIR false at 21:11:04, PIR_Hold at 21:11:34: 30 s (set 30 s, allowed 29..34)
+ok: the hold ends 30 s after the last movement (one watch of PIR and the hold)
+ok: PIR: no movement  (21:11:57 PIR = false  in range 2 s)
+ok: standby after the off-delay  (21:12:01 Mode = 2.00  in range 4 s)
+ok: heating set value 19  (21:12:03 H_SP = 19.00  in range 2 s)
+ok: cooling set value 26  (21:12:06 C_SP = 26.00  in range 2 s)
+ok: the elapsed hold stays elapsed when its time is raised again (30 s -> 15 min: standby held 15 s)  (21:12:22 Mode = 2.00  in range 16 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:12:23         2.00        false        17.60        19.00        26.00        47.36         0.00      1400.61        58.32        12.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

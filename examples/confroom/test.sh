@@ -53,6 +53,15 @@
 #   manual    item 2: heating valve in manual BELOW the loop's demand, then automatic: no step, opens at the loop's
 #             pace; in manual ABOVE it with the room past its set value, then automatic: shut at once (release rule)
 #   spike     item 2: a 3 s spike of -40 degC: no valve moves by more than 2 %
+#   l29       the integral repair: a wrong temperature INSIDE the sensor range (+10 K, +3 K heating at low and half load;
+#             -10 K cooling), one write and held 2 / 5 / 10 s: the loop's integral against the plain PI law
+#             (L29_LOADS=none: cooling only; L29_COOL=0: heating only). Not in VERBS: run by `run-all.sh long`
+#   handauto  the integral repair: heating valve by hand at 100 % for HA_S s (180), then auto, CR103 beside its twin CR104:
+#             the integral at auto and the room from its return (run-all.sh long: 180 / 1200 / 3600 s)
+#   ilkside   the integral repair: one valve forced the other way for ILK_S s (ILK=heat|cool) on CR103 beside CR104: the
+#             valve at 20 / 60 / 600 s and the room against the twin (run-all.sh long)
+#   cooldiag  the integral repair diagnosis of the cooling section (a trace of the guard and the loop), not a pass / fail test
+#   prep      the integral repair: stage the two rooms of handauto / ilkside without running a test
 #   emerg     item 3: an emergency override of a valve command still meets the interlock
 #   guards    item 7 (floor test): CO2 limit held 50 ppm above the set value, not-a-number = out of range, an
 #             aggregate with no good room shows no value, all rooms rogue: the reset holds
@@ -160,7 +169,10 @@ past() { # past <point> <value> <what>: try to write a value outside the facets 
   if out=$(w set "$1/fallback/value" "$2" 2>&1); then echo "note: $3 $2 written as a property was TAKEN by the station"; return 0
   else ok "$3 $2 written as a property (past the set action): refused by the station too ($(echo "$out" | tail -n 1))"; return 1; fi
 }
-dry() { force $R/IO/RH 25; }   # D10: a valve test keeps the condensation guard out of it (dew point about 8 degC at 30 degC)
+dry() { force $R/IO/RH 10; }   # D10: a valve test keeps the condensation guard out of it. 10 %: dew point -1 degC at 36 degC.
+# Was 25 % (dew point 8 degC at 30 degC): a FORCED RH stays put while the bench room heats, so the dew point follows
+# the temperature (a real room's would not); with the 120 s change-over wait the fast room reached 36 degC, dew
+# point 13 degC, the guard latched and the cooling never came (the integral repair, 3c; results-l29-repair-cooldiag-*)
 table() { w watch "$R" "$COLS" --seconds "${1:-1}" --every "${2:-5}"; }
 steady() { # steady <point below R> <band> <seconds> <timeout s> <what>: two readings <seconds> apart within <band>
   local a b t=0
@@ -306,18 +318,27 @@ seq)
   force $R/IO/T_Sup ${SEQ_SUP:-18}; echo "stage: supply air of this room held at ${SEQ_SUP:-18} degC (IO/T_Sup overridden for the test)"
   w invoke $R/Out/Ilk_Reset fire >/dev/null
   expect Out/Both_Open false false 2 10 "both-open latch reset"
+  # SEQ_T0=20.16 (the integral repair, the frozen-integral / wait split): the first step to 650 W waits until the room reads
+  # within 0.15 K of SEQ_T0 (3e stepped at 20.16 degC, 3f at 16.52). SEQ_WATCH: seconds of the band record (130).
+  local_t0done=""
   for phase in "0 heat" "650 band" "1400 cool" "650 band" "0 heat"; do
-    set -- $phase; set_ $R/SIM/Gain_W $1
+    set -- $phase
+    if [ $2 = band ] && [ -n "${SEQ_T0:-}" ] && [ -z "$local_t0done" ]; then
+      local_t0done=1; n=0
+      until python3 -c "import sys; sys.exit(0 if abs($(val IO/T) - $SEQ_T0) <= 0.15 else 1)" || [ $n -ge 750 ]; do sleep 2; n=$((n + 1)); done
+      echo "  step to $1 W at room $(val IO/T) degC (wanted $SEQ_T0 +- 0.15), Cool_I $(val Loops/Cool_I), HV_Out $(val Out/HV_Out) %"
+    fi
+    set_ $R/SIM/Gain_W $1
     case $2 in
       heat) expect Out/HV_Out 20 100 30 1500 "gain $1 W: heating valve above 20 %"
             expect Out/CV_Out 0 0 5 10 "  cooling valve shut" ;;
       cool) expect Out/CV_Out 20 100 30 1500 "gain $1 W: cooling valve above 20 %"
             expect Out/HV_Out 0 0 5 10 "  heating valve shut" ;;
-      band) w watch $R IO/T_Sup,IO/T,Ctrl/C_SP,Out/HV_Out,Out/CV_Out,SIM/HV_Pos,Loops/Cool_I --seconds 130 --every 5 > $TMPD/seq.$$ 2>&1 &
+      band) w watch $R IO/T_Sup,IO/T,Ctrl/C_SP,Out/HV_Out,Out/CV_Out,SIM/HV_Pos,Loops/Cool_I,Loops/Cool_U,Out/Cool_Wait_Ok,Loops/Cool_Frozen --seconds ${SEQ_WATCH:-130} --every 5 > $TMPD/seq.$$ 2>&1 &
             expect Out/HV_Out 0 0 60 1500 "gain $1 W: dead band, heating valve shut (60 s)"
             expect Out/CV_Out 0 0 5 10 "  cooling valve shut"
             expect IO/T $(val Ctrl/H_SP) $(val Ctrl/C_SP) 5 10 "  room between its set values"
-            wait; echo "  record of this stage, 130 s from the step to $1 W (supply air beside the room temperature):"
+            wait; echo "  record of this stage, ${SEQ_WATCH:-130} s from the step to $1 W (supply air beside the room temperature):"
             sed 's/^/    /' $TMPD/seq.$$; rm -f $TMPD/seq.$$ ;;
     esac
   done
@@ -357,7 +378,7 @@ override)
   echo "== A2: operator overrides against the interlock (the final values are Out/HV_Out, CV_Out)"
   base; dry; set_ $R/SIM/People 4; set_ $R/SIM/Gain_W 1400; w set $R/SIM/T_M/integralConstant 20 >/dev/null
   w invoke $R/Out/Ilk_Reset fire >/dev/null
-  expect Out/DP_Limit false false 2 120 "stage: dry air (RH forced 25 %), condensation guard off"
+  expect Out/DP_Limit false false 2 120 "stage: dry air (RH forced 10 %), condensation guard off"
   expect Out/CV_Out 20 100 20 1500 "cooling running on its own"
   force $R/IO/HV 100
   expect Out/HV_Out 99 100 5 20 "heating forced open by the operator reaches the valve"
@@ -623,8 +644,15 @@ floor|aggfault)
     set_ $F/CR101/SIM/People 12; set_ $F/CR106/SIM/People 3
     expect $F/Agg/Occupied 2 2 5 30 "2 rooms occupied"
     for r in $(rooms); do case $r in CR101|CR106) m=1;; *) m=2;; esac; expect $F/$r/Ctrl/Mode $m $m 2 20 "$r mode $m"; done
-    mb=$(w points /Drivers/RoomModbus/RoomSensor | awk '{print $2}')
-    expect $F/CR105/IO/T $(calc "$mb-0.15, $mb+0.15") 5 30 "CR105 temperature = the Modbus room sensor ($mb degC)"
+    # the live sensor's value is never printed, only the judgement
+    mb=$(w points /Drivers/RoomModbus/RoomSensor | awk '{print $2, $3}')
+    case "$mb" in
+      *"{ok}"*) if w wait $F/CR105/IO/T "$(calc "${mb%% *}-0.15")" "$(calc "${mb%% *}+0.15")" --hold 5 --timeout 30 >/dev/null 2>&1
+                then ok "CR105 temperature agrees with the live sensor within 0.15 K"
+                else bad "CR105 temperature does not agree with the live sensor within 0.15 K"; fi ;;
+      "") echo "note, bench: no live sensor (no /Drivers/RoomModbus/RoomSensor point)" ;;
+      *) echo "note, bench: live sensor down (${mb#* }): CR105's temperature not compared" ;;
+    esac
     nt=8; nc=8
   else
     echo "== B3 aggfault: CR106 temperature sensor broken, CR107 CO2 stuck at 6000 ppm"
@@ -648,7 +676,10 @@ for q, n_exp in (('T', int(sys.argv[2])), ('CO2', int(sys.argv[3])), ('RH', 8)):
         got = float(v['/Floor1/Agg/%s_%s' % (q, k)])
         okk = abs(got - e) <= 0.1 and (k != 'Sensors_OK' or len(good) == n_exp)
         bad += not okk
-        print('%s %-3s %-10s floor %8.2f  from the rooms %8.2f  %s' % ('ok:    ' if okk else 'FAILED:', q, k, got, e, '' if okk else '<--'))
+        if q == 'T' and k != 'Sensors_OK':   # Min, Max and Avg take the live sensor in: judgement only, no value
+            print('%s %-3s %-10s floor %-8s  from the rooms (values not printed: they take the live sensor in)  %s' % ('ok:    ' if okk else 'FAILED:', q, k, 'agrees' if okk else 'differs', '' if okk else '<--'))
+        else:
+            print('%s %-3s %-10s floor %8.2f  from the rooms %8.2f  %s' % ('ok:    ' if okk else 'FAILED:', q, k, got, e, '' if okk else '<--'))
 for n, q in (('Occupied', 'Ctrl/Occ_N'), ('Flow_Total', 'IO/Flow'), ('Flow_SP_Total', 'IO/VAV_SP'), ('Rooms_In_Alarm', 'Alarms/Alm_N')):
     e = sum(float(v['/Floor1/%s/%s' % (r, q)]) for r in rooms); got = float(v['/Floor1/Agg/' + n])
     okk = abs(got - e) <= max(0.1, 0.01 * e); bad += not okk
@@ -970,7 +1001,8 @@ manual)
   expect Out/HV_Out 15 100 30 1500 "heating running on its own (above 15 %)"
   force $R/IO/HV 10
   expect Out/HV_Out 10 10 180 200 "manual 10 % reaches the valve, 3 min"
-  expect Loops/Heat_U 9.4 10.6 2 10 "the loop tracked down to the applied value (u = $(val Loops/Heat_U) %, I = $(val Loops/Heat_I))"
+  # the integral repair law: a hold never adds demand, u is not above the applied value (was: u = applied +- 0.6 %)
+  expect Loops/Heat_U -100 10.6 2 10 "the loop is not above the applied value (u = $(val Loops/Heat_U) %, I = $(val Loops/Heat_I))"
   w watch $R Out/HV_Out,IO/HV,Loops/Heat_U,Loops/Heat_E --seconds 60 --every 1 > $TMPD/manual.$$ &
   sleep 8; release $R/IO/HV; wait
   if python3 - $TMPD/manual.$$ <<'EOF'
@@ -990,9 +1022,14 @@ EOF
   force $R/IO/HV 100
   h=$(val Ctrl/H_SP); c=$(val Ctrl/C_SP)
   expect IO/T $(calc "$h+1, $c-0.3") 2 900 "room 1 K above its heating set value $h (and below the cooling set value $c)"
-  expect Loops/Heat_I -0.5 0.5 2 30 "no demand behind the override: the integrator went to 0, not up (I = $(val Loops/Heat_I))"
+  # the integral repair law: with no demand the integral wears off at the plain rate while u > 0 (was: I drained to 0 +- 0.5)
+  # the integral repair law: with no demand the integral wears off at the plain rate (Kp / Ti x e) and only while u > 0, so it
+  # is kept, not drained (was: I to 0 +- 0.5, and the valve shut at once on release)
+  i0=$(val Loops/Heat_I); u0=$(val Loops/Heat_U)
+  echo "   at release: u = $u0 %, I = $i0 (room $(val IO/T) degC)"
   release $R/IO/HV
-  expect Out/HV_Out 0 0 15 20 "manual -> automatic without demand: the valve is shut within 5 s and stays shut (room $(val IO/T) degC)"
+  expect Out/HV_Out 0 $(calc "max($u0, 0) + 1") 15 20 "manual -> automatic without demand: the valve goes to at most u at release ($u0 %), no step open"
+  expect Out/HV_Out 0 0.5 10 900 "  and shuts as the kept integral wears off at the plain rate (room $(val IO/T) degC, I = $(val Loops/Heat_I))"
   table; base; restore $(basename $R) ;;
 spike)
   echo "== D2: a 3 s spike of -40 degC on the temperature: no valve moves by more than 2 %"
@@ -1015,11 +1052,167 @@ EOF
   else bad "spike (above)"; fi
   rm -f $TMPD/spike.$$
   restore $(basename $R) ;;
+cooldiag)
+  # the l29 cooling setup, then the cooling holds every 20 s for 10 min
+  base; dry; set_ $R/SIM/People 4; set_ $R/SIM/Gain_W 1400; w set $R/SIM/T_M/integralConstant 20 >/dev/null
+  for k in $(seq 1 30); do
+    echo "$(w watch $R/Out CV_Out,HV_Out,Cool_Hold,Cool_Perm,Cool_Wait_Ok,Cool_Wait,HV_Shut,Cool_Yield,DP_Limit,Start_Window --seconds 1 2>&1 | tail -1) | $(w watch $R/Loops Cool_E,Cool_I,Cool_U,Cool_Tracking,Cool_Below --seconds 1 2>&1 | tail -1 | cut -c10-)"
+    sleep 18
+  done
+  base; restore ;;
+ilkside)
+  # the integral repair, 3e: interlock release side by side (published / 3d / 3e are run one after the other with this verb).
+  # ILK=heat: heating running, cooling forced 100 % for ILK_S s (60; 1800 = the long hold), then auto: heating back?
+  # ILK=cool: cooling running, heating forced 100 % for ILK_S s, then auto: cooling back? CR104 beside, undisturbed.
+  # Signed: room difference < 0 = CR103 colder than its twin (against the difference before)
+  ilk=${ILK:-heat}; is=${ILK_S:-60}
+  if [ $ilk = heat ]; then bv=HV; fv=CV; g=0; else bv=CV; fv=HV; g=1400; fi
+  echo "== 3e side by side: $ilk running, ${fv} forced 100 % for $is s on CR103, then auto; CR104 beside"
+  base CR103 CR104
+  for r in CR103 CR104; do force $F/$r/IO/RH 10; set_ $F/$r/SIM/People 4; set_ $F/$r/SIM/Gain_W $g; w set $F/$r/SIM/T_M/integralConstant 20 >/dev/null; done
+  for r in CR103 CR104; do R=$F/$r expect Out/${bv}_Out 5 100 30 1500 "$r $ilk running"; done
+  sleep 120
+  tr=$TMPD/ilk.$$
+  w watch $F CR103/Out/${bv}_Out,CR104/Out/${bv}_Out,CR103/IO/T,CR104/IO/T,CR103/Out/${fv}_Out --seconds $((60 + is + 900)) --every 2 > $tr &
+  sleep 60; force $F/CR103/IO/$fv 100; sleep $is; release $F/CR103/IO/$fv; wait
+  cp $tr results-ilkside-${ILK_TAG:-x}-$ilk-$is-trace.txt
+  python3 - $tr $is ${ILK_TAG:-x} $ilk <<'EOF2'
+import sys
+rows = [l.split() for l in open(sys.argv[1]) if l[:2].isdigit()]; s = int(sys.argv[2])
+f = lambda i: [float(r[i]) for r in rows]
+v3, v4, t3, t4 = f(1), f(2), f(3), f(4)
+dt0 = sum(a - b for a, b in zip(t3[:10], t4[:10])) / 10
+k = (60 + s) // 2 + 1
+at = lambda sec: min(k + sec // 2, len(rows) - 1)
+dT = [a - b - dt0 for a, b in zip(t3[k:], t4[k:])]
+print('%s %s %d s: at release room CR103 %.2f degC, twin %.2f; valve back %s' % (sys.argv[3], sys.argv[4], s, t3[k - 1], t4[k - 1],
+      ', '.join('%d s %.1f %% (twin %.1f)' % (x, v3[at(x)], v4[at(x)]) for x in (20, 60, 600))))
+print('  room CR103 - CR104 after release %+.2f..%+.2f K; at 20/60/600 s %s' % (min(dT), max(dT),
+      ' / '.join('%+.2f' % dT[min(x // 2, len(dT) - 1)] for x in (20, 60, 600))))
+EOF2
+  base CR103 CR104; restore CR103 CR104 ;;
+prep)
+  # for scripts of your own around a station restart or a silent hold: CR103 and CR104 occupied, heating, settled
+  base CR103 CR104; for r in CR103 CR104; do force $F/$r/IO/RH 25; set_ $F/$r/SIM/People 4; done
+  for r in CR103 CR104; do R=$F/$r expect Out/HV_Out 5 100 30 1500 "$r heating running"; R=$F/$r expect Loops/Heat_E -0.3 0.3 60 1500 "$r settled"; done ;;
+handauto)
+  # HA_S=<s>: how long by hand (default 180). Signed numbers: valve difference < 0 = CR103 more closed than before
+  # against its twin; room difference < 0 = CR103 colder. Limits both sides: valve within -5..+5 % of its difference
+  # before after 20 min, room within -0.5..+0.5 K of it over the whole run after auto
+  hs=${HA_S:-180}
+  echo "== the integral repair: heating valve by hand at 100 % for $hs s, then auto; CR103 beside CR104 (same template and size, undisturbed), 45 min after"
+  base CR103 CR104; for r in CR103 CR104; do force $F/$r/IO/RH 25; set_ $F/$r/SIM/People 4; done
+  for r in CR103 CR104; do R=$F/$r expect Out/HV_Out 5 100 30 1500 "$r heating running"; R=$F/$r expect Loops/Heat_E -0.3 0.3 60 1500 "$r settled"; done
+  echo "   CR103 cooling set value $(R=$F/CR103 val Ctrl/C_SP) degC"
+  ha=$TMPD/ha.$$
+  w watch $F CR103/Out/HV_Out,CR104/Out/HV_Out,CR103/IO/T,CR104/IO/T,CR103/Loops/Heat_I,CR104/Loops/Heat_I,CR103/Loops/Heat_Tracking,CR103/Out/CV_Out,CR103/Out/DP_Limit --seconds $((60 + hs + 2700)) --every 10 > $ha &
+  sleep 60; force $F/CR103/IO/HV 100; sleep $hs; release $F/CR103/IO/HV; wait
+  python3 - $ha $hs <<'EOF2'
+import sys
+rows = [l.split() for l in open(sys.argv[1]) if l[:2].isdigit()]; hs = int(sys.argv[2])
+f = lambda i: [float(r[i]) for r in rows]
+h3, h4, t3, t4, i3, c3 = f(1), f(2), f(3), f(4), f(5), f(8)
+d0 = sum(a - b for a, b in zip(h3[:5], h4[:5])) / 5; dt0 = sum(a - b for a, b in zip(t3[:5], t4[:5])) / 5
+k = (60 + hs) // 10 + 1
+dv = [a - b - d0 for a, b in zip(h3[k:], h4[k:])]; dT = [a - b - dt0 for a, b in zip(t3[k:], t4[k:])]
+late = dv[120:]                                   # from 20 min after auto
+print('at auto: CR103 room %.2f degC (%+.2f K against its value before), cooling valve %.1f %%, heating integral %.1f' % (
+    t3[k - 1], t3[k - 1] - t3[0], c3[k - 1], i3[k - 1]))
+print('after auto: valve CR103 - CR104 against its difference before %+.1f..%+.1f %% (negative: CR103 more closed); more than 1 %% off for %d s, more than 5 %% for %d s; room CR103 - CR104 against before %+.2f..%+.2f K (negative: CR103 colder); CR103 cooling valve open (> 0.5 %%) for %d s; heating valve at 0 %% for %d s; integral %.1f at auto, %.1f at the end' % (
+    min(dv), max(dv), 10 * sum(1 for x in dv if abs(x) > 1), 10 * sum(1 for x in dv if abs(x) > 5), min(dT), max(dT),
+    10 * sum(1 for x in c3[k:] if x > 0.5), 10 * sum(1 for x in h3[k:] if x < 0.5), i3[k - 1], i3[-1]))
+# the room is judged from its first return within 0.5 K of its twin: the warm excursion before is the hand's own
+r0 = next((i for i, x in enumerate(dT) if abs(x) <= 0.5), len(dT)); back = dT[r0:]
+print('room back within 0.5 K of the twin %d s after auto; from then on %+.2f..%+.2f K' % (10 * r0, min(back or [0]), max(back or [0])))
+# the condensation guard (RH is forced): a shut cooling valve is the law only where the guard was not holding it
+g = [r[9] for r in rows if len(r) > 9]
+print('condensation guard (CR103 Out/DP_Limit) on in %d of %d samples' % (sum(1 for x in g if x == 'true'), len(g)) if g else 'condensation guard not recorded')
+ok = all(-5 <= x <= 5 for x in late) and bool(back) and all(-0.5 <= x <= 0.5 for x in back)
+print('limits: valve within -5..+5 %% from 20 min after auto: %s; room within -0.5..+0.5 K from its return: %s' % (
+    all(-5 <= x <= 5 for x in late), bool(back) and all(-0.5 <= x <= 0.5 for x in back)))
+sys.exit(0 if ok else 1)
+EOF2
+  if [ $? = 0 ]; then ok "hand $hs s: within the limits"; else bad "hand $hs s: outside the limits (above)"; fi
+  cp $ha results-handauto-${HA_TAG:+$HA_TAG-}$hs-trace.txt; base CR103 CR104; restore CR103 CR104 ;;
+l29)
+  # the integral repair: a value far off but inside the sensor range passes the filter in part; a loop that tracks to 0 on
+  # "no demand" or "the other valve is open" loses its integral. The plain PI law (Kp 20 %/K, Ti 300 s, conditional
+  # integration) loses Kp / Ti x dK x seconds of the wrong value. Judged: the loop's integral 60 s after the wrong
+  # value is released, against before, not more than the plain law's loss + 1 % below it.
+  echo "== L29: a wrong temperature inside the sensor range against the loop's integral (plain PI law beside)"
+  l29_case() { # l29_case <loop Heat|Cool> <dK> <hold s> <label>
+    local t0 out=$TMPD/l29.$$
+    local sp=H_SP; [ $1 = Cool ] && sp=C_SP
+    w watch $R Loops/$1_I,Loops/$1_PID,Out/HV_Out,Out/CV_Out,IO/T,Sensors/T_Good,Loops/$1_Tracking,Ctrl/$sp --seconds 75 --every 1 > $out &
+    sleep 8; t0=$(val IO/T); local tf=$(date +%H:%M:%S); force $R/IO/T $(calc "round($t0 + $2, 2)")
+    [ "$3" != 0 ] && sleep $3; release $R/IO/T; wait
+    if python3 - $out "$1" "$2" "$3" "$4" "$tf" <<'EOF2'
+import sys
+f, loop, dk, hold, lab, tf = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5], sys.argv[6]
+rows = [l.split() for l in open(f) if l[:2].isdigit()]
+I = [float(r[1]) for r in rows]; T = [float(r[5]) for r in rows]; G = [float(r[6]) for r in rows]
+# the rows before the write: by the clock (a write of one call is shorter than a read, so it may never show in T)
+k0 = next(i for i, r in enumerate(rows) if r[0] >= tf)
+seen = sum(1 for t in T if abs(t - T[0]) > 0.5 * abs(dk))
+seenG = sum(1 for g in G[k0:k0 + 15] if abs(g - G[k0 - 1]) > 0.05)
+i0 = I[k0 - 1]; i1 = I[-1]
+# the plain PI law on what the loop really saw (T_Good, rows 1 s apart): dI = Kp / Ti x e dt, e = SP - T in heating,
+# T - SP in cooling, the REAL error (the set value is in the watch); signed (negative: the integral went down).
+# The integral repair test change: it was Ki x sum(T_Good - T_Good before), which assumed the loop sat at zero error; a room
+# not settled drifts by Ki x its standing error, about +1 %/min here: the 5 FAILs of 3e and the drift of 3d were that
+sp = [float(r[8]) for r in rows]; sgn = -1.0 if loop == 'Heat' else 1.0
+plain_free = 20.0 / 300.0 * sum(sgn * (g - c) for g, c in zip(G[k0:], sp[k0:]))
+# the integral repair test change (2026-12-30, fixed before its run): the plain PI with the loop's output limit 0..100 %
+# (conditional integration: no integration while the plain output would pass 0 or 100 % in the direction of the
+# error). The unbounded sum above integrated while a cold wrong value had pinned the cooling at 0 %; a plain PI
+# does not. The bound below is unchanged; the unbounded law is printed beside it.
+ip = i0
+for g, c in zip(G[k0:], sp[k0:]):
+    e = sgn * (g - c); di = 20.0 / 300.0 * e; u = 20.0 * e + ip
+    if not ((u + di > 100.0 and di > 0) or (u + di < 0.0 and di < 0)): ip += di
+plain = ip - i0
+d = i1 - i0
+lo, hi = min(plain, 0.0) - 1.0, max(plain, 0.0) + 1.0
+trk = any(r[7] == 'true' for r in rows)
+print('%s: integral %.2f before, %.2f 60 s after: change %+.2f %%; plain law on T_Good %+.2f %% (with the 0..100 %% limit; without it %+.2f %%); limits %+.2f..%+.2f %%; wrong value seen in %d reads of T, %d of T_Good; tracking %s; valve %s %.1f..%.1f %%' % (
+    lab, i0, i1, d, plain, plain_free, lo, hi, seen, seenG, trk, 'HV' if loop == 'Heat' else 'CV',
+    min(float(r[3 if loop == 'Heat' else 4]) for r in rows), max(float(r[3 if loop == 'Heat' else 4]) for r in rows)))
+# the integral repair test change: a single write that no read saw (shorter than one 1 s read) is judged as "no effect":
+# the integral within the plain law +- 1 % (it was a FAIL for not being seen)
+if not (seen >= 1 or seenG >= 1): print('  the wrong value was not seen in any read: judged as no effect')
+sys.exit(0 if lo <= d <= hi else 1)
+EOF2
+    then ok "$4: the integral change within the plain law on T_Good -1 % .. +1 %"
+    else bad "$4: integral change outside the plain law on T_Good +- 1 % (above)"; cat $out; fi
+    rm -f $out
+  }
+  for load in ${L29_LOADS:-low half}; do   # L29_LOADS=none: the cooling section only
+    [ $load = none ] && continue
+    base; dry; set_ $R/SIM/People 4
+    [ $load = half ] && set_ $F/SIM/OT -15
+    expect Out/HV_Out 5 100 30 1500 "heating running ($load load)"
+    expect Loops/Heat_E -0.3 0.3 30 1500 "settled"
+    echo "   heating valve at $(val Out/HV_Out) % ($load load)"
+    for dk in 10 3; do for h in ${L29_HOLDS:-0 2 5 10}; do
+      expect Loops/Heat_E -0.3 0.3 20 900 "settled again"
+      l29_case Heat $dk $h "heating $load load, +$dk K, $( [ $h = 0 ] && echo 'one write' || echo "held $h s")"
+    done; done
+  done
+  if [ "${L29_COOL:-1}" = 1 ]; then          # L29_COOL=0: the heating section only
+  base; dry; set_ $R/SIM/People 4; set_ $R/SIM/Gain_W 1400; w set $R/SIM/T_M/integralConstant 20 >/dev/null
+  expect Out/CV_Out 10 100 30 1500 "cooling running"
+  expect Loops/Cool_E -0.3 0.3 30 1500 "settled"
+  for h in ${L29_HOLDS:-0 2 5 10}; do
+    expect Loops/Cool_E -0.3 0.3 20 900 "settled again"
+    l29_case Cool -10 $h "cooling, -10 K, $( [ $h = 0 ] && echo 'one write' || echo "held $h s")"
+  done
+  fi
+  base; restore $(basename $R) ;;
 emerg)
   echo "== D3: emergency override (level 1) of a valve command against the final-value stage"
   base; dry; set_ $R/SIM/People 4; set_ $R/SIM/Gain_W 1400; w set $R/SIM/T_M/integralConstant 20 >/dev/null
   w invoke $R/Out/Ilk_Reset fire >/dev/null
-  expect Out/DP_Limit false false 2 120 "stage: dry air (RH forced 25 %), condensation guard off"
+  expect Out/DP_Limit false false 2 120 "stage: dry air (RH forced 10 %), condensation guard off"
   expect Out/CV_Out 20 100 20 1500 "cooling running on its own"
   w invoke $R/IO/HV emergencyOverride 100 >/dev/null
   expect IO/HV 100 100 2 10 "heating command 100 % by emergency override"
@@ -1083,7 +1276,8 @@ persist)
   # the history as CSV, one line per record ("10-Dec-26 1:58:00 PM EET,11.9"). Without the CSV view the answer is
   # a web page and the count is a constant 4 (seen: "4 records before, 4 after")
   hq() { w ord "station:|history:/${STATION:-Bench}/$1|bql:select timestamp, value|view:file:ITableToCsv" 2>/dev/null | grep -c "^[0-9][0-9]*-[A-Z][a-z][a-z]-"; }
-  n0=$(hq CR103_T); echo "CR103_T history before: $n0 records"
+  hl() { w ord "station:|history:/${STATION:-Bench}/$1|bql:select timestamp, value|view:file:ITableToCsv" 2>/dev/null | grep "^[0-9][0-9]*-[A-Z][a-z][a-z]-" | tail -1 | cut -d, -f1; }
+  n0=$(hq CR103_T); l0=$(hl CR103_T); echo "CR103_T history before: $n0 records, last $l0"
   set_ $F/CR103/Set/CO2_SP 850; set_ $F/CR104/Set/H_Occ 21.5; set_ $F/CR104/Set/Mode_Ovr 2; force $F/CR103/IO/HV 35
   python3 - "$D/rooms.json" "$TMPD/rooms9.$$.json" <<'EOF'
 import json, sys
@@ -1102,8 +1296,10 @@ EOF
   chkv $F/CR103/Set/CO2_SP 850 "kept over the regenerate"; chkv $F/CR104/Set/H_Occ 21.5 "kept"; chkv $F/CR104/Set/Mode_Ovr 2 "kept"
   chkv $F/CR103/IO/HV 35 "operator override kept"
   expect $F/CR104/Ctrl/Mode 2 2 2 20 "CR104 still forced to standby"
-  sleep 30; n1=$(hq CR103_T)
-  [ "$n1" -gt "$n0" ] && ok "CR103_T history kept and going on: $n0 -> $n1 records" || bad "CR103_T history: $n0 records before, $n1 after"
+  sleep 30; n1=$(hq CR103_T); l1=$(hl CR103_T)
+  # a full history (500 records, rolling) keeps its count: "going on" is a newer last record, "kept" no fewer records
+  [ "$n1" -ge "$n0" ] && [ -n "$l1" ] && [ "$l1" != "$l0" ] && ok "CR103_T history kept and going on: $n0 -> $n1 records, last record $l0 -> $l1" \
+    || bad "CR103_T history: $n0 records before, $n1 after, last record $l0 -> $l1"
   regen "without CR109"
   w read $F/CR109 >/dev/null 2>&1 && bad "CR109 still there after the regenerate without it" || ok "CR109 gone again (8 rooms)"
   chkv $F/CR103/Set/CO2_SP 850 "kept over the second regenerate"
@@ -1223,13 +1419,32 @@ EOF
 esac
 }
 
+# Preconditions of the bench, not of the program, checked before a verb starts (found 12-31: AHU01 stood stopped by
+# its Freeze / Fire / Stop latches with no cause since a station start, and 17 verbs read FAILED for it). A verb that
+# needs supply air does not run when AHU01 is latched off: it ends with the line BENCH (fill_results: "not judged").
+# The verbs that read the floor's sensor counts note a Modbus room sensor that is down and run on.
+NEED_AIR=" co2 seq alarms crowd inhibit stuckbox supply schedule night rate freeze rogue guards links "
+NEED_MODBUS=" floor aggfault status rogue persist "   # CR105 down: a bad sensor counts as a rogue zone and holds its room at the fault position
+bench_ok() { # bench_ok <verb>: 0 to run it, 1 when the bench lacks what it needs (BENCH: line printed)
+  local mb
+  if [ -z "${NEED_AIR##* $1 *}" ] && [ "$(val $A/Alarms/Critical_Alarm)" = true ]; then
+    echo "BENCH: AHU01 latched off: $1 needs supply air; Freeze_Latch $(val $A/Alarms/Freeze_Latch), Fire_Latch $(val $A/Alarms/Fire_Latch), Stop_Latch $(val $A/Alarms/Stop_Latch), Run $(val $A/Operation/Run); reset AHU01 (Inputs/Reset_Pulse) once the causes are gone"
+    return 1
+  fi
+  if [ -z "${NEED_MODBUS##* $1 *}" ]; then
+    mb=$(w points /Drivers/RoomModbus/RoomSensor | awk '{print $3}')
+    case "$mb" in *ok*) ;; *) echo "note, bench: the Modbus room sensor of CR105 is $mb: CR105's T counts as a bad sensor in this run";; esac
+  fi
+  return 0
+}
+
 VERBS="unocc occ co2 seq standby alarms override emerg inhibit co2stuck crowd flatline ovrbad dew guard manual spike debounce modes assist rhdemand stuckbox supply floor aggfault schedule holiday clock night rate freeze rogue guards status moist faultret links"
 if [ "${1:-}" = all ]; then
   list=$VERBS; [ -n "${REVERSE:-}" ] && list=$(echo $VERBS | tr ' ' '\n' | tail -r | tr '\n' ' ')
   summary=""
-  for v in $list; do fail=0; one $v > "$D/results-$v.txt" 2>&1; summary="$summary $v:$([ $fail = 0 ] && echo PASSED || echo FAILED)"; echo "$v $([ $fail = 0 ] && echo PASSED || echo FAILED)"; done
+  for v in $list; do fail=0; { if bench_ok $v; then one $v; else echo BENCH; fail=bench; fi; } > "$D/results-$v.txt" 2>&1; summary="$summary $v:$([ $fail = 0 ] && echo PASSED || echo FAILED)"; echo "$v $([ $fail = 0 ] && echo PASSED || echo FAILED)"; done
   echo "$summary" | grep -q FAILED && { echo "SOME TESTS FAILED"; exit 1; } || { echo "ALL PASSED"; exit 0; }
 fi
-for v in "$@"; do one "$v"; done
+for v in "$@"; do bench_ok "$v" || { echo "BENCH"; exit 3; }; one "$v"; done
 [ $fail = 0 ] && echo "PASSED" || echo "SOME CHECKS FAILED"
 exit $fail

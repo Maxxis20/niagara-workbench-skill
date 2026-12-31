@@ -1,0 +1,12 @@
+== gap time: how long the final value needs to follow the loop's own largest moves (Gap_B: command and final value more than OPEN apart); the gap delay GAP_DELAY must be longer
+ok: heating running  (11:09:48 HV_Out = 97.03  in range 30 s)
+set value step 5 K: command 94.2..100.0 %, largest gap 0.6 %, longest gap above OPEN 1.0 s (reads every 0.2 s), Gap_Late False
+ok: set value step 5 K: the final value follows within the gap delay
+set value step -5 K: command 27.6..100.0 %, largest gap 59.0 %, longest gap above OPEN 0.0 s (reads every 0.2 s), Gap_Late False
+ok: set value step -5 K: the final value follows within the gap delay
+set value step 3 K: command 19.7..79.8 %, largest gap 60.0 %, longest gap above OPEN 0.0 s (reads every 0.2 s), Gap_Late False
+ok: set value step 3 K: the final value follows within the gap delay
+set value step -3 K: command 0.0..64.8 %, largest gap 0.5 %, longest gap above OPEN 1.0 s (reads every 0.2 s), Gap_Late False
+ok: set value step -3 K: the final value follows within the gap delay
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

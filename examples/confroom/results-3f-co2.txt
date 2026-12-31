@@ -1,0 +1,8 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 20:31
+== 3. 8 people: CO2 rises; VAV set value from 38.00 (CO2 800 ppm) to 96.00 l/s (1000 ppm)
+ok: CO2 demand above the occupied minimum  (20:32:36 D_CO2 = 96.00  in range 30 s)
+FAILED: CO2 held between set value 800 and limit 1000 ppm (180 s)  (nweb wait: /Floor1/CR103/IO/CO2 not within 800..1000 for 180.0 s after 1800.0 s (last 2673.01))
+ok: VAV set value raised by the CO2 demand  (21:03:09 VAV_SP = 96.00  in range 30 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:03:10         1.00         true        21.05        21.00        24.00         1.17         0.00      2671.54        62.36        38.00        96.00        16.43         true
+SOME CHECKS FAILED

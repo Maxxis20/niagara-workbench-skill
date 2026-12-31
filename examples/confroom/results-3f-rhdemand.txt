@@ -1,0 +1,8 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:53
+== RH demand: moist air above the RH limit
+ok: RH above its limit 60 %  (21:56:04 RH = 62.08  in range 6 s)
+ok: RH demand above the minimum  (21:56:11 D_RH = 54.96  in range 6 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+21:56:11         1.00         true        19.75        21.00        24.00        17.27         0.00      1441.05        62.92        38.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

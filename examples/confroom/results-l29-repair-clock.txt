@@ -1,0 +1,2 @@
+time          Up_Wait Start_Window
+19:27:42       415.48        false

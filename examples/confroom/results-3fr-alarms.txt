@@ -1,0 +1,18 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun after the AHU01 reset, 2026-12-31 02:53
+== 6. alarms with their delays' lower bound (B2): CO2 high 600 -> 30 s, sensor fault 30 s
+source true at 02:53:23, target at 02:53:53: 30 s (set 30 s)
+ok: CO2-high alarm 30 s after the CO2 went above 1200 ppm (latched), edge to edge
+ok: CO2 back below 1150 ppm: normal  (02:54:01 Alm_CO2 = false  in range 2 s)
+source true at 02:54:06, target at 02:54:36: 30 s (set 30 s)
+ok: sensor-fault alarm 30 s after the temperature went out of range, edge to edge
+ok: heating valve at its fault position 30 %  (02:54:44 HV_Out = 30.00  in range 2 s)
+ok: cooling valve shut  (02:54:46 CV_Out = 0.00  in range 2 s)
+ok: sensor-fault alarm back to normal  (02:54:49 Alm_Sensor = false  in range 2 s)
+30-Dec-26 10:57:10 PM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_CO2/AlarmExt,ConfRoomComfort,Normal,Unacked
+31-Dec-26 2:05:50 AM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_CO2/AlarmExt,ConfRoomComfort,Normal,Unacked
+31-Dec-26 2:53:51 AM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_CO2/AlarmExt,ConfRoomComfort,Normal,Unacked
+31-Dec-26 2:54:34 AM EET,local:|station:|slot:/Floor1/CR103/Alarms/Alm_Sensor/AlarmExt,ConfRoomFault,Normal,Unacked
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+02:54:50         2.00        false        19.08        19.00        26.00        21.34         0.00       783.76        44.94        12.00        12.00        34.22        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

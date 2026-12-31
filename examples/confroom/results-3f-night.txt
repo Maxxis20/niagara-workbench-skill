@@ -1,0 +1,18 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 23:38
+== A3: after hours: a room occupied starts AHU01, run-on 900 -> 60 s
+ok: closed, nobody in: AHU01 stopped  (23:39:46 Run = false  in range 6 s)
+ok: a room occupied after hours  (23:39:49 After_Hours = true  in range 2 s)
+FAILED: AHU01 starts  (nweb wait: /AHU01/Operation/Run not within true..true for 2.0 s after 30.0 s (last false))
+ok: the room gets air  (23:40:30 Flow = 14.45  in range 10 s)
+After_Hours false at 23:40:40, Occ_Run_On at 23:41:40: 60 s (set 60 s, allowed 59..64)
+ok: run-on: AHU01's request ends 60 s (test value) after the last room emptied, not before
+ok: room empty: unoccupied  (23:42:02 Mode = 3.00  in range 2 s)
+ok:   AHU01 stopped after the run-on  (23:42:04 Run = false  in range 2 s)
+-- D4: a room FORCED to occupied by the operator at night (nobody in) also starts AHU01
+ok: room forced to occupied, PIR false  (23:42:07 Mode = 1.00  in range 2 s)
+ok: counts as after-hours use  (23:42:09 After_Hours = true  in range 2 s)
+FAILED: AHU01 starts  (nweb wait: /AHU01/Operation/Run not within true..true for 2.0 s after 30.0 s (last false))
+FAILED: force released: AHU01 runs on, still running at 50 s  (nweb wait: /AHU01/Operation/Run not within true..true for 50.0 s after 55.0 s (last false))
+ok:   stopped after the run-on  (23:43:40 Run = false  in range 2 s)
+ok: the elapsed run-on stays elapsed when its time is raised again (60 s -> 15 min: AHU01 stays stopped 15 s)  (23:43:57 Run = false  in range 16 s)
+SOME CHECKS FAILED

@@ -1,0 +1,73 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:53
+== D1: 24 people (three times the 8 seats): a crowded room is NOT a sensor fault
+   time scale: CO2-high delay 600 -> 60 s; flat-line warning time 8 h -> 6 min; held 10 min
+ok: CO2 above 1200 ppm  (21:53:35 CO2 = 1704.23  in range 6 s)
+ok: VAV set value at the room's maximum 96.00 l/s  (21:53:41 VAV_SP = 96.00  in range 6 s)
+time           VAV_SP          CO2      CO2_Bad        T_Bad       RH_Bad   Alm_Sensor   Wrn_Sensor      Alm_CO2
+21:53:41        96.00      1821.14        false        false        false        false        false        false
+21:53:51        96.00      1985.56        false        false        false        false        false        false
+21:54:02        96.00      2156.04        false        false        false        false        false        false
+21:54:12        96.00      2314.73        false        false        false        false        false        false
+21:54:22        96.00      2469.46        false        false        false        false        false        false
+21:54:32        96.00      2610.92        false        false        false        false        false        false
+21:54:42        96.00      2759.28        false        false        false        false        false        false
+21:54:52        96.00      2899.08        false        false        false        false        false        false
+21:55:02        96.00      3029.32        false        false        false        false        false        false
+21:55:12        96.00      3160.78        false        false        false        false        false        false
+21:55:22        96.00      3288.18        false        false        false        false        false        false
+21:55:32        96.00      3412.54        false        false        false        false        false        false
+21:55:42        96.00      3533.86        false        false        false        false        false        false
+21:55:52        96.00      3648.07        false        false        false        false        false        false
+21:56:02        96.00      3761.34        false        false        false        false        false        false
+21:56:12        96.00      3871.34        false        false        false        false        false        false
+21:56:22        96.00      3971.31        false        false        false        false        false        false
+21:56:32        96.00      4073.10        false        false        false        false        false        false
+21:56:42        96.00      4172.33        false        false        false        false        false        false
+21:56:52        96.00      4267.66        false        false        false        false        false        false
+21:57:02        96.00      4360.41        false        false        false        false        false        false
+21:57:12        96.00      4446.07        false        false        false        false        false        false
+21:57:22        96.00      4533.39        false        false        false        false        false        false
+21:57:32        96.00      4619.50        false        false        false        false        false        false
+21:57:42        96.00      4695.63        false        false        false        false        false        false
+21:57:52        96.00      4774.74        false        false        false        false        false        false
+21:58:02        96.00      4850.94        false        false        false        false        false        false
+21:58:12        96.00      4925.29        false        false        false        false        false        false
+21:58:22        96.00      4993.36        false        false        false        false        false        false
+21:58:33        67.00      5000.46         true        false        false        false        false        false
+21:58:43        96.00      4999.85        false        false        false        false        false        false
+21:58:53        96.00      4999.25        false        false        false        false        false        false
+21:59:03        96.00      4998.66        false        false        false        false        false        false
+21:59:13        96.00      4998.10        false        false        false        false        false        false
+21:59:23        96.00      4997.59        false        false        false        false        false        false
+21:59:33        96.00      4997.12        false        false        false        false        false        false
+21:59:43        96.00      4996.74        false        false        false        false        false         true
+21:59:53        96.00      4996.40        false        false        false        false        false         true
+22:00:03        96.00      4996.18        false        false        false        false        false         true
+22:00:13        96.00      4996.03        false        false        false        false        false         true
+22:00:23        96.00      4996.00        false        false        false        false        false         true
+22:00:33        96.00      4996.03        false        false        false        false        false         true
+22:00:43        96.00      4996.17        false        false        false        false        false         true
+22:00:53        96.00      4996.41        false        false        false        false        false         true
+22:01:03        96.00      4996.72        false        false        false        false        false         true
+22:01:13        96.00      4997.11        false        false        false        false        false         true
+22:01:23        96.00      4997.58        false        false        false        false        false         true
+22:01:33        96.00      4998.09        false        false        false        false        false         true
+22:01:43        96.00      4998.64        false        false        false        false        false         true
+22:01:53        96.00      4999.23        false        false        false        false        false         true
+22:02:03        96.00      4999.85        false        false        false        false        false         true
+22:02:13        67.00      5000.19         true        false        false        false        false        false
+22:02:23        67.00      5000.83         true        false        false        false        false        false
+22:02:33        67.00      5001.41         true        false        false        false        false        false
+22:02:43        67.00      5001.99         true        false        false         true        false        false
+22:02:53        67.00      5002.49         true        false        false         true        false        false
+22:03:03        67.00      5002.96         true        false        false         true        false        false
+22:03:14        67.00      5003.38         true        false        false         true        false        false
+22:03:24        67.00      5003.55         true        false        false         true        false        false
+22:03:34        67.00      5003.79         true        false        false         true        false        false
+60 samples in 10 min: VAV set value 67.0..96.0 l/s, CO2 1821.14..5003.79 ppm, rows off: 10, CO2-high alarm in the last row: false
+FAILED: crowded room (above)
+FAILED: the room still counts in the floor aggregates (8 of 8)  (nweb wait: /Floor1/Agg/CO2_Sensors_OK not within 8..8 for 1.0 s after 5.0 s (last 7.00))
+FAILED: floor CO2 max is this room's value (5003.95 ppm)  (nweb wait: /Floor1/Agg/CO2_Max not within 4963.95..5043.95 for 1.0 s after 10.0 s (last 1175.67))
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+22:03:51         1.00         true        39.90        21.00        24.00         0.00         0.00      5003.99        33.35        38.00        67.00        16.43         true
+SOME CHECKS FAILED

@@ -1,0 +1,9 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun with CR105 fed by the lab bridge; 2026-12-31 05:05:11
+bench change (05:04): /Drivers/RoomModbus/RoomSensor repointed from the testing network server unit (offline for good)
+to the lab bridge: a live Modbus TCP room sensor (the same point: a float32 input register of the server);
+the device's ipAddress, port and deviceAddress changed, nothing else; the value is not printed (a real room)
+  status                     0                              baja:Status  (default)
+  health                     Ok [31-Dec-26 5:05 AM EET]     driver:PingHealth
+  socketStatus               opened                         modbusTcp:SocketStatusEnum
+point: /Drivers/RoomModbus/RoomSensor/points/RoomTemp {ok}
+/Floor1/Agg/T_Sensors_OK 8 {ok}

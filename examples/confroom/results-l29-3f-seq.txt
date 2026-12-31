@@ -1,0 +1,76 @@
+== 4. B1: heating -> dead band -> cooling -> dead band -> heating (SIM/Gain_W), room lag 300 -> 60 s
+stage: supply air of this room held at 18 degC (IO/T_Sup overridden for the test)
+ok: both-open latch reset  (16:35:44 Both_Open = false  in range 2 s)
+ok: gain 0 W: heating valve above 20 %  (16:37:49 HV_Out = 28.73  in range 30 s)
+ok:   cooling valve shut  (16:37:55 CV_Out = 0.00  in range 6 s)
+ok: gain 650 W: dead band, heating valve shut (60 s)  (16:39:05 HV_Out = 0.00  in range 61 s)
+ok:   cooling valve shut  (16:39:11 CV_Out = 0.00  in range 6 s)
+ok:   room between its set values  (16:39:18 T = 23.33  in range 6 s)
+  record of this stage, 130 s from the step to 650 W (supply air beside the room temperature):
+    time            T_Sup            T         C_SP       HV_Out       CV_Out       HV_Pos       Cool_I       Cool_U Cool_Wait_Ok  Cool_Frozen
+    16:37:56        18.00        16.52        24.00        28.42         0.00        14.88        -6.38      -155.91        false        false
+    16:38:01        18.00        17.75        24.00         5.94         0.00        13.95        -6.38      -131.34        false        false
+    16:38:06        18.00        18.43        24.00         0.00         0.00        12.68        -6.38      -117.69        false        false
+    16:38:11        18.00        19.08        24.00         0.00         0.00        11.68        -6.38      -104.84        false        false
+    16:38:16        18.00        19.66        24.00         0.00         0.00        10.75        -6.38       -94.37        false        false
+    16:38:21        18.00        20.17        24.00         0.00         0.00         9.92        -6.38       -83.96        false        false
+    16:38:26        18.00        20.63        24.00         0.00         0.00         9.15        -6.38       -74.65        false        false
+    16:38:31        18.00        21.04        24.00         0.00         0.00         8.44        -6.38       -66.39        false        false
+    16:38:36        18.00        21.42        24.00         0.00         0.00         7.79        -6.38       -58.86        false        false
+    16:38:41        18.00        21.71        24.00         0.00         0.00         7.18        -6.38       -52.09        false        false
+    16:38:46        18.00        22.02        24.00         0.00         0.00         6.68        -6.38       -45.97        false        false
+    16:38:51        18.00        22.30        24.00         0.00         0.00         6.16        -6.38       -40.47        false        false
+    16:38:56        18.00        22.54        24.00         0.00         0.00         5.68        -6.38       -35.52        false        false
+    16:39:01        18.00        22.77        24.00         0.00         0.00         5.23        -6.38       -31.04        false        false
+    16:39:06        18.00        22.96        24.00         0.00         0.00         4.82        -6.38       -27.09        false        false
+    16:39:11        18.00        23.14        24.00         0.00         0.00         4.45        -6.38       -23.58        false        false
+    16:39:16        18.00        23.30        24.00         0.00         0.00         4.10        -6.38       -20.69        false        false
+    16:39:21        18.00        23.43        24.00         0.00         0.00         3.81        -6.38       -17.89        false        false
+    16:39:26        18.00        23.55        24.00         0.00         0.00         3.51        -6.38       -15.32        false        false
+    16:39:32        18.00        23.67        24.00         0.00         0.00         3.23        -6.38       -13.01        false        false
+    16:39:37        18.00        23.77        24.00         0.00         0.00         2.99         2.10        -2.54        false        false
+    16:39:42        18.00        23.86        24.00         0.00         0.00         2.75         3.39         0.59        false        false
+    16:39:47        18.00        23.94        24.00         0.00         0.00         2.54         1.94         0.74        false        false
+    16:39:52        18.00        24.01        24.00         0.00         0.00         2.35         0.40         0.62        false        false
+    16:39:57        18.00        24.07        24.00         0.00         0.00         2.17        -0.96         0.53        false        false
+    16:40:02        18.00        24.13        24.00         0.00         0.00         2.00        -1.95         0.67        false        false
+ok: gain 1400 W: cooling valve above 20 %  (16:40:37 CV_Out = 74.83  in range 30 s)
+ok:   heating valve shut  (16:40:43 HV_Out = 0.00  in range 6 s)
+ok: gain 650 W: dead band, heating valve shut (60 s)  (16:41:45 HV_Out = 0.00  in range 61 s)
+ok:   cooling valve shut  (16:41:51 CV_Out = 0.00  in range 6 s)
+ok:   room between its set values  (16:41:58 T = 21.47  in range 6 s)
+  record of this stage, 130 s from the step to 650 W (supply air beside the room temperature):
+    time            T_Sup            T         C_SP       HV_Out       CV_Out       HV_Pos       Cool_I       Cool_U Cool_Wait_Ok  Cool_Frozen
+    16:40:44        18.00        27.57        24.00         0.00        75.55         1.02         4.08        75.55         true        false
+    16:40:49        18.00        26.15        24.00         0.00        48.85         0.94         5.01        48.01         true        false
+    16:40:54        18.00        25.32        24.00         0.00        32.73         0.87         5.50        31.93         true        false
+    16:40:59        18.00        24.59        24.00         0.00        18.99         0.80         5.85        17.99         true        false
+    16:41:04        18.00        23.94        24.00         0.00         6.18         0.74         5.96         6.18         true        false
+    16:41:09        18.00        23.42        24.00         0.00         0.00         0.68         5.94        -4.57         true        false
+    16:41:14        18.00        23.02        24.00         0.00         0.00         0.63         5.94       -13.58         true        false
+    16:41:19        18.00        22.62        24.00         0.00         0.00         0.58         5.94       -21.04         true        false
+    16:41:24        18.00        22.35        24.00         0.00         0.00         0.53         5.94       -27.20         true        false
+    16:41:29        18.00        22.09        24.00         0.00         0.00         0.49         5.94       -32.27         true        false
+    16:41:34        18.00        21.89        24.00         0.00         0.00         0.46         5.94       -36.23         true        false
+    16:41:40        18.00        21.74        24.00         0.00         0.00         0.42         5.94       -39.27         true        false
+    16:41:45        18.00        21.63        24.00         0.00         0.00         0.39         5.94       -41.56         true        false
+    16:41:50        18.00        21.54        24.00         0.00         0.00         0.36         5.94       -43.19         true        false
+    16:41:55        18.00        21.49        24.00         0.00         0.00         0.33         5.94       -44.13         true        false
+    16:42:00        18.00        21.47        24.00         0.00         0.00         0.30         5.94       -44.70         true        false
+    16:42:05        18.00        21.46        24.00         0.00         0.00         0.28         5.94       -44.83         true        false
+    16:42:10        18.00        21.47        24.00         0.00         0.00         0.26         5.94       -44.60         true        false
+    16:42:15        18.00        21.50        24.00         0.00         0.00         0.24         5.94       -44.04         true        false
+    16:42:20        18.00        21.54        24.00         0.00         0.00         0.22         5.94       -43.26         true        false
+    16:42:25        18.00        21.59        24.00         0.00         0.00         0.20         5.94       -42.24         true        false
+    16:42:30        18.00        21.65        24.00         0.00         0.00         0.19         5.94       -41.05         true        false
+    16:42:35        18.00        21.72        24.00         0.00         0.00         0.17         5.94       -39.74         true        false
+    16:42:40        18.00        21.79        24.00         0.00         0.00         0.16         5.94       -38.27         true        false
+    16:42:45        18.00        21.86        24.00         0.00         0.00         0.15         5.94       -36.84         true        false
+    16:42:50        18.00        21.94        24.00         0.00         0.00         0.14         5.94       -35.24         true        false
+ok: gain 0 W: heating valve above 20 %  (16:43:48 HV_Out = 46.23  in range 30 s)
+ok:   cooling valve shut  (16:43:54 CV_Out = 0.00  in range 6 s)
+ok: both-open latch still false after the whole sequence  (16:43:56 Both_Open = false  in range 2 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+16:43:57         1.00         true        18.06        21.00        24.00        46.35         0.00      1508.45        57.77        38.00        96.00        16.43         true
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

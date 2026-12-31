@@ -1,0 +1,17 @@
+restart lane, not judged: the PASSED below is the staging part only, the limits at the end are reported, not judged (station stopped and started through the platform, the room models put back), build 3e; copied from the bench record
+ok: CR103 heating running  (12:50:50 HV_Out = 76.04  in range 30 s)
+ok: CR103 settled  (12:58:48 Heat_E =  -0.20  in range 61 s)
+ok: CR104 heating running  (12:59:19 HV_Out = 26.83  in range 30 s)
+ok: CR104 settled  (13:00:20 Heat_E =  -0.06  in range 61 s)
+PASSED
+models before the stop: CR103 T_M 21.16 CR103 Dmp_Pos 100.00 CR103 Flow_M 16.43 CR103 CO2_M 1535.32 CR103 RH_M 48.65 CR104 T_M 21.16 CR104 Dmp_Pos 100.00 CR104 Flow_M 16.43 CR104 CO2_M 1536.30 CR104 RH_M 48.66 
+stopping the station 13:05:15
+SEVERE [13:06:02 28-joulukuuta-26 EET][sys.registry] Missing super type "com.tridium.webeditors.fe.baja.BStatusValueEditor" for "nE2Link:NanoStatusValueEditor"
+INFO [13:06:09 28-Dec-26 EET][stopstation] Station Bench stopped
+starting the station 13:06:10
+station answers 13:06:46; CR103 IO/T 10.16, room model 10.19
+models put back: CR103.T_M=20.54 CR103.Dmp_Pos=100.00 CR103.Flow_M=16.43 CR103.CO2_M=1536.39 CR103.RH_M=48.66 CR104.T_M=20.58 CR104.Dmp_Pos=100.00 CR104.Flow_M=16.43 CR104.CO2_M=1537.27 CR104.RH_M=48.67 
+first reads: CR103 Heat_Keep ?, Heat_I 0.95
+CR103: valve 28.9 % and integral 29.3 before; first read after the start: valve 10.91, integral 0.92, room 20.50; valve after - before -17.9..+3.7 % (negative: more closed), more than 1 % off for 1590 s, more than 5 % for 40 s of 2680; room after - before -1.24..+0.08 K (negative: colder); limits (valve -5..+5 % from 20 min, room -0.5..+0.5 K): False
+CR104: valve 28.9 % and integral 29.3 before; first read after the start: valve 10.53, integral 1.78, room 20.56; valve after - before -18.3..+3.7 % (negative: more closed), more than 1 % off for 1600 s, more than 5 % for 40 s of 2680; room after - before -1.20..+0.08 K (negative: colder); limits (valve -5..+5 % from 20 min, room -0.5..+0.5 K): False
+CR103 T_Good first reads after the start: 20.50 20.31 20.15 20.03

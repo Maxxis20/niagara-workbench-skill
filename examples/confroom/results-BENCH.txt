@@ -1,0 +1,27 @@
+# results-BENCH.txt: records of build 3f that failed on the bench, not on the program (read by fill_results.py)
+# AHU01 latched off: AHU01 stood stopped by three latches without a cause (no supply air); reset 2026-12-31 02:39
+# Modbus sensor down: CR105's live room sensor did not answer (its unit offline for good); a new source from 05:04
+results-3f-co2.txt: AHU01 latched off
+results-3f-seq.txt: AHU01 latched off
+results-3f-alarms.txt: AHU01 latched off
+results-3f-crowd.txt: AHU01 latched off
+results-3f-inhibit.txt: AHU01 latched off
+results-3f-stuckbox.txt: AHU01 latched off
+results-3f-supply.txt: AHU01 latched off
+results-3f-schedule.txt: AHU01 latched off
+results-3f-night.txt: AHU01 latched off
+results-3f-rate.txt: AHU01 latched off
+results-3f-freeze.txt: AHU01 latched off
+results-3f-rogue.txt: AHU01 latched off
+results-3f-guards.txt: AHU01 latched off
+results-3f-links.txt: AHU01 latched off
+results-3f-floor.txt: Modbus sensor down
+results-3f-aggfault.txt: Modbus sensor down
+results-3f-status.txt: Modbus sensor down
+results-3f-persist.txt: Modbus sensor down (CR105 at its fault position fails the apply check), and the history check counted a full rolling history (changed after this miss)
+results-3fr-rogue.txt: Modbus sensor down
+results-3fr-floor.txt: Modbus sensor down
+results-3fr-aggfault.txt: Modbus sensor down
+results-3fr-status.txt: Modbus sensor down
+results-3fr-persist.txt: Modbus sensor down, and the history check counted a full rolling history (changed after this miss)
+results-3fa-rogue.txt: alarm delay behind VAV_Dev did not fire, not traced (README)

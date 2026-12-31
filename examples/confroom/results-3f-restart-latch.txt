@@ -1,0 +1,29 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f); the watched restart; 2026-12-31 13:11:36
+before the stop 13:11:36: Freeze_Latch=false Fire_Latch=false Stop_Latch=false Freeze_Cause=false Fire_Cause=false Stop_Cause=false Critical_Alarm=false Bldg_Schedule=true Time_Schedule=true Run=true 
+CR105 source device: status=80 health=Ok 
+station saved 13:11:40
+stopping the station 13:11:40
+vm.sh: guest exec failed: the guest agent's command 'guest-exec-status' failed - got timeout
+vm.sh: the command may have run; look before sending it again
+starting the station 13:11:46
+  	at com.tridium.nre.bootstrap.Bootstrap.Main(Bootstrap.java:154)
+note 13:14: the stop's guest exec timed out ("the command may have run"), the start at 13:11:46 found the station
+still running ("already running") and the stop landed after it: the line "after the start" above was read on the
+station going down (empty values); the script was stopped, 'station list' at 13:15 showed Bench idle (stopped).
+The start below is the one after the save of 13:11:40.
+starting the station 13:14:56
+INFO [13:15:02 31-Dec-26 EET][startstation] Station Bench started
+start command rc 0
+station answers 13:15:25
+after the start 13:15:25: Freeze_Latch=true Fire_Latch=true Stop_Latch=true Freeze_Cause=true Fire_Cause=true Stop_Cause=true Critical_Alarm=false Bldg_Schedule=false Time_Schedule=true Run=false 
+60 s later 13:16:28: Freeze_Latch=true Fire_Latch=true Stop_Latch=true Freeze_Cause=true Fire_Cause=false Stop_Cause=false Critical_Alarm=true Bldg_Schedule=true Time_Schedule=true Run=false 
+CR105 source device: status=0 health=Ok 
+Reset_Pulse fired 13:16:32
+5 s after the reset 13:16:37: Freeze_Latch=true Fire_Latch=false Stop_Latch=false Freeze_Cause=true Fire_Cause=false Stop_Cause=false Critical_Alarm=true Bldg_Schedule=true Time_Schedule=true Run=false 
+2 min after the reset 13:18:40: Freeze_Latch=true Fire_Latch=false Stop_Latch=false Freeze_Cause=true Fire_Cause=false Stop_Cause=false Critical_Alarm=true Bldg_Schedule=true Time_Schedule=true Run=false 
+CR105 source device: status=0 health=Ok 
+the freeze cause: the return water model (Inputs/TE1) starts low after the start and rose through Freeze_SP 7.0 degC at about 13:19:10 (6.84 at 13:18:55, 7.32 at 13:19:15)
+before the second reset 13:19:41: Freeze_Latch=true Fire_Latch=false Stop_Latch=false Freeze_Cause=false Fire_Cause=false Stop_Cause=false Critical_Alarm=true Bldg_Schedule=true Time_Schedule=true Run=false 
+Reset_Pulse fired again 13:19:44
+5 s after 13:19:49: Freeze_Latch=false Fire_Latch=false Stop_Latch=false Freeze_Cause=false Fire_Cause=false Stop_Cause=false Critical_Alarm=false Bldg_Schedule=true Time_Schedule=true Run=true 
+65 s after 13:20:52: Freeze_Latch=false Fire_Latch=false Stop_Latch=false Freeze_Cause=false Fire_Cause=false Stop_Cause=false Critical_Alarm=false Bldg_Schedule=true Time_Schedule=true Run=true 

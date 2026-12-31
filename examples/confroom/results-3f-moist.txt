@@ -1,0 +1,11 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), run-all.sh 2026-12-30 21:56
+== D12 (the MODEL): a room keeps its moisture CONTENT: warmer -> lower RH, the same dew point
+ok: room between 15 and 30 degC before the first sample (nobody in, moisture input + 15 %RH)  (21:57:51 T = 16.79  in range 6 s)
+ok: room warmed by 5 K or more (heating valve forced to 100 %, from 16.79 degC)  (22:00:03 T = 22.14  in range 6 s)
+ok: the moisture content did not change while the room warmed (+-0.5 %RH at 21 degC)  (moisture at 21 degC: 50.05 -> 50.03 %RH)
+ok: RH fell with the temperature by the Magnus ratio (+-1 %RH at both samples, and by more than 3 %RH)  (16.79 degC: RH 65.68, Magnus 65.09; 22.17 degC: RH 47.14, Magnus 46.58)
+ok: the dew point from the sensor's T and RH stayed where it was (+-0.5 K)  (dew point 10.33 degC at 16.79 degC / 65.68 %RH, 10.36 degC at 22.17 degC / 47.14 %RH)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+22:00:04         2.00        false        22.20        19.00        26.00         0.00         0.00       881.25        46.99        12.00        46.13        16.43        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED

@@ -1,0 +1,36 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), rerun after the AHU01 reset, 2026-12-31 04:14
+== E2: an input without a valid source is an input fault, never a good-looking number (alarm delay 30 s)
+ok: AHU01 runs  (04:15:03 Run = true  in range 2 s)
+ok: AHU01 past its start-up time  (04:15:06 Run_D = true  in range 2 s)
+ok: stage: every input has a valid source  (04:15:08 Link_Bad = false  in range 2 s)
+ok: stage: no input alarm  (04:15:11 Alm_Link = false  in range 2 s)
+ok: stage: duct pressure above the minimum (airflow alarm enabled)  (04:15:13 P_Ok = true  in range 2 s)
+-- duct pressure: its link from AHU01 cut
+Link_Bad true at 04:15:17, Alm_Link at 04:15:47: 30 s (set 30 s, allowed 29..34)
+ok: input alarm 30 s after the source was lost, not before
+   the point reads: - {null} @ def
+ok: duct pressure: no valid source seen  (04:16:06 P_Duct_Bad = true  in range 2 s)
+ok:   the logic reads 0 Pa (it used to read a fallback of 80 Pa as good)  (04:16:08 P_Duct_V = 0.00  in range 2 s)
+ok:   airflow alarm inhibited: the pressure is not known  (04:16:10 P_Ok = false  in range 2 s)
+ok: linked again: good  (04:16:13 P_Duct_Bad = false  in range 2 s)
+ok:   input alarm gone  (04:16:16 Alm_Link = false  in range 2 s)
+-- damper feedback: its link cut
+ok: damper feedback: no valid source seen  (04:16:18 Damper_Bad = true  in range 2 s)
+ok:   the room is out of the pressure reset (rogue) after 30 s  (04:16:49 Rogue = true  in range 2 s)
+ok:   it offers 0 % to the reset  (04:16:51 Dmp_Elig = 0.00  in range 2 s)
+ok: linked again: good  (04:16:54 Damper_Bad = false  in range 2 s)
+ok:   back in the reset  (04:16:56 Rogue = false  in range 2 s)
+-- airflow: its link cut
+ok: airflow: no valid source seen  (04:16:59 Flow_Bad = true  in range 2 s)
+ok:   no airflow deviation alarm from a reading that is not there (set value 82.24 l/s; the input alarm says it)  (04:17:40 VAV_Dev = false  in range 41 s)
+ok:   input alarm on  (04:17:43 Alm_Link = true  in range 2 s)
+ok: linked again: good  (04:17:45 Flow_Bad = false  in range 2 s)
+-- supply air temperature (shown only): its link cut
+ok: supply air: no valid source seen  (04:17:48 T_Sup_Bad = true  in range 2 s)
+ok: all linked again: every input has a valid source  (04:17:55 Link_Bad = false  in range 6 s)
+ok:   input alarm gone  (04:17:57 Alm_Link = false  in range 2 s)
+ok:   the room gets air again  (04:18:08 Flow = 74.44  in range 10 s)
+time             Mode          PIR            T         H_SP         C_SP       HV_Out       CV_Out          CO2           RH        Q_Min       VAV_SP         Flow    Any_Alarm
+04:18:09         1.00         true        18.70        21.00        24.00        10.37         0.00       902.24        46.58        38.00        67.65        74.32        false
+restored and read back: 16 properties x 1 room(s), 3 floor
+PASSED
