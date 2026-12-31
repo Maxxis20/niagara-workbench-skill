@@ -568,9 +568,9 @@ for 10 min first; a 2 s watch beside it in `results-3fa-rogue-watch.txt`). Both 
 ruled out: not a start transient (the floor was settled; `VAV_Dev` true in 106 of the 2 s samples from 13:00:12 to 13:03:52, one false at 13:00:21, 64 of them up to the
 airflow alarm's check at about 13:02:25; `P_Ok` and
 `Fan_Ok_D` true throughout), and not the reset serving the restricted branch (the duct pressure rose only to 55 Pa,
-CR101's flow stayed far below its set value). What fails is the 20 s on-delay behind `VAV_Dev` (`VAV_Dev_D` to
+CR101's flow stayed far below its set value). What failed is the 20 s on-delay behind `VAV_Dev` (`VAV_Dev_D` to
 `Alm_VAV`): it never gave true in the test, while the same staging by hand with a 0.5 s watch
-(`results-3fa-rogue-diag.txt`) gave `Alm_VAV` 21 s after `VAV_Dev`. **Not traced**: in the test the set value first switched between 30 and
+(`results-3fa-rogue-diag.txt`) gave `Alm_VAV` 21 s after `VAV_Dev`. Not traced at that point: in the test the set value first switched between 30 and
 96 l/s with the flow about 10 l/s from it, at the alarm's tolerance, where a break shorter than the 2 s sample would
 restart the delay; but from 13:01:06 the deviation was large (set value 102..240 l/s, flow 50.5..71.0 l/s) and still no
 alarm came by the check at about 13:02:25. Looked at again (12-31 13:32, the same test beside a 0.5 s watch of
