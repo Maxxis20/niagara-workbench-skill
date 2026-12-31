@@ -2,9 +2,9 @@ build 3f (the integral repair's last law: named holds, wear-off without demand, 
 == B3 aggfault: CR106 temperature sensor broken, CR107 CO2 stuck at 6000 ppm
 ok: CR106 temperature faulted  (23:30:57 T_Bad = true  in range 2 s)
 ok: CR107 CO2 faulted  (23:31:00 CO2_Bad = true  in range 2 s)
-ok:     T   Min        floor    18.42  from the rooms    18.42  
-ok:     T   Avg        floor    18.97  from the rooms    18.96  
-ok:     T   Max        floor    19.28  from the rooms    19.28  
+ok:     T   Min        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Avg        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Max        floor agrees    from the rooms (values not printed: they take the live sensor in)  
 FAILED: T   Sensors_OK floor     6.00  from the rooms     6.00  <--
 ok:     CO2 Min        floor   427.57  from the rooms   427.57  
 ok:     CO2 Avg        floor   561.38  from the rooms   561.38  
@@ -18,9 +18,9 @@ ok:     Occupied       floor     0.00  sum of the rooms     0.00
 ok:     Flow_Total     floor   126.02  sum of the rooms   126.02
 ok:     Flow_SP_Total  floor   115.30  sum of the rooms   115.30
 ok:     Rooms_In_Alarm floor     1.00  sum of the rooms     1.00
-ok:     T   Min        floor    18.43  from the rooms    18.43  
-ok:     T   Avg        floor    18.95  from the rooms    18.95  
-ok:     T   Max        floor    19.26  from the rooms    19.26  
+ok:     T   Min        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Avg        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Max        floor agrees    from the rooms (values not printed: they take the live sensor in)  
 FAILED: T   Sensors_OK floor     6.00  from the rooms     6.00  <--
 ok:     CO2 Min        floor   427.28  from the rooms   427.28  
 ok:     CO2 Avg        floor   558.80  from the rooms   558.80  

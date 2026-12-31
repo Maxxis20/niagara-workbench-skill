@@ -505,7 +505,10 @@ masked too, and replace the runs of 05:0x, whose average took the live reading i
 receives that sensor, which is the bench's source from now on. One script, run after the runs, reworded the records
 in three places: the first line of the 3f records named a private commit for the law (now the law in words), and
 the two CR105 source records named the server's register and where the sensor stands, and the restart records'
-first line now says that lane is not judged (the PASSED in it is its staging's); a bench tool's error line in
+first line now says that lane is not judged (the PASSED in it is its staging's); the floor's temperature minimum,
+average and maximum in `results-3f-floor.txt`, `-aggfault.txt` and their `3fr` reruns are printed as "agrees"
+like the later records (there CR105 was down and left out: `T Sensors_OK` 7 of 8 and 6 of 8 in the records, but
+no number stays that could be read as the live sensor's); a bench tool's error line in
 `results-3f-restart-latch.txt` lost a machine id. Nothing else in a record was
 changed after its run. The records of the supply-air lanes (`3fa`) read
 CR103 and CR104 only. `seq` depends on where the room starts and on CR103's air:

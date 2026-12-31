@@ -11,9 +11,9 @@ ok: CR106 mode 1  (04:40:38 Mode = 1.00  in range 2 s)
 ok: CR107 mode 2  (04:40:40 Mode = 2.00  in range 2 s)
 ok: CR108 mode 2  (04:40:42 Mode = 2.00  in range 2 s)
 ok: CR105 temperature = the Modbus room sensor (0.0 degC)  (04:40:49 T = 0.00  in range 6 s)
-ok:     T   Min        floor    18.96  from the rooms    18.96  
-ok:     T   Avg        floor    19.63  from the rooms    19.63  
-ok:     T   Max        floor    20.83  from the rooms    20.83  
+ok:     T   Min        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Avg        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Max        floor agrees    from the rooms (values not printed: they take the live sensor in)  
 FAILED: T   Sensors_OK floor     7.00  from the rooms     7.00  <--
 ok:     CO2 Min        floor   426.53  from the rooms   426.53  
 ok:     CO2 Avg        floor   558.00  from the rooms   558.00  
@@ -27,9 +27,9 @@ ok:     Occupied       floor     2.00  sum of the rooms     2.00
 ok:     Flow_Total     floor   264.08  sum of the rooms   263.94
 ok:     Flow_SP_Total  floor   276.00  sum of the rooms   276.00
 ok:     Rooms_In_Alarm floor     2.00  sum of the rooms     2.00
-ok:     T   Min        floor    18.96  from the rooms    18.96  
-ok:     T   Avg        floor    19.66  from the rooms    19.66  
-ok:     T   Max        floor    20.98  from the rooms    20.98  
+ok:     T   Min        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Avg        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Max        floor agrees    from the rooms (values not printed: they take the live sensor in)  
 FAILED: T   Sensors_OK floor     7.00  from the rooms     7.00  <--
 ok:     CO2 Min        floor   426.16  from the rooms   426.16  
 ok:     CO2 Avg        floor   558.45  from the rooms   558.45  
