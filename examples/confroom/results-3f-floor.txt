@@ -10,9 +10,9 @@ ok: CR106 mode 1  (23:28:00 Mode = 1.00  in range 2 s)
 ok: CR107 mode 2  (23:28:02 Mode = 2.00  in range 2 s)
 ok: CR108 mode 2  (23:28:05 Mode = 2.00  in range 2 s)
 ok: CR105 temperature = the Modbus room sensor (0.0 degC)  (23:28:11 T = 0.00  in range 6 s)
-ok:     T   Min        floor agrees    from the rooms (values not printed: they take the live sensor in)  
-ok:     T   Avg        floor agrees    from the rooms (values not printed: they take the live sensor in)  
-ok:     T   Max        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Min        floor agrees    from the rooms (values not printed: CR105 was down and left out here; no floor figure is published)  
+ok:     T   Avg        floor agrees    from the rooms (values not printed: CR105 was down and left out here; no floor figure is published)  
+ok:     T   Max        floor agrees    from the rooms (values not printed: CR105 was down and left out here; no floor figure is published)  
 FAILED: T   Sensors_OK floor     7.00  from the rooms     7.00  <--
 ok:     CO2 Min        floor   428.43  from the rooms   428.43  
 ok:     CO2 Avg        floor   666.01  from the rooms   666.01  
@@ -26,9 +26,9 @@ ok:     Occupied       floor     2.00  sum of the rooms     2.00
 ok:     Flow_Total     floor   135.00  sum of the rooms   135.00
 ok:     Flow_SP_Total  floor   446.17  sum of the rooms   446.87
 ok:     Rooms_In_Alarm floor     1.00  sum of the rooms     1.00
-ok:     T   Min        floor agrees    from the rooms (values not printed: they take the live sensor in)  
-ok:     T   Avg        floor agrees    from the rooms (values not printed: they take the live sensor in)  
-ok:     T   Max        floor agrees    from the rooms (values not printed: they take the live sensor in)  
+ok:     T   Min        floor agrees    from the rooms (values not printed: CR105 was down and left out here; no floor figure is published)  
+ok:     T   Avg        floor agrees    from the rooms (values not printed: CR105 was down and left out here; no floor figure is published)  
+ok:     T   Max        floor agrees    from the rooms (values not printed: CR105 was down and left out here; no floor figure is published)  
 FAILED: T   Sensors_OK floor     7.00  from the rooms     7.00  <--
 ok:     CO2 Min        floor   428.26  from the rooms   428.26  
 ok:     CO2 Avg        floor   668.16  from the rooms   668.16  

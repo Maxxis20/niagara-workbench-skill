@@ -355,7 +355,9 @@ of valve against the smallest load.
   click and a command by the same user look the same in it; only the time tells them apart.
 - A test that must wait out a long time set value (a 900 s filter, a 600 s alarm delay): shorten that one
   property on the running station, say so, test, put it back, read it back. A `BooleanDelay` keeps the delay it
-  started with: after shortening, give the input a new edge.
+  started with: after shortening, give the input a new edge (measured 2026-12-31, 4.15: input true, onDelay written
+  from 120 s to 20 s ten seconds later, output true 120 s after the input rose; a test that wrote its short delay
+  after its own staging had raised the input failed twice on this, `examples/confroom` `results-3fa-rogue.txt`).
 - A lag with a physical floor as `minimumOutput` (room 10 degC, CO2 400 ppm) starts there after a load, not at 0.
 - **BQL prints numbers its own way**: `out.value` always with 2 decimals whatever the facets (a counter in hours
   steps by 36 s), a negative number with a leading space (` -2.00`), a slot the component does not have as

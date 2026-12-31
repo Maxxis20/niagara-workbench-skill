@@ -24,4 +24,5 @@ results-3fr-floor.txt: Modbus sensor down
 results-3fr-aggfault.txt: Modbus sensor down
 results-3fr-status.txt: Modbus sensor down
 results-3fr-persist.txt: Modbus sensor down, and the history check counted a full rolling history (changed after this miss)
-results-3fa-rogue.txt: alarm delay behind VAV_Dev did not fire, not traced (README)
+results-3fa-rogue.txt: the test wrote its 20 s delay after VAV_Dev had risen (test changed since; README)
+results-3fa-rogue-look.txt: the same failure beside a 0.5 s watch, the same cause (README)

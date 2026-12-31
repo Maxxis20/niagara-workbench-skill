@@ -14,10 +14,11 @@ prompt is the task this README answers.
 Status: build 3f, the last build of the integral repair (below: the room loops keep their integral through a short
 wrong value, a hold or a hand operation; the builds of that work are named 3b to 3f in the records),
 loaded on a Niagara 4.15 soft station. The result cells below are written by `fill_results.py`
-(`RUN_TAG="3fa 3fs 3fr 3f"`) from the run of all 38 test verbs on build 3f
+(`RUN_TAG="3fo 3fa 3fs 3fr 3f"`) from the run of all 38 test verbs on build 3f
 (`RUN_TAG=3f ./run-all.sh`, then `persist`; files `results-3f-<verb>.txt`, each naming its build in its first line)
 and its reruns on the same build after two bench repairs (`results-3fr-*`: supply air back; `results-3fs-*`: CR105's
-live sensor back; `results-3fa-rogue.txt`: `rogue` once more on a settled floor with supply air): each cell is the newest record of its verb and says when it ran; the table names the older
+live sensor back; `results-3fa-rogue.txt`: `rogue` once more on a settled floor with supply air; `results-3fo-rogue.txt`: `rogue` with
+its test delays written before the staging, after two failed runs): each cell is the newest record of its verb and says when it ran; the table names the older
 records and why they failed (`results-BENCH.txt`). The
 lanes that run for hours on two rooms (`handauto`, `ilkside`, `l29`) ran on 3f separately (tables of the integral repair
 below). The records of the published build before this one stay as `results-<verb>.txt`, except `floor` and
@@ -533,7 +534,22 @@ CR101's flow stayed far below its set value). What fails is the 20 s on-delay be
 (`results-3fa-rogue-diag.txt`) gave `Alm_VAV` 21 s after `VAV_Dev`. **Not traced**: in the test the set value first switched between 30 and
 96 l/s with the flow about 10 l/s from it, at the alarm's tolerance, where a break shorter than the 2 s sample would
 restart the delay; but from 13:01:06 the deviation was large (set value 102..240 l/s, flow 50.5..71.0 l/s) and still no
-alarm came by the check at about 13:02:25. A5's rogue zone counts as not shown on 3f; the published record (12-10) passed it.
+alarm came by the check at about 13:02:25. Looked at again (12-31 13:32, the same test beside a 0.5 s watch of
+the alarm path, `results-3fa-rogue-look.txt` and `-watch.txt`; it failed the same way): `VAV_Dev` stood true without a
+break from 13:42:45 to 13:46:17 (3.5 min at 0.5 s) and `VAV_Dev_D` never turned true, so a short break that restarts
+the delay is ruled out. The cause: `VAV_Dev` rose BEFORE the test set its 20 s on-delay. The staging (`base`, then
+the wait for AHU01) switched CR101 to occupied, its set value stepped from 30 to 96 l/s against a flow of 30 l/s, and
+`VAV_Dev` turned true at 13:42:33 and again at 13:42:45; the test wrote `onDelay` 20 s only after `ahu_running`
+(13:42:57); the same order stands in the run of 13:00 (true from 13:00:23, the write after 13:00:34). A `BooleanDelay`
+keeps the on-delay it had when its input rose (**measured** 2026-12-31, `results-3fo-booldelay.txt`: input true at
+14:07:29 with 120 s, the delay written to 20 s at 14:07:39, the output at 14:09:29, 120 s after the rise), so the
+alarm would have come only after the normal 300 s, when the test had already restored the room. **Test changed after
+two failed runs, 13:00 and 13:42: the delay was written after its input had risen; both failed records kept**: the
+lane now writes its two test delays before the staging (`test.sh` rogue, nothing else changed, no limit moved;
+expectation written first: the alarm within 20 to 25 s of `VAV_Dev`, all six checks). Run once
+(`results-3fo-rogue.txt`, 12-31 13:49, a 0.5 s watch beside it in `-watch.txt`): `VAV_Dev` true from 13:59:34,
+`Alm_VAV` at 13:59:55 (21 s), the rogue signal 30 s after damper > 95 % with the alarm, all six checks PASSED. The
+rogue-zone alarm of A5 is shown on 3f by that run.
 
 Changed expectations (the integral repair), old / new / why, with the record of the new one passing and, where it exists, the
 old one failing on the new law:
@@ -607,7 +623,7 @@ The full prompt asks for all of them.
 | C1 nothing cut off in the pop-up's trend | not solved: the chart widget cuts its own date line by about 4 px in a narrow box (Deviations) | `page-popup-CR103.png` |  | open |  |
 | C2 bars scaled to the room | pop-up airflow bar = `Air/Flow_Pct` (0..the room's maximum) | `page-popup-CR106.png` (one of the two smallest rooms) |  | seen | ask |
 | C3 no small grey text on a tinted fill | 11 px minimum, dark on the tints | `page-plan.png` |  | seen | ask |
-| C4 the plan shows forced mode, interlock, sensor fault, rogue zone | each word its own signal and place: FORCED (`Ctrl/Ovr_Act`), INTERLOCK / GUARD / MANUAL (`Alarms/Status_Text` from `Out/Ilk_Act`, `Guard_Act`, `Man`), ROGUE (`Alarms/Rogue`); a faulted value is replaced by the word "fault" (the number hidden) | `page-plan.png`: all five words on one picture (the published build's picture; on 3f the rogue signal did not fire in `rogue`, so ROGUE is not seen on 3f); the signals behind them in `override`, `dew`, `faultret`, `rogue` |  | seen on the published build; signals {override} {dew} {faultret} {rogue} | ask |
+| C4 the plan shows forced mode, interlock, sensor fault, rogue zone | each word its own signal and place: FORCED (`Ctrl/Ovr_Act`), INTERLOCK / GUARD / MANUAL (`Alarms/Status_Text` from `Out/Ilk_Act`, `Guard_Act`, `Man`), ROGUE (`Alarms/Rogue`); a faulted value is replaced by the word "fault" (the number hidden) | `page-plan.png`: all five words on one picture (the published build's picture, not taken again on 3f; on 3f the rogue signal behind ROGUE fired in `results-3fo-rogue.txt`); the signals behind them in `override`, `dew`, `faultret`, `rogue` |  | seen on the published build; signals {override} {dew} {faultret} {rogue} | ask |
 | C5 screenshots taken after the last change, date said | | "The pages" below |  | 2026-12-10, after the last load |  |
 | **D  a second list: edge cases** | |  | | |  |
 | D1 a crowded room is not a sensor fault (the flat-line part is replaced by F2) | at or above the CO2 limit: maximum airflow and the CO2-high alarm, nothing else | `crowd` (three times the seats for 10 min: no fault, no warning, still in the aggregates) | maximum airflow in every sample of 10 min; 8 of 8 count | {crowd} | ask |

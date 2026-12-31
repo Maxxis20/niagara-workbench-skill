@@ -809,8 +809,10 @@ EOF
   base $(rooms); restore ;;
 rogue)
   echo "== A5 rogue zone: CR101 branch undersized (Restrict 0.3) and crowded: damper > 95 % with its airflow alarm"
-  base $(rooms); ahu_running
+  # test changed after two failed runs (12-31 13:00 and 13:42): the delay was written after its input had risen
+  # (the staging below raises VAV_Dev); both failed records kept. The test delays are written first.
   w set $F/CR101/Alarms/VAV_Dev_D/onDelay 20000 >/dev/null; w set $F/CR101/Alarms/Rogue_Dmp/onDelay 30000 >/dev/null
+  base $(rooms); ahu_running
   set_ $F/CR101/SIM/Restrict 0.3; set_ $F/CR101/SIM/People 25
   expect $F/CR101/Alarms/VAV_Dev true true 1 600 "CR101 airflow deviation (its alarm follows after 20 s)"
   R=$F/CR101 edge_watch $TMPD/rog.$$ 75 Alarms/Rogue_C Alarms/Rogue_Dmp Alarms/Alm_VAV; wait

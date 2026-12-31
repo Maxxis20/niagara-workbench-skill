@@ -1,0 +1,21 @@
+build 3f (the integral repair's last law: named holds, wear-off without demand, a 120 s change-over wait; Floor1.bog sha256 80b5927f), with supply air (building schedule forced open for this lane); CR105's live sensor from the network server's Modbus TCP; 2026-12-31 13:32
+-- settled floor first: AHU01 running 10 min or more, CR101 duct pressure within 3 Pa over 2 min
+note, after the run: lines 2 and 3 were one line: the record script, run during this run, lengthened line 1 and the run's next write overwrote the end of line 2 (its text is the script's, runrogue-look.sh); the "watch (2 s)" line below is the script's old text: the watch ran every 0.5 s
+  13:34:07: AHU01 Run true, 111 s since seen running here; CR101 P_Duct 49.9..50.0 Pa over 2 min
+   13:35:59: AHU01 Run true, 223 s since seen running here; CR101 P_Duct 50.0..50.0 Pa over 2 min
+   13:37:50: AHU01 Run true, 334 s since seen running here; CR101 P_Duct 50.0..50.0 Pa over 2 min
+   13:39:42: AHU01 Run true, 446 s since seen running here; CR101 P_Duct 50.0..50.0 Pa over 2 min
+   13:41:34: AHU01 Run true, 558 s since seen running here; CR101 P_Duct 50.0..50.0 Pa over 2 min
+watch (2 s) of CR101/Alarms/VAV_Dev,CR101/Alarms/VAV_Dev_C,CR101/Alarms/P_Ok,CR101/Alarms/Fan_Ok_D,CR101/Sensors/Flow_Bad,CR101/Alarms/VAV_Dev_D,CR101/Alarms/Alm_VAV,CR101/IO/Flow,CR101/IO/VAV_SP,CR101/Ctrl/Mode: results-3fa-rogue-look-watch.txt
+== A5 rogue zone: CR101 branch undersized (Restrict 0.3) and crowded: damper > 95 % with its airflow alarm
+ok: AHU01 runs  (13:42:54 Run = true  in range 2 s)
+ok: AHU01 past its start-up time  (13:42:57 Run_D = true  in range 2 s)
+ok: CR101 airflow deviation (its alarm follows after 20 s)  (13:43:01 VAV_Dev = true  in range 2 s)
+Rogue_C did not turn true in 73 samples
+FAILED: a rogue zone 30 s (test value for 30 min) after damper > 95 % with its airflow alarm, not before
+FAILED: CR101 airflow alarm  (nweb wait: /Floor1/CR101/Alarms/Alm_VAV not within true..true for 1.0 s after 30.0 s (last false))
+FAILED: CR101 a rogue zone  (nweb wait: /Floor1/CR101/Alarms/Rogue not within true..true for 1.0 s after 30.0 s (last false))
+FAILED: card: 1 rogue zone  (nweb wait: /Floor1/Agg/Rogue_N not within 1..1 for 2.0 s after 10.0 s (last 0.00))
+FAILED: card names CR101  (nweb wait: /Floor1/Use/Rogue_Name_CR101 not within CR101..CR101 for 1.0 s after 10.0 s (last ))
+FAILED: reset sees the other rooms' most open damper (57.05 %), not CR101's 100.00 %  (nweb wait: /Floor1/Agg/Damper_Max not within 55.55..58.55 for 2.0 s after 10.0 s (last 100.00))
+SOME CHECKS FAILED
